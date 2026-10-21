@@ -2,10 +2,10 @@
 India
 =====
 
-.. _india/installation:
+.. _localizations/india/modules:
 
-Installation
-============
+Modules
+=======
 
 :ref:`Install <general/install>` the following modules to get all the features of the Indian
 localization:
@@ -22,26 +22,71 @@ localization:
      - Default :ref:`fiscal localization package <fiscal_localizations/packages>`
    * - :guilabel:`Indian E-invoicing`
      - `l10n_in_edi`
-     - :ref:`Indian e-invoicing integration <india/e-invoicing>`
+     - :ref:`Indian e-invoicing integration <localizations/india/e-invoicing>`
    * - :guilabel:`Indian E-waybill`
      - `l10n_in_ewaybill`
-     - :ref:`Indian E-way bill integration <india/e-waybill>`
+     - :ref:`Indian E-way bill integration <localizations/india/e-waybill>`
    * - :guilabel:`Indian E-waybill Stock`
      - `l10n_in_ewaybill_stock`
-     - :ref:`E-waybill creation from the Inventory app <india/e-waybill-stock>`
+     - :ref:`E-waybill creation from the Inventory app <localizations/india/e-waybill-stock>`
    * - :guilabel:`Indian - Accounting Reports`
      - `l10n_in_reports`
-     - Adds the :ref:`Indian GST Return filing <india/gstr>` and the :ref:`Indian
-       Tax reports <india/gstr_reports>`.
+     - Adds the :ref:`Indian GST Return filing <localizations/india/gstr>` and the :ref:`Indian
+       Tax reports <localizations/india/gstr_reports>`.
    * - :guilabel:`Indian - Bill Of Entry`
      - `l10n_in_boe`
-     - :ref:`Bill of Entry (BOE) <india/bill-of-entry>` support for imports and customs duty landed
-       costs.
+     - :ref:`Bill of Entry (BOE) <localizations/india/bill-of-entry>` support for imports and
+       customs duty landed costs.
 
 .. seealso::
    :doc:`Indian Payroll localization documentation <../../hr/payroll/payroll_localizations/india>`
 
-.. _india/company:
+.. _localizations/india/overview:
+
+Localization overview
+=====================
+
+The Indian localization provides various features to meet the accounting requirements and standard
+business practices in India. The following features are available in the :guilabel:`Indian
+Integration` section of the **Accounting** settings:
+
+- :guilabel:`TDS` and :guilabel:`TCS`: Activate these to enable the :ref:`TDS and TCS
+  <localizations/india/tds-tcs>` features.
+- :guilabel:`Bill of Entry (BOE)`: Enable to record :ref:`Bill of Entry
+  <localizations/india/bill-of-entry>` details for imports and customs duties.
+- :guilabel:`GST Registration Details`: Select the company's :guilabel:`Registration Type`:
+
+  - :guilabel:`Regular Scheme`: Select this option if the business is registered as a regular GST
+    taxpayer.
+  - :guilabel:`Composition Scheme`: Select this option if the business has opted for the
+    :ref:`GST Composition Scheme <localizations/india/composition>`.
+  - Leave the field empty if the business is not registered under GST.
+
+  Once a registration type is selected, enter the company's :guilabel:`GST Number`. A registration
+  type is required to use the e-invoice, e-waybill, GST e-filing, vendor e-invoiced document
+  fetching, and GST number status check features.
+- :guilabel:`E-Invoicing`: Connects to the :ref:`e-invoice <localizations/india/e-invoicing>`
+  :abbr:`NIC (National Informatics Center)` portal to submit invoices.
+- :guilabel:`E-Way bill`: Connects to the :ref:`e-waybill <localizations/india/e-waybill>`
+  :abbr:`NIC (National Informatics Center)` portal to generate e-waybills.
+- :guilabel:`GST Reports & E-Filing`: Enable the feature to facilitate :ref:`GST return filing
+  <localizations/india/gstr>` and connect with the GST portal to submit GSTR-1 and retrieve GSTR-2B.
+- :guilabel:`Check GST Number Status`: Enable to verify the :ref:`GSTIN Status
+  <localizations/india/gstin_status>`.
+- :guilabel:`Fetch Vendor E-Invoiced Document`: Helps in creating draft vendor bills using e-invoice
+  data submitted by vendors on the GST portal.
+- :guilabel:`Disable B2C HSN Reporting`: Excludes HSN details from B2C supplies. This is only
+  allowed if the aggregate turnover in the preceding financial year did not exceed ₹5 crore.
+- :guilabel:`HSN/SAC Validation`: Sets the number of HSN/SAC code digits to validate, based on the
+  company's :abbr:`AATO (Aggregate Annual Turnover)`.
+
+.. important::
+   Tick the :guilabel:`Production Environment` checkbox to start using Indian services in the
+   production environment. If you want to use the testing environment then keep the checkbox
+   unchecked. :doc:`Developer mode <../../general/developer_mode>` must be activated to see the
+   checkbox.
+
+.. _localizations/india/company:
 
 Company
 -------
@@ -55,56 +100,119 @@ To configure your company information, open the **Settings** app, scroll down to
 - :guilabel:`PAN`: essential for determining the type of taxpayer.
 - :guilabel:`GSTIN`: necessary for generating e-Invoices, E-waybills and filing GST returns.
 
-.. _india/gsp_configuration:
+.. _localizations/india/gsp_configuration:
 
 GSP configuration
 -----------------
 
-To use the :ref:`e-Invoicing <india/e-invoicing>`, :ref:`E-Way bill <india/e-waybill>`, and
-:ref:`GST return filing <india/gstr>` services in Odoo, configure :guilabel:`BVM IT Consulting
-Services India Private Limited` as the :abbr:`GSP (GST Suvidha Provider)`. To do so,
-follow these steps :
+To use the :ref:`e-Invoicing <localizations/india/e-invoicing>`,
+:ref:`E-Way bill <localizations/india/e-waybill>`, and
+:ref:`GST return filing <localizations/india/gstr>` services in Odoo, configure :guilabel:`BVM IT
+Consulting Services India Private Limited` as the :abbr:`GSP (GST Suvidha Provider)`. To do so,
+follow these steps:
 
-#. If needed :ref:`Upgrade <general/upgrade>` the :guilabel:`Indian - Accounting` (`l10n_in`) module.
+#. If needed, :ref:`upgrade <general/upgrade>` the :guilabel:`Indian - Accounting` (`l10n_in`)
+   module.
 #. Go to :menuselection:`Accounting --> Configuration --> Settings`.
-#. Scroll down to the :guilabel:`Select GSP Provider` section, and set the :guilabel:`GSP` field to :guilabel:`BVM IT Consulting`.
-#. :ref:`Log into the NIC e-invoice portal <india/e-invoicing-api>` and
-   :ref:`NIC E-Way bill portal <india/e-waybill-api>` and create a new API user for each.
-#. Go to :menuselection:`Accounting --> Configuration --> Settings`, scroll down to
-   the :guilabel:`Indian Integration` section, and enter the new :guilabel:`Username` and :guilabel:`Password` for the :ref:`e-Invoicing <india/e-invoicing-configuration>` and :ref:`E-Way bill <india/e-waybill-configuration>` features.
+#. Scroll down to the :guilabel:`Select GSP Provider` section, and set the :guilabel:`GSP` field to
+   :guilabel:`BVM IT Consulting`.
+#. :ref:`Log into the NIC e-invoice portal <localizations/india/e-invoicing-api>` and the :ref:`NIC
+   E-Way bill portal <localizations/india/e-waybill-api>` and create a new API user for each.
+#. Go to :menuselection:`Accounting --> Configuration --> Settings`, scroll down to the
+   :guilabel:`Indian Integration` section, and enter the new :guilabel:`Username` and
+   :guilabel:`Password` for the :ref:`e-Invoicing <localizations/india/e-invoicing-configuration>`
+   and :ref:`E-Way bill <localizations/india/e-waybill-configuration>` features.
 
-.. _india/indian-configuration:
+.. _localizations/india/composition:
 
-Indian Configuration
-====================
+GST composition scheme
+----------------------
 
-The **Indian Integration** section provides essential taxation and compliance features to simplify
-financial operations. To enable these features, navigate to :menuselection:`Accounting -->
-Configuration --> Settings` and scroll down to the :guilabel:`Indian Integration` section.
+The **GST Composition Scheme** is a simplified tax mechanism for small taxpayers whose aggregate
+turnover does not exceed the limit set by the government (₹1.5 crore for suppliers of goods and ₹50
+lakh for service providers). Unlike regular taxpayers, composition dealers:
 
-.. image:: india/indian-integration.png
-   :alt: Indian Integration Section
+- Pay tax at a fixed percentage of their turnover;
+- Cannot claim :abbr:`ITC (Input Tax Credit)` on their purchases;
+- Cannot collect tax from their customers or issue tax invoices. They issue a **Bill of Supply**
+  instead;
+- Cannot make inter-state outward supplies of goods.
 
-- :guilabel:`TDS/TCS`: Activate this to enable :ref:`TDS/TCS <india/tds-tcs>` functionality.
-- :guilabel:`Registered Under GST`: Select this if your business is registered under GST to access
-  GST-related features, including e-invoice, e-waybill, GST e-filing, fetch vendor e-invoiced
-  document and check GST number status.
-- :guilabel:`E-Invoicing`: Connects to the :ref:`e-invoice <india/e-invoicing>` :abbr:`NIC
-  (National Informatics Center)` portal to submit invoices.
-- :guilabel:`E-Way bill`: Connects to the :ref:`e-waybill <india/e-waybill>` :abbr:`NIC
-  (National Informatics Center)` portal to generate e-waybills.
-- :guilabel:`GST E-Filing & Matching`: Enable the feature to facilitate :ref:`GST return filing
-  <india/gstr>` and connect with the GST portal to submit GSTR-1 and retrieve GSTR-2B.
-- :guilabel:`Check GST Number Status`: Enable to verify :ref:`GSTIN Status <india/gstin_status>`.
-- :guilabel:`Fetch Vendor E-Invoiced Document`: Helps in creating draft vendor bills using
-  e-invoice data submitted by vendors on GST portal.
+Composition dealers file the following returns:
+
+- **CMP-08**: quarterly statement used to declare and pay tax, due by the **18th of the month
+  following the quarter**.
+- **GSTR-4**: annual return, due by **30th June following the end of the financial year**.
+
+.. seealso::
+   :ref:`localizations/india/composition-returns`
+
+.. _localizations/india/composition-configuration:
+
+Configuration
+~~~~~~~~~~~~~
+
+To register a company under the composition scheme, follow these steps:
+
+#. Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll down to the
+   :guilabel:`Indian Integration` section.
+#. Under the :guilabel:`GST Registration Details` setting, set the :guilabel:`Registration Type` to
+   :guilabel:`Composition Scheme`.
+#. Enter the company's :guilabel:`GST Number`.
+#. Select the applicable composition :guilabel:`Tax Rate`:
+
+   - :guilabel:`1% for Manufacturers and Traders`
+   - :guilabel:`5% for Restaurants`
+   - :guilabel:`6% for Service Providers`
+
+#. Click :guilabel:`Save`.
+
+When the :guilabel:`Composition Scheme` is selected, Odoo automatically:
+
+- activates the taxes applicable to composition dealers: the purchase taxes without input tax
+  credit :guilabel:`(No ITC)`, the reverse charge purchase taxes, and the nil-rated, exempt, and
+  non-GST taxes. All other GST taxes are archived.
+- removes the default sales tax and sets :guilabel:`5% GST P (No ITC)` as the default purchase
+  tax.
+- hides features that do not apply to composition dealers: :guilabel:`E-Invoicing`,
+  :guilabel:`Fetch Vendor E-Invoiced Document`, :guilabel:`Disable B2C HSN Reporting`, and
+  :guilabel:`HSN/SAC Validation`.
+- sets the tax return periodicity to quarterly if the :guilabel:`Indian - Accounting Reports`
+  (`l10n_in_reports`) module is :doc:`installed <../../general/apps_modules>`.
+
+.. _localizations/india/composition-sales:
+
+Customer invoices
+~~~~~~~~~~~~~~~~~
+
+As composition dealers cannot collect tax from customers, leave the :guilabel:`Taxes` field empty
+on customer invoice lines. The tax due is computed on the turnover using the composition
+:guilabel:`Tax Rate` in the :ref:`CMP-08 report <localizations/india/cmp-08_report>`.
+
+When printed, the invoice PDF report is titled **Bill of Supply** and includes the mention
+:guilabel:`Composition Taxable Person – Not Eligible to Collect Tax on Supplies` in the footer.
+
+.. image:: india/composition-bill-of-supply.png
+   :alt: Bill of Supply issued by a composition dealer
 
 .. important::
-   Check the :guilabel:`Production Environment` checkbox to start using Indian services in the
-   production environment. If you want to use the testing environment then keep the checkbox
-   unchecked.
+   Customer invoices with GST taxes or with an inter-state place of supply are flagged by the
+   :ref:`CMP-08 validation checks <localizations/india/cmp-08>`.
 
-.. _india/self-invoice:
+.. _localizations/india/composition-purchases:
+
+Vendor bills
+~~~~~~~~~~~~
+
+As composition dealers cannot claim input tax credit, use the :guilabel:`(No ITC)` taxes on vendor
+bills (e.g., :guilabel:`5% GST P (No ITC)`). The GST amount is added to the cost of the purchased
+goods or services instead of being recorded as a recoverable tax.
+
+For purchases subject to the reverse charge mechanism, use the reverse charge purchase taxes
+(e.g., :guilabel:`5% GST RC`). The tax payable on these purchases is reported in the
+:ref:`CMP-08 report <localizations/india/cmp-08_report>`.
+
+.. _localizations/india/self-invoice:
 
 Self-invoices
 =============
@@ -122,33 +230,35 @@ Invoice` to print the invoice.
    another purchase journal, enable the :guilabel:`Self Invoice` option in the :guilabel:`Advanced
    Settings` tab of that journal.
 
-.. _india/e-invoicing:
+.. _localizations/india/e-invoicing:
 
 e-Invoice system
 ================
 
 Odoo is compliant with the **Indian Goods and Services Tax (GST) e-Invoice system** requirements.
 
+.. note::
+   The e-Invoice system is not available for companies registered under the :ref:`GST Composition
+   Scheme <localizations/india/composition>`, as composition dealers issue a **Bill of Supply**
+   instead of a tax invoice.
+
 Setup
 -----
 
-.. _india/e-invoicing-api:
+.. _localizations/india/e-invoicing-api:
 
 NIC e-Invoice registration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice portal to get your
 **API credentials**. You need these credentials to :ref:`configure your Odoo Accounting app
-<india/e-invoicing-configuration>`.
+<localizations/india/e-invoicing-configuration>`.
 
 #. Log in to the `NIC e-Invoice portal <https://einvoice1.gst.gov.in/>`_ by clicking
    :guilabel:`Login` and entering your :guilabel:`Username` and :guilabel:`Password`;
 
    .. note::
       If you are already registered on the NIC portal, you can use the same login credentials.
-
-   .. image:: india/e-invoice-system-login.png
-      :alt: Register Odoo ERP system on e-invoice web portal
 
 #. From the dashboard, go to :menuselection:`API Registration --> User Credentials --> Create API
    User`;
@@ -158,27 +268,23 @@ You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice por
    India Private Limited` as GSP, and type in a :guilabel:`Username` and :guilabel:`Password` for
    your API. Once it is done, click :guilabel:`Submit`.
 
-   .. image:: india/submit-api-registration-details.png
-      :alt: Submit API specific Username and Password
-
-.. _india/e-invoicing-configuration:
+.. _localizations/india/e-invoicing-configuration:
 
 Configuration in Odoo
 ~~~~~~~~~~~~~~~~~~~~~
 
-To enable the e-Invoice service in Odoo, :ref:`activate <india/indian-configuration>` the
-:guilabel:`E-Invoicing` feature and enter the :guilabel:`Username` and :guilabel:`Password`
-previously set for the API.
+To enable the e-Invoice service in Odoo, go to to the :guilabel:`Indian Integration` section of the
+**Accounting** settings, activate the :guilabel:`E-Invoicing` feature, and enter the
+:guilabel:`Username` and :guilabel:`Password` previously set for the API.
 
-Additionally, make sure the :ref:`GSP field is configured <india/gsp_configuration>` in the
-Accounting settings.
+Additionally, make sure the :ref:`GSP field is configured <localizations/india/gsp_configuration>`.
 
-.. _india/e-invoicing-workflow:
+.. _localizations/india/e-invoicing-workflow:
 
 Workflow
 --------
 
-.. _india/generate-e-invoice:
+.. _localizations/india/generate-e-invoice:
 
 Generate e-Invoice
 ~~~~~~~~~~~~~~~~~~
@@ -187,13 +293,10 @@ Once an invoice is confirmed, click the :guilabel:`Send` button to open the wiza
 :guilabel:`E-Invoicing`, then click the :guilabel:`Generate` button. Odoo will upload the
 JSON-signed file of the invoice to the NIC e-Invoice portal.
 
-.. image:: india/generate-e-invoice.png
-   :alt: Generate e-Invoice
-
 .. note::
-   - You can find the JSON-signed file and check the e-Invoicing status in the chatter.
+   You can find the JSON-signed file and check the e-Invoicing status in the chatter.
 
-.. _india/invoice-pdf-report:
+.. _localizations/india/invoice-pdf-report:
 
 Invoice PDF report
 ~~~~~~~~~~~~~~~~~~
@@ -205,7 +308,7 @@ and QR code. These certify that the invoice is a valid fiscal document.
 .. image:: india/invoice-report.png
    :alt: IRN and QR code
 
-.. _india/edi-cancellation:
+.. _localizations/india/edi-cancellation:
 
 e-Invoice cancellation
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -217,7 +320,7 @@ Remarks`.
 .. note::
    - You can find the e-Invoicing status in the chatter.
 
-.. _india/e-invoice-negative-lines:
+.. _localizations/india/e-invoice-negative-lines:
 
 Management of negative lines in e-Invoices
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -259,7 +362,7 @@ automatically by Odoo.
    accurate calculations based on the HSN Code and GST rate. This ensures a more straightforward and
    standardized representation in the E-invoice records.
 
-.. _india/price-adjustment-credit-debit-notes:
+.. _localizations/india/price-adjustment-credit-debit-notes:
 
 Managing price adjustment credit/debit notes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -284,7 +387,8 @@ In the :guilabel:`Other Info` tab of the credit or debit note, select the approp
 
   - reports both the quantity and unit price as zero in the e-Invoice, while the taxable value and
     GST amounts are reported as usual;
-  - excludes the note's quantity from the HSN summary in the :ref:`GSTR-1 return <india/gstr-1>`;
+  - excludes the note's quantity from the HSN summary in the :ref:`GSTR-1 return
+    <localizations/india/gstr-1>`;
   - leaves the invoiced quantity of the related sales order unchanged.
 
 .. example::
@@ -298,16 +402,16 @@ In the :guilabel:`Other Info` tab of the credit or debit note, select the approp
      quantity and unit price as zero, with a taxable value of ₹500 and GST of ₹90. The HSN quantity
      in GSTR-1 is not affected, and the sales order still shows 10 units invoiced.
 
-.. _india/e-invoice-self-invoice:
+.. _localizations/india/e-invoice-self-invoice:
 
 Electronic self-invoice
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-To send :ref:`Self invoices <india/self-invoice>` and their related credit/debit notes to the
-governmental e-Invoice portal, once **posted**, click :guilabel:`Send`, select
+To send :ref:`Self invoices <localizations/india/self-invoice>` and their related credit/debit
+notes to the governmental e-Invoice portal, once **posted**, click :guilabel:`Send`, select
 :guilabel:`E-Invoicing`, and click :guilabel:`Generate`.
 
-.. _india/verify-e-invoice:
+.. _localizations/india/verify-e-invoice:
 
 GST e-Invoice verification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -319,36 +423,29 @@ website itself.
    invoice;
 #. Open the `NIC e-Invoice portal <https://einvoice1.gst.gov.in/>`_ and go to
    :menuselection:`Search --> Verify Signed Invoice`;
-#. Select the JSON file and submit it;
+#. Select the JSON file and submit it. If the file is signed, the portal displays :guilabel:`This is
+   Digitally Signed Invoice` along with the details of the digital signature certificate.
 
-   .. image:: india/verify-invoice.png
-      :alt: select the JSON file for verify invoice
-
-   If the file is signed, a confirmation message is displayed.
-
-   .. image:: india/signed-invoice.png
-      :alt: verified e-invoice
-
-.. _india/e-waybill:
+.. _localizations/india/e-waybill:
 
 E-Way bill
 ==========
 
-.. _india/e-waybill-setup:
+.. _localizations/india/e-waybill-setup:
 
 Setup
 -----
 
 Odoo is compliant with the **Indian Goods and Services Tax (GST) E-waybill system** requirements.
 
-.. _india/e-waybill-api:
+.. _localizations/india/e-waybill-api:
 
 API registration on NIC E-Way bill
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill portal to create your
 **API credentials**. You need these credentials to :ref:`configure your Odoo Accounting app
-<india/e-waybill-configuration>`.
+<localizations/india/e-waybill-configuration>`.
 
 #. Log in to the `NIC E-Way bill portal <https://ewaybillgst.gov.in/>`_ by clicking
    :guilabel:`Login` and entering your :guilabel:`Username` and :guilabel:`Password`;
@@ -359,33 +456,27 @@ You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill po
    registered GSP/ERP list. If so, use the username and password used to log in to the NIC portal.
    Otherwise, follow the next step.
 
-   .. image:: india/e-waybill-gsp-list.png
-      :alt: E-Way bill list of registered GSP/ERP
-
 #. Select :guilabel:`Add/New`, select :guilabel:`BVM IT Consulting Services India Private Limited`
-   as your GSP Name, create a :guilabel:`Username` and a :guilabel:`Password` for your API, and
-   click :guilabel:`Add`.
+   as the :guilabel:`GSP Name`, create a :guilabel:`Username` and a :guilabel:`Password` (maximum
+   15 characters) for the API, and click :guilabel:`Add`.
 
-   .. image:: india/e-waybill-registration-details.png
-      :alt: Submit GSP API registration details
-
-.. _india/e-waybill-configuration:
+.. _localizations/india/e-waybill-configuration:
 
 Configuration in Odoo
 ~~~~~~~~~~~~~~~~~~~~~
 
-To enable the E-Way bill service in Odoo, :ref:`activate <india/indian-configuration>` the
-:guilabel:`E-Way bill` feature and enter the :guilabel:`Username` and :guilabel:`Password`.
+To enable the E-Way bill service in Odoo, go to the :guilabel:`Indian Integration` section of the
+**Accounting** settings, activate the :guilabel:`E-Way bill` feature, and enter the
+:guilabel:`Username` and :guilabel:`Password`.
 
-Additionally, make sure the :ref:`GSP field is configured <india/gsp_configuration>` in the
-Accounting settings.
+Additionally, make sure the :ref:`GSP field is configured <localizations/india/gsp_configuration>`.
 
-.. _india/e-waybill-workflow:
+.. _localizations/india/e-waybill-workflow:
 
 Workflow
 --------
 
-.. _india/generate-e-waybill:
+.. _localizations/india/generate-e-waybill:
 
 Create E-waybill from invoice
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -393,23 +484,12 @@ Create E-waybill from invoice
 To generate an E-Way bill, confirm the customer invoice/vendor bill and click :guilabel:`Create
 e-Waybill`. Enter the necessary details and click :guilabel:`Generate e-Waybill` to proceed.
 
-If the :ref:`e-Invoice <india/generate-e-invoice>` of the invoice is already generated, the E-Way
-bill is generated from its :abbr:`IRN (Invoice Reference Number)`. In this case, only the
-transportation details are required, as the document details are taken from the e-Invoice.
+If the :ref:`e-Invoice <localizations/india/generate-e-invoice>` of the invoice is already
+generated, the E-Way bill is generated from its :abbr:`IRN (Invoice Reference Number)`. In this
+case, only the transportation details are required, as the document details are taken from the
+e-Invoice.
 
-.. note::
-   - You can find the JSON-signed file in the attached files in the chatter.
-   - E-Way bills cannot be created from credit notes and vendor debit notes, including those of
-     :ref:`self invoices <india/self-invoice>`. Instead, create the E-Way bill from the related
-     :ref:`stock transfer <india/e-waybill-stock>`, such as a sales return.
-
-You can print the invoice PDF report once you have submitted the E-Way bill. The report includes the
-**E-Way bill number** and the **E-Way bill validity date**.
-
-.. image:: india/e-waybill-invoice-report.png
-   :alt: E-way bill acknowledgment number and date
-
-.. _india/e-waybill-stock:
+.. _localizations/india/e-waybill-stock:
 
 Create from inventory
 ~~~~~~~~~~~~~~~~~~~~~
@@ -436,10 +516,10 @@ app, follow these steps:
       To use the E-Way bill as a challan for goods deliveries without sending it to the NIC
       E-Waybill portal, click :guilabel:`Use as Challan`.
 
-To print the E-waybill or the challan, click the :icon:`fa-cog` :guilabel:`(gear)` icon and select
-:icon:`fa-print` :guilabel:`Ewaybill / Delivery Challan`.
+To print the E-waybill or the challan, click the :icon:`settings` :guilabel:`(gear)` icon and select
+:icon:`print` :guilabel:`Ewaybill / Delivery Challan`.
 
-.. _india/e-waybill-cancellation:
+.. _localizations/india/e-waybill-cancellation:
 
 E-Way bill cancellation
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -449,14 +529,11 @@ or :guilabel:`e-Waybill / Challan` on the related transfer, and then :guilabel:`
 In the :guilabel:`Cancel Ewaybill` window, fill out the :guilabel:`Cancel Reason` and
 :guilabel:`Cancel Remarks` fields.
 
-.. image:: india/e-waybill-cancellation.png
-   :alt: Cancel reason and remarks.
-
 .. note::
-   - Once the E-Way bill cancellation requested, the JSON-signed file is submitted to the government
-     portal. You can check the JSON file in the chatter.
+   Once the E-Way bill cancellation requested, the JSON-signed file is submitted to the government
+   portal. You can check the JSON file in the chatter.
 
-.. _india/gstin_status:
+.. _localizations/india/gstin_status:
 
 Indian Check GSTIN Status
 =========================
@@ -468,7 +545,7 @@ To verify the status of a contact's GST number, access the customer's/vendor's f
 :guilabel:`Check GSTIN Status` next to the :guilabel:`GSTIN` field.
 
 To verify the status of a GST number entered on an invoice/bill, access the invoice/bill and click
-the :icon:`fa-refresh` (:guilabel:`refresh`) button next to the :guilabel:`GST Status` field.
+the :icon:`refresh` (:guilabel:`refresh`) button next to the :guilabel:`GST Status` field.
 
 .. image:: india/gstin-status-invoice.png
    :alt: Check GSTIN status of an invoice
@@ -476,12 +553,12 @@ the :icon:`fa-refresh` (:guilabel:`refresh`) button next to the :guilabel:`GST S
 A notification is displayed to confirm the status update and the GSTIN status and verification date
 are logged in the contact's chatter.
 
-.. _india/gstr:
+.. _localizations/india/gstr:
 
 Indian GST Return filing
 ========================
 
-.. _india/gstr_api:
+.. _localizations/india/gstr_api:
 
 Enable API access
 -----------------
@@ -492,13 +569,7 @@ To file GST Returns in Odoo, you must first enable API access on the GST portal.
    :guilabel:`Username` and :guilabel:`Password`, and go to :guilabel:`My Profile` on your **profile
    menu**;
 
-   .. image:: india/gst-portal-my-profile.png
-      :alt: Click On the My Profile from profile
-
 #. Select :guilabel:`Manage API Access`, and click :guilabel:`Yes` to enable API access;
-
-   .. image:: india/gst-portal-api-yes.png
-      :alt: Click Yes
 
 .. note::
    It is recommended to set the :guilabel:`Duration` to :guilabel:`30 days` to avoid the need for
@@ -507,59 +578,63 @@ To file GST Returns in Odoo, you must first enable API access on the GST portal.
 #. Doing so enables a :guilabel:`Duration` drop-down menu. Select the :guilabel:`Duration` of your
    preference, and click :guilabel:`Confirm`.
 
-.. _india/gstr_configuration:
+.. _localizations/india/gstr_configuration:
 
 Indian GST Service In Odoo
 --------------------------
 
-Once you have enabled the :ref:`API access <india/gstr_api>` on the GST portal, :ref:`activate
-<india/indian-configuration>` the :guilabel:`GST E-Filing & Matching Feature` to start using GST
-Service. Then, in the :guilabel:`Registered Under GST` section, fill in the required :guilabel:`GST
-Username`.
+Once you have enabled the :ref:`API access <localizations/india/gstr_api>` on the GST portal,
+go to the :guilabel:`Indian Integration` section of the **Accounting** settings. Activate the
+:guilabel:`GST Reports & E-Filing` feature to start using GST Service. Then, in the :guilabel:`GST
+Registration Details` setting, fill in the required :guilabel:`GST Username`.
 
-   .. image:: india/gst-setup.png
-      :alt: Please enter your GST portal Username as Username
+Additionally, make sure the :ref:`GSP field is configured <localizations/india/gsp_configuration>`.
 
-Additionally, make sure the :ref:`GSP field is configured <india/gsp_configuration>` in the
-Accounting settings.
-
-.. _india/gstr_workflow:
+.. _localizations/india/gstr_workflow:
 
 File-in GST Return
 ------------------
 
-To file a GST return, make sure the :ref:`GST E-Filing & Matching Feature
-<india/indian-configuration>` is enabled. Then, go to the Accounting dashboard and click
-:guilabel:`Tax Returns` on the :guilabel:`Tax Returns` journal. In the
-:guilabel:`Accounting Periods` window, fill in the following fields.
+To file a GST return, make sure the :guilabel:`GST Reports & E-Filing` feature in the
+:guilabel:`Indian Integration` section of the **Accounting** settings is enabled. Then, go to the
+**Accounting** dashboard and click :guilabel:`Tax Returns` on the :guilabel:`Tax Returns` journal.
+In the :guilabel:`Accounting Periods` window, fill in the following fields.
 
 - :guilabel:`Opening Date`: Starting date from which tax return periods are created.
 - :guilabel:`Fiscal Year End`: End date of the fiscal year (e.g., :guilabel:`31 March`).
 - :guilabel:`GSTIN Periodicity`: Frequency of return filing (e.g., :guilabel:`Monthly`).
 
+.. note::
+   Odoo generates the returns based on the company's :guilabel:`Registration Type`:
+
+   - :guilabel:`Regular Scheme`: :ref:`GSTR-1 <localizations/india/gstr-1>` and :ref:`GSTR-2B
+     <localizations/india/gstr-2b>` returns.
+   - :guilabel:`Composition Scheme`: :ref:`CMP-08 <localizations/india/cmp-08>` and :ref:`GSTR-4
+     <localizations/india/gstr-4>` returns.
+
 .. tip::
    Alternatively, go to :menuselection:`Accounting --> Reporting --> Tax Report`, click
-   :icon:`fa-book` :guilabel:`Report:` and select :guilabel:`GSTR-1 (IN)`. Then, click
+   :icon:`book` :guilabel:`Report:` and select :guilabel:`GSTR-1 (IN)`. Then, click
    :guilabel:`Returns` to file the return.
 
 .. note::
    To reconcile vendor bills with GST portal data, go to
-   :menuselection:`Accounting --> Reporting --> Tax Report`, click :icon:`fa-book`
+   :menuselection:`Accounting --> Reporting --> Tax Report`, click :icon:`book`
    :guilabel:`Report:` and select :guilabel:`GSTR-2B`, and click :guilabel:`Reconcile`.
 
-.. _india/gstr-1:
+.. _localizations/india/gstr-1:
 
 Filing GSTR-1 tax return
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 To file a GSTR-1 tax return, follow these steps:
 
-#. Click the suitable :guilabel:`GSTR-1` report for the desired period to open the filing view.
+#. Click the :guilabel:`GSTR-1` return for the desired period to open it.
 
    .. image:: india/gst-gstr-1-file.png
-      :alt: GSTR-1 filing view
+      :alt: GSTR reports view.
 
-   .. note::
+   .. tip::
       It is recommended to file the return **five days before the filing date** to avoid any
       penalties.
 
@@ -615,7 +690,7 @@ To file a GSTR-1 tax return, follow these steps:
    the stage turns green. If an error occurs, the :guilabel:`Send` stage changes to red.
 
    .. note::
-      Click the :icon:`fa-ellipsis-v` :guilabel:`(ellipsis)` icon on the relevant :guilabel:`GSTR-1`
+      Click the :icon:`more_vert` :guilabel:`(ellipsis)` icon on the relevant :guilabel:`GSTR-1`
       line to display additional options:
 
       - :guilabel:`Generate XLSX`: Download the GSTR-1 report as an XLSX file.
@@ -628,7 +703,7 @@ To file a GSTR-1 tax return, follow these steps:
    .. important::
       Once a return is marked as **Filed**, it cannot be reset or filed again.
 
-.. _india/gstr-2b:
+.. _localizations/india/gstr-2b:
 
 Receive GSTR-2B tax reconciliation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -658,18 +733,106 @@ Receive GSTR-2B tax reconciliation
       - Orange: Partially matched (some bills require correction).
       - Green: Fully matched (all bills reconciled).
 
-      In case of mismatches, correct the affected bills, then click the :icon:`fa-ellipsis-v`
+      In case of mismatches, correct the affected bills, then click the :icon:`more_vert`
       :guilabel:`(ellipsis)` icon to access additional options:
 
       - :guilabel:`Re-Match`: Re-run the matching process after making corrections.
       - :guilabel:`Reset`: Reset the reconciliation to the :guilabel:`Match` stage.
 
-#. After all bills are fully matched, click the :icon:`fa-ellipsis-v` :guilabel:`(ellipsis)` icon
-   and select :guilabel:`Mark as Complete`.
+#. After all bills are fully matched, click the :icon:`more_vert` :guilabel:`(ellipsis)` icon and
+   select :guilabel:`Mark as Complete`.
    The :guilabel:`Complete` stage in the progress bar turns green, finalizing the bill
    reconciliation.
 
-.. _india/tds-tcs:
+.. _localizations/india/composition-returns:
+
+GST returns for composition dealers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Companies registered under the :ref:`GST composition scheme <localizations/india/composition>` file
+the :guilabel:`CMP-08` statement every quarter and the :guilabel:`GSTR-4` return every financial
+year. These returns are only available when the company's :guilabel:`Registration Type` is set to
+:guilabel:`Composition Scheme`. They are created automatically in :menuselection:`Accounting -->
+Accounting --> Tax Returns` when the :ref:`GST Reports & E-Filing
+<localizations/india/overview>` feature is enabled. To create a return manually, click
+:guilabel:`New`, select :guilabel:`CMP-08` or :guilabel:`GSTR-4` as the :guilabel:`Return Type`,
+set the :guilabel:`Dates`, and click :guilabel:`Generate Return`.
+
+.. important::
+   Odoo does not send the :guilabel:`CMP-08` and :guilabel:`GSTR-4` returns to the GST portal. Use
+   Odoo to review and validate the data, then file the return manually on the `GST portal
+   <https://services.gst.gov.in/services/login>`_.
+
+.. _localizations/india/cmp-08:
+
+Filing CMP-08 statement
+***********************
+
+To file a CMP-08 statement, follow these steps:
+
+#. Go to :menuselection:`Accounting --> Accounting --> Tax Returns` and select :guilabel:`CMP-08` as
+   :guilabel:`Return Type` for the desired quarter.
+
+   .. note::
+      The CMP-08 statement must be filed by the **18th of the month following the quarter**.
+
+#. Odoo automatically performs validation checks to ensure compliance with the composition scheme
+   rules:
+
+   .. note::
+      The following types of validation issues can be raised:
+
+      - :guilabel:`Apply Appropriate Sale Tax`: Regular GST rates are not applicable on sales for
+        composition dealers.
+      - :guilabel:`No Inter State Sale`: Composition dealers cannot make sales outside their home
+        state.
+
+   Review the checks and, if necessary, click a check to open and correct the related invoices.
+   Then, click :guilabel:`Validate`.
+
+#. Click :guilabel:`CMP-08` to review the :ref:`report <localizations/india/cmp-08_report>`. If
+   applicable, click the amounts of the :guilabel:`3.4 Interest, Late Fee, Penalty and Others
+   (Manual)` line to enter them manually.
+
+#. Pay the :guilabel:`3.3 Tax Payable` amount and file the CMP-08 statement on the GST portal.
+
+#. Click :guilabel:`Submit` to mark the return as submitted. Odoo attaches a PDF copy of the report
+   to the return.
+
+.. _localizations/india/gstr-4:
+
+Filing GSTR-4 annual return
+***************************
+
+To file a GSTR-4 annual return, follow these steps:
+
+#. Go to :menuselection:`Accounting --> Accounting --> Tax Returns` and click the
+   :guilabel:`GSTR-4` return for the desired financial year.
+
+   .. note::
+      The GSTR-4 return must be filed by **30th June following the end of the financial year**.
+
+#. Odoo automatically performs validation checks:
+
+    - :guilabel:`All CMP-08 Filled`: All four :ref:`CMP-08 statements
+      <localizations/india/cmp-08>` of the financial year must be submitted before filing the
+      GSTR-4 return.
+    - :guilabel:`Missing GST Treatment Type`: A GST treatment must be set on all invoices and
+      bills. Click the check to open the list of related contacts and set their :guilabel:`GST
+      Treatment`.
+
+   Review the checks and correct the related records if necessary. Then, click :guilabel:`Validate`.
+
+#. Click :guilabel:`GSTR-4` to review the :ref:`report <localizations/india/gstr-4_report>`. If
+   applicable, click the amounts of the :guilabel:`(Manual)` lines (i.e., advances paid or adjusted,
+   interest, and late fees) to enter them manually.
+
+#. File the GSTR-4 return on the GST portal.
+
+#. Click :guilabel:`Submit` to mark the return as submitted. Odoo attaches a PDF copy of the report
+   to the return.
+
+.. _localizations/india/tds-tcs:
 
 TDS and TCS
 ===========
@@ -702,7 +865,7 @@ Configuration
 
 #. Click :guilabel:`Save`.
 
-.. _india/tds-tcs-taxes:
+.. _localizations/india/tds-tcs-taxes:
 
 Tax configuration
 -----------------
@@ -730,7 +893,7 @@ TCS are computed:
    - A customer invoice line of ₹100 with 18% GST and 1% TCS: the GST amount is ₹18 and the TCS
      amount is ₹1.18 (1% of ₹118).
 
-.. _india/tcs:
+.. _localizations/india/tcs:
 
 Apply TCS on customer invoices
 ------------------------------
@@ -743,7 +906,7 @@ the invoice total.
    If the customer's :abbr:`PAN (Permanent Account Number)` is missing or invalid, a warning
    is displayed, suggesting to applying TCS at a higher rate.
 
-.. _india/tds:
+.. _localizations/india/tds:
 
 Apply TDS on vendor bills and customer invoices
 -----------------------------------------------
@@ -780,7 +943,7 @@ Apply TDS on vendor bills and customer invoices
    TDS options are not available when registering a single payment for multiple bills. Register
    the TDS for each bill individually.
 
-.. _india/tds-advance-payments:
+.. _localizations/india/tds-advance-payments:
 
 Apply TDS on advance payments
 -----------------------------
@@ -803,61 +966,149 @@ bill or invoice is created.
    the TDS already deducted on the advance payment reduces the bill's or invoice's
    :guilabel:`TDS Due` amount.
 
-.. _india/gstr_reports:
+.. _localizations/india/gstr_reports:
 
 Tax reports
 ===========
 
-.. _india/gstr-1_report:
+All GST reports display the :guilabel:`Base` amount, :abbr:`IGST (Integrated Goods and Services
+Tax)`, :abbr:`CGST (Central Goods and Services Tax)`, :guilabel:`SGST/UTGST`, and :guilabel:`CESS`
+for each line. Lines marked :guilabel:`(Manual)` are entered manually by clicking their amounts.
+
+The available GST reports depend on the company's :ref:`Registration Type
+<localizations/india/overview>`:
+
+- :guilabel:`Regular Scheme`: :ref:`GSTR-1 <localizations/india/gstr-1_report>`, :ref:`GSTR-2B
+  <localizations/india/gstr-2b_report>`, and :ref:`GSTR-3B <localizations/india/gstr-3b_report>`
+  reports.
+- :guilabel:`Composition Scheme`: :ref:`CMP-08 <localizations/india/cmp-08_report>` and :ref:`GSTR-4
+  <localizations/india/gstr-4_report>` reports.
+
+.. _localizations/india/gstr-1_report:
 
 GSTR-1 report
 -------------
 
-The :guilabel:`GSTR-1` report is divided into sections. It displays the :guilabel:`Base` amount,
-:abbr:`CGST (Central Goods and Services Tax)`, :abbr:`SGST (State Goods and Service Tax)`,
-:abbr:`IGST (Integrated Goods and Services Tax)`, and :guilabel:`CESS` for each section.
+The :guilabel:`GSTR-1` report summarizes outward supplies following the tables of the GSTR-1
+return:
 
-   .. image:: india/gst-gstr-1-report.png
-      :alt: GSTR-1 Report
+- :guilabel:`4. Taxable outward supplies made to Registered persons`: B2B supplies, with and
+  without reverse charge.
+- :guilabel:`5. Taxable outward inter-state supplies made to Unregistered persons including
+  supplies made through e-commerce operator`: large B2C inter-state invoices (B2CL).
+- :guilabel:`6. Exports / Special economic zone / Deemed exports`: exports and SEZ supplies, with
+  and without payment of tax, and deemed exports.
+- :guilabel:`7. Taxable supplies to unregistered persons including supplies made through
+  e-commerce operator attracting TCS`: other B2C supplies (B2CS).
+- :guilabel:`8. Nil rated, exempted and non GST outward supplies`
+- :guilabel:`9. Credit/Debit Notes`: notes issued to registered (CDNR) and unregistered (CDNUR)
+  persons.
+- :guilabel:`12. HSN-wise summary of outward supplies`: B2B and B2C supplies grouped by HSN code.
+- :guilabel:`14. Supplies made through E-commerce Operators`: supplies through e-commerce operators
+  liable to collect TCS (u/s 52) or to pay GST (u/s 9(5)).
 
-.. _india/gstr-2b_report:
+.. _localizations/india/gstr-2b_report:
 
 GSTR-2B report
 --------------
 
-The :guilabel:`GSTR-2` report is divided into sections. It displays the :guilabel:`Base` amount,
-:abbr:`CGST (Central Goods and Services Tax)`, :abbr:`SGST (State Goods and Service Tax)`,
-:abbr:`IGST (Integrated Goods and Services Tax)`, and :guilabel:`CESS` for each section.
+The :guilabel:`GSTR-2B` report summarizes inward supplies recorded in Odoo, to be compared with
+the GSTR-2B statement from the GST portal:
 
-   .. image:: india/gst-gstr-2b-report.png
-      :alt: GSTR-2B Report
+- :guilabel:`Purchase Received From Registered Taxpayers`: B2B purchases, with and without reverse
+  charge.
+- :guilabel:`B2C Reverse Charge`: purchases from unregistered suppliers subject to reverse charge.
+- :guilabel:`Details of Credit/Debit Notes for Registered Taxpayers` and :guilabel:`Details of
+  Credit/Debit Note for Unregistered Taxpayers`
+- :guilabel:`Purchase received from overseas`
+- :guilabel:`Supplies received from compounding dealer & exempt/nil/non GST Supplies`: purchases
+  from composition dealers and nil-rated, exempt, and non-GST purchases.
+- :guilabel:`HSN summary of inward supplies`
 
-.. _india/gstr-3b_report:
+.. _localizations/india/gstr-3b_report:
 
 GSTR-3B report
 --------------
 
-The :guilabel:`GSTR-3B` report contains different sections:
+The :guilabel:`GSTR-3B` report is the monthly summary return of regular taxpayers:
 
-- Details of inward and outward supply subject to a **reverse charge**;
-- Eligible :abbr:`ITC (Income Tax Credit)`;
-- Values of **exempt**, **Nil-rated**, and **non-GST** inward supply;
-- Details of inter-state supplies made to **unregistered** persons.
+- :guilabel:`3.1 Details of Outward Supplies and inward supplies liable to reverse charge`:
+  taxable, zero-rated, nil-rated, exempt, and non-GST outward supplies, and inward supplies
+  subject to reverse charge.
+- :guilabel:`3.1.1 Details of Supplies notified under section 9(5) of the CGST Act, 2017 and
+  corresponding provisions in IGST/UTGST/SGST Acts`: supplies through e-commerce operators that
+  pay tax on behalf of the supplier.
+- :guilabel:`3.2 Out of the supplies shown in 3.1 (a), details of inter-state supplies made to
+  unregistered persons, composition taxable person and UIN holders`: by state of destination.
+- :guilabel:`4. Eligible ITC`: available, reversed, and net :abbr:`ITC (Input Tax Credit)`.
+- :guilabel:`5. Values of exempt, Nil-rated and non-GST inward supplies`: inter-state and
+  intra-state purchases from composition dealers, and exempt, nil-rated, and non-GST purchases.
+- :guilabel:`5.1 Interest and Late fee for previous tax period`
 
-   .. image:: india/gst-gstr-3b-report.png
-      :alt: GSTR-3B Report
+.. _localizations/india/cmp-08_report:
+
+CMP-08 report
+-------------
+
+The :guilabel:`CMP-08` report is used by :ref:`composition dealers
+<localizations/india/composition>` to declare the tax payable for the quarter. It contains the
+following lines:
+
+- :guilabel:`3.1 Outward Supplies of Goods`: intra-state sales of goods without GST taxes. The CGST
+  and SGST amounts are computed by applying the composition :guilabel:`Tax Rate` to the turnover,
+  split equally between CGST and SGST.
+- :guilabel:`3.1(a) Outward Supplies of Services (excluding Supplies through ECO u/s 9(5))`:
+  intra-state sales of services without GST taxes, computed the same way.
+- :guilabel:`3.1(b) Outward Supplies of Services through ECO u/s 9(5)`: services supplied through
+  an e-commerce operator that pays the tax under section 9(5). These amounts are not included in
+  the tax payable.
+- :guilabel:`3.2 Inward Supplies attracting Reverse Charge including Import of Services`: purchases
+  subject to the reverse charge mechanism, including the import of services.
+- :guilabel:`3.3 Tax Payable`: sum of the :guilabel:`3.1`, :guilabel:`3.1(a)`, and :guilabel:`3.2`
+  lines.
+- :guilabel:`3.4 Interest, Late Fee, Penalty and Others (Manual)`: interest, late fees, and
+  penalties.
+
+.. example::
+   A trader registered under the composition scheme with the :guilabel:`1% for Manufacturers and
+   Traders` tax rate makes intra-state sales of goods of ₹10,00,000 during the quarter. The
+   :guilabel:`3.1 Outward Supplies of Goods` line displays a :guilabel:`Base` amount of ₹10,00,000,
+   a CGST amount of ₹5,000, and an SGST amount of ₹5,000.
+
+.. _localizations/india/gstr-4_report:
+
+GSTR-4 report
+-------------
+
+The :guilabel:`GSTR-4` report is the annual return of :ref:`composition dealers
+<localizations/india/composition>`. It contains the following lines:
+
+- :guilabel:`4. Inward Supplies`: purchases from registered persons (with and without reverse
+  charge), from unregistered persons, and import of services, net of debit and credit notes.
+- :guilabel:`5. Outward Supplies`: intra-state sales of goods (:guilabel:`5A`), of services
+  (:guilabel:`5B`), and of services supplied through an e-commerce operator under section 9(5)
+  (:guilabel:`5C`). The CGST and SGST amounts of :guilabel:`5A` and :guilabel:`5B` are computed
+  from the composition :guilabel:`Tax Rate`, as in the :ref:`CMP-08 report
+  <localizations/india/cmp-08_report>`.
+- :guilabel:`8. Advance Paid/Adjusted`: advances paid and adjusted.
+- :guilabel:`11. Interest, Late fee, Penalty and Others`: interest and late fees.
 
 Profit and Loss (IN) report
 ---------------------------
 
-This is a :guilabel:`Profit and Loss` report that displays the balances for **Opening Stock** and
-**Closing Stock**. It helps users using Continental accounting to accurately determine the cost of
-goods (i.e :guilabel:`Opening Stock` + purchases during the period - :guilabel:`Closing Stock`).
+The :guilabel:`Profit and Loss (IN)` report adds the stock variation to the standard
+:guilabel:`Profit and Loss` report, so that companies using continental accounting can determine
+the cost of goods sold:
 
-   .. image:: india/profit-and-loss-report.png
-      :alt: Profit and Loss report
+- :guilabel:`Gross Profit`: :guilabel:`Direct Income` minus :guilabel:`Less Cost of Revenue`, plus
+  :guilabel:`Add Closing Stock`, minus :guilabel:`Less Opening Stock`.
+- :guilabel:`Net Profit`: :guilabel:`Gross Profit` plus :guilabel:`Add Other Income`, minus
+  :guilabel:`Less Expenses`, :guilabel:`Less Other Expenses`, and :guilabel:`Less Depreciation`.
 
-.. _india/tds-tcs-reports:
+The :guilabel:`Opening Stock` and :guilabel:`Closing Stock` amounts are taken from the accounts
+tagged as closing stock.
+
+.. _localizations/india/tds-tcs-reports:
 
 TDS and TCS reports
 -------------------
@@ -867,16 +1118,13 @@ To view the TDS and TCS amounts by section of the Income Tax Act, go to
 and select one of the following reports:
 
 - :guilabel:`TDS I.T. Act 25 Report`: TDS amounts by section of the Income Tax Act, 2025.
-
-   .. image:: india/tds-report.png
-      :alt: TDS report
-
 - :guilabel:`TCS I.T. Act 25 Report`: TCS amounts by section of the Income Tax Act, 2025.
 
-   .. image:: india/tcs-report.png
-      :alt: TCS report
+Each line of these reports corresponds to a section of the Income Tax Act, 2025 (e.g.,
+:guilabel:`Section 393(1) SI.2(i): Rent paid by non-specified person`) and displays the total
+amount deducted or collected in the :guilabel:`Balance` column.
 
-.. _india/bill-of-entry:
+.. _localizations/india/bill-of-entry:
 
 Bill of Entry (BOE)
 ===================
@@ -898,7 +1146,8 @@ To create a Bill of Entry, follow these steps:
    :guilabel:`GST Treatment` set to :guilabel:`Overseas` (or select multiple posted overseas vendor
    bills for the same vendor and currency from the list view, and click :menuselection:`Action -->
    Bill of Entry`).
-#. :ref:`Match the relevant purchase order to the vendor bill <accounting/vendor_bills/vendor-bills-matching-po>`.
+#. :ref:`Match the relevant purchase order to the vendor bill
+   <accounting/vendor_bills/vendor-bills-matching-po>`.
 #. Click :guilabel:`Bill Of Entry` to open the wizard and fill in the required details:
 
    - :guilabel:`Transfers`: Select the validated (:guilabel:`Done`) incoming stock receipts linked
