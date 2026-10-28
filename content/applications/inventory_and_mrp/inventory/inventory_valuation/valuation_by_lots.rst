@@ -154,8 +154,9 @@ View valuation
 To find the average cost of a specific lot/serial number, go to :menuselection:`Inventory app -->
 Products --> Lots/Serial Numbers`, and select the desired record.
 
-Both the :guilabel:`Cost` and :guilabel:`Average Cost` fields show a unit's average cost. The
-:guilabel:`Total Value` reflects the total on-hand value for that lot/serial number.
+The :guilabel:`Cost` field displays the average cost per unit. The :guilabel:`Total Value` reflects
+the total on-hand value for that lot/serial number. Changes made to the :guilabel:`Cost` of a
+lot/serial number are recorded in the :doc:`../warehouses_storage/reporting/valuation_adjustments`.
 
 .. important::
    Ensure the costing method is set to *First In First Out (FIFO)* or *Average Cost (AVCO)* to
