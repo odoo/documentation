@@ -350,10 +350,11 @@ at a different price, Odoo modifies the value of the outbound move to match the 
 Adjusting the value of a move
 -----------------------------
 
-When a move was valued incorrectly at the time of the operation, the value recorded on the completed
+When a move is valued incorrectly at the time of the operation, the value recorded on the completed
 move can be corrected using the :guilabel:`Adjust Valuation` action in the :ref:`Moves Analysis
-<inventory/operations_valuation/moves-analysis>` report. The correction takes a new value and a
-description explaining the reason, and applies to that move alone.
+<inventory/operations_valuation/moves-analysis>` report. The correction takes the new value, and a
+description explaining the reason, and applies it to that move alone. Each correction is recorded in
+the :doc:`../warehouses_storage/reporting/valuation_adjustments`.
 
 .. _inventory/operations_valuation/reporting:
 
@@ -361,8 +362,10 @@ Reporting
 =========
 
 Stock movements and related valuation impacts can be found in the :ref:`Moves Analysis
-<inventory/operations_valuation/moves-analysis>` and :ref:`Stock report
-<inventory/operations_valuation/stock-report>` in the **Inventory** app.
+<inventory/operations_valuation/moves-analysis>` and :ref:`Stock
+<inventory/operations_valuation/stock-report>` reports in the **Inventory** app. Manual changes to
+the cost or value of products, lots/serial numbers, and moves are listed in the
+:doc:`../warehouses_storage/reporting/valuation_adjustments`.
 
 .. seealso::
    :ref:`changes-in-19`
