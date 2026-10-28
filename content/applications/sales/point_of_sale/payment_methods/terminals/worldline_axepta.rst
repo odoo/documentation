@@ -3,7 +3,8 @@ Worldline & Axepta BNP Paribas
 ==============================
 
 `Worldline <https://worldline.com/>`_ and `Axepta BNP Paribas <https://www.axeptabnpparibas.be/>`_
-offer payment solutions through :doc:`payment terminals<../terminals>` to handle customer transactions.
+offer payment solutions through :doc:`payment terminals<../terminals>` to handle customer
+transactions.
 
 .. important::
    - Connecting a Worldline or an Axepta BNP Paribas payment terminal to Odoo requires an
@@ -13,7 +14,8 @@ offer payment solutions through :doc:`payment terminals<../terminals>` to handle
    - Odoo is compatible with Worldline terminals that use the CTEP protocol (e.g., the **Yomani XR**
      and **Yoximo** terminals). Contact the payment provider to confirm the terminal's
      compatibility if necessary.
-   - The configuration of Axepta BNP Paribas payment terminals is identical to that of Worldline terminals.
+   - The configuration of Axepta BNP Paribas payment terminals is identical to that of Worldline
+     terminals.
 
 .. _pos/worldline/configuration:
 
