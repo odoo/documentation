@@ -15,13 +15,13 @@ Skills Inventory`. The report lists all skills, grouped by :guilabel:`Skill Type
 :guilabel:`Skill`. All results are collapsed by default and must be expanded to view the
 :guilabel:`Skill Type`, :guilabel:`Skill`, and :guilabel:`Skill Level`.
 
-Click on any :guilabel:`Skill Type` to expand the list and display the individual
-:guilabel:`Skills`. Click on any individual :guilabel:`Skill` to further expand the list and display
-all employees with that specific :guilabel:`Skill`, alphabetically.
+Click any :guilabel:`Skill Type` to expand the list and display the individual :guilabel:`Skills`.
+Click any individual :guilabel:`Skill` to further expand the list and display all employees with
+that specific :guilabel:`Skill`, alphabetically.
 
-Both the :guilabel:`Skill Type` and :guilabel:`Skill` lines display a number after each listed line.
-The number indicates how many employees have the specific :guilabel:`Skill Type` or
-:guilabel:`Skill`.
+Both the :guilabel:`Skill Type` and :guilabel:`Skill` lines display the number of records, which
+indicates how many employee skills belong to that skill type or skill, as well as the average
+:guilabel:`Level Progress` of these skills.
 
 When fully expanded, each line displays the following information:
 
@@ -34,41 +34,37 @@ When fully expanded, each line displays the following information:
 
 .. note::
    Only skills that have employees associated with them appear on the list. If no employee has a
-   specific skill, the skill is hidden by default.
+   specific skill, the skill is hidden by default. :doc:`Certifications <certifications>` are not
+   included in this report.
 
 .. image:: skills_inventory/skills-inventory.png
-   :alt: The Skills Inventory report expanded to show employees with Python programming skills.
+   :alt: The Skills Inventory report expanded to show employees with English language skills.
 
-Use case: Find Spanish-speaking employees
-=========================================
+.. tip::
+   To display the report as a pivot table, with the skills in rows, and the departments and
+   employees in columns, click the :icon:`oi_view-pivot` :guilabel:`(Pivot)` icon.
 
-An automobile company is experiencing issues with a subassembly manufactured overseas. It is
-determined that a site visit to the factory is needed to resolve the issue. Since the staff of the
-subassembly company primarily speak Spanish, and the staff of the automobile company primarily
-speak English, management wants to send an employee who speaks Spanish.
+Use case: Find English-speaking consultants
+===========================================
 
-The *Skills Inventory* report allows for discovering which employee speaks Spanish, and at what
-level, allowing management to make the best decision.
+A consulting company has a new client abroad, and needs to send a consultant on site. Because the
+meetings with the client are held in English, management wants to send the consultant who speaks
+English best.
 
-To determine the most fluent Spanish speakers, navigate to :menuselection:`Employees app -->
-Reporting --> Skills Inventory`. Since the manufacturing department is the most qualified to handle
-manufacturing issues, someone from that department is desired. To only view employees from that
-department, click into the search bar, and click :guilabel:`Custom filter...` in the
-:icon:`fa-filter` :guilabel:`Filters` column.
+The *Skills Inventory* report shows which employees speak English, and at what level, so management
+can make the best decision.
 
-In the *Custom Filter* pop-up window, set the first field to :guilabel:`Department` and the last
-field to :guilabel:`Administration/Manufacturing`, then click :guilabel:`Search`.
+Because the consultants are part of the Professional Services department, management only needs to
+view employees from that department:
 
-.. image:: skills_inventory/cust-filter.png
-   :alt: The custom filter to only show employees in the manufacturing department.
+#. Navigate to :menuselection:`Employees app --> Reporting --> Skills Inventory`.
+#. Type `Professional Services` in the search bar, then select :guilabel:`Search Department for:
+   Professional Services`.
+#. Expand :guilabel:`Languages`, then expand :guilabel:`English`.
 
-Once the filter is active, expand :guilabel:`Languages` then expand :guilabel:`Spanish`. The
-resulting list only displays employees within the manufacturing department, with Spanish language
-skills.
+The resulting list only displays employees within the Professional Services department who have
+English language skills. In this example, Ernest Reed has the highest :guilabel:`Level Progress`
+(`100%`), and is the best candidate for the trip to the client.
 
-In this example, it can be determined that both :guilabel:`Samantha Adams` and :guilabel:`Carol
-McArthur` both speak Spanish fluently (a :guilabel:`Level Progress` of :guilabel:`100%`) and are
-good candidates for the manufacturing trip to their subassembly manufacturer.
-
-.. image:: skills_inventory/spanish.png
-   :alt: The report displaying employees in the manufacturing department who speak Spanish.
+.. image:: skills_inventory/english.png
+   :alt: The report displaying employees in the Professional Services department who speak English.
