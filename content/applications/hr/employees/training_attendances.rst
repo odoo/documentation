@@ -17,7 +17,9 @@ View training attendances report
 
 To view the *Training Attendances* report, navigate to :menuselection:`Employees app --> Learning
 --> Training Attendances`. The report displays a list of all trainings for all employees, in
-descending chronological order, with the most recent training at the top.
+descending chronological order, with the most recent training at the top. To filter the trainings,
+select a department in the side panel, or a company in a multi-company database. The trainings can
+also be displayed in a Kanban or calendar view.
 
 Each line of the report displays the following information:
 
@@ -31,23 +33,31 @@ Each line of the report displays the following information:
 - :guilabel:`Certificate`: The certificate earned from the training, if available.
 
 .. image:: training_attendances/training-attendances.png
-   :alt: The Training Attendances report, with all employee training in chronological order.
+   :alt: The Training Attendances report, with the most recent training first.
 
 Add a training
 ==============
 
-As employees complete training, it is important to add their training to their employee record. This
-can be done from the :ref:`employee record <employees/training_attendances/employee>` or from the
-:ref:`Training Attendances report <employees/training_attendances/report>`.
+As employees complete training, it is important to add their training to their employee record.
+Courses completed in the **eLearning** app by employees linked to a user are :doc:`added
+automatically <learning>`. Other trainings can be added from the :ref:`employee record
+<employees/training_attendances/employee>` or from the :ref:`Training Attendances report
+<employees/training_attendances/report>`.
 
 .. _employees/training_attendances/employee:
 
 From the employee record
 ------------------------
 
-To add training from an employee record, open the **Employees** app, click the employee's Kanban
-card, and click the *Resume* tab. On the *Resume* side of the tab, click the :guilabel:`Add` button
-and a *New Resume Line* pop-up window appears. Enter the following information for each entry:
+To add training from an employee record:
+
+#. Navigate to :menuselection:`Employees app --> Management`, click the employee's Kanban card, and
+   click the *Resume* tab.
+#. On the *Resume* side of the tab, click the :guilabel:`ADD` button next to a section that already
+   contains an entry, or click the :guilabel:`Create Resume Lines` button if the employee has no
+   resume lines yet. A *New Resume Line* pop-up window appears.
+
+In the pop-up window, enter the following information for each entry:
 
 - :guilabel:`Type`: Click :guilabel:`Training` if not already selected.
 - :guilabel:`Title`: Type in the title for the training.
@@ -103,18 +113,13 @@ line:
   :guilabel:`eLearning` for online training courses taken through the **eLearning** app.
 - :guilabel:`Resume Section`: Select :guilabel:`Training` from the drop-down menu.
 - :guilabel:`Certificate`: If a certificate was received or required as proof of training, click
-  :icon:`fa-download` :guilabel:`Upload your file`, navigate to the desired file, and click
+  :icon:`upload` :guilabel:`Upload your file`, navigate to the desired file, and click
   :guilabel:`Select`.
 
 As the information is entered, Odoo automatically saves the entry. Refresh the page to reload the
 report. The entry is moved to the correct place on the report, based on the date.
 
 .. tip::
-   Since adding training records from the *Training Attendances* report does not allow for the
-   selection of the corresponding training from the **eLearning** and **Events** apps, it is best to
-   add these training records :ref:`from the employee record
-   <employees/training_attendances/employee>`.
-
-   If a training record is added from the *Training Attendances* report, the record can be updated
-   from the employee record to add any missing information, such as the **eLearning** course,
-   training event from the **Events** app, or a description.
+   To select the corresponding training from the **eLearning** or **Events** apps, or to add a
+   description, click the :icon:`tune` :guilabel:`(optional columns)` icon, and select the
+   :guilabel:`eLearning Course`, :guilabel:`Onsite Course`, or :guilabel:`Description` column.
