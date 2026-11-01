@@ -10,10 +10,10 @@ documents explain each aspect of the **Time Off** application:
 
 .. cards::
 
-   .. card:: Time off types
+   .. card:: Time types
       :target: time_off/time_off_types
 
-      Before time off can be requested, the various time off types must be configured.
+      Before time off can be requested, the various time types must be configured.
 
    .. card:: Public holidays
       :target: time_off/public_holidays
@@ -24,7 +24,7 @@ documents explain each aspect of the **Time Off** application:
    .. card:: Allocations
       :target: time_off/allocations
 
-      Some time off types require management to grant time off to employees before they can request
+      Some time types require management to grant time off to employees before they can request
       it.
 
    .. card:: Accrual plans
@@ -50,51 +50,51 @@ documents explain each aspect of the **Time Off** application:
    .. card:: Reporting
       :target: time_off/reporting
 
-      View a summary of all time off, by employee, time off type, or balance.
+      View a summary of all time off, by employee, time type, or balance.
+
+.. _time_off/overview:
 
 Overview
 ========
 
-To view a color-coded schedule of the user's time off and the team they manage, navigate to
-:menuselection:`Time Off app --> Overview`. This loads the *All Time Off* dashboard, which displays
-a Gantt view of all time off requests for the user and their team, grouped by employee.
+To view a color-coded schedule of time off, navigate to :menuselection:`Time Off app --> Overview`.
+The *All Time Off* dashboard opens in a Gantt view of the current month, with one line per employee,
+listed alphabetically by first name. Time off is shown as horizontal bars, which makes it easy to
+spot overlaps and check team coverage. Refused and cancelled time off is not shown, and non-working
+days, such as weekends, are grayed out.
 
-The *All Time Off* dashboard presents three months of data, the previous, current, and following
-months, with the current month visible by default. To change the time period displayed, click the
-:guilabel:`Month` :icon:`fa-caret-down` button to reveal a drop-down menu. Then, select either
-:guilabel:`Day`, :guilabel:`Week`, :guilabel:`Month`, :guilabel:`Quarter`, :guilabel:`Year`, or a
-custom time period.
+What the dashboard shows depends on your access rights for the **Time Off** app:
 
-To navigate forward or backward in time in the selected increment (:guilabel:`Month`,
-:guilabel:`Week`, etc.), click the :icon:`oi-arrow-left` :guilabel:`(left arrow)` or
-:icon:`oi-arrow-right` :guilabel:`(right arrow)` buttons. For example, if :guilabel:`Month` is
-selected, the arrows adjust the view by one month. To return to a view containing the current day,
-click the :guilabel:`Today` button at any time.
+- With *Officer: Manage all requests* or *Administrator* access rights: Each bar is displayed in the
+  color of its :doc:`time type <time_off/time_off_types>`, and shows the display code of the time
+  type, followed by the duration. Requests that still need to be approved are striped. You can also
+  :ref:`add missing time off <time_off/management/overview>` or move existing time off directly from
+  this view.
+- Without these access rights: Each bar is displayed in the color of the employee, and shows the
+  duration. To display the time off in a calendar instead, click the :icon:`calendar_today`
+  :guilabel:`(Calendar)` icon in the top corner.
 
-Team members are listed alphabetically by first name, and display their time off requests with a
-status of *Approved* or *Second Approval*. Each employee is color-coded. The employee's color is
-selected at random, and does *not* correspond to the type of time off requested.
+To only display your own time off and the time off of the employees you manage, select the
+:guilabel:`My Team` filter in the search bar.
 
-The status of the time off is represented by the color detail of the request, either appearing solid
-(*Approved*) or striped (*Second Approval*).
-
-Each time off entry displays the employee name, time off type, and the amount of time requested.
+To change the time period displayed, click the :guilabel:`Month` :icon:`arrow_drop_down` button,
+then select another period, such as :guilabel:`Week` or :guilabel:`Quarter`. To define a custom
+period, enter a start and end date, then click :guilabel:`Apply`. To move forward or backward by the
+selected period, click the :icon:`west` :guilabel:`(left arrow)` or :icon:`east` :guilabel:`(right
+arrow)` buttons. To return to the current day, click :guilabel:`Today`.
 
 .. note::
-   If the time off entry is small and cannot display any text, the entry appears as a solid color
-   with no text. All other entries display the text, but it may be cut off depending on the request
-   size.
+   If a time off bar is too short to display any text, it appears as a solid color with no text.
+   Longer bars display the text, but it may be cut off depending on the length of the request.
 
-At the bottom of the calendar, in the :guilabel:`Total` line, a bar graph shows how many employees
-are projected to be out on any given day. The number on each bar represents the number of employees
-out on the highlighted days.
+At the bottom of the Gantt view, the :guilabel:`Total` line shows how many employees are projected
+to be out on any given day.
 
-Click on a time off entry to open a *Time Off Request* pop-up window, containing a summary of the
-time off entry. The :guilabel:`Employee`, :guilabel:`Time Off Type`, :guilabel:`Dates`, and notes
-are displayed.
+To see a summary of a time off, click its bar. A pop-up window opens, showing the time type, the
+duration, and, if relevant, a description.
 
 .. image:: time_off/overview.png
-   :alt: Overview of the user's team, with time off requests shown.
+   :alt: Overview of the time off of the employees, in a Gantt view, as a time off officer.
 
 .. toctree::
    :titlesonly:
