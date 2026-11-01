@@ -1,77 +1,87 @@
-==================
-Time off to report
-==================
+=====================
+Time off and payslips
+=====================
 
-Payroll is often processed a few days before the end of a pay period, so that employees can be paid
-in a timely manner. When work schedules are predictable, this method often works. However, sometimes
-employees take time off unexpectedly, especially sick time. When this occurs, there can be
-discrepancies in payroll that must be addressed.
-
-.. example::
-   The payroll department for a medium-sized company processes paychecks every two weeks, on
-   Wednesdays. Each employee is paid on the Friday after.
-
-   One employee is sick on the last Thursday and Friday of the two-week pay period. Since they have
-   automatically generated work entries based on their working schedule, and payroll is processed on
-   Wednesdays, the paycheck they receive incorrectly states that they were paid for a regular work
-   day for all ten days of the two-week pay period.
-
-   Instead of cancelling the paycheck and reissuing it, causing delays for the employee and more
-   work for the payroll department, Odoo allows for the deferral of the time off taken, to the
-   following pay period.
-
-   This ensures all time off balances are correct, and the employee is properly compensated for
-   their time.
+Approved time off is automatically included in the :doc:`worked time <work_entries>` of the
+payslips. However, payroll is often processed a few days before the end of the pay period, and
+employees sometimes take unexpected time off, such as sick days, after payslips have been validated
+or paid. Odoo detects these situations, so the payslips can be corrected.
 
 .. _payroll/time-off-dashboard:
 
-Time off dashboard
-==================
+Time off overview
+=================
 
-When time off requests are submitted for a time period that was already processed on a payslip, the
-time off requests appear in the *Time Off* page of the **Payroll** app. To access this, navigate to
-:menuselection:`Payroll app --> Work Entries --> Time Off to Report`.
+To view all employee time off, navigate to :menuselection:`Payroll app --> Time Offs`. All time off
+is displayed in a default Gantt view, alphabetically by employee, including the expected working
+hours of each employee for the displayed time period. Use the arrows and the scale selector to
+navigate to the desired pay period.
 
-The :guilabel:`Time Off` page default filter is :guilabel:`To Defer`, and displays all requests with
-a :guilabel:`Payslip State` of :guilabel:`To defer to next payslip`. This is because the employee
-was *already paid* for that time as worked time, and it was logged as regular time spent at work.
+Click a time off entry to view its details, or create a new time off entry by clicking an empty
+cell, and a time off pop-up window loads. Select the desired :guilabel:`Time Type` for the time off,
+which determines how it is paid. Some time types allow :guilabel:`Options`, additional salary rule
+categories that payroll users can select on the time off (see :ref:`time types
+<payroll/new-work-entry-type>`).
 
-.. image:: time_off_to_report/time-off-to-report.png
-   :alt: A list of all time off requests that were not approved before payslips were generated.
+.. image:: time_off_to_report/time-offs.png
+   :alt: The Time Offs Gantt view of the Payroll app.
 
-Defer multiple time off entries
-===============================
+.. tip::
+   Before starting a pay run, it is best practice to review all time off requests, ensuring all the
+   time off requests for the period are approved or refused. Any time off still waiting for approval
+   is listed in the warnings displayed when :ref:`creating a pay run <payroll/new-pay-run>`.
 
-In order to keep the employee's time off balances correct, the time off request **must** be applied
-to the following pay period. This not only ensures time off request balances are current, it also
-eliminates the need to redo work entries, cancel paychecks, and reissue paychecks.
+Time off approved before payslip validation
+===========================================
 
-To select the work entries to defer, tick the box to the left of the work entry line on the
-:ref:`Time Off page <payroll/time-off-dashboard>`. To select all work entries in the list, tick the
-box to the left of the :guilabel:`Employee` column title, at the top of the list.
+When a payslip has a status of :guilabel:`Draft`, approving, refusing, or canceling time off
+requests for the same employee and pay period automatically updates the payslip. No action is
+needed.
 
-Once any work entry is selected, two buttons appear at the top of the report: a :guilabel:`(#)
-selected` button, and an :icon:`fa-gear` :guilabel:`Actions` button. The :guilabel:`(#) selected`
-button indicates how many entries are currently selected.
+.. _payroll/time-off-to-report/after-validation:
 
-When all the desired work entries are selected, click the :icon:`fa-gear` :guilabel:`Actions`
-button, and a menu appears with several choices. Click :guilabel:`Defer to Next Month` in the list,
-and all selected entries are deferred to the following month.
+Time off approved after payslip validation
+==========================================
 
-Defer individual time off entries
-=================================
+When time off is approved for a period already covered by a validated or paid payslip, the payslip
+is **not** modified. Instead, two warnings appear:
 
-Time off requests appearing on the :ref:`Time Off page <payroll/time-off-dashboard>` can be deferred
-individually. Click on an individual time off request, and the details for that request load.
+- On the time off request: :guilabel:`Payslip for the month is already validated.`
 
-The specific details for the time off request appear on the left-hand side, and all of the
-employee's submitted time off requests appear on the right-hand side (including the request in the
-details on the left-hand side).
+  .. image:: time_off_to_report/to-warning.png
+     :alt: A time off with the warning that the payslip is already validated.
 
-To defer the time off request to the next payslip, click the :guilabel:`Report to Next Month` button
-in the upper-left corner. Once processed, the :guilabel:`Report to Next Month` button disappears,
-and the :guilabel:`Payslip State` changes from :guilabel:`To defer to next payslip` to
-:guilabel:`Computed in Current Payslip`.
+- On the payslip: :guilabel:`A time off has been modified.`
 
-.. image:: time_off_to_report/single-defer.png
-   :alt: The time off details for an individual request that needs to be deferred.
+  .. image:: time_off_to_report/payslip-warning.png
+     :alt: A payslip with the warning that a time off has been modified.
+
+.. example::
+   The payslips for July are validated and paid on July 28. An employee is sick on July 30 and 31,
+   and the sick days are approved on August 1. The July payslip still counts these two days as
+   worked days, and must be corrected.
+
+To correct a payslip, click :guilabel:`Correct Payslip` on the time off request, or
+:guilabel:`Update Payslip` on the payslip, and a *Payslip Correction* pop-up window opens.
+
+.. image:: time_off_to_report/payslip-correction.png
+   :alt: The Payslip Correction pop-up window.
+
+To correct the payslip, click one of the following buttons:
+
+- :guilabel:`Correct`: Odoo cancels the original payslip with a validated *refund* payslip (with
+  negative amounts), and creates a new draft payslip for the same period, computed with the approved
+  time off. Both payslips are added to a new pay run, named `Correction (MM/YY)` followed by the pay
+  structure. :doc:`Process the pay run <pay_runs>`, then the employee receives or pays back the
+  difference.
+- :guilabel:`Revert only`: Odoo only creates a refund payslip in a `Revert` pay run.
+- :guilabel:`Keep it as is`: The payslip is kept unchanged and is no longer proposed for correction.
+
+.. tip::
+   If multiple payslips for the same employee need corrections, click either :guilabel:`Correct this
+   payslip only` or :guilabel:`Correct all affected payslips` in the *Payslip Correction* pop-up
+   window.
+
+.. seealso::
+   - :ref:`Correct a payslip <payroll/payslips/correct>`
+   - :doc:`../time_off`
