@@ -2,109 +2,143 @@
 Employee departures
 ===================
 
-When an employee leaves, the working relationship between the employee and the company must end. In
-Odoo, this is referred to as the *end of collaboration*. First, open the **Employees** app, locate
-the employee leaving the company, and click on their employee card.
+In Odoo, when an employee leaves the company, their *end of collaboration* must be registered. This
+ends their contract, archives the employee record on the chosen date, and cleans up the records
+linked to the employee in the other apps. This step is typically done along with the employee's
+:doc:`offboarding <offboarding>`.
 
-.. important::
-   This should be done *after* the employee has been fully :doc:`offboarded <offboarding>`.
+.. _employees/end-of-collaboration:
 
-End of collaboration pop-up
-===========================
+Register an end of collaboration
+================================
 
-Click the :icon:`fa-gear` :guilabel:`(Actions)` icon in the corner, and a drop-down menu appears.
-Click :guilabel:`End of Collaboration`, and an *End of collaboration* pop-up window appears.
+To register the departure of an employee, first navigate to :menuselection:`Employees app -->
+Management`. From here, locate the employee leaving the company, and click their employee card.
+
+The employee form loads, displaying all their information. Click the :icon:`more_vert`
+:guilabel:`(Actions)` icon at the top of the form, and a drop-down menu appears. Click
+:guilabel:`End of Collaboration`, and an *End of collaboration* pop-up window appears.
+
+.. note::
+   The end of collaboration can only be registered for employees with an ongoing contract, that is,
+   with a contract start date in the *Payroll* tab. For employees without a contract, :ref:`archive
+   the employee <employees/archive>` instead.
 
 Fill out the following fields on the form:
 
-- :guilabel:`End Reason`: Select the reason the employee is leaving the company, using the drop-down
-  menu. Three default options are available:
+- :guilabel:`End Reason`: Select the reason the employee is leaving from the drop-down menu. The
+  default options are:
 
-  - :guilabel:`Fired`: Select this option when an employee is being let go, and the company has
-    given notice.
-  - :guilabel:`Resigned`: Select this option when the employee no longer wishes to be employed, and
-    the employee has given notice.
+  - :guilabel:`Fired`: Select this option when an employee is being let go by the company.
+  - :guilabel:`Resigned`: Select this option when the employee no longer wishes to be employed.
   - :guilabel:`Resigned: Retired`: Select this option when the employee is retiring.
+  - :guilabel:`Dead`: Select this option when the employee has passed away.
 
-  .. tip::
-     If a new departure reason is needed, a new one can be created. Close the *End of collaboration*
-     pop-up window, and navigate to :menuselection:`Employees app --> Configuration --> Departure
-     Reasons`. Click the :guilabel:`New` button, and a blank line appears at the bottom of the list.
-     Enter the new reason, and click :guilabel:`Save`.
+  Some :doc:`payroll localizations <../payroll/payroll_localizations>` add country-specific reasons.
+  To create or modify end reasons, refer to the :ref:`departure reasons
+  <employees/departure-reasons>` section.
 
-- :guilabel:`Dismissal Date`: Select the date the departure starts using the calendar selector.
-- :guilabel:`Departure Date`: Using the calendar selector, enter the actual day the employee leaves
-  the company.
+- :guilabel:`Dismissal Date`: Using the calendar selector, select the date the departure process
+  starts. Today's date is selected by default. This date is the departure date of the employee:
+  their contract ends on this date.
 
   .. note::
-     The :guilabel:`Dismissal Date` may differ from the :guilabel:`Departure Date` in cases where
-     the employee must be notified of their termination for a set period of time before their last
-     day of work. In this situation, the :guilabel:`Dismissal Date` is the date the employee is
-     given notice, and the :guilabel:`Departure Date` is their last day at work.
+     Some payroll localizations compute a notice period from this date. The departure date, and so
+     the end date of the contract, is then the end of the notice period.
 
-Planned actions tab
--------------------
+- :guilabel:`Reason`: Enter any additional information about the employee's departure in this field.
+- :guilabel:`Archive Employee On`: The date on which the employee record is archived. By default,
+  this is the day after the :guilabel:`Dismissal Date`. It can be modified, but not set before the
+  departure date.
 
-The *Planned Actions* tab is where automated actions are set. Check the box in the options below to
-perform the related actions:
+.. image:: departures/termination.png
+   :alt: The End of collaboration pop-up window with all fields filled out.
 
-- :guilabel:`Employee`: Check the :guilabel:`Archive` option to archive the employee.
-- :guilabel:`Contracts`: Check the :guilabel:`Set Contracts End Date` option to end the employee's
-  current contract and delete any future versions.
-- :guilabel:`Fleet`: Check the :guilabel:`Unassign Company Car` option to remove the employee as the
-  driver for their current company car and :ref:`assign the next driver
-  <fleet/new_vehicle/new-driver>`, if applicable.
-- :guilabel:`Equipment`: Check the :guilabel:`Unassign Equipment` option to unassign the employee
-  from any assigned equipment.
-- :guilabel:`Appraisals`: Check the :guilabel:`Delete Future Appraisals` option to cancel all
-  appraisals scheduled after the contract end date and archive all goals.
-- :guilabel:`Time Off`: Check the :guilabel:`Cancel Future Requests` option to set the running
-  allocation's validity end date and cancel all future time off requests.
-- :guilabel:`Action at`: Select when the above actions are done. The options are:
+When the form is complete, click the button at the bottom of the pop-up window:
 
-  - :guilabel:`Departure date`: Select this option to have all actions done on the configured
-    :guilabel:`Departure Date`.
-  - :guilabel:`Other date`: Select this option to have all actions done on a specific day other than
-    the configured :guilabel:`Departure Date`. When selected, an :guilabel:`Apply date` field
-    appears. Leave the field blank to have the actions done immediately, or select a date using the
-    calendar selector.
+- :guilabel:`Apply`: This button appears when the :guilabel:`Archive Employee On` date is today or
+  in the past (for example, when the date proposed by default is changed to today). The end of
+  collaboration is applied immediately.
+- :guilabel:`Schedule`: This button appears when the :guilabel:`Archive Employee On` date is in the
+  future. The end of collaboration is saved, and is automatically applied on that date.
 
-.. image:: departures/end-collab.png
-   :alt: The End of collaboration pop-up window configured for an employee leaving on November 17.
+As soon as the end of collaboration is saved, the end date of the employee's contract is set to the
+departure date (the :guilabel:`Dismissal Date`, unless a localization computes a notice period), and
+an *End of Collaboration* tab appears on the employee form. This tab displays the :guilabel:`End
+Reason`, the :guilabel:`Dismissal Date`, the :guilabel:`Reason`, and the :guilabel:`Archive Employee
+On` date.
 
-Detailed reason tab
--------------------
+.. tip::
+   An end of collaboration can also be started from the *Payroll* tab, when the end date of the
+   employee's contract is modified. Refer to the :doc:`contracts <../payroll/contracts>`
+   documentation for more information.
 
-Enter any information regarding the employee's departure in this field.
+Apply the end of collaboration
+------------------------------
 
-Process departure
+When the end of collaboration is applied, either immediately or on the scheduled date, Odoo:
+
+- archives the employee record;
+- deletes the versions of the employee record that start after the departure date;
+- archives the related user, unless they are still linked to another active employee. Only the
+  employees of the companies selected in the company switcher are taken into account. A notification
+  lists the users that were archived, or kept active;
+- cleans up the records linked to the employee in the other installed apps. For example:
+
+  - **Time Off**: time off and allocations after the departure date are canceled, deleted, or
+    shortened to end on the departure date;
+  - **Timesheets**: timesheets logged on projects after the departure date are deleted;
+  - **Fleet**: the employee is removed as the driver, and as the future driver, of their company
+    cars. With the Belgian payroll localization, the cars stay assigned, and a message with the
+    departure date is posted on them instead;
+  - **Maintenance**: the employee's equipment is unassigned;
+  - **Appraisals**: the employee's upcoming appraisals are deleted, and the employee is removed as
+    an *Appraiser* of other upcoming appraisals. Their personal goals are archived, but goals shared
+    with other employees stay active;
+  - **Planning**: the employee's shifts after the departure date are handled as for an archived
+    resource.
+
+Once applied, the *End of Collaboration* tab displays the date on which the departure process was
+completed.
+
+Cancel an end of collaboration
+------------------------------
+
+To cancel an end of collaboration, open the *End of Collaboration* tab of the employee form, and
+click :guilabel:`Cancel End of Collaboration`. If the end of collaboration has already been applied,
+click :guilabel:`Cancel Departure` next to the completion date instead, then confirm.
+
+Canceling an end of collaboration unarchives the employee, restores the previous end date of their
+contract, and deletes the end of collaboration. The versions of the employee record that were
+deleted when it was applied are **not** restored.
+
+.. _employees/departure-reasons:
+
+Departure reasons
 =================
 
-Once the *End of collaboration* pop-up window is configured, click the :guilabel:`Apply` button, and
-the configured actions are scheduled for the dates set on the form.
+To view, create, or modify the available end reasons, navigate to :menuselection:`Employees app -->
+Configuration --> Employee --> Departure Reasons`. Click the :guilabel:`New` button, and a blank
+line appears at the bottom of the list. Enter the new reason, and click :guilabel:`Save`.
 
-Once the :guilabel:`Departure date` is reached, the employee record is archived if the
-:guilabel:`Archive` option was selected, and a red banner appears on the employee record, stating
-:guilabel:`Archived`.
+To reorder the reasons in the drop-down menu, drag them using the :icon:`drag_indicator`
+:guilabel:`(drag handle)` icon. Reasons that are no longer used can be archived.
 
-.. note::
-   If any issues exist that prevent Odoo from archiving the employee, the detailed reasons appear in
-   a *Validation Error* pop-up window. Close the warning pop-up, correct the issues, and click
-   :guilabel:`Apply`.
+.. _employees/archive:
+
+Archive an employee
+===================
+
+Employees without a contract, or employee records created by mistake, can be archived directly,
+without registering an end of collaboration. On the employee form, click the :icon:`more_vert`
+:guilabel:`(Actions)` icon, then click :icon:`archive` :guilabel:`Archive`, and confirm.
+
+The employee record is archived, and a red :guilabel:`Archived` banner appears on the employee form.
+The archived employee is also removed from the fields of other employees that reference them, such
+as their :guilabel:`Manager`.
 
 .. image:: departures/archive.png
    :alt: An employee record marked as archived.
 
-.. tip::
-   It is possible to archive an employee without using the :guilabel:`End of Collaboration` option,
-   but it is **not** recommended as there is less flexibility with related actions.
-
-   To archive an employee instead of ending the collaboration, click the :icon:`fa-gear`
-   :guilabel:`(Actions)` icon on the employee record, and click :guilabel:`Archive`.
-
-   The employee is archived, their contract end date is set to the current date, and all appraisals,
-   goals, and future time off are canceled. Any vehicles in the **Fleet** app assigned to the
-   employee remain, as well as any assigned equipment.
-
-   For these reasons, it is recommended to use the :guilabel:`End of Collaboration` method when an
-   employee departs.
+To view archived employees, navigate to :menuselection:`Employees app --> Management`, click the
+search bar, and select the :guilabel:`Archived` filter.
