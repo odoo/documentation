@@ -8,7 +8,12 @@ of important information regarding the equipment, such as serial numbers, warran
 maintenance history.
 
 .. note::
-   To track employee equipment, the **Maintenance** app *must* be installed.
+   To track employee equipment, the **Maintenance** app *must* be installed. The
+   :guilabel:`Equipment` smart button is only visible to users with the :guilabel:`Equipment
+   Manager` :doc:`access rights <../../general/users/access_rights>` for the **Maintenance** app.
+   Set these rights in the :guilabel:`Maintenance` field, in the *Supply Chain* section of the user
+   form. Users with :guilabel:`Officer: Manage all employees` or :guilabel:`Administrator` rights
+   for the **Employees** app have :guilabel:`Equipment Manager` rights automatically.
 
 .. _employees/equipment:
 
@@ -16,17 +21,17 @@ Individual employee equipment
 =============================
 
 Employee equipment is tracked on the employee record. To view all equipment currently assigned to an
-employee, navigate to the :menuselection:`Employees` app, and click on the desired employee record.
+employee, follow these steps:
 
-At the top of the record, an :icon:`fa-cubes` :guilabel:`Equipment Count` smart button appears, with
-a number indicating how many, if any, items are currently assigned to that employee.
+#. Go to :menuselection:`Employees app --> Management`, and click the desired employee record.
+#. Click the :icon:`inventory_2` :guilabel:`Equipment` smart button at the top of the record. The
+   number on the button shows how many items are currently assigned to the employee.
 
-Click the :icon:`fa-cubes` :guilabel:`Equipment Count` smart button, and all equipment currently
-assigned to the employee appears in individual Kanban cards.
+All equipment currently assigned to the employee appears in individual Kanban cards.
 
 Each Kanban card displays the equipment's name and model on the first line, followed by the serial
-number (if available), and lastly, the employee's name. Any current maintenance requests appear at
-the bottom of the card in a red box.
+number (if available), and lastly, the employee's name. The number of open maintenance requests
+appears at the bottom of the card in red.
 
 .. image:: equipment/equipment.png
    :alt: A Kanban view of all equipment for an employee.
@@ -48,8 +53,8 @@ In the Kanban view of the employee's equipment, clear the default :guilabel:`Ass
 filter in the search bar. This presents *all* equipment in the database, including those assigned to
 individual employees and whole departments.
 
-Click into the search bar, and select :guilabel:`Employee` in the :icon:`oi-group` :guilabel:`Group
-By` column. The equipment is now organized in a Kanban view, by employee.
+Click the search bar, and select :guilabel:`Employee` in the :icon:`stacks_f` :guilabel:`Group By`
+column. The equipment is now organized in a Kanban view, by employee.
 
 In the Kanban view displaying all employee equipment records, equipment can be reassigned by
 clicking and dragging an equipment card to the desired employee. This changes ownership of the
@@ -61,23 +66,21 @@ equipment.
 Add equipment to an employee record
 ===================================
 
-To add equipment to an employee's record, open the :menuselection:`Employees` app, click on the
-desired employee record, then click the :icon:`fa-cubes` :guilabel:`Equipment Count` smart button at
-the top.
+To add equipment to an employee's record, follow these steps:
 
-All equipment currently assigned to the employee appears in individual Kanban cards. To add a new
-equipment record, click the :guilabel:`New` button in the upper-left corner, and a blank
-:guilabel:`Equipment` form loads.
-
-:doc:`Fill out the equipment form <../../inventory_and_mrp/maintenance/add_new_equipment>` for the
-employee's equipment.
+#. Go to :menuselection:`Employees app --> Management`, and click the desired employee record.
+#. Click the :icon:`inventory_2` :guilabel:`Equipment` smart button at the top of the record. All
+   equipment currently assigned to the employee appears in individual Kanban cards.
+#. Click :guilabel:`New`. A blank *Equipment* form loads.
+#. :doc:`Fill out the equipment form <../../inventory_and_mrp/maintenance/add_new_equipment>` for
+   the employee's equipment.
 
 .. tip::
-   Instead of filling out a new :guilabel:`Equipment` form for the same item, a form can be
-   duplicated, then updated.
+   Instead of filling out a new *Equipment* form for the same item, a form can be duplicated, then
+   updated.
 
-   On the :guilabel:`Equipment` form, click the :icon:`fa-gear` :guilabel:`(Actions)` icon in the
-   upper-left corner, then select :icon:`fa-clone` :guilabel:`Duplicate`.
+   On the *Equipment* form, click the :icon:`more_vert` :guilabel:`(Actions)` icon next to the
+   record name, then select :icon:`content_copy` :guilabel:`Duplicate`.
 
    An identical form appears, with *all* the information filled out, except for the
    :guilabel:`Serial Number`.
@@ -87,3 +90,7 @@ employee's equipment.
 
    .. image:: equipment/equipment-form.png
       :alt: A duplicate equipment form with all the information filled out except the serial number.
+
+.. note::
+   When you :ref:`register an employee's end of collaboration <employees/end-of-collaboration>`,
+   Odoo automatically unassigns all their equipment.
