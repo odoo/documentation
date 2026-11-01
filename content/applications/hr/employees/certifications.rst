@@ -71,8 +71,8 @@ The entries are color-coded:
    :alt: The list of employee certifications.
 
 .. tip::
-   To only display the certifications that are currently valid, click the search bar, and
-   select the :guilabel:`Valid certification` filter. Certifications can also be grouped by
+   To only display the certifications that are currently valid, click the search bar, and select the
+   :guilabel:`Valid certification` filter. Certifications can also be grouped by
    :guilabel:`Certification`, :guilabel:`Type`, or :guilabel:`Employee`.
 
 View certifications by expiration status

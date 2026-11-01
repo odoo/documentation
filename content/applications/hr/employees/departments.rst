@@ -9,9 +9,9 @@ All employees in the **Employees** app fall under specific departments within a 
 Create new departments
 ======================
 
-To make a new department, navigate to :menuselection:`Employees app --> Departments`, then click the
-:guilabel:`New` button in the top-left corner to reveal a blank department form. Fill out the
-following information on the department form:
+To make a new department, navigate to :menuselection:`Employees app --> Departments`, then click
+:guilabel:`New` to reveal a blank department form. Fill out the following information on the
+department form:
 
 - :guilabel:`Department Name`: Enter a name for the department.
 - :guilabel:`Manager`: Select the department manager using the drop-down menu.
@@ -20,15 +20,20 @@ following information on the department form:
 - :guilabel:`Company`: Select the company the department is part of using the drop-down menu. This
   field only appears in a multi-company database.
 - :guilabel:`Color`: Select a color for the department. Click the colored box to display all the
-  color options. Click on a color to select it.
+  color options. Click a color to select it.
 
-After the form is completed, click the :icon:`fa-cloud-upload` :guilabel:`(Save manually)` icon to
+After the form is completed, click the :icon:`cloud_upload` :guilabel:`(Save manually)` icon to
 manually save the changes. When saved, a :guilabel:`DEPARTMENT ORGANIZATION` chart appears in the
 right of the department card, illustrating where the department lies in the organization, and how
 many employees are within each listed department.
 
 .. image:: departments/department-form.png
-   :alt: The department for with all fields filled out.
+   :alt: The department form with all fields filled out.
+
+Once the department is saved, two smart buttons appear at the top of the form: the
+:guilabel:`Employees` smart button lists the employees of the department, and the :guilabel:`Plans`
+smart button lists the :doc:`onboarding <onboarding>` and :doc:`offboarding <offboarding>` plans
+available for the department.
 
 .. note::
    The form auto-saves while data is entered, however the :guilabel:`Department Organization` chart
@@ -75,22 +80,22 @@ department card displays the following information, if available:
   approve <../../finance/expenses/approve_expenses>`. This **only** appears if there are any
   expenses waiting for approval.
 - :guilabel:`Absence`: The number of employees with approved time off for the current day.
-- Color bar: the selected color for the department appears as a vertical bar on the left side of the
+- Color bar: the selected color for the department appears as a vertical bar on the side of the
   department card.
 
 .. note::
-   Click on an alert in a department card, such as :guilabel:`Time Off Requests`, to reveal a list
-   view of the requests to approve for that department.
+   Click an alert in a department card, such as :guilabel:`Time Off Requests`, to reveal a list view
+   of the requests to approve for that department.
 
 .. _employees/department-list:
 
 List view
 ---------
 
-To view the departments in a list view, click the :icon:`fa-align-justify` :guilabel:`(list)` icon
-in the top-right corner. The departments appear in a list view, which displays the
-:guilabel:`Department Name`, :guilabel:`Company`, :guilabel:`Manager`, :guilabel:`Employees`,
-:guilabel:`Parent Department`, and :guilabel:`Color` for each department.
+To view the departments in a list view, click the :icon:`reorder` :guilabel:`(List)` icon. The
+departments appear in a list view, which displays the :guilabel:`Department Name`,
+:guilabel:`Company`, :guilabel:`Manager`, :guilabel:`Employees`, :guilabel:`Parent Department`, and
+:guilabel:`Color` for each department.
 
 The departments are sorted alphabetically by :guilabel:`Department Name`, by default.
 
@@ -102,11 +107,10 @@ The departments are sorted alphabetically by :guilabel:`Department Name`, by def
 Hierarchy view
 --------------
 
-To view the departments in a hierarchy view, click the :icon:`fa-share-alt fa-rotate-90`
-:guilabel:`(Hierarchy)` icon in the top-right corner. The departments appear in an organizational
-chart format, with the highest-level department at the top (typically `Executive Management`), and
-all other departments beneath it. All child departments of the first-level child departments are
-folded.
+To view the departments in a hierarchy view, click the :icon:`family_history`
+:guilabel:`(Hierarchy)` icon. The departments appear in an organizational chart format, with the
+highest-level department at the top (typically `Executive Management`), and all other departments
+beneath it. All child departments of the first-level child departments are folded.
 
 Each department card displays the :guilabel:`Department Name`, the :guilabel:`Manager` (and their
 profile image), the :guilabel:`Number of Employees` in the department, and the number of any child
