@@ -1,28 +1,32 @@
+.. meta::
+   :description: Create an employee record in the Odoo Employees app, and fill out its general
+                 information, payroll, work, resume, personal, and settings tabs.
+
 =============
 New employees
 =============
 
 When a new employee is hired, the first step is to create a new employee record. This record is a
 centralized place where all important information about the employee is stored, including
-:ref:`general information <employees/general-info>`, :ref:`job history and skills
-<employees/resume>`, :ref:`various work information <employees/work-info-tab>`, :ref:`personal
-details <employees/private-info>`, :ref:`payroll-related information <employees/payroll>`, and
-various :ref:`settings <employees/hr-settings>` that affect integrations with other apps in the
-database.
+:ref:`general information <employees/general-info>`, :ref:`contract and payroll information
+<employees/payroll>`, :ref:`various work information <employees/work-info-tab>`, :ref:`job history
+and skills <employees/resume>`, :ref:`personal details <employees/private-info>`, and various
+:ref:`settings <employees/hr-settings>` that affect integrations with other apps in the database.
 
-To begin, open the :menuselection:`Employees` app, then click the :guilabel:`New` button in the
-corner. Doing so reveals a blank employee form.
+To create an employee record:
 
-Proceed to fill out the required information, along with any additional details.
+#. Go to :menuselection:`Employees app --> Management`, then click :guilabel:`New`. A blank employee
+   form loads.
+#. Fill out the required information, along with any additional details.
 
 .. tip::
    The employee form automatically saves as data is entered. However, the form can be saved manually
-   at any time by clicking the :icon:`fa-cloud-upload` :guilabel:`(Save manually)` icon.
+   at any time by clicking the :icon:`cloud_upload` :guilabel:`(Save manually)` icon.
 
 .. important::
-   **All** employee records are considered :ref:`light users <access-rights/roles>` and incur any
-   corresponding fees. For more information, refer to `Odoo's billing page
-   <https://www.odoo.com/pricing>`_.
+   Employee records that are not linked to a user are considered :ref:`light users
+   <access-rights/roles>` and incur any corresponding fees. For more information, refer to `Odoo's
+   billing page <https://www.odoo.com/pricing>`_.
 
 .. _employees/general-info:
 
@@ -32,40 +36,90 @@ General information
 Fill out the following employee details in the top section of the employee form.
 
 - :guilabel:`Employee's Name`: Enter the employee's name. This field is required.
-- :icon:`fa-envelope` :guilabel:`(Work Email)`: Enter the employee's work email address.
-- :icon:`fa-phone` :guilabel:`(Work Phone)`: Enter the employee's work phone number.
-- :icon:`fa-mobile` :guilabel:`(Work Mobile)`: Enter the employee's work mobile number.
-- :icon:`fa-tag` :guilabel:`(Tags)`: Select any tags from the drop-down menu to add relevant tags to
+- :icon:`mail_f` :guilabel:`(Work Email)`: Enter the employee's work email address. If an internal
+  user of the database, not yet linked to an employee of the company, uses this email address, the
+  employee is automatically linked to that user.
+- :icon:`phone_f` :guilabel:`(Work Phone)`: Enter the employee's work phone number.
+- :icon:`smartphone` :guilabel:`(Work Mobile)`: Enter the employee's work mobile number.
+- :icon:`sell` :guilabel:`(Tags)`: Select any tags from the drop-down menu to add relevant tags to
   the employee. Any tag can be created in this field by typing it in. Once created, the new tag is
-  available for all employee records. There is no limit to the amount of tags that can be added on
+  available for all employee records. There is no limit to the number of tags that can be added on
   an employee form.
-- :guilabel:`Photo`: Upload a photo of the employee in the photo placeholder.
+- *Photo*: Upload a photo of the employee in the photo placeholder. If no photo is added, an avatar
+  with the employee's initial is generated.
 
 .. image:: new_employee/gen-info.png
-   :alt: The top-half of a new employee form, all filled out.
+   :alt: The top section of an employee form, with the versions timeline at the top.
+
+Employee form header
+--------------------
+
+Once the employee record is saved, the following elements appear at the top of the form:
+
+- :guilabel:`Invite`: Creates a light user for the employee and sends them an invitation. Refer to
+  the :ref:`Invite the employee <employees/new_employee/invite-user>` section for more information.
+  This button is hidden once the employee is linked to a user.
+- *User status*: A badge displays whether the employee has access to the database: :guilabel:`Not
+  Invited`, :guilabel:`Invited`, :guilabel:`Confirmed`, or :guilabel:`Archived`. Click the badge to
+  access related actions, such as :guilabel:`Resend Invitation`, :guilabel:`Copy Invitation Link`,
+  :guilabel:`Reset Password`, :guilabel:`Deactivate`, or :guilabel:`Reactivate`.
+- *Versions timeline*: The dates at the top of the form are the start dates of the versions of the
+  employee record. Each time contractual information changes (wage, working hours, job, etc.), a new
+  version can be created with an effective date, so the history of the employee's terms is kept.
+  Click a date to display the employee record as it was on that date, or click the :icon:`add`
+  :guilabel:`(New Employee Record)` icon to create a new version.
+- *Smart buttons*: Depending on the installed apps, smart buttons give access to the employee's
+  documents, appraisals, goals, payslips, time off, timesheets, company cars, and more. The
+  :guilabel:`History` smart button lists all the versions of the employee record. When there are
+  many smart buttons, some of them are grouped under :guilabel:`More`.
+
+.. note::
+   If the **Payroll** app is installed, a badge at the top of the employee form indicates whether
+   the latest changes to the employee's contractual information are :guilabel:`Reviewed`,
+   :guilabel:`To Review`, or flagged as an :guilabel:`Anomaly`.
 
 .. _employees/payroll:
 
 Payroll tab
 ===========
 
+The *Payroll* tab holds the employee's contractual information: contract dates, wage, and working
+hours. These fields are stored on the current *version* of the employee record, so their changes can
+be tracked over time.
+
 Depending on the installed :doc:`payroll localization <../payroll/payroll_localizations>`, the
 sections and fields in this tab may vary considerably. Due to the specific nature of localizations
 and the variety of information that may be requested in this tab, it is recommended to check with
 the accounting department to fill out this section correctly.
 
-The *Contract overview* and *Schedule* sections are the **only** universal sections for all payroll
+The *Contract Overview* and *Schedule* sections are the **only** universal sections for all payroll
 localizations. All other sections in the *Payroll* tab are country-specific.
 
 .. seealso::
    :doc:`Payroll localizations <../payroll/payroll_localizations>`
 
-Contract overview
+Contract Overview
 -----------------
 
-This section contains all the various details from the employee contract. Refer to the
-:doc:`contracts <../payroll/contracts>` document for detailed information on creating and modifying
-employee contracts.
+This section contains the employee's contractual terms:
+
+- :guilabel:`Load a Template`: Select a contract template to copy its values to the employee record.
+- :guilabel:`Employee Type`: Select the type of employment, such as :guilabel:`Employee`,
+  :guilabel:`Student`, or :guilabel:`Intern`.
+- :guilabel:`Contract`: Enter the start and end dates of the employee's contract. Leave the end date
+  empty for an indefinite contract.
+- :guilabel:`Wage Type`: Select :guilabel:`Fixed Wage` or :guilabel:`Hourly Wage`. When
+  :guilabel:`Hourly Wage` is selected, an :guilabel:`Hourly Wage` field appears. This field only
+  appears if the **Payroll** app is installed.
+- :guilabel:`Wage`: Enter the gross wage. If the **Payroll** app is installed, the pay frequency is
+  displayed next to it.
+- :guilabel:`Employer Cost`: The yearly cost of the employee for the company. This field only
+  appears if the **Payroll** app is installed.
+- :guilabel:`Pay Category`: Select the kind of employee, used to determine the default salary
+  structure in the **Payroll** app.
+
+Refer to the :doc:`../payroll/contracts` documentation for detailed information on setting up and
+modifying the employee's contract.
 
 .. _employees/schedule:
 
@@ -75,46 +129,33 @@ Schedule
 This section defines when the employee is expected to work. Configure the following fields:
 
 - :guilabel:`Working Hours`: Select the hours the employee is expected to work using the drop-down
-  menu. By default, a :guilabel:`Standard 40 hours/week` working schedule is selected. If the
-  **Timesheets** app is installed, an :guilabel:`Appointment Resource Default Calendar` option is
-  also available.
+  menu. By default, the company's working hours, defined in the :ref:`Employees app settings
+  <employees/settings>`, are selected. Only working schedules without a company, or belonging to the
+  employee's company (or to one of its parent companies), are available.
+
+  The :guilabel:`Working Hours` field is required. For employees with no fixed schedule,
+  :ref:`create working hours <employees/working_hours/working_hours_form>` with the
+  :guilabel:`Undefined` calendar type, then select them.
 
   .. note::
-    :guilabel:`Working Hours` are related to a company's working schedules, and an employee
-    **cannot** have working hours that are outside of a company's working schedule.
+     To create or modify working hours, refer to the :doc:`working_hours` documentation. In the
+     **Employees** and **Payroll** apps, they are called :guilabel:`Working Schedules`.
 
-    Each individual working schedule is company-specific. For multi-company databases, each company
-    **must** have its own working hours set.
+- :guilabel:`Attendance Based`: Select this checkbox to compute the employee's payslips from their
+  attendance records, for example when they :ref:`check in and out at an attendance kiosk
+  <attendances/kiosk-mode-entry>`. If the checkbox is cleared, the employee's :guilabel:`Working
+  Hours` are used to compute their worked time. Time off is always taken into account. The default
+  value of this checkbox is defined by the :ref:`Default Tracking <employees/settings>` setting.
+  This checkbox only appears if the **Attendances** app is installed.
 
-    If an employee's working hours are not configured as a working schedule for the company, new
-    working schedules can be added, or existing working schedules can be modified.
-
-    Working hours can be modified in both the **Employees** and **Payroll** apps, where they are
-    referred to as :guilabel:`Working Schedules`.
-
-    For more information on how to create or modify :guilabel:`Working Schedules`, refer to the
-    :doc:`working schedules <../payroll/working_schedules>` documentation.
-
-    After the new working hours are created, or an existing one is modified, the :guilabel:`Working
-    Hours` can be selected on the employee form.
-
-  .. important::
-     The :guilabel:`Working Hours` field is **required** and cannot be left blank. For employees
-     with no fixed schedule, :ref:`create a new fully-flexible working schedule
-     <payroll/new-working-schedule>`, then select it.
-
-  .. seealso::
-     :doc:`Working hours <working_hours>`
-
-- :guilabel:`Attendance Based`: Click this checkbox to have payslips created using the employee's
-  badge records when signing in and out of work in an :ref:`attendance kiosk
-  <attendances/kiosk-mode-entry>`. If left unchecked, Odoo uses the employee's selected
-  :guilabel:`Working Hours` to create work entries when processing payroll.
-
-Payslip adjustments tab
+Payslip Adjustments tab
 =======================
 
-This *Payslip Adjustments* tab houses **all** additional payslip adjustments, including :doc:`salary
+.. note::
+   This tab only appears if the **Payroll** app is installed, and only for users with access rights
+   to the **Payroll** app.
+
+The *Payslip Adjustments* tab houses all additional payslip adjustments, including :doc:`salary
 adjustments <../payroll/salary_attachments>`, child support, commissions, tips, bonuses, expense
 reimbursements, and any other deduction taken out of the employee's paycheck.
 
@@ -139,21 +180,19 @@ Work
   :guilabel:`Job Position` field. Adjust the text, if desired, to best reflect the employee's role.
 
   .. example::
-     Specific details can be added in the :guilabel:`Job Title` field, if desired.
+     A consultant position configured as :guilabel:`Consultant` in the **Recruitment** app can be
+     selected for the :guilabel:`Job Position` field.
 
-     For example, a sales representative position configured as :guilabel:`Sales Associate` in the
-     **Recruitment** app can be selected for the :guilabel:`Job Position` field.
-
-     The :guilabel:`Job Title` field can be more specific, such as `Sales Associate - Europe` if the
-     employee is focused solely on European sales.
+     The :guilabel:`Job Title` field can be more specific, such as `Consultant - Retail Clients` if
+     the employee is focused solely on retail clients.
 
      .. image:: new_employee/job-title-fields.png
         :alt: Both job position fields entered but with different information.
 
 - :guilabel:`Manager`: Select the employee's manager using the drop-down menu.
 - :guilabel:`Next Appraisal Date`: If the **Appraisals** app is installed, this field displays the
-  next scheduled appraisal for the employee. This field is set to six months from the employee's
-  contract date, by default.
+  date of the next appraisal for the employee, computed from the appraisal plan. If an appraisal is
+  already in progress, :guilabel:`Ongoing` is displayed instead.
 
 Location
 --------
@@ -161,26 +200,28 @@ Location
 This section states where the employee is expected to work on any given workday.
 
 Using the drop-down menu, select the typical place the employee works from in the :guilabel:`Usual
-Work Location` field. The default options are :icon:`fa-home` :guilabel:`Home`, :icon:`fa-building`
-:guilabel:`Office`, or :icon:`fa-map-marker` :guilabel:`Other`. This field is **required**.
+Work Location` field. By default, :guilabel:`Home`, :guilabel:`Office`, and :guilabel:`Other`
+locations are available.
 
-.. tip::
-   To create a new location, type the location in the field, click :guilabel:`Create and edit`, and
-   a *Create Usual Work Location* pop-up form loads.
+Below the :guilabel:`Usual Work Location` field is a list of the days of the week. To indicate that
+the employee works from another location on a specific day, select that location in the
+corresponding field. Leave the field blank (:guilabel:`Unspecified`) to use the :guilabel:`Usual
+Work Location`. The location of the day is reflected on the employee's Kanban card.
 
-   The entered name populates the :guilabel:`Work Location` field, but can be modified. Select the
-   :guilabel:`Work Address` using the drop-down menu. Click the corresponding button to select the
-   :guilabel:`Location Type`. In a multi-company database, a :guilabel:`Company` field appears, and
-   is populated with the current company by default but can be modified if needed.
+To create a new location from this field:
 
-   Click :guilabel:`Save` when the form is complete. The window closes, and the newly configured
-   location appears in the field.
+#. Type the location name in the field, then click :guilabel:`Create and edit`. A *Create Usual Work
+   Location* pop-up window loads, with the entered name in the :guilabel:`Work Location` field.
+#. Click the corresponding button to select the :guilabel:`Location Type`: :guilabel:`Home`,
+   :guilabel:`Office`, or :guilabel:`Other`.
+#. (optional) Unless the location is the employee's home, change the :guilabel:`Work Address`, which
+   is set to the company's address by default.
+#. (optional) In a multi-company database, change the :guilabel:`Company`, which is set to the
+   current company by default.
+#. Click :guilabel:`Save`. The window closes, and the new location appears in the field.
 
-Below the :guilabel:`Usual Work Location` field is a list of the days of the week. For each day of
-the work week, select where the employee works that day using the drop-down menu. The selected
-location is reflected on the employee's Kanban card, indicating their location that day.
-
-Leave the field blank (:guilabel:`Unspecified`) for non-working days, such as Saturday and Sunday.
+Work locations can also be managed by navigating to :menuselection:`Employees app --> Configuration
+--> Employee --> Work Locations`.
 
 .. image:: new_employee/location.png
    :alt: A new work location form with all fields filled out.
@@ -193,146 +234,112 @@ Enter any relevant notes in this field.
 Organization chart
 ------------------
 
-The related departments appear in this section, illustrating where in the company the employee
-works. The numbers to the right of each person listed indicates how many direct or indirect reports
-each employee has.
+The employee's managers, the employee, and their direct reports appear in this section, illustrating
+where in the company the employee works. The number next to a person indicates the total number of
+their direct and indirect reports. To open the organization chart of the whole company, centered on
+the employee, click :guilabel:`Full Chart`. This button only appears if the employee has a manager
+or direct reports.
 
 .. note::
-   After a :guilabel:`Department` is selected, the department's configured manager automatically
-   populates the :guilabel:`Manager` field.
+   When the manager of a department changes, the :guilabel:`Manager` field of the department's
+   employees who reported to the previous manager is updated automatically.
 
 .. image:: new_employee/org-chart.png
-   :alt: The organizational chart including the employee's manager.
+   :alt: The organization chart including the employee's manager.
 
 .. _employees/resume:
 
-Resumé tab
+Resume tab
 ==========
 
-Resumé
+Resume
 ------
 
-Enter the employee's work history in the *Resumé* tab. Each resumé line must be entered
+Enter the employee's work history in the *Resume* tab. Each resume line must be entered
 individually. When creating an entry for the first time, click the :guilabel:`Create Resume Lines`
-button, and a *New Resumé Line* form appears. After an entry is added, the :guilabel:`Create Resume
-Lines` button is replaced with an :guilabel:`ADD` button. Enter the following information for each
-entry:
+button, and a *New Resume Line* form appears. Once a section, such as *Education*, contains an
+entry, an :guilabel:`ADD` button appears next to it, to add another entry to that section. Enter the
+following information for each entry:
 
-- :guilabel:`Type`: Click the corresponding button to reflect the *type* of experience being added.
-  The available options are :guilabel:`Other Experience`, :guilabel:`Education`,
-  :guilabel:`Training`, or :guilabel:`Internal Certification`.
-- :guilabel:`Title`: Type in the title from the previous work experience.
-- :guilabel:`Duration`: Enter the start and end dates for the work experience using the calendar
-  module in the corresponding fields.
-- :guilabel:`Certificate`: If there is a relevant certificate to attach, click the :icon:`fa-upload`
-  :guilabel:`(Upload)` icon, select the desired file, and click :guilabel:`Select`. The file name
-  appears in the field, not an image of the certificate.
+- *Type*: Click the corresponding button to reflect the type of experience being added. The default
+  options are :guilabel:`Other Experience`, :guilabel:`Education`, and :guilabel:`Training`. If the
+  **Surveys** app is installed, :guilabel:`Internal Certification` is also available.
+- :guilabel:`Title`: Type in the title of the experience, such as the name of the previous employer.
+- :guilabel:`Duration`: Enter the start and end dates for the experience using the calendar selector
+  in the corresponding fields. Leave the end date empty (:guilabel:`Forever`) for an ongoing
+  experience. For :guilabel:`Training` entries, enter the :guilabel:`Date` and the
+  :guilabel:`Duration` in hours instead. Refer to the :doc:`training attendances
+  <training_attendances>` documentation for more information.
+- :guilabel:`Certificate`: If there is a relevant certificate to attach, click the :icon:`upload`
+  :guilabel:`Upload your file` button, select the desired file, and click :guilabel:`Select`. The
+  file name appears in the field, not an image of the certificate.
 - :guilabel:`Description`: Enter any relevant details in this field.
 
-Once all the information is entered, click the :guilabel:`Save & Close` button if there is only one
-entry to add, or click the :guilabel:`Save & New` button to save the current entry and create
-another resumé line.
+When the information is entered, click :guilabel:`Save & Close` to save the entry, or
+:guilabel:`Save & New` to save it and create another resume line.
 
 .. image:: new_employee/resume-lines.png
-   :alt: A resumé entry form with all the information populated.
+   :alt: A resume entry form with all the information populated.
 
 .. note::
-   After the new employee form is saved, the current position and company is automatically added to
-   the *Resumé* tab, with the end date listed as `Current`.
+   The employee's experience in the company is automatically displayed at the top of the *Resume*
+   tab. It is built from the versions of the employee record: one line per :guilabel:`Job Title`,
+   from the start date of the version (or of the contract) to the day before the next job title or
+   the end of the contract, with :guilabel:`Current` as end date when the contract has no end date.
 
 .. _employees/skills:
 
-Skills & certifications
+Skills & Certifications
 -----------------------
 
-An employee's skills and certifications can be entered in the *Resumé* tab in the same manner that a
-resumé line is created.
+An employee's skills and certifications can be entered in the *Resume* tab, in the *Skills &
+Certifications* section.
 
-To add a skill to an employee record, the skill type must first be configured. By default, Odoo
-comes with two :guilabel:`Skill Types` preconfigured: *Languages* and *Soft Skills*.
-:ref:`Configure the rest of the skill types <employees/skill-types>` before adding any skills to the
-employee record.
+Skill types must be configured before skills can be added to an employee record. Refer to the
+:doc:`skills <skills>` documentation for more information. If no skill is configured yet, a
+:guilabel:`Create Skills` button appears in the *Skills & Certifications* section, which opens the
+skill types.
 
 When adding the first skill to an employee record, a :guilabel:`Pick a skill from the list` button
-appears in the *Skills* section of the *Resumé* tab. Click the :guilabel:`Pick a skill from the
-list` button, and a blank *Update Skills* pop-up window loads. Configure the following information
-for each skill:
+appears in the *Skills & Certifications* section of the *Resume* tab. Click the :guilabel:`Pick a
+skill from the list` button, and a blank *Update Skills* pop-up window loads. Configure the
+following information for each skill:
 
 - :guilabel:`Category`: Select a :ref:`skill type <employees/skill-types>` by clicking it.
 - :guilabel:`Skill`: After selecting the :guilabel:`Category`, all corresponding skills associated
   with that selected category appear in individual buttons. For example, selecting
   :guilabel:`Languages` for the :guilabel:`Category` presents a variety of languages to select from
-  in the :guilabel:`Skill` section. Click the appropriate skill from the list.
+  in the :guilabel:`Skill` field. Click the appropriate skill from the list.
 
-  .. important::
-     If the desired skill does not appear in the list, it is **not** possible to add the new skill
-     from this window. New skills must be added from the :ref:`Skill Types <employees/skill-types>`
-     dashboard.
+  .. note::
+     If the desired skill does not appear in the list, it is not possible to add the new skill from
+     this window. New skills must be added from the :ref:`skill types <employees/skill-types>`.
 
 - :guilabel:`Skill Level`: Pre-defined skill levels associated with the selected
-  :guilabel:`Category` appear. Click on a :guilabel:`Skill Level` to select it. Skill levels can be
-  created and modified from the :ref:`Skill Types <employees/skill-types>` dashboard.
+  :guilabel:`Category` appear. Click a :guilabel:`Skill Level` to select it. This field only appears
+  if the skill type has several levels. Skill levels can be created and modified from the
+  :ref:`skill types <employees/skill-types>`.
+
+If the selected category is a certification, the :guilabel:`Validity` dates and a
+:guilabel:`Certificate` field also appear. Refer to the :ref:`Certifications tab
+<employees/certifications>` section for more information.
 
 Click the :guilabel:`Save & Close` button if there is only one skill to add, or click the
 :guilabel:`Save & New` button to save the current entry and immediately add another skill.
 
-At any point, a new line can be added by clicking the :guilabel:`Add` button.
+Once a skill is added, the skills are grouped by skill type, and an :guilabel:`ADD` button appears
+next to each skill type of the employee, to add another skill of the same type.
 
 .. image:: new_employee/skills.png
    :alt: A skill form with the information filled out.
 
-.. important::
-   Only users with :guilabel:`Officer: Manage all employees` or :guilabel:`Administrator` rights for
-   the **Employees** app can add or edit skills.
-
-.. _employees/skill-types:
-
-Skill types
-~~~~~~~~~~~
-
-To add a skill to an employee's form, the :guilabel:`Skill Types` must be configured. Navigate to
-:menuselection:`Employees app --> Configuration --> Skill Types` to view the currently configured
-skill types and create new skill types.
+When the level of a skill is changed, Odoo keeps the previous level in the employee's skill history.
+To view the evolution of the employee's skill levels over time in the *Skills Report*, click
+:icon:`show_chart` :guilabel:`Timeline` in the *Skills & Certifications* section.
 
 .. note::
-   The default skill of :guilabel:`Languages` is preconfigured with twenty-one skills, and the
-   default :guilabel:`Soft Skills` is preconfigured with fifteen skills.
-
-Click the :guilabel:`New` button in the corner, and a new *Skill Type* form loads. Fill out the
-following details for the new skill type. Repeat this for all the needed skill types.
-
-- :guilabel:`Skill Type`: Enter a name for the type of skill. This acts as the parent category for
-  more specific skills and should be generic.
-- :guilabel:`Color`: Click on the existing color to view the available colors. Click the desired
-  color to select it.
-- :guilabel:`Certification`: Click the toggle to indicate the skill is a certification. The toggle
-  turns green, indicating it is active and the skill can be added to the :ref:`certifications
-  <employees/certifications>` tab.
-- :guilabel:`Skills`: Click :guilabel:`Add a line` and enter the :guilabel:`Name` for the new skill,
-  then repeat for all other needed skills.
-- :guilabel:`Levels`: Click :guilabel:`Add a line`, and enter a :guilabel:`Name` and
-  :guilabel:`Progress` percentage (`0`-`100`) for each level.
-
-  Set a :guilabel:`Default Level` by clicking the toggle on the desired line. Only **one** level
-  can be selected. The toggle turns green to indicate the default level. Typically, the lowest level
-  is chosen, but any level can be selected.
-
-  .. example::
-     To add math skills in yellow, enter `Math` in the :guilabel:`Skill Type` field, and click the
-     colored circle next to :guilabel:`Color`, and select yellow. Then, in the :guilabel:`Skills`
-     field, enter `Algebra`, `Calculus`, and `Trigonometry`. Next, in the :guilabel:`Levels` field,
-     enter `Beginner`, `Intermediate`, and `Expert`, with the :guilabel:`Progress` listed as `25`,
-     `50`, and `100`, respectively. Click :guilabel:`Set Default` on the `Beginner` line to set this
-     as the default skill level.
-
-     .. image:: new_employee/math-skills.png
-        :alt: A skill form for a Math skill type, with all the information entered.
-
-.. tip::
-   Once the form is completely filled out, click the :icon:`fa-cloud-upload` :guilabel:`(Save
-   manually)` icon at the top of the screen, and the :guilabel:`Levels` rearrange in descending
-   order, with the highest level at the top, and the lowest at the bottom, regardless of the default
-   level and the order they were entered.
+   Only users with :guilabel:`Officer: Manage all employees` or :guilabel:`Administrator` rights for
+   the **Employees** app can add or edit the skills of other employees.
 
 .. _employees/certifications:
 
@@ -355,18 +362,22 @@ The tab lists each :guilabel:`Certification` in a line, and displays the validit
 To add a certification, click :guilabel:`Add a line` in the *Certifications* tab and a blank *Create
 Certification* pop-up window loads. Enter the following information on the form:
 
-- :guilabel:`Skill`: Click on the specific certification being added.
-- :guilabel:`Validity`: Click into the two fields, and select the start and end dates for the
-  certification, using the calendar selector.
+- :guilabel:`Category`: Click the type of certification being added. This field only appears if
+  several skill types are configured as certifications.
+- :guilabel:`Skill`: Click the specific certification being added.
+- :guilabel:`Skill Level`: If the certification's skill type has several levels, click the level
+  achieved.
+- :guilabel:`Validity`: Select the start and end dates of the certification in the two fields, using
+  the calendar selector. Leave the second field empty if the certification does not expire.
 - :guilabel:`Certificate`: If a proof of certification document is available, such as a course
-  completion certificate, it can be added in this field. Click the :icon:`fa-upload`
-  :guilabel:`(Upload)` icon, navigate to the file, and click :guilabel:`Select`.
+  completion certificate, it can be added in this field. Click the :icon:`upload` :guilabel:`Upload
+  your file` button, navigate to the file, and click :guilabel:`Select`.
 
 When the form is complete, click :guilabel:`Save & New` to add the certification and add another, or
 :guilabel:`Save & Close` to add the certification and close the pop-up window.
 
 .. image:: new_employee/certifications.png
-   :alt: The certification pop-up with everything configured for a Fire Safety Course certification.
+   :alt: The certification pop-up with everything configured for a Scrum Master certification.
 
 .. _employees/private-info:
 
@@ -382,22 +393,37 @@ For example, to pay employees with direct deposit, they **must** have a trusted 
 the :guilabel:`Bank Accounts` field.
 
 Enter the various information in the following sections and fields of the *Personal* tab. Fields are
-entered either using a drop-down menu, clicking a checkbox, or typing in the information.
+entered either using a drop-down menu, selecting a checkbox, or typing in the information.
 
 .. note::
    Depending on the localization setting, other fields or sections may be present.
 
 .. _employees/private-contact:
 
-Private contact
+Private Contact
 ---------------
 
 Fill out the following fields in this section:
 
 - :guilabel:`Email`: Enter the employee's personal email address.
 - :guilabel:`Phone`: Enter the employee's personal phone number.
-- :guilabel:`Bank Accounts`: Enter the bank account number using the drop-down menu. If the bank
-  account does not exist, :ref:`create a new bank account <employees/add-bank>` and select it.
+- :guilabel:`Bank Accounts`: Select the employee's bank accounts using the drop-down menu. If the
+  bank account does not exist, :ref:`create a new bank account <employees/add-bank>` and select it.
+  An employee can have several bank accounts.
+
+  When the employee has one bank account, :guilabel:`Trusted` or :guilabel:`Untrusted` is displayed
+  next to it. To trust the account, click the :icon:`toggle_off` :guilabel:`(Trust Bank Account)`
+  icon. To distrust it, click the :icon:`toggle_on` :guilabel:`(Untrust Bank Account)` icon.
+
+  When the employee has several bank accounts, define how the salary is split between them:
+
+  #. Save the employee record, then click :guilabel:`Salary Allocation`. The *Bank Account
+     Allocation* pop-up window loads.
+  #. Drag the bank accounts to order them by priority. The first one is the primary account.
+  #. For each account, enter the :guilabel:`Amount` and its :guilabel:`Type` (a fixed amount or a
+     percentage).
+  #. Enable the :guilabel:`Trusted` toggle of each trusted account.
+  #. Click :guilabel:`Save`.
 
 .. _employees/add-bank:
 
@@ -405,24 +431,21 @@ Add a bank account
 ~~~~~~~~~~~~~~~~~~
 
 When an employee is added to the database, their bank account must also be added to pay them using
-the **Payroll** app. To add a new bank account, click into the :guilabel:`Bank Accounts` field in
-the *Private Contact* section, then click :guilabel:`Create`.
+the **Payroll** app. To add a new bank account, click the :guilabel:`Bank Accounts` field in the
+*Private Contact* section, type the account number, then click :guilabel:`Create and edit`.
 
 A blank *Create Bank Accounts* pop-up window loads. Enter the following information on the form:
 
 - :guilabel:`Account Number`: Enter the bank account number in this field.
-- :guilabel:`Clearing Number`: The default name for this field is :guilabel:`Clearing Number` but
-  may be different depending on the installed :doc:`payroll localization
-  <../payroll/payroll_localizations>`. Using the drop-down menu, select the country-specific name
-  for this field. For example, the United States displays :guilabel:`Routing Number` while the
-  United Kingdom displays :guilabel:`Sort Code`. Next, enter the corresponding code in this field.
+- :guilabel:`Clearing Number`: Using the drop-down menu, select the name of the code, then enter the
+  code in the field.
 - :guilabel:`BIC/SWIFT`: Enter the Bank Identifier Code in this field. This is used for
   international wire transfers.
 - :guilabel:`Bank Account Type`: Select the kind of account being added. The options are
   :guilabel:`Checking` or :guilabel:`Savings`.
-- :guilabel:`Holder Name`: Enter the account holder's name in this field.
-- :guilabel:`Trust bank account`: Click the toggle so it appears green, indicating it is a trusted
-  bank account.
+- :guilabel:`Holder Name`: The employee's name populates this field by default. Modify it if the
+  account holder's name is different.
+- :guilabel:`Trust bank account`: Enable this toggle to indicate it is a trusted bank account.
 - :guilabel:`Company`: This field only appears in a multi-company environment. Select a company to
   restrict the bank account to be used **only** with the selected company. Leaving this field blank
   makes this information visible to all companies.
@@ -433,17 +456,17 @@ A blank *Create Bank Accounts* pop-up window loads. Enter the following informat
   :guilabel:`Intermediary SWIFT` code in the corresponding fields.
 
 .. image:: new_employee/bank.png
-   :alt: The Create Bank Account form with all the information filled out.
+   :alt: The Create Bank Accounts form with all the information filled out.
 
 .. important::
    To ensure payments are processed and sent to the bank account, mark the bank account as
    :guilabel:`Trusted`. Having an untrusted bank account for an employee causes an error in the
-   **Payroll** application when processing direct deposits.
+   **Payroll** app when processing direct deposits.
 
-   If issuing paper checks or paying via cash, the :guilabel:`Bank` field does not need to be
-   configured.
+If issuing paper checks or paying via cash, the :guilabel:`Bank Accounts` field does not need to be
+configured.
 
-Personal information
+Personal Information
 --------------------
 
 The *Personal Information* section houses some basic information used primarily for payroll and tax
@@ -453,14 +476,17 @@ purposes. Fill out the following fields in this section:
   entered in the :ref:`general information section <employees/general-info>` populates this field.
   This is the name that typically is used for filing taxes.
 - :guilabel:`Birthday`: Select the birthday of the employee using the calendar selector.
+- :guilabel:`Show Birthday To Employees`: Once a birthday is entered, enable this toggle to display
+  the employee's birthday to the other employees.
 - :guilabel:`Place of Birth`: Enter both the city or town the employee was born in the first field,
   and select the country in the second field using the drop-down menu.
 - :guilabel:`Sex`: Select the employee's legal sex recognized by the state from the drop-down menu.
   The default options are :guilabel:`Male` and :guilabel:`Female`.
-- :guilabel:`Disabled`: Check this box if the employee is considered legally disabled.
-- :guilabel:`Payslip Language`: Select the language used when printing the employee's payslips.
-  Each language must be :doc:`added to the database <../../general/users/language>` to appear in the
-  drop-down menu.
+- :guilabel:`Disabled`: Select this checkbox if the employee is considered legally disabled. This
+  field only appears if the **Payroll** app is installed.
+- :guilabel:`Payslip Language`: Select the language used when printing the employee's payslips. Each
+  language must be :doc:`added to the database <../../general/users/language>` to appear in the
+  drop-down menu. This field only appears if the **Payroll** app is installed.
 
 Citizenship
 -----------
@@ -473,18 +499,20 @@ the following fields in this section:
 
 - :guilabel:`Nationality (Country)`: Select the country the employee is from using the drop-down
   menu.
-- :guilabel:`Non-resident`: Click this checkbox if the employee is not a legal resident of the
-  country where they are employed.
+- :guilabel:`Non-resident`: Select this checkbox if the employee is not a legal resident of the
+  country where they are employed. This field only appears if the **Payroll** app is installed.
 - :guilabel:`Identification No`: Enter the employee's national identification number issued by the
-  government in this field. Some examples are Aadhaar, :abbr:`SIN (Social Insurance Number)`,
-  :abbr:`SSN (Social Security Number)`, or :abbr:`NIN (National Identification Number)`.
-- :guilabel:`Passport No`: Enter the employee's passport number.
+  government in this field. Some examples are Aadhaar, :abbr:`SIN (Social Insurance Number)`, or
+  :abbr:`NIN (National Identification Number)`.
+- :guilabel:`Passport No`: Enter the employee's passport number. When entered, an :guilabel:`Expires
+  on` field appears. Select the date the passport expires using the calendar selector.
 
 .. note::
    Depending on the installed :doc:`payroll localization <../payroll/payroll_localizations>`,
-   additional fields may appear in this section.
+   additional fields may appear in this section, such as the :guilabel:`US: Social Security Number`
+   field for the United States.
 
-Visa & work permit
+Visa & Work Permit
 ------------------
 
 This section should be filled in if the employee is working on some type of work permit or visa.
@@ -495,19 +523,22 @@ Enter the applicable following fields in this section:
   field appears. Select the date the visa expires using the calendar selector.
 - :guilabel:`Work Permit No`: Enter the employee's work permit number. When entered, an
   :guilabel:`Expires on` field appears. Select the date the work permit expires using the calendar.
-- :guilabel:`Document`: click the :icon:`fa-upload` :guilabel:`(Upload)` icon, then navigate to the
-  work permit or visa file in the file explorer, and click :guilabel:`Select` to upload it.
+  When the expiration date falls within the :guilabel:`Work Permit Expiration Notice Period` defined
+  in the :ref:`settings <employees/settings>`, a daily scheduled action creates a to-do activity for
+  the employee's :ref:`HR Responsible <employees/approvers>`.
+- :guilabel:`Document`: Click the :icon:`upload` :guilabel:`Upload your file` button, then navigate
+  to the work permit or visa file in the file explorer, and click :guilabel:`Select` to upload it.
 
   .. note::
      Typically, an employee needs either a visa *or* a work permit, not both. For this reason, only
      one document can be added to the :guilabel:`Document` field.
 
-Emergency contact
+Emergency Contact
 -----------------
 
 This section details the person to contact in the event of an emergency. Enter the following fields:
 
-- :guilabel:`Contact`: Enter the emergency contact's name.
+- :guilabel:`Contact Name`: Enter the emergency contact's name.
 - :guilabel:`Phone`: Enter the emergency contact's phone number. It is recommended to enter a phone
   number that the person has the most access to, typically a mobile phone.
 
@@ -519,7 +550,8 @@ Location
 The *Location* section is visible for all employees, and does not require any other apps to be
 installed for this section to be visible. Enter the following information in this section:
 
-- :guilabel:`Private Address`: Enter the employee's current home address in this field.
+- :guilabel:`Private Address`: Enter the employee's current home address in the street, city, state,
+  ZIP, and country fields. The country of the company is selected by default.
 - :guilabel:`Home-Work Distance`: Enter the number of miles or kilometers the employee commutes to
   work, in one direction. The unit of measure can be changed from kilometers (:guilabel:`km`) to
   miles (:guilabel:`mi`) using the drop-down menu. This field is **only** required if the employee
@@ -558,8 +590,8 @@ Documents
 ---------
 
 The *Documents* section allows for uploading any relevant documents on the employee form. Click the
-:icon:`fa-upload` :guilabel:`(Upload)` icon next to the corresponding document name, navigate to the
-file, then click :guilabel:`Select` to upload the file.
+:icon:`upload` :guilabel:`Upload your file` button next to the corresponding document name, navigate
+to the file, then click :guilabel:`Select` to upload the file.
 
 The documents that can be uploaded are:
 
@@ -568,19 +600,28 @@ The documents that can be uploaded are:
 - :guilabel:`Driving License`: Upload the employee's driver's license. This field may be necessary
   if the employee drives as part of their job, or is given a company car to use.
 - :guilabel:`SIM Card Copy`: Upload a copy of the SIM card if the employee is using a work-issued
-  mobile phone.
+  mobile phone. This field only appears if the **Payroll** app is installed.
 - :guilabel:`Internet Subscription Invoice`: If the employee is receiving benefits or compensation
-  for their internet service, upload their invoice in this field.
+  for their internet service, upload their invoice in this field. This field only appears if the
+  **Payroll** app is installed.
 
   .. note::
      The :guilabel:`Internet Subscription Invoice` field is for documentation purposes only.
      Employees must use the :doc:`Expenses app <../../finance/expenses>` to request reimbursement
      for expenses, or define compensation in the *Payslip Adjustments* tab.
 
+End of collaboration tab
+========================
+
+The *End of Collaboration* tab only appears once the :ref:`end of collaboration
+<employees/end-of-collaboration>` of the employee has been registered. It displays the end reason,
+the dismissal date, and the date on which the employee is archived.
+
 Badges tab
 ==========
 
-The *Badges* tab is where all earned and awarded :doc:`badges <badges>` are housed.
+The *Badges* tab is where all earned and awarded :doc:`badges <badges>` are housed. This tab only
+appears if the employee is linked to a :ref:`user <employees/hr-settings>`.
 
 .. _employees/hr-settings:
 
@@ -594,63 +635,40 @@ User
 ----
 
 - :guilabel:`User`: If desired, select a user in the database to link to this employee using the
-  drop-down menu, or :ref:`create a new user <employees/new-user>`.
-- :guilabel:`Timezone`: Select the timezone for the employee using the drop-down menu.
-
-.. _employees/new-user:
-
-Create a user
-~~~~~~~~~~~~~
-
-If the new employee also needs access to the database, click into the drop-down menu next to the
-:guilabel:`User` field. Click :icon:`fa-envelope-o` :guilabel:`Invite teammates via email` and an
-*Invite teammates* pop-up window appears.
-
-The employee name populates the :guilabel:`Name` field by default. The :guilabel:`Email Address`,
-:guilabel:`Phone`, :guilabel:`Company`, and :guilabel:`photo` fields are populated with the
-corresponding fields from the :ref:`general information <employees/general-info>` section of form.
-
-Click the :guilabel:`Send Invitation` button, an email is sent, and a notification briefly appears.
-
-Once the user is created, it populates the :guilabel:`User` field.
-
-.. tip::
-   Users can also be :doc:`created manually <../../general/users/>`.
-
-.. image:: new_employee/new-user.png
-   :alt: The invite a user pop-up window, configured.
+  drop-down menu, or :ref:`invite a regular user <employees/new-user>`.
+- :guilabel:`Timezone`: Select the timezone for the employee using the drop-down menu. This field is
+  required, and is used to compute the employee's working hours. If the employee is linked to a
+  user, the timezone is kept in sync with the user's timezone.
 
 .. _employees/approvers:
 
 Approvers
 ---------
 
-To view this section, the user must have :guilabel:`Administrator` rights set for the **Employees**
-app. For the category to appear, the respective app must be installed. For example, if the **Time
-Off** app is not installed, the :guilabel:`Time Off` approvers field does not appear. Only one
-selection can be made for each field.
+To view this section, the user must have :guilabel:`Officer: Manage all employees` or
+:guilabel:`Administrator` rights for the **Employees** app. For the category to appear, the
+respective app must be installed. For example, if the **Time Off** app is not installed, the
+:guilabel:`Time Off` approvers field does not appear. Only one selection can be made for each field.
 
-.. important::
-   Only users with *Administrator* rights for the corresponding human resources role appear in the
-   drop-down menu.
+.. note::
+   Only users with the corresponding approval rights appear in the drop-down menus.
 
    To check these rights, navigate to :menuselection:`Settings app --> Users & Companies --> Users`,
-   and click on a user. Scroll to the *Human Resources* section in the *Access Rights* tab, and
-   check the :guilabel:`Employees` settings.
+   and click a user. Check the settings of the respective app in the *Access Rights* tab.
 
 - :guilabel:`HR Responsible`: Select the user responsible for validating the employee's contracts
-  using the drop-down menu.
+  using the drop-down menu. This field is required.
 - :guilabel:`Expense`: Select the user responsible for approving all expenses for the employee using
-  the drop-down menu.
+  the drop-down menu. If left empty, expenses are approved by the department manager or the
+  employee's manager, or are automatically validated if there is none (:guilabel:`Auto-validation`).
 - :guilabel:`Time Off`: Select the user responsible for approving all time off requests from this
-  employee using the drop-down menu.
+  employee using the drop-down menu. If left empty, the approval is done by a **Time Off**
+  administrator or approver.
 - :guilabel:`Timesheet`: Select the user responsible for approving all the employee's timesheet
-  entries using the drop-down menu.
-- :guilabel:`Attendance`: Select the user responsible for approving all attendance entries for the
-  employee using the drop-down menu.
-
-.. tip::
-   If any approver field is left empty, the approval is done by an Administrator or Approver.
+  entries using the drop-down menu. If left empty, the approval is done by a **Timesheets**
+  administrator or a user with access to all timesheets.
+- :guilabel:`Attendance`: Select the user who can access and edit the attendance records of the
+  employee in the **Attendances** app, using the drop-down menu.
 
 Planning
 --------
@@ -668,27 +686,30 @@ the employee can be assigned in the **Planning** app.
 Application settings
 --------------------
 
-This section affects the **Manufacturing** app. Enter the following information in this section.
+This section affects the **Manufacturing** and **Timesheets** apps. Enter the following information
+in this section:
 
 - :guilabel:`Hourly Cost`: Enter the hourly cost for the employee, in a `##.##` format. This cost is
-  factored in when the employee is working at a :doc:`work center
-  <../../inventory_and_mrp/manufacturing/advanced_configuration/using_work_centers>`.
+  factored in when the employee works at a :doc:`work center
+  <../../inventory_and_mrp/manufacturing/advanced_configuration/using_work_centers>`, and is used to
+  value the employee's timesheets.
 
   .. note::
      Manufacturing costs are added to the costs for producing a product if the value of the
      manufactured product is **not** a fixed amount. This cost does **not** affect the **Payroll**
-     application.
+     app.
 
 .. _employees/new_employee/hr-attn-pos:
 
-Attendance/Point of Sale/Manufacturing
---------------------------------------
+Attendance/Point of Sale
+------------------------
 
-This section determines how employees sign in to the **Attendances**, **Point Of Sale**, and
-**Manufacturing** apps, and only appears if any of those apps are installed.
+This section determines how employees sign in to the **Attendances**, **Point of Sale**, and
+**Manufacturing** apps. When the **Manufacturing** app is installed, the section is named
+*Attendance/Point of Sale/Manufacturing*.
 
 - :guilabel:`PIN Code`: Enter the employee's PIN code in this field. This code is used to sign in
-  and out of **Attendances** app kiosks, the **Point Of Sale** app, and the **Manufacturing** app's
+  and out of **Attendances** app kiosks, the **Point of Sale** app, and the **Manufacturing** app's
   *Shop Floor* companion module.
 - :guilabel:`RFID/Badge Number`: Click :guilabel:`Generate` at the end of the :guilabel:`RFID/Badge
   Number` line to create a unique number. Once generated, the number populates the
@@ -697,13 +718,17 @@ This section determines how employees sign in to the **Attendances**, **Point Of
   used to log into a :abbr:`POS (point of sale)` system or :ref:`check in
   <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk.
 
-  If the employee uses an RFID token or already has an ID badge issued with a barcode, click
-  :guilabel:`Read a badge` and the system allows the barcode or RFID token to be read. Once read,
-  the number populates the :guilabel:`RFID/Badge Number` field.
+  If the employee uses an :abbr:`RFID (radio-frequency identification)` token or already has an ID
+  badge issued with a barcode, click :guilabel:`Read a badge` and the system allows the barcode or
+  RFID token to be read. Once read, the number populates the :guilabel:`RFID/Badge Number` field.
 
   .. tip::
      To create a new :guilabel:`RFID/Badge Number`, delete the current number, and the
      :guilabel:`Generate` option reappears. Click :guilabel:`Generate` and a new number appears.
+
+  .. note::
+     The :guilabel:`RFID/Badge Number` label and the :guilabel:`Read a badge` button come with the
+     **Attendances** app. Without it, the field is named :guilabel:`Badge ID`.
 
 - :guilabel:`ZKTeco Employee ID`: If the :guilabel:`Attendances ZKTeco BioTime` module is installed,
   this field appears. Enter the ZKTeco BioTime employee ID in this field.
@@ -714,10 +739,55 @@ Export
 This section is used when exporting data to a third party. Enter the relevant code in the
 :guilabel:`External Code` field.
 
+.. _employees/new_employee/invite-user:
+
 Invite the employee
 ===================
 
-After the employee is created, click the :guilabel:`Invite` button in the top corner of the employee
-record. An email is sent to the address entered in the :icon:`fa-envelope` :guilabel:`(Work Email)`
-field in the :ref:`General Information <employees/general-info>` section, and a notification stating
-`Notification. A signup link was sent by email` briefly appears.
+To give the employee access to the database, create a user for them. There are two ways to do so,
+and each creates a different kind of user:
+
+- The :guilabel:`Invite` button creates a *Light* user, with limited access to essential features,
+  such as their own employee information and time off requests. This is the right choice for most
+  employees.
+- The :guilabel:`User` field creates a regular *User*, with the default access rights of the
+  database. Use it for employees who need the business apps, such as **Sales** or **Accounting**.
+
+Light users and regular users are billed differently. Refer to the :ref:`roles
+<access-rights/roles>` documentation for what each role can access, and to `Odoo's pricing page
+<https://www.odoo.com/pricing>`_ for billing.
+
+Invite a light user
+-------------------
+
+Once the employee is saved, click :guilabel:`Invite` at the top of the employee record. Odoo creates
+a light user for the employee and sends an invitation to the address in the :icon:`mail_f`
+:guilabel:`(Work Email)` field. A notification stating `A signup link was sent by email` briefly
+appears, and the user status badge displays :guilabel:`Invited` until the employee accepts the
+invitation.
+
+.. note::
+   - The :guilabel:`Invite` button only appears for users with *Administration* access rights.
+   - The :guilabel:`Work Email` field must be filled in. If a user already exists with that email,
+     link it in the :guilabel:`User` field instead.
+   - If a light user is later granted more access rights, they automatically become a regular user.
+
+.. _employees/new-user:
+
+Invite a regular user
+---------------------
+
+In the *Settings* tab, click the :guilabel:`User` field, then click :icon:`mail` :guilabel:`Invite
+teammates via email`. An *Invite teammates* pop-up window appears, with the employee's name, work
+email, and work phone, as well as the company in a multi-company database. Click :guilabel:`Send
+Invitation`. Odoo creates the user, sends an invitation email, and links the user to the employee in
+the :guilabel:`User` field.
+
+.. image:: new_employee/new-user.png
+   :alt: The invite a user pop-up window, configured.
+
+.. important::
+   By default, new regular users get the highest access rights for all installed apps. Check the
+   user's access rights after creating them, or change the defaults with the :guilabel:`Default
+   Access Rights` setting in the **Settings** app. To create a user with specific access rights,
+   :doc:`create the user manually <../../general/users>` instead.
