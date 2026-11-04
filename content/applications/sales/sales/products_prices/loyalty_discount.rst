@@ -180,6 +180,8 @@ may change depending on the program type, the apps installed to the database, an
     - :guilabel:`Max Discount`: Enter the maximum amount (in currency) that this reward may grant as
       a discount. Leave this field at `0` for no limit.
 
+.. _sales/loyalty_discount/settings-tab:
+
 Settings
 --------
 
