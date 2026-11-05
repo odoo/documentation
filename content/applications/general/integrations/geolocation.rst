@@ -26,8 +26,8 @@ locations. It can be used to:
   <accounting/avalara/address-validation>` feature.
 
 To enable the :guilabel:`Geolocation` feature, navigate to :menuselection:`Settings --> General
-Settings`, scroll down to the :guilabel:`Integrations` section, and activate
-:guilabel:`Geolocation`. Then, in the :guilabel:`API:` field, select either :guilabel:`Open Street
+Settings`, scroll down to the :guilabel:`Integrations` section, activate :guilabel:`Geolocation`,
+and :guilabel:`Save`. Then, in the :guilabel:`Provider` field, select either :guilabel:`Open Street
 Map` or :guilabel:`Google Place Map`.
 
 .. _geolocation/google-places-api:
@@ -53,7 +53,7 @@ Map` or :guilabel:`Google Place Map`.
          <https://mapsplatform.google.com/pricing/>`_.
 
       To use it, select :guilabel:`Google Place Map` and enter your :ref:`API Key
-      <address_autocomplete/generate_api_key>`.
+      <address_autocomplete/generate_api_key>` in the :guilabel:`Key` field.
 
 .. seealso::
    :doc:`address_autocomplete`
