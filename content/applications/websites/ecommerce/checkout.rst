@@ -32,8 +32,8 @@ Add to cart options
 Default add to cart behavior
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When clicking the :guilabel:`Add to Cart` button, the customer remains on the product page by
-default.
+When clicking the :icon:`shopping_cart` :guilabel:`Add to Cart` button, the customer remains on the
+product page by default.
 
 - On the **e-commerce landing page** (`/shop`): if the selected product is configurable (i.e., it
   has configurable attributes and/or multiple packagings), a :guilabel:`Configure` pop-up opens to
@@ -42,8 +42,8 @@ default.
 
 If the product has linked :ref:`optional products <ecommerce/products/cross_upselling>`, a
 :guilabel:`Configure` pop-up opens on both the shop page and the product page. The customer can then
-choose between :guilabel:`Add to Cart` (to stay on the product page) and :guilabel:`Go to Checkout`
-(to be redirected to the cart).
+choose between :icon:`shopping_cart` :guilabel:`Add to Cart` (to stay on the product page) and
+:guilabel:`Go to Checkout` :icon:`chevron_right` (to be redirected to the cart).
 
 .. tip::
    When :doc:`loyalty programs </applications/sales/sales/products_prices/loyalty_discount>` with
@@ -53,7 +53,7 @@ choose between :guilabel:`Add to Cart` (to stay on the product page) and :guilab
 
    .. example::
 
-      Offer customers free shipping when they place a larger order. To do so:
+      Offer customers free shipping on orders over a certain amount. To do so:
 
       #. Create a loyalty program and set the :guilabel:`Program Type` field to
          :guilabel:`Promotions`.
@@ -69,8 +69,8 @@ choose between :guilabel:`Add to Cart` (to stay on the product page) and :guilab
 Button customization
 ~~~~~~~~~~~~~~~~~~~~
 
-You can replace the :guilabel:`Add to Cart` button with a :guilabel:`Contact Us` button, which
-redirects users to the default contact form.
+You can replace the :icon:`shopping_cart` :guilabel:`Add to Cart` button with a :guilabel:`Contact
+Us` button, which redirects users to the default contact form.
 
 .. note::
    Removing the ability to add products to the cart is often used by businesses that want to display
@@ -85,10 +85,10 @@ requested product's name.
 Additional add to cart buttons
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can add additional :guilabel:`Add to Cart` buttons and link them to specific products on any
-website page. To add them, open the website editor and place the :guilabel:`Add to Cart Button`
-inner content building block. Once placed, click the button, scroll to the :guilabel:`Add to Cart
-Button` section, and configure the following:
+You can add additional :icon:`add_shopping_cart` :guilabel:`Add to Cart` buttons and link them to
+specific products on any website page. To add them, open the website editor and place the
+:guilabel:`Add to Cart Button` inner content building block. Once placed, click the button, scroll
+to the :guilabel:`Add to Cart Button` section, and configure the following:
 
 - :guilabel:`Product`: Select the product to link the button with.
 - :guilabel:`Action`: Choose whether to use an :guilabel:`Add to Cart` or :ref:`Buy Now
@@ -96,20 +96,21 @@ Button` section, and configure the following:
 
 .. note::
    - If the product has variants, either choose one or leave the option set to :guilabel:`Visitor's
-     Choice`, which prompts the customer to select a variant before choosing to :guilabel:`Add to
-     cart` and continue shopping or to :guilabel:`Go to Checkout`.
+     Choice`, which prompts the customer to select a variant before choosing to
+     :icon:`shopping_cart` :guilabel:`Add to cart` and continue shopping or to :guilabel:`Go to
+     Checkout` :icon:`chevron_right`.
    - The default :guilabel:`Add to cart` button does not offer those options, but its label can be
      changed.
 
 .. _ecommerce/checkout/cart-button-header:
 
 .. tip::
-   In the website editor, it is also possible to show or hide the :icon:`fa-shopping-cart`
-   (:guilabel:`cart`) icon in the page's header. To do so, click the header, go to the
+   In the website editor, it is also possible to show or hide the :icon:`shopping_cart`
+   (:guilabel:`Shopping Cart`) icon in the page's header. To do so, click the header, go to the
    :guilabel:`Style`, navigate to the :guilabel:`Show/Hide Elements` section, and toggle the
-   :icon:`fa-shopping-cart` (:guilabel:`cart`) button next to the :guilabel:`Show Empty` option. If
-   it is not enabled, the cart icon appears only when an item is added to the cart. The number of
-   items in the cart is also displayed next to the icon.
+   :icon:`shopping_cart` (:guilabel:`Shopping Cart`) button next to the :guilabel:`Show Empty`
+   option. If it is not enabled, the cart icon appears only when an item is added to the cart. The
+   number of items in the cart is also displayed next to the icon.
 
 .. _ecommerce/checkout/buy-now:
 
@@ -117,9 +118,9 @@ Buy now
 -------
 
 To let customers choose to go directly to the :ref:`Order summary <ecommerce/checkout/review_order>`
-step, add an additional :guilabel:`Buy now` button. To do so, go to any product's page, open the
-website editor, go to the :guilabel:`Style` tab, and click the :icon:`fa-bolt` :guilabel:`Buy Now`
-button next to the :guilabel:`Purchase Options`.
+step, add an additional :icon:`flash_on` :guilabel:`Buy now` button. To do so, go to any product's
+page, open the website editor, go to the :guilabel:`Style` tab, and click the :icon:`flash_on`
+:guilabel:`Buy Now` button next to the :guilabel:`Purchase Options`.
 
 .. image:: checkout/cart-buy-now.png
    :alt: Buy now button
@@ -131,16 +132,17 @@ Reorder products
 
 Customers can reorder items from a previous sales order:
 
-- from their customer portal, using the :guilabel:`Order Again` button. All products from the
-  selected order are automatically added to the cart, and customers can then :guilabel:`Remove` any
-  items they don't want to reorder.
+- from their customer portal, using the :icon:`redo` :guilabel:`Order Again` button. All products
+  from the selected order are automatically added to the cart, and customers can then
+  :guilabel:`Remove` any items they don't want to reorder.
 
   .. image:: checkout/order-again.png
      :alt: Reorder button
 
-- from the cart, by clicking :guilabel:`Quick reorder` at the :ref:`Order summary step
-  <ecommerce/checkout/review_order>`. Customers can then adjust quantities as needed and click the
-  :icon:`fa-cart-plus` :guilabel:`(cart)` button next to the product(s) they want to reorder.
+- from the cart, by clicking :icon:`undo` :guilabel:`Quick reorder` at the :ref:`Order summary step
+  <ecommerce/checkout/review_order>`. Customers can then adjust quantities as needed and press
+  `Enter` or click the :icon:`add_shopping_cart` (:guilabel:`Add to cart`) button next to the
+  product(s) they want to reorder.
 
   .. image:: checkout/cart-quick-reorder.png
      :alt: Quick reorder button
@@ -180,20 +182,18 @@ Order summary
 The :guilabel:`Order summary` step allows customers to see the items they added to their cart,
 adjust quantities, :guilabel:`Remove` products, and :ref:`reorder products from a previous order
 <ecommerce/checkout/reorder>`. Information on product prices and the taxes applied is also
-displayed. Customers can then click the :guilabel:`Checkout` :icon:`fa-chevron-right` button to
+displayed. Customers can then click the :guilabel:`Checkout` :icon:`chevron_right` button to
 continue to the :ref:`Address <ecommerce/checkout/delivery>` step.
 
 Open the website editor to :ref:`enable <ecommerce/checkout/customize_steps>` checkout options such
 as:
 
-- :guilabel:`Suggested Accessories`: to showcase :ref:`accessory products
-  <ecommerce/products/cross_upselling>`;
-- :guilabel:`Promo Code`: to allow customers to redeem :ref:`gift cards <ewallet_gift/gift-cards>`
+- :guilabel:`Save for Later`: Allow signed-in users to remove a product from their cart and add it
+  to their :ref:`wishlist <ecommerce/products/additional_features/wishlists>` using the
+  :guilabel:`Save for Later` option.
+- :guilabel:`Promo Code`: Allow customers to redeem :ref:`gift cards <ewallet_gift/gift-cards>`
   and apply :doc:`discount codes <../../sales/sales/products_prices/loyalty_discount>` or
-  :ref:`promotional codes <ecommerce/prices/promotional-code>`;
-- :guilabel:`Add to Wishlist`: :ref:`Enable wishlists
-  <ecommerce/products/additional_features/wishlists>` to allow signed-in users to remove a product
-  from their cart and add it to their wishlist using the :guilabel:`Save for Later` option.
+  :ref:`promotional codes <ecommerce/prices/promotional-code>`.
 
 .. note::
    - If a :doc:`fiscal position <../../finance/accounting/taxes/fiscal_positions>` is detected
@@ -202,6 +202,9 @@ as:
      :ref:`express checkout <payment_providers/express_checkout>`, a dedicated button is displayed,
      allowing customers to go straight from the cart to the confirmation page without filling out
      the contact form.
+   - If at least one product in the cart has :ref:`accessory products
+     <ecommerce/products/cross_upselling>` defined, a :guilabel:`Suggested accessories` section is
+     displayed.
 
 .. _ecommerce/checkout/delivery:
 
@@ -216,11 +219,12 @@ Once they have reviewed their order:
 
 They can then :doc:`choose a delivery method <shipping>`, select or enter their :guilabel:`Billing
 Address` (or toggle the :guilabel:`Same as delivery address` switch if the billing and delivery
-addresses are identical), and click :guilabel:`Confirm` to proceed to the next step.
+addresses are identical), and click :guilabel:`Confirm` :icon:`chevron_right` to proceed to
+the next step.
 
 .. tip::
    - For B2B customers, you can also :ref:`enable <ecommerce/checkout/customize_steps>` optional
-     :ref:`B2B fields <ecommerce/b2b_b2c/b2b-fields>` in the website editor.
+     :ref:`Company details fields <ecommerce/b2b_b2c/b2b-fields>` in the website editor.
    - You can add a checkbox for users without an account to sign up for a newsletter. To do so, go
      to :menuselection:`Website --> Configuration --> Settings`, scroll down to the
      :guilabel:`eCommerce` section, enable the :guilabel:`Newsletter` feature, and select a
@@ -253,9 +257,16 @@ Extra info
 
 You can add an :guilabel:`Extra Info` step in the checkout process to collect additional customer
 information through an online form, which is then included in the :ref:`sales order
-<ecommerce/handling/sales>`. To do so, :ref:`enable <ecommerce/checkout/customize_steps>` the
-:guilabel:`Extra Step` option in the website editor. The form can be :doc:`customized
-<../website/web_design/building_blocks/forms>` as needed.
+<ecommerce/handling/sales>`. This feature is particularly useful for personalized products or when
+customers need to upload a design file.
+
+To add this step, :ref:`enable <ecommerce/checkout/customize_steps>` the :guilabel:`Extra Step`
+option in the website editor. The form can be :doc:`customized
+<../website/web_design/building_blocks/forms>` to suit your specific requirements.
+
+You can also configure the extra step to appear only when the cart contains products from specific
+categories. To do so, select the relevant categories from the :guilabel:`Restrict to` dropdown menu.
+Use the :icon:`remove` (:guilabel:`remove`) button to remove any selected categories.
 
 .. _ecommerce/checkout/payment:
 
@@ -305,13 +316,13 @@ Configuration --> Settings` and scroll down to the :guilabel:`eCommerce` section
 following settings:
 
 - To send an order confirmation email: Under :guilabel:`Order Confirmation`, select an
-  :guilabel:`Email` :doc:`template </applications/general/companies/email_template>`, or, if the
+  :guilabel:`Email` :doc:`template </applications/general/companies/email_template>` or, if the
   :doc:`WhatsApp app </applications/productivity/whatsapp>` is installed, a :guilabel:`WhatsApp`
   :ref:`template <productivity/whatsapp/templates>` from the dropdown list. To edit the selected
-  template, click the :icon:`fa-arrow-right` (:guilabel:`Internal link`) arrow.
+  template, click the :icon:`arrow_forward` (:guilabel:`Internal link`) arrow.
 - To send a product review request to the customer: Enable the :ref:`Request ratings
   <ecommerce/handling/rating-request>` setting.
-- To send an invoice to the customer: Enable the :ref:`Automatic Invoice
+- To send an invoice to the customer: Enable the :ref:`Automatic Invoicing
   <ecommerce/handling/invoices>` setting.
 
 .. seealso::
