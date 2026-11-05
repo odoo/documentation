@@ -120,8 +120,8 @@ Invoice
 Depending on the type of business (B2B or B2C), you might want to issue an invoice. An invoice can
 either be generated automatically (for B2B) or on demand of the customer (for B2C). This process
 can be automated if (and when) the online payment is :ref:`confirmed <ecommerce/handling/sales>`.
-To automate invoicing, enable the :ref:`Automatic Invoice <ecommerce/handling/invoices>` setting. If
-this feature has not been enabled, the customer only receives an order confirmation.
+To automate invoicing, enable the :ref:`Automatic Invoicing <ecommerce/handling/invoices>` setting.
+If this feature has not been enabled, the customer only receives an order confirmation.
 
 .. tip::
    The :ref:`Pay on Invoice <ecommerce/payments/pay-on-invoice>` payment method allows customers
@@ -129,10 +129,12 @@ this feature has not been enabled, the customer only receives an order confirmat
 
 .. _ecommerce/b2b_b2c/b2b-fields:
 
-B2B fields at checkout
-----------------------
+Company details at checkout
+---------------------------
 
 On the :guilabel:`Order summary` page, open the :doc:`website editor
-</applications/websites/website/web_design>`, go to the :guilabel:`Style` tab, and toggle the
-:guilabel:`Show B2B Fields` switch to display B2B-specific additional fields like :guilabel:`VAT`
-or :guilabel:`Company Name` during the :ref:`delivery <ecommerce/checkout/delivery>` step.
+</applications/websites/website/web_design>`, go to the :icon:`edit_filled` :guilabel:`Style` tab,
+and toggle the :guilabel:`Company Details` switch on to display additional B2B-specific fields, such
+as :guilabel:`VAT` or :guilabel:`Company Name`, during the :ref:`delivery
+<ecommerce/checkout/delivery>` step. Toggle the :guilabel:`Required` option on to make these fields
+mandatory.
