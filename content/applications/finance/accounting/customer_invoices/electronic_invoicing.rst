@@ -338,6 +338,7 @@ Refer to the following pages for detailed, country-specific information:
 - :doc:`Peru <electronic_invoicing/peru>`
 - :doc:`Romania <electronic_invoicing/romania>`
 - :doc:`Saudi Arabia <electronic_invoicing/saudi_arabia>`
+- :doc:`Slovakia <electronic_invoicing/slovakia>`
 - :doc:`Spain <electronic_invoicing/spain>`
 - :doc:`Spain - Basque Country <electronic_invoicing/basque_country>`
 - :doc:`Türkiye <electronic_invoicing/turkiye>`
