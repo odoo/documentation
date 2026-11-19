@@ -1,9 +1,13 @@
-==============================
-Worldline & Axepta BNP Paribas
-==============================
+========================================
+Worldline & Axepta BNP Paribas (IoT Box)
+========================================
 
 `Worldline <https://worldline.com/>`_ and `Axepta BNP Paribas <https://www.axeptabnpparibas.be/>`_
 offer payment solutions through :doc:`payment terminals<../terminals>` to handle customer transactions.
+
+.. seealso::
+   To connect a Worldline terminal through the Worldline cloud without an IoT system, refer to the
+   :doc:`Worldline API <worldline_api>` documentation.
 
 .. important::
    - Connecting a Worldline or an Axepta BNP Paribas payment terminal to Odoo requires an
