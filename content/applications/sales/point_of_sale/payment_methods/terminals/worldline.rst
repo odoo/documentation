@@ -1,9 +1,13 @@
-=========
-Worldline
-=========
+===================
+Worldline (IoT Box)
+===================
 
 `Worldline <https://worldline.com/>`_ offers payment solutions through :doc:`payment terminals
 <../terminals>` to handle customer transactions.
+
+.. seealso::
+   To connect a Worldline terminal through the Worldline cloud without an IoT system, refer to the
+   :doc:`Worldline API <worldline_api>` documentation.
 
 .. important::
    - Connecting a Worldline payment terminal to Odoo requires an :doc:`IoT system
