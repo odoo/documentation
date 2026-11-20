@@ -18,8 +18,7 @@ To :ref:`create a restaurant <pos/use/create-pos>` from scratch, go to the :ref:
 Bar/Restaurant` setting, then click :guilabel:`Save`.
 
 .. seealso::
-   - :doc:`UrbanPiper order management for food delivery <restaurant/urban_piper>`
-   - :doc:`Order management for APAC food delivery <restaurant/APAC_food_delivery>`
+   :doc:`Food delivery <restaurant/food_delivery>`
 
 .. _pos/restaurant/interface:
 
@@ -307,8 +306,8 @@ To process an order from the POS register, follow these steps:
      :guilabel:`Edit Order Name`.
 
 .. seealso::
-   - :doc:`UrbanPiper order management for food delivery <restaurant/urban_piper>`
-   - :doc:`Order mangement for APAC food delivery <restaurant/APAC_food_delivery>`
+   - :doc:`extra/preparation`
+   - :doc:`Food delivery <restaurant/food_delivery>`
 
 .. _pos/restaurant/floors/transfer:
 
@@ -589,5 +588,4 @@ after payment, follow these steps:
 .. toctree::
    :titlesonly:
 
-   restaurant/urban_piper
-   restaurant/APAC_food_delivery
+   restaurant/food_delivery
