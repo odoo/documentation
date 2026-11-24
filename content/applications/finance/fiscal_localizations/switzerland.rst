@@ -105,3 +105,12 @@ parties will bear the charges through the :guilabel:`Charge Bearer` field.
 
 .. seealso::
    :doc:`../accounting/bank/bank_synchronization`
+
+Vendor bill digitization using OCR
+==================================
+
+When scanning a Swiss QR-bill using :ref:`AI-powered document digitization
+<accounting/bill-digitization/digitization>`, the vendor can be created using details from the QR
+code and the :doc:`partner autocomplete </applications/sales/crm/optimize/partner_autocomplete>`
+feature. Note that the partner autocomplete feature requires
+:doc:`IAP credits </applications/essentials/in_app_purchase>`.
