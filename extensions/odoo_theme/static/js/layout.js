@@ -15,6 +15,7 @@
      */
     const _prepareImages = () => {
         const content = document.getElementById('o_content');
+        const closeLabel = document.getElementById('wrap').dataset.closeLabel;
 
         let imageModalId = 0;
         content.querySelectorAll('img').forEach(image => {
@@ -33,7 +34,7 @@
                        <div class="modal-dialog modal-dialog-centered">
                          <div class="modal-content">
                            <div class="modal-header">
-                              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                            </div>
                            <div class="modal-body">
                               <img src="${image.src}" alt="${image.alt}" class="o-no-modal img-fluid img-thumbnail"/>
@@ -42,6 +43,7 @@
                        </div>
                      </div>
                 `;
+                modalContainer.querySelector('.btn-close').setAttribute('aria-label', closeLabel);
                 image.parentNode.append(modalContainer);
                 image.setAttribute('data-bs-toggle', 'modal');
                 image.setAttribute('data-bs-target', `#modal-${imageModalId}`);
