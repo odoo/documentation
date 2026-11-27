@@ -17,6 +17,7 @@ def setup(app):
     app.add_js_file('js/menu.js')
     app.add_js_file('js/page_toc.js')
     app.add_js_file('js/switchers.js')
+    app.add_js_file('js/copy.js')
 
     roles.register_canonical_role('icon', icon_role)
 
