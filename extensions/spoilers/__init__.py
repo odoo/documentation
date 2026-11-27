@@ -25,7 +25,7 @@ class Spoiler(SphinxDirective):
 
         # Create the main accordion container.
         accordion_container = Container(
-            classes=['accordion', 'accordion-flush', 'o_spoiler', 'alert']
+            classes=['accordion', 'o_spoiler', 'alert']
         )  # Reuse the SCSS rules already defined for `alert`. Same thing for `alert-title`.
 
         # Create the accordion item container.
@@ -40,7 +40,7 @@ class Spoiler(SphinxDirective):
         button = Button(
             classes=[
                 'accordion-button', 'collapsed', 'flex-row-reverse', 'justify-content-end',
-                'fw-bold', 'p-0', 'border-bottom-0'
+                'fw-bold'
             ],
             **{
                 'type': 'button',
