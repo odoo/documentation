@@ -61,7 +61,8 @@
     {%- set has_code_column = 'code-column' in meta %}
     {#- The search page and the index have no source to edit. #}
     {%- set has_page_actions = sourcename and github_link and not pagename.startswith('legal') %}
-    <div id="wrap">
+    {#- Labels of the buttons added by copy.js and layout.js #}
+    <div id="wrap" data-copy-label="{{ _('Copy') }}" data-close-label="{{ _('Close') }}">
         {%- include "layout_templates/assets.html" %}
         {%- if has_side_nav %}
             <nav id="o_menu" class="o_side_nav offcanvas-lg offcanvas-start overflow-y-auto" tabindex="-1">
