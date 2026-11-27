@@ -1388,7 +1388,7 @@ metadata markups that specify a behavior for the entire page. They must be place
 |                 | when using the `show-content` metadata markup. Use the `titlesonly` parameter  |
 |                 | for the `toctree` directive to only show the sub-pages' main headings.         |
 +-----------------+--------------------------------------------------------------------------------+
-| `hide-page-toc` | Hide the "On this page" sidebar and use full page width for the content.       |
+| `hide-page-toc` | Hide the "On this page" sidebar.                                               |
 +-----------------+--------------------------------------------------------------------------------+
 | `nosearch`      | Exclude the document from search results.                                      |
 +-----------------+--------------------------------------------------------------------------------+
