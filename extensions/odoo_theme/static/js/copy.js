@@ -43,7 +43,39 @@
                 ));
             }
         });
+
+        document.querySelectorAll('.o_copy_page').forEach(button => {
+            button.addEventListener('click', () => _copyWithFeedback(button, _getPageContent));
+        });
     });
+
+    /**
+     * Return the content of the page, formatted for an email or a document and as plain text for
+     * the fields that take no formatting, without the buttons, permalinks, line numbers and closed
+     * tabs, with the spoilers open and absolute links.
+     */
+    const _getPageContent = () => {
+        const main = document.querySelector('#o_content [role="main"]');
+        const content = main.cloneNode(true);
+        content.querySelectorAll(
+            '.headerlink, .o_copy_code, .lineno, .linenos, [hidden], [aria-selected="false"]'
+        ).forEach(element => element.remove());
+        content.querySelectorAll('.collapse').forEach(element => element.classList.add('show'));
+        content.querySelectorAll('a[href]').forEach(link => link.href = link.href);
+        content.querySelectorAll('img[src]').forEach(image => image.src = image.src);
+        const html = content.innerHTML;
+        // innerText prints no list markers, and only follows the layout of a rendered element.
+        content.querySelectorAll('li').forEach(item => {
+            const list = item.parentElement;
+            const marker = list.matches('ol') ? `${[...list.children].indexOf(item) + 1}. ` : '- ';
+            item.firstElementChild?.prepend(marker);
+        });
+        content.classList.add('visually-hidden');
+        main.after(content);
+        const text = content.innerText;
+        content.remove();
+        return { 'text/plain': text, 'text/html': html };
+    };
 
     /**
      * Return the code of a code block, without its line numbers.
@@ -73,24 +105,28 @@
         button.classList.add('o_copy_code');
         button.setAttribute('aria-label', 'Copy');
         button.innerHTML = '<i class="o_icon" data-icon="content_copy" aria-hidden="true"></i>';
-        button.addEventListener('click', () => _copyWithFeedback(button, getText));
+        const getContent = () => ({ 'text/plain': getText() });
+        button.addEventListener('click', () => _copyWithFeedback(button, getContent));
         return button;
     };
 
     /**
-     * Copy the text to the clipboard and show a check icon in the button for a moment.
+     * Copy the content to the clipboard and show a check icon in the button for a moment, or an
+     * error icon if the browser refuses.
      *
      * @param {HTMLElement} button - The button with the `content_copy` icon.
-     * @param {Function} getText - Returns the text to copy.
+     * @param {Function} getContent - Returns the content to copy, by MIME type.
      */
-    const _copyWithFeedback = async (button, getText) => {
-        try {
-            await navigator.clipboard.writeText(getText());
-        } catch {
-            return;
-        }
+    const _copyWithFeedback = async (button, getContent) => {
         const icon = button.querySelector('.o_icon');
-        icon.dataset.icon = 'check';
+        try {
+            await navigator.clipboard.write([new ClipboardItem(Object.fromEntries(
+                Object.entries(getContent()).map(([type, text]) => [type, new Blob([text], { type })])
+            ))]);
+            icon.dataset.icon = 'check';
+        } catch {
+            icon.dataset.icon = 'error';
+        }
         clearTimeout(button.copyTimeoutId);
         button.copyTimeoutId = setTimeout(() => icon.dataset.icon = 'content_copy', 1500);
     };

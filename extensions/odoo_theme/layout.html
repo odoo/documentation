@@ -59,8 +59,10 @@
 {%- block content %}
     {%- set has_side_nav = pagename != master_doc %}  {# The homepage has no side navigation #}
     {%- set has_code_column = 'code-column' in meta %}
-    {#- The search page and the index have no source to edit. #}
-    {%- set has_page_actions = sourcename and github_link and not pagename.startswith('legal') %}
+    {#- The search page and the index have no source to copy or edit. #}
+    {%- set has_page_actions = (
+        sourcename and not pagename.startswith('legal') and (has_copy_button or github_link)
+    ) %}
     <div id="wrap">
         {%- include "layout_templates/assets.html" %}
         {%- if has_side_nav %}

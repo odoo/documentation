@@ -5,12 +5,17 @@ from sphinx.environment.adapters import toctree
 
 from . import pygments_override, translator
 
+# Below this, a page with sub-pages only introduces them. Counting words instead would fail in
+# Chinese and Japanese, which don't separate them.
+MIN_PARAGRAPHS_TO_COPY = 5
+
 
 def setup(app):
     app.set_translator('html', translator.BootstrapTranslator)
 
     app.connect('html-page-context', set_missing_meta)
     app.connect('html-page-context', add_sections)
+    app.connect('html-page-context', set_has_copy_button)
 
     app.add_js_file('js/utils.js')  # Keep in first position
     app.add_js_file('js/layout.js')
@@ -47,6 +52,26 @@ def add_sections(app, pagename, templatename, context, doctree):
     context['section_toctree'] = lambda: _render_section_toctree(
         app, pagename, current_section, collapse=bool(context.get('collapse_menu'))
     )
+
+
+def set_has_copy_button(app, pagename, templatename, context, doctree):
+    """ Tell whether the page has a text to copy, or only introduces its sub-pages. """
+    has_sub_pages = bool(app.env.toctree_includes.get(pagename))
+    context['has_copy_button'] = bool(doctree) and (
+        not has_sub_pages or _count_paragraphs(doctree) >= MIN_PARAGRAPHS_TO_COPY
+    )
+
+
+def _count_paragraphs(node):
+    """ Count the paragraphs and code blocks of a page, without those that link to other pages. """
+    if (
+        isinstance(node, addnodes.seealso)
+        or not {'toctree-wrapper', 'card'}.isdisjoint(node.get('classes', []))
+    ):
+        return 0
+    if isinstance(node, (nodes.paragraph, nodes.literal_block)):
+        return 1
+    return sum(_count_paragraphs(child) for child in node if isinstance(child, nodes.Element))
 
 
 def _render_section_toctree(app, pagename, section, collapse):
