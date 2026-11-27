@@ -19,6 +19,14 @@
     --o-code-lineno-color: #{$gray-500};
 }
 
+@include color-mode(dark) {
+    --o-text-secondary: #B3B4B8;
+    --o-border-strong: #56575E;
+    --o-surface-active: #{mix($link-color-dark, $body-bg-dark, 15%)};
+    --#{$prefix}focus-ring-color: #{rgba($link-color-dark, .5)};
+    --o-code-lineno-color: #6E6F77;
+}
+
 div.related[role="navigation"] {
     display: none;
 }
@@ -75,6 +83,17 @@ a:hover .o_link_title {
     --#{$prefix}btn-close-focus-shadow: #{$focus-ring-box-shadow};
 }
 
+// In the dark mode, the cross is drawn light rather than inverted by Bootstrap's filter, which would
+// gray its ring too.
+@include color-mode(dark) {
+    .btn-close {
+        $-light-cross: str-replace($btn-close-bg, "#{$btn-close-color}", "#{$white}");
+
+        --#{$prefix}btn-close-bg: #{escape-svg($-light-cross)};
+        --#{$prefix}btn-close-filter: none;
+    }
+}
+
 .accordion-button:focus-visible {
     --#{$prefix}accordion-btn-focus-box-shadow: #{$focus-ring-box-shadow};
 }
@@ -100,29 +119,25 @@ a:hover .o_link_title {
     --#{$prefix}btn-disabled-border-color: transparent;
 }
 
-// The secondary buttons of Odoo: gray, a darker gray on hover, and the selection teal when pressed.
-$-secondary-pressed: (
-    active-background: var(--o-surface-active),
-    active-border: var(--#{$prefix}link-color),
-    active-color: var(--#{$prefix}emphasis-color),
-);
-
-.btn-secondary {
-    @include button-variant(
-        $gray-300, $gray-300, $gray-900,
-        $hover-background: $gray-400, $hover-border: $gray-400, $hover-color: $black,
-        $disabled-background: $gray-300, $disabled-border: $gray-300, $disabled-color: $gray-900,
-        $-secondary-pressed...
-    );
+@include color-mode(dark) {
+    .btn-primary {
+        @include button-variant($o-primary-dark, $o-primary-dark);
+    }
 }
 
+// The outlined secondary buttons of Odoo: a gray edge, a gray fill on hover, and the selection teal
+// when pressed. Their colors are the ones of the page, which follow the color mode.
 .btn-outline-secondary {
-    @include button-variant(
-        transparent, $gray-300, $gray-900,
-        $hover-background: $gray-200, $hover-border: $gray-300, $hover-color: $black,
-        $disabled-background: transparent, $disabled-border: $gray-300, $disabled-color: $gray-900,
-        $-secondary-pressed...
-    );
+    --#{$prefix}btn-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-hover-color: var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-hover-bg: var(--#{$prefix}secondary-bg);
+    --#{$prefix}btn-hover-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-active-bg: var(--o-surface-active);
+    --#{$prefix}btn-active-border-color: var(--#{$prefix}link-color);
+    --#{$prefix}btn-disabled-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-disabled-border-color: var(--#{$prefix}border-color);
 }
 
 .o_icon_button {
@@ -143,6 +158,14 @@ $-secondary-pressed: (
     }
 }
 
+.o_color_mode_toggle .o_icon::before {
+    content: 'sunny';
+
+    [data-bs-theme="dark"] & {
+        content: 'dark_mode';
+    }
+}
+
 .o_cta {
     --#{$prefix}btn-padding-y: 0;
     --#{$prefix}btn-padding-x: 1rem;
@@ -159,6 +182,14 @@ $-secondary-pressed: (
         font-size: $o-icon-size-sm;
         font-weight: $font-weight-medium;
     }
+}
+
+.o_logo_dark, [data-bs-theme="dark"] .o_logo_light {
+    display: none;
+}
+
+[data-bs-theme="dark"] .o_logo_dark {
+    display: inline;
 }
 
 //------------------------------------------------------------------------------
@@ -1333,6 +1364,12 @@ span:target + h4 {
     &.alert-danger {
         --o-alert-icon: 'dangerous';
         --o-alert-icon-color: #D23F3A;
+    }
+
+    @each $state in info, success, warning, danger {
+        [data-bs-theme="dark"] &.alert-#{$state} {
+            --o-alert-icon-color: var(--#{$prefix}#{$state}-text-emphasis);
+        }
     }
 }
 
