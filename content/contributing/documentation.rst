@@ -164,8 +164,8 @@ Contributing to the documentation
          source code of its products, and this is where you will submit your changes.
       #. Verify that you are browsing the documentation in the version that you intend to change.
          The version can be selected from the dropdown in the top menu.
-      #. Head to the page that you want to change and click on the :guilabel:`Edit on GitHub` button
-         in the top right corner of the page.
+      #. Head to the page that you want to change and click on the :guilabel:`Edit on GitHub` link
+         on the side of the page.
       #. Click on the :guilabel:`Fork this repository` button to create a fork (:dfn:`your own
          copy`) of the repository on your account. This creates a copy of the codebase to which you
          can make changes without affecting the main codebase. Skip this step if you work at Odoo.

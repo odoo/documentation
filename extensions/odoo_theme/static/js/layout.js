@@ -1,6 +1,19 @@
+/* global _scrollToCenter */ // see utils.js
 (function ($) {
 
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', () => {
+        _prepareImages();
+        _openExternalLinksInNewTab();
+        _flagToctrees();
+        _prepareSearch();
+        _prepareSections();
+        _fitStickyColumns();
+    });
+
+    /**
+     * Style the images, and open them in a modal when clicked.
+     */
+    const _prepareImages = () => {
         const content = document.getElementById('o_content');
 
         let imageModalId = 0;
@@ -32,15 +45,36 @@
                 image.parentNode.append(modalContainer);
                 image.setAttribute('data-bs-toggle', 'modal');
                 image.setAttribute('data-bs-target', `#modal-${imageModalId}`);
+
+                // Put the framed images on a mat, which tells the screenshots from the live content.
+                if (image.classList.contains('img-thumbnail') && image.parentElement.tagName !== 'P') {
+                    const mat = document.createElement('span');
+                    mat.classList.add('o_image');
+                    if (image.classList.contains('align-center')) {
+                        mat.classList.add('align-center');
+                    }
+                    image.before(mat);
+                    mat.append(image);
+                }
                 imageModalId++;
             }
         });
+    };
 
-        // Make all external links open in a new tab by default.
+    /**
+     * Make all external links open in a new tab by default.
+     */
+    const _openExternalLinksInNewTab = () => {
+        const content = document.getElementById('o_content');
         content.querySelectorAll('a.external').forEach(externalLink => {
             externalLink.setAttribute('target', '_blank');
         });
+    };
 
+    /**
+     * Add the classes that style the toctrees of the page according to their depth.
+     */
+    const _flagToctrees = () => {
         let canAccessAllL1Toctrees = true; // Whether all direct children have a ref.
         const toctreeWrapper = document.querySelector('.toctree-wrapper');
         toctreeWrapper?.querySelectorAll('.toctree-l1').forEach(l1Toctree => {
@@ -58,6 +92,70 @@
             // Use the style of L2 toctrees on L1 toctrees.
             toctreeWrapper?.classList.add('o_toc_l1_to_l2');
         }
-    });
+    };
+
+    /**
+     * Open and close the search field, folded into a button of the header below md.
+     */
+    const _prepareSearch = () => {
+        const mainHeader = document.querySelector('.o_main_header');
+        const searchToggle = mainHeader.querySelector('.o_search_toggle');
+        const setSearchOpen = isOpen => {
+            mainHeader.classList.toggle('o_search_open', isOpen);
+            searchToggle.setAttribute('aria-expanded', isOpen);
+            (isOpen ? mainHeader.querySelector('#q') : searchToggle).focus();
+        };
+        searchToggle.addEventListener('click', () => setSearchOpen(true));
+        mainHeader.querySelector('.o_search_close').addEventListener('click', () => setSearchOpen(false));
+        mainHeader.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mainHeader.classList.contains('o_search_open')) {
+                setSearchOpen(false);
+            }
+        });
+    };
+
+    /**
+     * Scroll the current section tab into view when the tabs overflow, and fade out the edges under
+     * which the others scroll.
+     */
+    const _prepareSections = () => {
+        const sections = document.querySelector('.o_sections');
+        const updateSectionsFade = () => {
+            const scrollEnd = sections.scrollWidth - sections.clientWidth;
+            sections.classList.toggle('o_scroll_start', sections.scrollLeft > 0);
+            sections.classList.toggle('o_scroll_end', sections.scrollLeft < scrollEnd - 1);
+        };
+        // The tabs are measured in their final font.
+        document.fonts.ready.then(() => {
+            const activeSection = sections.querySelector('.nav-link.active');
+            if (activeSection) {
+                _scrollToCenter(sections, activeSection);
+            }
+            updateSectionsFade();
+        });
+        sections.addEventListener('scroll', updateSectionsFade, { passive: true });
+        window.addEventListener('resize', updateSectionsFade);
+    };
+
+    /**
+     * End the side navigation and "On this page" above the footer when it comes into view.
+     *
+     * They stick under the header, as tall as the window: the footer would push them under it.
+     */
+    const _fitStickyColumns = () => {
+        const footer = document.querySelector('footer');
+        const stickyColumns = document.querySelectorAll('.o_side_nav, aside.o_page_toc');
+        let footerOverlap = 0;
+        const updateFooterOverlap = () => {
+            const overlap = Math.max(0, Math.ceil(window.innerHeight - footer.getBoundingClientRect().top));
+            if (overlap !== footerOverlap) {
+                footerOverlap = overlap;
+                stickyColumns.forEach(column => column.style.setProperty('--o-footer-overlap', `${overlap}px`));
+            }
+        };
+        document.addEventListener('scroll', updateFooterOverlap, { passive: true });
+        window.addEventListener('resize', updateFooterOverlap);
+        updateFooterOverlap();
+    };
 
 })();
