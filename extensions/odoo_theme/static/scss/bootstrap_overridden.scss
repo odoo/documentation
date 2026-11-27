@@ -52,6 +52,35 @@ $info-border-subtle:                        mix($info, $info-bg-subtle, 25%);
 $warning-border-subtle:                     mix($warning, $warning-bg-subtle, 25%);
 $danger-border-subtle:                      mix($danger, $danger-bg-subtle, 25%);
 
+// Dark mode, after the dark grays and status colors of Frost
+$body-color-dark:                           #EBEBEB;
+$body-bg-dark:                              #1F1F23;
+$body-secondary-color-dark:                 #88898F;
+$body-secondary-bg-dark:                    #3E3F47;
+$body-tertiary-bg-dark:                     #2C2E35;
+// As in light mode, headings are a step above the text, and links never color them.
+$headings-color-dark:                       $white;
+$border-color-dark:                         #3E3F47;
+$link-color-dark:                           #1CBCB1;
+$o-primary-dark:                            #92427D;
+
+$success-text-emphasis-dark:                #30C06E;
+$info-text-emphasis-dark:                   #71ADEA;
+$warning-text-emphasis-dark:                #D89D54;
+$danger-text-emphasis-dark:                 #F08D86;
+
+$primary-bg-subtle-dark:                    mix($o-primary-dark, $body-bg-dark, 15%);
+// The most color the fills take with links at 4.5:1 on them, and edges a step stronger than in light
+// mode, as the fills are closer to the page
+$success-bg-subtle-dark:                    mix(#22B053, $body-bg-dark, 20%);
+$info-bg-subtle-dark:                       mix(#71ADEA, $body-bg-dark, 20%);
+$warning-bg-subtle-dark:                    mix(#E39C50, $body-bg-dark, 20%);
+$danger-bg-subtle-dark:                     mix(#CB2F2F, $body-bg-dark, 20%);
+$success-border-subtle-dark:                mix($success-text-emphasis-dark, $success-bg-subtle-dark, 40%);
+$info-border-subtle-dark:                   mix($info-text-emphasis-dark, $info-bg-subtle-dark, 40%);
+$warning-border-subtle-dark:                mix($warning-text-emphasis-dark, $warning-bg-subtle-dark, 40%);
+$danger-border-subtle-dark:                 mix($danger-text-emphasis-dark, $danger-bg-subtle-dark, 40%);
+
 // Borders, with the radii of Frost
 $border-radius:                             .375rem;
 $border-radius-sm:                          .25rem;
@@ -124,16 +153,19 @@ $modal-xl:                                  fit-content;
 // Accordion
 $accordion-body-padding-y:                  0 !default;
 $accordion-body-padding-x:                  0 !default;
-$accordion-color:                           $dark !default;
-$accordion-bg:                              $gray-200;
+$accordion-bg:                              transparent;
 
-$accordion-button-color:                    $accordion-color !default;
-$accordion-button-active-color:             $accordion-button-color !default;
+$accordion-button-color:                    var(--bs-emphasis-color);
+$accordion-button-active-color:             var(--bs-emphasis-color);
 $accordion-button-bg:                       transparent;
 $accordion-button-active-bg:                $accordion-button-bg !default;
 $accordion-button-focus-box-shadow:         transparent;
 $accordion-border-color:                    transparent;
-$accordion-icon-active-color:               $accordion-button-active-color;
+// The chevrons are SVG images, which need actual colors: the text color of each mode.
+$accordion-icon-color:                      $gray-900;
+$accordion-icon-active-color:               $gray-900;
+$accordion-icon-color-dark:                 $body-color-dark;
+$accordion-icon-active-color-dark:          $body-color-dark;
 $accordion-icon-transform:                  rotate(0deg) !default;
 
 //Alert

@@ -14,10 +14,16 @@
 
 :root {
     --o-text-secondary: #{$gray-700};
-    --o-text-muted: #{$gray-600};
     --o-border-strong: #{$gray-400};
     --o-surface-active: #{mix($link-color, $white, 10%)};
     --o-code-lineno-color: #{$gray-500};
+}
+
+@include color-mode(dark) {
+    --o-text-secondary: #B3B4B8;
+    --o-border-strong: #56575E;
+    --o-surface-active: #{mix($link-color-dark, $body-bg-dark, 15%)};
+    --o-code-lineno-color: #6E6F77;
 }
 
 div.related[role="navigation"] {
@@ -70,6 +76,12 @@ body {
     --#{$prefix}btn-disabled-border-color: transparent;
 }
 
+@include color-mode(dark) {
+    .btn-primary {
+        @include button-variant($o-primary-dark, $o-primary-dark);
+    }
+}
+
 .o_icon_button {
     --#{$prefix}btn-padding-x: .5rem;
     --#{$prefix}btn-padding-y: .5rem;
@@ -80,6 +92,14 @@ body {
     color: var(--#{$prefix}emphasis-color);
     font-size: 20px;
     line-height: 1;
+}
+
+.o_color_mode_toggle .o_icon::before {
+    content: 'sunny';
+
+    [data-bs-theme="dark"] & {
+        content: 'dark_mode';
+    }
 }
 
 .o_cta {
@@ -103,6 +123,14 @@ body {
     }
 }
 
+.o_logo_dark, [data-bs-theme="dark"] .o_logo_light {
+    display: none;
+}
+
+[data-bs-theme="dark"] .o_logo_dark {
+    display: inline;
+}
+
 //------------------------------------------------------------------------------
 // Header with logo, searchbar, switchers and the tabs of the sections
 //------------------------------------------------------------------------------
@@ -124,7 +152,7 @@ header.o_headers {
                 display: inline-flex;
                 align-items: baseline;
                 gap: map-get($spacers, 1);
-                color: var(--o-text-muted);
+                color: var(--#{$prefix}secondary-color);
                 text-decoration: none;
                 font-weight: $font-weight-normal;
 
@@ -155,7 +183,7 @@ header.o_headers {
                     @include o-position-absolute($top: 50%, $right: .5rem);
                     transform: translateY(-50%);
                     padding: 0 $o-padding-xs;
-                    color: var(--o-text-muted);
+                    color: var(--#{$prefix}secondary-color);
                     font-size: 20px;
                     line-height: 1;
                 }
@@ -167,7 +195,7 @@ header.o_headers {
 
                 a {
                     text-decoration: none;
-                    color: var(--o-text-muted);
+                    color: var(--#{$prefix}secondary-color);
 
                     &:before {
                         @include o-position-absolute($top: 50%, $right: 3rem);
@@ -424,7 +452,7 @@ aside.o_page_toc {
             border: 0;
             padding: 0;
             background: none;
-            color: var(--o-text-muted);
+            color: var(--#{$prefix}secondary-color);
             @include o-font-size($font-size-sm, 1.25rem);
             font-weight: $font-weight-normal;
             text-decoration: none;
@@ -503,7 +531,7 @@ main.container-fluid {
         }
 
         p {
-            color: var(--o-text-muted);
+            color: var(--#{$prefix}secondary-color);
         }
     }
 
@@ -528,10 +556,11 @@ main.container-fluid {
                 margin-bottom: map-get($spacers, 2);
             }
 
+            // On the gray of the hero, the darker gray keeps the contrast of the text.
             p {
                 margin-bottom: map-get($spacers, 4);
                 max-width: 25rem;
-                color: var(--o-text-muted);
+                color: var(--o-text-secondary);
             }
 
             .btn-dark {
@@ -577,7 +606,7 @@ main.container-fluid {
                 }
 
                 .o_icon {
-                    color: var(--o-text-muted);
+                    color: var(--#{$prefix}secondary-color);
                     font-size: 20px;
                 }
             }
@@ -586,7 +615,7 @@ main.container-fluid {
 
     .o_overview_all_apps {
         margin-bottom: map-get($spacers, 3);
-        color: var(--o-text-muted);
+        color: var(--#{$prefix}secondary-color);
         font-weight: $font-weight-normal;
         text-decoration: none;
 
@@ -605,7 +634,10 @@ main.container-fluid {
     text-decoration: none;
     transition: border-color .15s, background-color .15s;
 
+    // On the gray of the hover, the darker gray keeps the contrast of the text.
     &:hover {
+        --o-card-text-color: var(--o-text-secondary);
+
         border-color: var(--o-border-strong);
         background-color: var(--#{$prefix}tertiary-bg);
     }
@@ -623,7 +655,7 @@ main.container-fluid {
 
     p {
         margin-bottom: .75rem;
-        color: var(--o-text-muted);
+        color: var(--o-card-text-color, var(--#{$prefix}secondary-color));
 
         &:last-child {
             margin-bottom: 0;
@@ -766,7 +798,7 @@ main.container-fluid {
             @include o-icon;
             content: 'arrow_forward';
             margin-left: .3em;
-            color: var(--o-toc-arrow-color, var(--o-text-muted));
+            color: var(--o-toc-arrow-color, var(--#{$prefix}secondary-color));
             font-size: .75em;
         }
     }
@@ -898,7 +930,7 @@ article.doc-body {
                 opacity: 0;
                 transition: all, .1s;
                 margin: 0 0 0 .3rem;
-                color: var(--o-text-muted);
+                color: var(--#{$prefix}secondary-color);
                 font-size: 18px;
                 vertical-align: -3px;
             }
@@ -978,7 +1010,7 @@ div[class^="highlight-"] {
     .o_code_language {
         margin: 0;
         padding: 0 0 0 calc(1.25rem - var(--o-box-inset));
-        color: var(--o-text-muted);
+        color: var(--#{$prefix}secondary-color);
         @include o-font-size(.8125rem);
         font-weight: $font-weight-bold;
     }
@@ -996,7 +1028,7 @@ div[class^="highlight-"] {
     width: 32px;
     height: 32px;
     background: none;
-    color: var(--o-text-muted);
+    color: var(--#{$prefix}secondary-color);
     font-size: 18px;
 
     &:hover {
@@ -1263,7 +1295,7 @@ span:target + h4 {
         --#{$prefix}alert-bg: transparent;
         --#{$prefix}alert-border-color: var(--#{$prefix}border-color);
         --o-alert-icon: 'info';
-        --o-alert-icon-color: var(--o-text-muted);
+        --o-alert-icon-color: var(--#{$prefix}secondary-color);
     }
 
     // Important, with the text colors of Frost
@@ -1289,6 +1321,12 @@ span:target + h4 {
         --o-alert-icon: 'dangerous';
         --o-alert-icon-color: #D23F3A;
     }
+
+    @each $state in info, success, warning, danger {
+        [data-bs-theme="dark"] &.alert-#{$state} {
+            --o-alert-icon-color: var(--#{$prefix}#{$state}-text-emphasis);
+        }
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -1297,10 +1335,6 @@ span:target + h4 {
 
 .o_spoiler {
     --#{$prefix}alert-bg: var(--#{$prefix}tertiary-bg);
-    --#{$prefix}accordion-color: var(--#{$prefix}body-color);
-    --#{$prefix}accordion-bg: transparent;
-    --#{$prefix}accordion-btn-color: var(--#{$prefix}emphasis-color);
-    --#{$prefix}accordion-active-color: var(--#{$prefix}emphasis-color);
 
     display: block;
 
@@ -1353,12 +1387,14 @@ span:target + h4 {
     }
 
     &:hover .card {
+        --o-card-text-color: var(--o-text-secondary);
+
         border-color: var(--o-border-strong);
         background-color: var(--#{$prefix}tertiary-bg);
     }
 
     .card-text {
-        color: var(--o-text-muted);
+        color: var(--o-card-text-color, var(--#{$prefix}secondary-color));
     }
 }
 
