@@ -337,8 +337,7 @@ Do not write vague back-references such as *earlier* or *above*. Link to the sec
 
 ### Placement and quantity
 
-- Avoid two admonitions back to back when possible. `important` and `warning` share a color, so never
-  stack those.
+- Avoid two admonitions back to back when possible.
 - **Never** place three admonitions back to back.
 - **Never** nest admonitions.
 - Do not place an admonition directly after a heading or directly next to an `example` block.

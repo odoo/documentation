@@ -47,35 +47,49 @@
     {%- endif -%}
 {%- endblock %}
 
+{#- On a page shorter than the window, the footer (mt-auto) sits at its bottom. #}
+{%- block body_tag %}<body class="d-flex flex-column min-vh-100">{% endblock %}
+
 {%- block header %}
-    <noscript>
-        <nav class="o_side_nav border-end">
-            {%- include "layout_templates/menu.html" %}
-        </nav>
-    </noscript>
-    {# Shown when the JS has properly set all the classes on the TOC elements #}
-    <nav id="o_menu" class="o_side_nav">
-        <div class="o_mobile-overlay" data-bs-toggle="collapse" data-bs-target="#o_menu"></div>
-        <div class="o_side_nav-inner border-end">
-            {%- if 'hide-page-toc' not in meta %}
-                {# Shown when the JS has properly set all the classes on the TOC elements #}
-                <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc border-bottom pt-3 pb-3" hidden>
-                    {%- include "layout_templates/page_toc.html" %}
-                </aside>
-            {%- endif %}
-            <div id="o_main_toctree" class="o_main_toc mt-3" hidden>
-                {%- include "layout_templates/menu.html" %}
-            </div>
-        </div>
-    </nav>
-    <header class="o_headers">
+    <header class="o_headers sticky-top bg-body">
         {%- include "layout_templates/header.html" %}
     </header>
 {%- endblock %}
 
 {%- block content %}
+    {%- set has_side_nav = pagename != master_doc %}  {# The homepage has no side navigation #}
+    {%- set has_code_column = 'code-column' in meta %}
+    {#- The search page and the index have no source to edit. #}
+    {%- set has_page_actions = sourcename and github_link and not pagename.startswith('legal') %}
     <div id="wrap">
         {%- include "layout_templates/assets.html" %}
+        {%- if has_side_nav %}
+            <nav id="o_menu" class="o_side_nav offcanvas-lg offcanvas-start overflow-y-auto" tabindex="-1">
+                <div class="offcanvas-header justify-content-end pt-0 px-0">
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="offcanvas"
+                        data-bs-target="#o_menu"
+                        aria-label="{{ _('Close') }}"
+                    ></button>
+                </div>
+                {%- set has_nav_actions = has_page_actions and not has_code_column %}
+                {%- if 'hide-page-toc' not in meta or has_nav_actions %}
+                    <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc d-xl-none">
+                        {%- if 'hide-page-toc' not in meta %}
+                            {%- include "layout_templates/page_toc.html" %}
+                        {%- endif %}
+                        {%- if has_nav_actions %}
+                            {%- include "layout_templates/page_actions.html" %}
+                        {%- endif %}
+                    </aside>
+                {%- endif %}
+                <div id="o_main_toctree" class="o_main_toc">
+                    {%- include "layout_templates/menu.html" %}
+                </div>
+            </nav>
+        {%- endif %}
         {%- set main_classes = [] %}
         {%- if pagename == master_doc %}  {# The current page is the homepage #}
             {%- set main_classes = main_classes + ['o_index'] %}
@@ -85,7 +99,7 @@
             {%- set main_classes = main_classes + ['o_hide_toc'] %}
         {%- endif %}
 
-        {%- if 'code-column' in meta %}  {# The page contains a 'memento' (dynamic side block) #}
+        {%- if has_code_column %}  {# The page contains a 'memento' (dynamic side block) #}
             {%- set main_classes = main_classes + ['o_has_code_column'] %}
         {%- endif %}
 
@@ -97,7 +111,10 @@
             {%- set main_classes = main_classes + ['o_fullwidth_page'] %}
         {%- endif %}
 
-        <main class="container-fluid {{ ' '.join(main_classes) }}">
+        {#- The content column is wide on these pages, and the footer follows it. #}
+        {%- set is_wide = pagename == master_doc or has_code_column %}
+
+        <main class="{{ ' '.join(main_classes) }}">
             {%- if pagename == master_doc %}
                 {# Custom landing page on the root of the documentation #}
                 {%- include "layout_templates/homepage.html" %}
@@ -108,23 +125,29 @@
                     <div role="main"> {# Beacon used by the Sphinx search to know where to look for a string #}
                         {%- block body %} {%- endblock %}
                     </div>
-                    {%- if github_link and pagename != 'search' and not pagename.startswith('legal') %}
-                        <a href="{{ github_link(mode='edit') }}"
-                           class="o_git_link d-none d-lg-inline-block">
-                            <i class="i-edit"></i> {%- trans %}Edit on GitHub{%- endtrans %}
-                        </a>
-                    {%- endif %}
                 </article>
+                {%- if has_code_column %}  {# No column is left for them on the right #}
+                    {%- include "layout_templates/page_actions.html" %}
+                {%- endif %}
             {%- endif %}
         </main>
-        {%- if 'hide-page-toc' not in meta %}
-            {# Shown when the JS has properly set all the classes on the TOC elements #}
-            <aside id="o_page_toc" class="o_page_toc" hidden>
-                {%- include "layout_templates/page_toc.html" %}
+        {%- if has_side_nav and not has_code_column %}
+            <aside id="o_page_toc" class="o_page_toc position-sticky d-none d-xl-flex flex-column py-5 pe-3">
+                {%- if 'hide-page-toc' not in meta %}
+                    {%- include "layout_templates/page_toc.html" %}
+                {%- endif %}
+                {%- if has_page_actions %}
+                    {%- include "layout_templates/page_actions.html" %}
+                {%- endif %}
             </aside>
         {%- endif %}
     </div>
-    <footer>
+    {%- set footer_classes = (
+        (['o_wide'] if is_wide else [])
+        + ([] if has_side_nav else ['o_no_side_nav'])
+        + ['mt-auto']
+    ) %}
+    <footer class="{{ ' '.join(footer_classes) }}">
         {%- include "layout_templates/footer.html" %}
     </footer>
 {%- endblock %}
