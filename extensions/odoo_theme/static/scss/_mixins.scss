@@ -13,38 +13,6 @@
     left: $left;
 }
 
-// Backgrounds
-// ------------------------------------------------------------------
-
-@mixin o-gradient($deg: 99deg , $startColor: $secondary, $endColor: #62495B, $startOffset: 10%, $endOffset: 90%){
-    background: mix($startColor, $endColor);
-    background: linear-gradient($deg, $startColor $startOffset, $endColor $endOffset);
-}
-// Alerts
-// ------------------------------------------------------------------
-
-@mixin o-alert-variant($color, $background: tint-color($color, 80%)) {
-    $text-color: shade-color($color, 40%);
-
-    @if (contrast-ratio($background, $text-color) < $min-contrast-ratio) {
-        $text-color: mix($color, color-contrast($background), 40%);
-    }
-
-    --#{$prefix}alert-color: #{$text-color};
-    --#{$prefix}alert-bg: #{$background};
-    --#{$prefix}alert-border-color: #{$color};
-}
-
-//-- add icon
-
-@mixin o-inline-icon($margin, $v-align: middle, $font-size: 1.5rem, $font-weight: $font-weight-normal) {
-    vertical-align: $v-align;
-    margin: $margin;
-    @include font-size($font-size);
-    font-family: 'icomoon' !important;
-    font-weight: $font-weight;
-}
-
 //-- fix scroll issue
 
 @mixin o-scroll-padding() {
@@ -56,34 +24,113 @@
     padding-top:  calc(#{$o-headers-height} + 10px);
 }
 
-@mixin o-easter-egg($width: 100%, $height: 100%, $img: 'img/poule.svg' ){
-    position: relative;
-        // Easter Egg on hover 5s
-        &:after {
-            content: '';
-            @include o-position-absolute(auto, 0, 0, 0);
-            display: block;
-            width: $width;
-            height: $height;
-            background-image: url('#{$img}');
-            background-color: $white;
-            background-repeat: no-repeat;
-            opacity: 0;
-            visibility: hidden;
-            transition: all .5s ease-out 5s;
+// After 5 seconds of hover, an image takes the place of the text, on its baseline.
+@mixin o-easter-egg($img: 'img/poule.svg', $align: center) {
+    display: inline-flex;
+    align-items: baseline;
+    transition: color .5s ease-out 5s;
+
+    // As wide as the text, over it
+    &::after {
+        content: '';
+        margin-left: -100%;
+        width: 100%;
+        height: 1em;
+        background: url('#{$img}') no-repeat $align bottom / contain;
+        opacity: 0;
+        transition: opacity .5s ease-out 5s;
+    }
+
+    &:hover {
+        color: transparent;
+        transition-timing-function: ease-in;
+
+        &::after {
+            opacity: 1;
+            transition-timing-function: ease-in;
         }
-        &:hover:after {
-                opacity: 1;
-                visibility: visible;
-                transition: all .5s ease-in 5s;
-        }
+    }
 }
 
 @mixin o-code {
     display: inline-block;
     overflow-wrap: anywhere;
-    background: $o-literals-bg;
-    font-family: 'Consolas', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', monospace;
+    background: var(--#{$prefix}tertiary-bg);
+    font-family: $font-family-monospace;
     font-weight: inherit;
+    letter-spacing: normal;
     color: inherit;
+}
+
+// The arrow that ends the links leaving the documentation
+@mixin o-external-link-arrow {
+    @include o-icon;
+    content: 'arrow_outward';
+    margin-left: $o-icon-margin * .5;
+    // The glyph leaves a quarter of its box empty on the right, like a space before the
+    // punctuation that follows the link.
+    margin-right: -.2em;
+    vertical-align: -.1875em;
+    font-size: 1.125em;
+}
+
+// The colors of a button, from custom properties that follow the color mode. Pressed, it stays as
+// on hover.
+@mixin o-button-colors($color, $background, $hover-background) {
+    --#{$prefix}btn-color: #{$color};
+    --#{$prefix}btn-bg: #{$background};
+    --#{$prefix}btn-border-color: #{$background};
+    --#{$prefix}btn-hover-color: #{$color};
+    --#{$prefix}btn-hover-bg: #{$hover-background};
+    --#{$prefix}btn-hover-border-color: #{$hover-background};
+    --#{$prefix}btn-active-color: #{$color};
+    --#{$prefix}btn-active-bg: #{$hover-background};
+    --#{$prefix}btn-active-border-color: #{$hover-background};
+}
+
+// Layout
+// ------------------------------------------------------------------
+
+// The columns of the page: side navigation, content and "On this page".
+@mixin o-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 100%);
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: $o-side-nav-width minmax(0, 1fr);
+    }
+
+    @include media-breakpoint-up(xl) {
+        grid-template-columns: $o-side-nav-width minmax(0, 1fr) $o-on-page-width;
+    }
+}
+
+// Items in the text column: three per row when it has its full width, fewer when it is narrower.
+@mixin o-content-grid($gap: map-get($spacers, 4)) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc((#{$o-content-max-width} - #{$gap * 2}) / 3), 1fr));
+    column-gap: $gap;
+}
+
+// The content in the layout grid, also over the "On this page" column when wide.
+@mixin o-content-column($wide: false) {
+    $-padding-x: map-get($spacers, 4);
+    $-max-width: if($wide, $o-content-wide-max-width, $o-content-max-width);
+
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: $-padding-x;
+    padding-left: $-padding-x;
+    width: 100%;
+    max-width: calc(#{$-max-width} + #{$-padding-x * 2});
+
+    @include media-breakpoint-up(lg) {
+        grid-column: 2 / -1;
+    }
+
+    @if not $wide {
+        @include media-breakpoint-up(xl) {
+            grid-column: 2;
+        }
+    }
 }
