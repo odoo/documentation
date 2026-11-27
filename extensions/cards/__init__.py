@@ -8,7 +8,7 @@ from sphinx.util.nodes import set_source_info
 
 
 class Cards(SphinxDirective):
-    """ Implement a `cards` directive as a Bootstrap `row`. """
+    """ Implement a `cards` directive as a grid of the theme. """
     has_content = True
 
     def run(self):
@@ -20,9 +20,7 @@ class Cards(SphinxDirective):
         """
         self.assert_has_content()
 
-        div_row = Div(classes=[
-            'row', 'row-cols-1', 'row-cols-md-2', 'row-cols-xl-3', 'row-cols-xxl-4', 'g-4', 'mb-4'
-        ])
+        div_row = Div(classes=['o_cards'])
         self.state.nested_parse(self.content, self.content_offset, div_row)
         return [div_row]
 
@@ -60,9 +58,7 @@ class Card(SphinxDirective):
         a_col_href = target_document.replace('.rst', '.html')
         a_col_classes = ['o_toctree_card']
         if 'large' in self.options:
-            a_col_classes += ['col-md-12', 'col-xl-8', 'col-xxl-6']
-        else:
-            a_col_classes += ['col']
+            a_col_classes += ['o_toctree_card_large']
         a_col = A(href=a_col_href, classes=a_col_classes)
 
         div_card = Div(classes=['card', 'h-100'])
@@ -86,12 +82,12 @@ class Card(SphinxDirective):
         div_card += div_card_body
 
         title_nodes, _ = self.state.inline_text(self.arguments[0], self.lineno)
-        h4_title = H4('', *title_nodes, classes=['card-title', 'text-primary', 'mb-1'])
+        h4_title = H4('', *title_nodes, classes=['card-title', 'mb-1'])
         set_source_info(self, h4_title)
         div_card_body += h4_title
 
         text_nodes, _ = self.state.inline_text('\n'.join(self.content), self.lineno)
-        p_card_text = nodes.paragraph('', *text_nodes, classes=['card-text', 'text-dark', 'fw-normal'])
+        p_card_text = nodes.paragraph('', *text_nodes, classes=['card-text', 'text-body-secondary', 'fw-normal'])
         set_source_info(self, p_card_text)
         div_card_body += p_card_text
 
