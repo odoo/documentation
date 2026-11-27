@@ -43,6 +43,21 @@
                 ));
             }
         });
+
+        // Copy the source of the page, or its text if the source can't be fetched (local build).
+        document.querySelectorAll('.o_copy_page').forEach(button => {
+            button.addEventListener('click', () => _copyWithFeedback(button, async () => {
+                try {
+                    const response = await fetch(button.dataset.source);
+                    if (response.ok) {
+                        return response.text();
+                    }
+                } catch {
+                    // Fall back on the text of the page.
+                }
+                return document.querySelector('#o_content [role="main"]').innerText;
+            }));
+        });
     });
 
     /**
@@ -69,12 +84,16 @@
     /**
      * Copy the text to the clipboard and show a check icon in the button for a moment.
      *
+     * The text is given as a promise to the clipboard so that the copy still counts as a reaction
+     * to the click in Safari.
+     *
      * @param {HTMLElement} button - The button with the `content_copy` icon.
-     * @param {Function} getText - Returns the text to copy.
+     * @param {Function} getText - Returns (a promise of) the text to copy.
      */
     const _copyWithFeedback = async (button, getText) => {
+        const blob = Promise.resolve(getText()).then(text => new Blob([text], { type: 'text/plain' }));
         try {
-            await navigator.clipboard.writeText(getText());
+            await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
         } catch {
             return;
         }

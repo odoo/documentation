@@ -1,5 +1,15 @@
 {%- if pagename != 'search' and not pagename.startswith('legal') %}
-    <div class="o_page_actions d-flex flex-column align-items-start">
+    <div class="o_page_actions d-flex flex-column align-items-start gap-2">
+        {%- if sourcename %}
+            <button
+                type="button"
+                class="o_copy_page d-inline-flex align-items-center gap-2 border-0 p-0 bg-transparent"
+                data-source="{{ pathto('_sources/' + sourcename, 1) }}"
+            >
+                <i class="o_icon" data-icon="content_copy" aria-hidden="true"></i>
+                {{- _("Copy page") }}
+            </button>
+        {%- endif %}
         {%- if github_link %}
             <a
                 href="{{ github_link(mode='edit') }}"
