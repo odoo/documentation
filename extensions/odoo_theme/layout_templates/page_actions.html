@@ -1,0 +1,13 @@
+{%- if pagename != 'search' and not pagename.startswith('legal') %}
+    <div class="o_page_actions d-flex flex-column align-items-start">
+        {%- if github_link %}
+            <a
+                href="{{ github_link(mode='edit') }}"
+                class="d-inline-flex align-items-center gap-2 text-decoration-none"
+            >
+                <i class="o_icon" data-icon="edit" aria-hidden="true"></i>
+                {%- trans %}Edit on GitHub{%- endtrans %}
+            </a>
+        {%- endif %}
+    </div>
+{%- endif %}

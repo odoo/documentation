@@ -5,15 +5,16 @@
 
 // Colors
 $white:                                     #FFFFFF;
-$gray-100:                                  #F8F8F8 !default;
-$gray-200:                                  #F2F2F2 !default;
-$gray-300:                                  #DEE2E6 !default;
-$gray-400:                                  #D5D5D5 !default;
-$gray-500:                                  #ADB5BD !default;
-$gray-600:                                  #888888 !default;
-$gray-700:                                  #707070 !default;
-$gray-800:                                  #343A40 !default;
-$gray-900:                                  #282F33 !default;
+// The grays and the status colors of Odoo's "Frost" design.
+$gray-100:                                  #F8F9FA;
+$gray-200:                                  #E7EBED;
+$gray-300:                                  #DEE2E6;
+$gray-400:                                  #CED4DA;
+$gray-500:                                  #ADB5BD;
+$gray-600:                                  #6C757D;
+$gray-700:                                  #495057;
+$gray-800:                                  #343A40;
+$gray-900:                                  #212529;
 
 $blue:                                      #77b5d1;
 $purple:                                    #714B67;
@@ -23,33 +24,57 @@ $orange:                                    #f39c1e;
 $green:                                     #519161;
 $teal:                                      #017e84;
 
-$primary:                                   $teal;
-$secondary:                                 $purple;
+$primary:                                   $purple;
+$secondary:                                 $gray-300;
 $light:                                     $gray-100;
 $dark:                                      $gray-900;
-$success:                                   $green;
-$info:                                      $blue;
-$warning:                                   $orange;
-$danger:                                    $red;
+$success:                                   #00A945;
+$info:                                      #17A2B8;
+$warning:                                   #F59E0B;
+$danger:                                    #EF4444;
 
 $body-secondary-color:                      $gray-600;
+$headings-color:                            #000;
+// As in Frost, the brand color is for the primary buttons and the teal is for actions: links,
+// focus and selection.
+$link-color:                                $teal;
+$component-active-bg:                       $teal;
+$focus-ring-color:                          rgba($link-color, .5);
+// Read from Bootstrap's custom properties, so that the ring follows the color mode
+$focus-ring-box-shadow:                     0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
 
-// Borders
-$border-radius:                             .25rem;
-$border-radius-sm:                          .2rem;
+$success-bg-subtle:                         tint-color($success, 90%);
+$info-bg-subtle:                            tint-color($info, 90%);
+$warning-bg-subtle:                         tint-color($warning, 90%);
+$danger-bg-subtle:                          tint-color($danger, 90%);
+// The edges of the alerts, as light as the outline of the notes
+$success-border-subtle:                     mix($success, $success-bg-subtle, 25%);
+$info-border-subtle:                        mix($info, $info-bg-subtle, 25%);
+$warning-border-subtle:                     mix($warning, $warning-bg-subtle, 25%);
+$danger-border-subtle:                      mix($danger, $danger-bg-subtle, 25%);
+
+// Borders, with the radii of Frost
+$border-radius:                             .375rem;
+$border-radius-sm:                          .25rem;
+$border-radius-lg:                          .5rem;
+$border-radius-xl:                          .75rem;
 
 // Fonts
 // Font, line-height, and color for body text, headings, and more.
-$font-family-sans-serif:                    "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif !default;
+$font-family-sans-serif:                    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$font-family-monospace:                     ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-// Change scale from Major Third to Major Second (ref: https://type-scale.com/)
 $font-size-base:                            1rem;
-$h1-font-size:                              $font-size-base * 1.802 !default;
-$h2-font-size:                              $font-size-base * 1.602 !default;
-$h3-font-size:                              $font-size-base * 1.424 !default;
-$h4-font-size:                              $font-size-base * 1.266 !default;
-$h5-font-size:                              $font-size-base * 1.125 !default;
-$h6-font-size:                              $font-size-base !default;
+$line-height-base:                          1.6;
+$h1-font-size:                              $font-size-base * 1.625;
+$h2-font-size:                              $font-size-base * 1.375;
+$h3-font-size:                              $font-size-base * 1.125;
+$h4-font-size:                              $font-size-base;
+$h5-font-size:                              $font-size-base * .875;
+$h6-font-size:                              $h5-font-size;
+$lead-font-size:                            $font-size-base * 1.125;
+$small-font-size:                           .8125em;
+$code-font-size:                            .875em;
 
 
 $font-weight-lighter:         200;
@@ -58,27 +83,26 @@ $font-weight-normal:          400;
 $font-weight-medium:          500;
 $font-weight-bold:            600;
 $font-weight-bolder:          700;
+$headings-font-weight:                      $font-weight-bold;
+$lead-font-weight:                          $font-weight-normal;
 
 // Tables
-$table-color:                               var(--bs-body-color);
+$table-color:                               var(--o-text-secondary);
+$table-cell-padding-y:                      .75rem;
+$table-cell-padding-x:                      .5rem;
 $table-bg:                                  transparent;
 
 // Images
 
-$thumbnail-padding:                         .5rem;
-
-// Links
-$link-decoration:             none;
-$link-hover-decoration:       underline;
+// A line around the images, which sit on a mat when they open in a modal (`.o_image`)
+$thumbnail-padding:                         0;
+$thumbnail-border-radius:                   0;
 
 // Buttons
 // For each of Bootstrap's buttons, define text, background, and border color.
 
-$btn-close-padding-x:                       0;
-$btn-font-weight:                           500;
+$btn-font-weight:                           $font-weight-medium;
 $btn-close-focus-shadow:                    0 0 0 0 transparent;
-$btn-close-bg:                              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" fill="#000000"><path d="M15,16c-.27,0-.54-.11-.73-.31l-4.21-4.44c-.38-.4-.36-1.03,.04-1.41s1.03-.36,1.41,.04l3.48,3.67,3.42-3.67c.38-.4,1.01-.42,1.41-.05,.4,.38,.42,1.01,.05,1.41l-4.15,4.44c-.19,.2-.45,.32-.73,.32h0Z"/><path d="M10.79,20.44c-.25,0-.49-.09-.69-.27-.4-.38-.42-1.01-.04-1.41l4.21-4.45c.19-.2,.45-.31,.73-.31h0c.28,0,.54,.12,.73,.32l4.15,4.45c.38,.4,.35,1.04-.05,1.41-.41,.38-1.04,.35-1.41-.05l-3.42-3.67-3.48,3.67c-.2,.21-.46,.31-.73,.31Z"/><path d="M15,28.37c-7.37,0-13.37-6-13.37-13.37S7.63,1.63,15,1.63s13.37,6,13.37,13.37-6,13.37-13.37,13.37Zm0-24.74C8.73,3.63,3.63,8.73,3.63,15s5.1,11.37,11.37,11.37,11.37-5.1,11.37-11.37S21.27,3.63,15,3.63Z"/></svg>');
-$btn-close-width:                           2rem;
 
 // Dropdowns
 $dropdown-min-width:                        4.5rem;
@@ -100,21 +124,22 @@ $modal-xl:                                  fit-content;
 // Accordion
 $accordion-body-padding-y:                  0 !default;
 $accordion-body-padding-x:                  0 !default;
-$accordion-color:                           $dark !default;
-$accordion-bg:                              $gray-200;
+$accordion-bg:                              transparent;
 
-$accordion-button-color:                    $accordion-color !default;
-$accordion-button-active-color:             $accordion-button-color !default;
+$accordion-button-color:                    var(--bs-emphasis-color);
+$accordion-button-active-color:             var(--bs-emphasis-color);
 $accordion-button-bg:                       transparent;
 $accordion-button-active-bg:                $accordion-button-bg !default;
 $accordion-button-focus-box-shadow:         transparent;
 $accordion-border-color:                    transparent;
-$accordion-icon-active-color:               $accordion-button-active-color;
+// The chevrons are SVG images, which need actual colors: the one of the text, not the primary.
+$accordion-icon-active-color:               $gray-900;
 $accordion-icon-transform:                  rotate(0deg) !default;
 
 //Alert
-$alert-border-width:                        3px;
-$alert-border-radius:                       0 3px 3px 0;
+$alert-border-radius:                       $border-radius-xl;
 
 // Card
 $card-cap-bg:                               transparent;
+$card-border-color:                         var(--bs-border-color);
+$card-border-radius:                        $border-radius-xl;

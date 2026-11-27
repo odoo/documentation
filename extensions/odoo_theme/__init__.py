@@ -10,6 +10,7 @@ def setup(app):
     app.set_translator('html', translator.BootstrapTranslator)
 
     app.connect('html-page-context', set_missing_meta)
+    app.connect('html-page-context', add_sections)
 
     app.add_js_file('js/utils.js')  # Keep in first position
     app.add_js_file('js/layout.js')
@@ -27,6 +28,53 @@ def setup(app):
 def set_missing_meta(app, pagename, templatename, context, doctree):
     if context.get('meta') is None:  # Pages without title (used with `include::`) have no meta
         context['meta'] = {}
+
+
+def add_sections(app, pagename, templatename, context, doctree):
+    """ Add the sections of the documentation (the entries of the root toctree) to the context.
+
+    Each section is a tab of the header, and the side navigation only holds the toctree of the
+    section of the page. Pages outside of the sections (the homepage, the search page...) belong to
+    the "Overview" tab.
+    """
+    env = app.env
+    sections = env.toctree_includes.get(app.config.root_doc, [])
+    ancestors = toctree.TocTree(env).get_toctree_ancestors(pagename)
+    current_section = ancestors[-1] if ancestors and ancestors[-1] in sections else None
+    context['sections'] = [(section, env.titles[section].astext()) for section in sections]
+    context['current_section'] = current_section
+    context['section_toctree'] = lambda: _render_section_toctree(
+        app, pagename, current_section, collapse=bool(context.get('collapse_menu'))
+    )
+
+
+def _render_section_toctree(app, pagename, section, collapse):
+    """ Render the toctrees of a section page, as seen from `pagename`.
+
+    The entries with children are flagged with the class `o_menu_group`, as they are shown as the
+    titles of their children's group.
+    """
+    adapter = toctree.TocTree(app.env)
+    resolved_toctrees = [
+        adapter.resolve(
+            pagename, app.builder, toctree_node, maxdepth=-1,  # Ignore the `maxdepth` option.
+            titles_only=True, collapse=collapse, includehidden=False,
+        )
+        for toctree_node in app.env.get_doctree(section).traverse(addnodes.toctree)
+    ]
+    resolved_toctrees = [resolved_toctree for resolved_toctree in resolved_toctrees if resolved_toctree]
+    if not resolved_toctrees:
+        return ''
+    result = resolved_toctrees[0]
+    for resolved_toctree in resolved_toctrees[1:]:
+        result.extend(resolved_toctree.children)
+    for bullet_list in result.children:
+        if not isinstance(bullet_list, nodes.bullet_list):  # The caption of the toctree
+            continue
+        for list_item in bullet_list.children:
+            if any(isinstance(child, nodes.bullet_list) for child in list_item.children):
+                list_item['classes'].append('o_menu_group')
+    return app.builder.render_partial(result)['fragment']
 
 class Monkey:
     """ Replace patched method of an object by a new method receiving the old one in argument. """
@@ -59,7 +107,6 @@ def _resolve_toctree_and_patch_nodes(old_resolve, env_or_tree, docname, *args, *
         if isinstance(_node, nodes.reference):  # The node is a reference (<a/>)
             _node_docname = _get_docname(_node)
             _clear_reference_if_empty_page(_node, _node_docname)
-            _set_docname_as_class(_node, _node_docname)
         elif isinstance(_node, (addnodes.compact_paragraph, nodes.bullet_list, nodes.list_item)):
             for _subnode in _node.children:
                 _update_toctree_nodes(_subnode)
@@ -103,10 +150,6 @@ def _resolve_toctree_and_patch_nodes(old_resolve, env_or_tree, docname, *args, *
         ):  # The node references a toc
             if 'show-content' not in env.metadata[_node_docname]:
                 _reference_node['refuri'] = '#'  # The page must not be accessible
-
-    def _set_docname_as_class(_reference_node, _node_docname):
-        _node_docname = _node_docname or docname  # refuri==None <-> href="#"
-        _reference_node.parent.parent['classes'].append(f'o_menu_{_node_docname.replace("/", "_")}')
 
     resolved_toc = old_resolve(env_or_tree, docname, *args, **kwargs)
     if resolved_toc:  # `resolve` returns None if the depth of the TOC to resolve is too high
