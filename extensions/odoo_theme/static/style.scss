@@ -959,19 +959,25 @@ article.doc-body {
 // Code blocks
 //------------------------------------------------------------------------------
 
-// Tabs hold their track in a corner. The radius of a control is the one of its box minus the space
-// around it, so that the corners are concentric: the box's radius is the large radius of the tab
-// track, plus its inset.
+// Code blocks and tabs hold controls in their corners. The radius of a control is the one of its
+// box minus the space around it, so that the corners are concentric: the box's radius is the large
+// radius of the tab track and the copy button, plus their inset.
 div[class^="highlight-"], .sphinx-tabs {
     --o-box-inset: #{map-get($spacers, 2)};
     --o-box-radius: calc(#{$border-radius-lg} + var(--o-box-inset));
     --o-box-padding-x: 1.25rem;
+    --o-box-button-size: 32px;
 
     position: relative;
     margin-bottom: map-get($spacers, 4);
     border: $border-width solid var(--#{$prefix}border-color);
     border-radius: var(--o-box-radius);
     background-color: var(--#{$prefix}body-bg);
+
+    // Without a header, the copy button floats over the first line of the code.
+    > .o_copy_code {
+        @include o-position-absolute($top: var(--o-box-inset), $right: var(--o-box-inset));
+    }
 }
 
 div[class^="highlight-"] {
@@ -1017,6 +1023,43 @@ div[class^="highlight-"] {
 
 .literal-block-wrapper {
     padding: 0;
+}
+
+.o_code_header {
+    display: flex;
+    align-items: center;
+    border-bottom: $border-width solid var(--#{$prefix}border-color);
+    padding: var(--o-box-inset);
+
+    // Aligned with the code
+    .o_code_language {
+        margin: 0;
+        padding: 0 0 0 calc(var(--o-box-padding-x) - var(--o-box-inset));
+        color: var(--#{$prefix}secondary-color);
+        @include o-font-size(.8125rem);
+        font-weight: $font-weight-bold;
+    }
+}
+
+.o_copy_code {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border: 0;
+    border-radius: calc(var(--o-box-radius) - var(--o-box-inset));
+    padding: 0;
+    width: var(--o-box-button-size);
+    height: var(--o-box-button-size);
+    background-color: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}secondary-color);
+    font-size: $o-icon-size-sm;
+
+    &:hover {
+        background-color: var(--#{$prefix}secondary-bg);
+        color: var(--#{$prefix}emphasis-color);
+    }
 }
 
 iframe {
@@ -1379,6 +1422,10 @@ span:target + h4 {
         max-width: calc(100% - 2 * var(--o-box-inset));
         background-color: var(--#{$prefix}secondary-bg);
         overflow-x: auto;
+    }
+
+    &.o_code_tabs > div[role="tablist"] {
+        max-width: calc(100% - 3 * var(--o-box-inset) - var(--o-box-button-size));
     }
 
     .sphinx-tabs-tab {
