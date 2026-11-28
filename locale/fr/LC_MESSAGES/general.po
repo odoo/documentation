@@ -31,8 +31,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:33+0000\n"
-"PO-Revision-Date: 2026-11-07 12:37+0000\n"
+"POT-Creation-Date: 2026-11-27 18:11+0000\n"
+"PO-Revision-Date: 2026-11-28 12:33+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: French <https://translate.odoo.com/projects/odoo-20-doc/"
 "general/fr/>\n"
@@ -41,7 +41,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: ../../export/content/applications/general.rst:3
 msgid "General settings"
@@ -2705,6 +2705,7 @@ msgstr ""
 "l'option :guilabel:`Non commercial` sur ces comptes."
 
 #: ../../export/content/applications/general/companies/multi_company.rst:253
+#: ../../export/content/applications/general/iot/devices/printer.rst:43
 msgid "Use cases"
 msgstr "Cas d'utilisation"
 
@@ -10161,6 +10162,8 @@ msgstr ""
 "par Odoo, et aucune assistance de dépannage ne sera fournie."
 
 #: ../../export/content/applications/general/iot.rst:28
+#: ../../export/content/applications/general/iot/devices/printer.rst:164
+#: ../../export/content/applications/general/iot/devices/printer.rst:193
 #: ../../export/content/applications/general/iot/iot_box.rst:3
 msgid "IoT Box"
 msgstr "IoT Box"
@@ -10171,6 +10174,8 @@ msgstr "Installer une box IoT."
 
 #: ../../export/content/applications/general/iot.rst:34
 #: ../../export/content/applications/general/iot/connect.rst:74
+#: ../../export/content/applications/general/iot/devices/printer.rst:174
+#: ../../export/content/applications/general/iot/devices/printer.rst:206
 #: ../../export/content/applications/general/iot/iot_advanced/updating_iot.rst:41
 #: ../../export/content/applications/general/iot/windows_iot.rst:3
 msgid "Windows virtual IoT"
@@ -10207,6 +10212,7 @@ msgstr ""
 "mesure, etc. à la passerelle IoT."
 
 #: ../../export/content/applications/general/iot.rst:50
+#: ../../export/content/applications/general/iot/devices/printer.rst:126
 #: ../../export/content/applications/general/iot/iot_advanced/troubleshooting.rst:3
 msgid "Troubleshooting"
 msgstr "Aide au dépannage"
@@ -10279,7 +10285,7 @@ msgstr ":doc:`windows_iot`"
 #: ../../export/content/applications/general/iot/connect.rst:27
 #: ../../export/content/applications/general/iot/devices/camera.rst:12
 #: ../../export/content/applications/general/iot/devices/footswitch.rst:14
-#: ../../export/content/applications/general/iot/devices/printer.rst:16
+#: ../../export/content/applications/general/iot/devices/printer.rst:11
 #: ../../export/content/applications/general/iot/devices/screen.rst:11
 msgid "Connection"
 msgstr "Connexion"
@@ -10828,7 +10834,6 @@ msgstr ""
 "page :guilabel:`Contrôles qualité`."
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:58
-#: ../../export/content/applications/general/iot/devices/printer.rst:74
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_control_points`"
@@ -10837,7 +10842,6 @@ msgstr ""
 "quality_control_points`"
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:59
-#: ../../export/content/applications/general/iot/devices/printer.rst:75
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_alerts`"
@@ -11223,541 +11227,662 @@ msgstr "Connecter une imprimante"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:5
 msgid ""
-"Printer installation can be done in a few easy steps. The printer can be "
-"used to print receipts, labels, orders, or even reports from the different "
-"Odoo apps. In addition, printer actions can be assigned as an *action on a "
-"trigger* during the manufacturing process, or added onto a quality control "
-"point or a quality check."
+"Connect a printer to an :doc:`IoT gateway <../../iot>` to automatically "
+"print product labels, quotations, and other reports directly from Odoo "
+"applications."
 msgstr ""
-"Vous pouvez installer une imprimante en quelques étapes faciles. "
-"L'imprimante peut être utilisée pour imprimer des reçus, des étiquettes, des "
-"ordres ou même des rapports des différentes applications d'Odoo. De plus, "
-"les actions de l'imprimante peuvent être assignées comme une *action sur un "
-"déclencheur* pendant le processus de fabrication ou ajoutées à un point de "
-"contrôle qualité ou à un contrôle qualité."
+"Connecter une imprimante à une :doc:`passerelle IoT <../../iot>` pour "
+"imprimer automatiquement des étiquettes de produits, des devis et d'autres "
+"rapports directement depuis les applications Odoo."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:11
+#: ../../export/content/applications/general/iot/devices/printer.rst:13
 msgid ""
-"The **only** way to connect a printer directly to an Odoo database is "
-"through the use of an IoT system. Without an IoT system, printing can still "
-"occur, but it is managed through the printer itself, which is not the "
-"recommended process."
+"IoT gateways support office, receipt, and `compatible label printers "
+"<https://www.odoo.com/page/iot-hardware>`_ connected to the IoT gateway via "
+"USB or local network. To connect a printer to an IoT gateway, follow these "
+"steps:"
 msgstr ""
-"La **seule** façon de connecter directement une imprimante à une base de "
-"données Odoo est d’utiliser un système IoT. Sans système IoT, l’impression "
-"reste possible, mais elle est alors gérée directement par l’imprimante, ce "
-"qui n’est pas la méthode recommandée."
+"Les passerelles IoT prennent en charge les imprimantes de bureau, de tickets "
+"et les `imprimantes d'étiquettes compatibles <https://www.odoo.com/page/iot-"
+"hardware>`_ connectées à la passerelle IoT par USB ou via le réseau local. "
+"Pour connecter une imprimante à une passerelle IoT, suivre ces étapes :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:17
+msgid ":doc:`Connect the IoT gateway to Odoo. <../connect>`"
+msgstr ":doc:`Connecter la passerelle IoT à Odoo. <../connect>`"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:18
 msgid ""
-"IoT systems support printers connected through USB or network connection. "
-"`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are detected "
-"automatically, and appear in the :guilabel:`Devices` list of the IoT app."
+"Connect the printer to the IoT gateway using one of the following methods:"
 msgstr ""
-"Les systèmes IoT prennent en charge les imprimantes connectées via USB ou "
-"réseau. Les `imprimantes prises en charge <https://www.odoo.com/page/iot-"
-"hardware>`_ sont détectées automatiquement et apparaissent dans la "
-"liste :guilabel:`Appareils` de l'application IoT."
+"Connecter l'imprimante à la passerelle IoT à l'aide de l'une des méthodes "
+"suivantes :"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:22
+#: ../../export/content/applications/general/iot/devices/printer.rst:20
+msgid ""
+"**USB printer:** Plug the printer directly into the IoT gateway with a USB "
+"cable."
+msgstr ""
+"**Imprimante USB :** Brancher l'imprimante directement sur la passerelle IoT "
+"à l'aide d'un câble USB."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:21
+msgid ""
+"**Network printer:** Connect the printer to the **same** local network as "
+"the IoT gateway through Ethernet or Wi-Fi."
+msgstr ""
+"**Imprimante réseau :** Connecter l'imprimante au **même** réseau local que "
+"la passerelle IoT par Ethernet ou Wi-Fi."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:24
+msgid ""
+"After establishing a connection to the IoT gateway, the printer "
+"automatically prints a connection status report. The connected printers "
+"appear in :menuselection:`IoT --> Devices`."
+msgstr ""
+"Une fois la connexion à la passerelle IoT établie, l'imprimante imprime "
+"automatiquement un rapport d'état de connexion. Les imprimantes connectées "
+"apparaissent dans :menuselection:`IoT --> Appareils`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:27
 msgid "The printer as it would appear in the IoT app devices list."
 msgstr ""
 "L'imprimante comme elle apparaît dans la liste des périphériques de "
 "l'application IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:26
+#: ../../export/content/applications/general/iot/devices/printer.rst:31
 msgid ""
-"Printers connecting to the IoT system via the network must be on the **same "
-"network** as the IoT system."
+"To ensure a USB printer is detected during the IoT gateway setup, connect "
+"the printer to the IoT gateway *before* powering on the IoT gateway."
 msgstr ""
-"Les imprimantes connectées au système IoT via le réseau doivent se trouver "
-"sur le **même réseau** que le système IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:30
-msgid ""
-"Printers can take up to two minutes to appear in the IoT "
-"app's :guilabel:`Devices` list."
-msgstr ""
-"L’apparition d’une imprimante dans la liste :guilabel:`Périphériques` de "
-"l’application IoT peut prendre jusqu’à deux minutes."
+"Pour s'assurer qu'une imprimante USB est détectée lors de la configuration "
+"de la passerelle IoT, connecter l'imprimante à la passerelle IoT *avant* "
+"d'allumer la passerelle IoT."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:33
 msgid ""
-"To test the printer, open the IoT app, click the :ref:`IoT system's card "
-"<iot/connect/IoT-form>`, select the printer device, then "
-"click :guilabel:`Test`. A successful test prints a test page. If no page is "
-"printed, ensure the printer is powered on and the connection is correct."
+"To print a test page and confirm a printer is set up correctly, go "
+"to :menuselection:`IoT --> Devices`, click the relevant printer, then "
+"click :guilabel:`Test`."
 msgstr ""
-"Pour tester l'imprimante, ouvrir l'application IoT, cliquer sur "
-"la :ref:`carte du système IoT <iot/connect/IoT-form>`, sélectionner le "
-"périphérique d'impression, puis cliquer sur :guilabel:`Tester`. Un test "
-"réussi imprime une page de test. Si aucune page n'est imprimée, s'assurer "
-"que l'imprimante est allumée et que la connexion est correcte."
+"Pour imprimer une page de test et confirmer qu'une imprimante est "
+"correctement configurée, aller dans :menuselection:`IoT --> Appareils`, "
+"cliquer sur l'imprimante concernée, puis cliquer sur :guilabel:`Test`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:38
-msgid "Link a printer"
-msgstr "Connecter une imprimante"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:41
-msgid "Link work orders to a printer"
-msgstr "Associer des ordres de travail à une imprimante"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:43
+#: ../../export/content/applications/general/iot/devices/printer.rst:37
 msgid ""
-"Work orders can be linked to printers, via a quality control point, to print "
-"labels for manufactured products."
+"It is possible to use supported :doc:`point of sale receipt printers "
+"<../../../sales/point_of_sale/hardware_network/receipt_printers>` without an "
+"IoT gateway."
 msgstr ""
-"Les ordres de travail peuvent être associés à des imprimantes, via un point "
-"de contrôle qualité, afin d’imprimer des étiquettes pour les produits "
-"fabriqués."
+"Il est possible d'utiliser les :doc:`imprimantes de reçus Point de Vente <../"
+"../../sales/point_of_sale/hardware_network/receipt_printers>` prises en "
+"charge sans passerelle IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:46
+#: ../../export/content/applications/general/iot/devices/printer.rst:39
 msgid ""
-"In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
-"device can be set up on a quality control point. To do so, go to "
-"the :menuselection:`Quality --> Quality Control --> Control Points`, and "
-"open the desired control point."
+"Printers might take up to five minutes to appear in :menuselection:`IoT --> "
+"Devices`."
 msgstr ""
-"Dans :doc:`l’app Qualité </applications/inventory_and_mrp/quality>`, un "
-"périphérique peut être configuré sur un point de contrôle qualité. Pour ce "
-"faire, accédez à :menuselection:`Qualité --> Contrôle qualité --> Points de "
-"contrôle`, puis ouvrez le point de contrôle souhaité."
+"Les imprimantes peuvent prendre jusqu'à cinq minutes pour apparaître dans "
+":menuselection:`IoT --> Appareils`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:51
+#: ../../export/content/applications/general/iot/devices/printer.rst:40
 msgid ""
-"A manufacturing operation and work order operation need to be attached to a "
-"quality control point before the :guilabel:`Type` field allows for "
-"the :guilabel:`Print Label` option to be selected."
+":ref:`Grant Google Chrome local network access if prompted. <pos/lna/browser-"
+"permission>`"
 msgstr ""
-"Une opération de fabrication et une opération d’ordre de travail doivent "
-"être associées à un point de contrôle qualité avant que le "
-"champ :guilabel:`Type` ne permette de sélectionner "
-"l’option :guilabel:`Imprimer une étiquette`."
+":ref:`Accorder l'accès au réseau local à Google Chrome si cela est demandé. "
+"<pos/lna/browser-permission>`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:55
-msgid ""
-"From here, edit the control point by selecting the :guilabel:`Type` field, "
-"and selecting :guilabel:`Print Label` from the dropdown menu of options. "
-"Doing so reveals the :guilabel:`Device` field, where the attached device can "
-"be selected."
-msgstr ""
-"À partir de là, modifiez le point de contrôle en sélectionnant le "
-"champ :guilabel:`Type`, puis choisissez :guilabel:`Imprimer une étiquette` "
-"dans le menu déroulant. Cette action fait apparaître le "
-"champ :guilabel:`Périphérique`, dans lequel le périphérique associé peut "
-"être sélectionné."
+#: ../../export/content/applications/general/iot/devices/printer.rst:48
+msgid "Automatic printing"
+msgstr "Impression automatique"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:59
+#: ../../export/content/applications/general/iot/devices/printer.rst:50
 msgid ""
-"The printer can now be used with the selected quality control point. When "
-"the quality control point is reached during the manufacturing process, the "
-"database presents the option to print labels for a specific product."
+"To automatically print reports (invoices, quotations, product labels, etc.) "
+"on a specific printer, go to :menuselection:`IoT --> Configuration --> "
+"Manage Printers`, select the printer, then add the reports to "
+"the :guilabel:`Linked Reports` field."
 msgstr ""
-"Vous pouvez désormais utiliser l'imprimante sur le point de contrôle qualité "
-"sélectionné. Lorsque vous atteignez ce point de contrôle qualité pendant le "
-"processus de fabrication, la base de données vous donne l'option d'imprimer "
-"des étiquettes pour un produit spécifique."
+"Pour imprimer automatiquement des rapports (factures, devis, étiquettes de "
+"produits, etc.) sur une imprimante spécifique, aller dans "
+":menuselection:`IoT --> Configuration --> Gérer les imprimantes`, "
+"sélectionner l'imprimante, puis ajouter les rapports au champ "
+":guilabel:`Rapports liés`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:64
+#: ../../export/content/applications/general/iot/devices/printer.rst:54
 msgid ""
-"Quality control points can also be accessed by navigating "
-"to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
-"the :guilabel:`Quality Control Points` tab to add them to the device."
+"The first time a linked report is selected for printing, a :guilabel:`Select "
+"Printers` pop-up appears. Select the desired :guilabel:`Printer`, and "
+"optionally enable :guilabel:`Do not ask me again` to automatically use the "
+"selected printer for future printouts from the current browser. Then, "
+"click :guilabel:`Print`."
 msgstr ""
-"Les points de contrôle qualité sont également accessibles en accédant "
-"à :menuselection:`IoT --> Périphériques`, puis en sélectionnant le "
-"périphérique. Accédez à l’onglet :guilabel:`Points de contrôle qualité` pour "
-"les ajouter au périphérique."
+"La première fois qu'un rapport lié est sélectionné pour l'impression, une "
+"fenêtre contextuelle :guilabel:`Sélectionner les imprimantes` apparaît. "
+"Sélectionner le champ :guilabel:`Imprimante` souhaité et, facultativement, "
+"activer :guilabel:`Ne plus me demander` pour utiliser automatiquement "
+"l'imprimante sélectionnée lors des prochaines impressions depuis le "
+"navigateur actuel. Cliquer ensuite sur :guilabel:`Imprimer`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:60
+msgid ""
+"Alternatively, to assign a report to a printer, :ref:`activate developer "
+"mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> "
+"Reports`, select the report, then select the printer in "
+"the :guilabel:`Printers` field."
+msgstr ""
+"Sinon, pour attribuer un rapport à une imprimante, :ref:`activer le mode "
+"développeur <developer-mode>`, aller dans :menuselection:`Paramètres --> "
+"Technique --> Rapports`, sélectionner le rapport, puis sélectionner "
+"l'imprimante dans le champ :guilabel:`Imprimantes`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:65
+msgid ""
+"To prevent printing errors, ensure the assigned report format matches the "
+"printer type:"
+msgstr ""
+"Pour éviter les erreurs d'impression, s'assurer que le format de rapport "
+"attribué correspond au type d'imprimante :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:67
+msgid ""
+"Office printers can only print :doc:`QWeb (PDF) reports <../../../../"
+"developer/reference/backend/reports>`."
+msgstr ""
+"Les imprimantes de bureau ne peuvent imprimer que des :doc:`rapports QWeb "
+"(PDF) <../../../../developer/reference/backend/reports>`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:69
 msgid ""
-"On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
-"quality_management/quality_checks>`, the :guilabel:`Type` of check can also "
-"be set to :guilabel:`Print Label`."
+"`Supported label printers <https://www.odoo.com/page/iot-hardware>`_ can "
+"only print :doc:`Zebra Programming Language (ZPL) <../../../"
+"inventory_and_mrp/inventory/shipping_receiving/setup_configuration/zebra>` "
+"reports."
 msgstr ""
-"Sur un :doc:`formulaire de contrôle qualité </applications/inventory_and_mrp/"
-"quality/quality_management/quality_checks>`, le :guilabel:`Type` de contrôle "
-"peut également être défini sur :guilabel:`Imprimer une étiquette`."
+"Les `imprimantes d'étiquettes prises en charge <https://www.odoo.com/page/"
+"iot-hardware>`_ ne peuvent imprimer que des rapports en :doc:`Zebra "
+"Programming Language (ZPL) <../../../inventory_and_mrp/inventory/"
+"shipping_receiving/setup_configuration/zebra>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:72
+msgid ""
+"Receipt printers *cannot* be used to automatically print reports because "
+"they are :doc:`only used by the point of sale <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`."
+msgstr ""
+"Les imprimantes de reçus *ne peuvent pas* être utilisées pour imprimer "
+"automatiquement des rapports, car elles sont :doc:`uniquement utilisées par "
+"le point de vente <../../../sales/point_of_sale/hardware_network/"
+"receipt_printers>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:78
+msgid "Reset saved printer preferences"
+msgstr "Réinitialiser les préférences d'imprimante enregistrées"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:80
-msgid "Link reports to a printer"
-msgstr "Associer des rapports à une imprimante"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:82
-msgid "It is possible to link report types to a specific printer. To do so:"
+msgid ""
+"Every time a user prints a report, the printer choice gets stored in the "
+"browser cache. Accessing a database with different accounts, browsers, or "
+"devices creates separate printer preferences that automatically target "
+"different printers."
 msgstr ""
-"Il est possible d’associer des types de rapports à une imprimante "
-"spécifique. Pour ce faire :"
+"Chaque fois qu'un utilisateur imprime un rapport, le choix de l'imprimante "
+"est enregistré dans le cache du navigateur. L'accès à une base de données "
+"avec différents comptes, navigateurs ou appareils crée des préférences "
+"d'imprimante distinctes qui ciblent automatiquement différentes imprimantes."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:84
-msgid "Go to :menuselection:`IoT --> Devices` and select the desired printer."
-msgstr ""
-"Accédez à :menuselection:`IoT --> Périphériques` et sélectionnez "
-"l’imprimante souhaitée."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:85
 msgid ""
-"Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a line`."
+"To unlink a report from all linked printers on the current browser, go "
+"to :menuselection:`IoT --> Configuration --> Reset Linked Printers`, then "
+"click :guilabel:`Reset Linked Printers` next to the relevant report."
 msgstr ""
-"Accédez à l’onglet :guilabel:`Rapports de l’imprimante` et cliquez "
-"sur :guilabel:`Ajouter une ligne`."
+"Pour dissocier un rapport de toutes les imprimantes liées sur le navigateur "
+"actuel, aller dans :menuselection:`IoT --> Configuration --> Réinitialiser "
+"les imprimantes liées`, puis cliquer sur :guilabel:`Réinitialiser les "
+"imprimantes liées` à côté du rapport concerné."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:86
-msgid ""
-"In the pop-up that opens, select the types of reports to be linked to the "
-"printer and click :guilabel:`Select`."
-msgstr ""
-"Dans la fenêtre contextuelle qui s’ouvre, sélectionnez les types de rapports "
-"à associer à l’imprimante, puis cliquez sur :guilabel:`Sélectionner`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:89
-msgid "The list of reports assigned to a printer in the IoT app."
-msgstr ""
-"La liste des rapports assignés à une imprimante dans l’application IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:93
-msgid ""
-"Reports can also be configured by :ref:`enabling the developer mode "
-"<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
-"Reports`. Select the desired report from the list and set an :guilabel:`IoT "
-"Device`."
-msgstr ""
-"Les rapports peuvent également être configurés en :ref:`activant le mode "
-"développeur <developer-mode>`, puis en accédant à :menuselection:`Paramètres "
-"--> Technique --> Rapports`. Sélectionnez le rapport souhaité dans la liste "
-"et définissez un :guilabel:`périphérique IoT`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:97
-msgid ""
-"The first time a linked report is selected to print, a :guilabel:`Select "
-"Printers` pop-up window appears. Tick the checkbox next to the correct "
-"printer for the report, and click :guilabel:`Print`. At that point, the "
-"report is linked to the printer."
-msgstr ""
-"La première fois qu’un rapport associé est sélectionné pour l’impression, "
-"une fenêtre contextuelle :guilabel:`Sélectionner des imprimantes` apparaît. "
-"Cochez la case en regard de l’imprimante appropriée pour ce rapport, puis "
-"cliquez sur :guilabel:`Imprimer`. À ce stade, le rapport est associé à "
-"l’imprimante."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:102
-msgid "Clear device printer cache"
-msgstr "Vider le cache d’imprimante du périphérique"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:104
-msgid ""
-"After a printer is linked to print a report, the setting is saved in a "
-"browser's cache. This means a user can have different devices saved in their "
-"cache for different reports, based on the device they use to access Odoo. It "
-"also means different users can have a report automatically printed from "
-"different printers, based on their preferences."
-msgstr ""
-"Une fois qu’une imprimante est associée à l’impression d’un rapport, ce "
-"paramètre est enregistré dans le cache du navigateur. Cela signifie qu’un "
-"utilisateur peut avoir différents périphériques enregistrés dans son cache "
-"pour différents rapports, en fonction de l’appareil utilisé pour accéder à "
-"Odoo. Cela signifie également que différents utilisateurs peuvent voir un "
-"rapport s’imprimer automatiquement sur différentes imprimantes, selon leurs "
-"préférences."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:109
-msgid ""
-"To unlink a report from a printer, navigate to :menuselection:`IoT --> "
-"Configuration --> Reset Linked Printers`. This generates a list of reports "
-"that are linked to a printer on the current device. Click "
-"the :guilabel:`Unlink` button next to each report to remove the link."
-msgstr ""
-"Pour dissocier un rapport d’une imprimante, accédez à :menuselection:`IoT --"
-"> Configuration --> Réinitialiser les imprimantes associées`. Cette action "
-"génère une liste des rapports associés à une imprimante sur l’appareil "
-"actuel. Cliquez sur le bouton :guilabel:`Dissocier` à côté de chaque rapport "
-"pour supprimer l’association."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:114
-msgid ""
-"This step **only** prevents the report from automatically printing to the "
-"listed printer from the current browser. The report is still :ref:`linked "
-"<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` tab."
-msgstr ""
-"Cette étape empêche **uniquement** l’impression automatique du rapport vers "
-"l’imprimante indiquée depuis le navigateur actuel. Le rapport "
-"reste :ref:`associé <iot/link-printer>` au périphérique dans "
-"l’onglet :guilabel:`Rapports de l’imprimante`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:118
+#: ../../export/content/applications/general/iot/devices/printer.rst:88
 msgid "A list of reports currently linked to a printer in the IoT app."
 msgstr ""
 "La liste des rapports actuellement liés à une imprimante dans l’application "
 "IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:122
-msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
-msgstr ""
-":ref:`Impression des commandes du PdV <pos/restaurant/orders-printing>`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:125
-msgid "Potential issues"
-msgstr "Problèmes potentiels"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:128
-msgid "The printer is not detected"
-msgstr "L'imprimante n'est pas détectée"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:130
+#: ../../export/content/applications/general/iot/devices/printer.rst:92
 msgid ""
-"If a printer does not appear in the devices list, go to the :ref:`IoT box's "
-"<iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-iot/"
-"homepage>` homepage, click :guilabel:`Show` in the :guilabel:`Devices` "
-"section, and make sure the printer is listed."
+"This action only prevents the current browser from automatically printing "
+"the report on the selected printers. The report is still :ref:`linked <iot/"
+"printer/automatic-printing>` to the selected printers, and "
+"the :guilabel:`Select Printers` pop-up appears the next time the report is "
+"printed."
 msgstr ""
-"Si une imprimante n’apparaît pas dans la liste des Périphériques, accédez à "
-"la page d’accueil de :ref:`l’IoT box <iot/iot-box/homepage>` ou "
-"de :ref:`l’IoT virtuel Windows <iot/windows-iot/homepage>`, cliquez "
-"sur :guilabel:`Afficher` dans la section :guilabel:`Périphériques`, puis "
-"vérifiez que l’imprimante est bien listée."
+"Cette action empêche uniquement le navigateur actuel d'imprimer "
+"automatiquement le rapport sur les imprimantes sélectionnées. Le rapport "
+"reste :ref:`lié <iot/printer/automatic-printing>` aux imprimantes "
+"sélectionnées, et la fenêtre contextuelle :guilabel:`Sélectionner des "
+"imprimantes` s'affiche lors de la prochaine impression du rapport."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:98
+msgid "Manufacturing label printing"
+msgstr "Impression d'étiquettes de fabrication"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:100
+msgid ""
+"To print a label during a manufacturing :doc:`quality check <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>`, assign a "
+"printer to a :doc:`quality control point <../../../inventory_and_mrp/quality/"
+"quality_management/quality_control_points>` as follows:"
+msgstr ""
+"Pour imprimer une étiquette lors d'un :doc:`contrôle qualité <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>` de "
+"fabrication, attribuer une imprimante à un :doc:`point de contrôle qualité "
+"<../../../inventory_and_mrp/quality/quality_management/"
+"quality_control_points>` comme suit :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:105
+msgid ""
+"Go to :menuselection:`Quality --> Quality Control --> Control Points` and "
+"click the relevant control point."
+msgstr ""
+"Aller dans :menuselection:`Qualité --> Contrôle qualité --> Points de "
+"contrôle` et cliquer sur le point de contrôle concerné."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:107
+msgid ""
+"In the :guilabel:`Operations` field, select the relevant operation, ensuring "
+"it is configured with :guilabel:`Manufacturing` as the :guilabel:`Type of "
+"Operation`."
+msgstr ""
+"Dans le champ :guilabel:`Opérations`, sélectionner l'opération concernée. "
+"S'assurer qu'elle est configurée avec :guilabel:`Fabrication` comme "
+":guilabel:`Type d'opération`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:109
+msgid "Select a :guilabel:`Work Order Operation`."
+msgstr "Sélectionner une :guilabel:`Opération de l'ordre de travail`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:110
+msgid ""
+"In the :guilabel:`Type` field, select :guilabel:`Print Product Label` "
+"or :guilabel:`Print Lot/SN Label`."
+msgstr ""
+"Dans le champ :guilabel:`Type`, sélectionner :guilabel:`Imprimer l'étiquette "
+"produit` ou :guilabel:`Imprimer l'étiquette lot/n° de série`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:113
+msgid ""
+"When the quality check created by the quality control point is reached "
+"during manufacturing, a :guilabel:`Select Printers` pop-up appears. Select "
+"the desired :guilabel:`Printer`, and optionally enable :guilabel:`Do not ask "
+"me again` to automatically use the selected printer for future printouts "
+"from the current browser. Then, click :guilabel:`Print`."
+msgstr ""
+"Lorsque le contrôle qualité créé par le point de contrôle qualité est "
+"atteint pendant la fabrication, une fenêtre contextuelle "
+":guilabel:`Sélectionner les imprimantes` apparaît. Sélectionner "
+"l':guilabel:`Imprimante` souhaitée et activer éventuellement :guilabel:`Ne "
+"plus me demander` pour utiliser automatiquement l'imprimante sélectionnée "
+"lors des prochaines impressions depuis le navigateur actuel. Cliquer ensuite "
+"sur :guilabel:`Imprimer`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:118
+msgid ""
+"The user's printer selections remain stored in the browser cache. Refer to "
+"the instructions for :ref:`resetting saved printer preferences <iot/printer/"
+"reset-saved-printer-preferences>` to restore the selections."
+msgstr ""
+"Les sélections d'imprimante de l'utilisateur restent stockées dans le cache "
+"du navigateur. Consulter les instructions pour :ref:`réinitialiser les "
+"préférences d'imprimante enregistrées <iot/printer/reset-saved-printer-"
+"preferences>` afin de restaurer les sélections."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:123
+msgid ":doc:`/applications/inventory_and_mrp/quality`"
+msgstr ":doc:`/applications/inventory_and_mrp/quality`"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:129
+msgid "General guidelines"
+msgstr "Directives générales"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:131
+msgid "Perform these checks to resolve common printer problems:"
+msgstr ""
+"Effectuer ces vérifications pour résoudre les problèmes d'imprimante "
+"courants :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:133
+msgid ""
+"Check physical connections (power, USB, or Ethernet) and verify every device "
+"is powered on."
+msgstr ""
+"Vérifier les connexions physiques (alimentation, USB ou Ethernet) et "
+"s'assurer que chaque appareil est allumé."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:134
 msgid ""
-"If the printer does not appear on the IoT system's homepage, "
-"click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
-"and :guilabel:`Add Printer`. If the printer is not in the list, it is likely "
-"not connected properly."
+"Connect the printer to the IoT gateway before powering on the IoT gateway."
 msgstr ""
-"Si l’imprimante n’apparaît pas sur la page d’accueil du système IoT, cliquez "
-"sur :guilabel:`Serveur d’impression`, puis sur :guilabel:`Administration`, "
-"et enfin sur :guilabel:`Ajouter une imprimante`. Si l’imprimante n’apparaît "
-"pas dans la liste, il est probable qu’elle ne soit pas correctement "
-"connectée."
+"Connecter l'imprimante à la passerelle IoT avant d'allumer la passerelle IoT."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:135
+msgid "Turn every device off, then back on."
+msgstr "Éteindre tous les appareils, puis les rallumer."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:136
+msgid ""
+"Restart the :ref:`IoT Box <iot/iot-box/restart>` or :ref:`Windows virtual "
+"IoT <iot/windows_iot/restart>`."
+msgstr ""
+"Redémarrer l':ref:`IoT Box <iot/iot-box/restart>` ou l':ref:`IoT virtuel "
+"Windows <iot/windows_iot/restart>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:138
+msgid "Ensure the paper is loaded correctly in the printer."
+msgstr "S'assurer que le papier est correctement chargé dans l'imprimante."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:139
-msgid "The printer outputs random text"
-msgstr "L'imprimante produit un texte aléatoire"
+msgid ""
+"For network printers, confirm that the printer and the IoT gateway are on "
+"the same local network, and check the Wi-Fi signal strength."
+msgstr ""
+"Pour les imprimantes réseau, confirmer que l'imprimante et la passerelle IoT "
+"se trouvent sur le même réseau local et vérifier la puissance du signal Wi-"
+"Fi."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:141
-msgid ""
-"For most printers, the correct driver should be automatically detected and "
-"selected. However, in some cases, the automatic detection mechanism might "
-"not be enough, and if no driver is found, the printer might print random "
-"characters."
+msgid "Install available printer firmware updates."
 msgstr ""
-"Pour la plupart des imprimantes, le bon pilote est automatiquement détecté "
-"et sélectionné. Cependant, dans certains cas, il se peut que le mécanisme de "
-"détection automatique ne soit pas suffisant et que, si aucun pilote n'est "
-"trouvé, l'imprimante puisse imprimer des caractères aléatoires."
+"Installer les mises à jour disponibles du micrologiciel de l'imprimante."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:145
+#: ../../export/content/applications/general/iot/devices/printer.rst:146
+msgid "IoT Box CUPS configuration"
+msgstr "Configuration CUPS de l'IoT Box"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:148
 msgid ""
-"The solution is to manually select the corresponding driver. On the IoT "
-"system's homepage, click :guilabel:`Printer Server`, "
-"then :guilabel:`Printers`, and select the printer in the list. In "
-"the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
-"Printer`. Follow the steps and select the printer's *make* and *model*."
+"The IoT Box uses the `Common Unix Printing System (CUPS) <https://"
+"www.cups.org/documentation.html>`_ to manage printer connections and "
+"drivers. Use CUPS for advanced printer configurations, queue management, and "
+"test printing. To open the CUPS interface, go to the :ref:`IoT Box homepage "
+"<iot/iot-box/homepage>` and click :menuselection:`Printer Server`."
 msgstr ""
-"La solution consiste à sélectionner manuellement le pilote correspondant. "
-"Sur la page d’accueil du système IoT, cliquez sur :guilabel:`Serveur "
-"d’impression`, puis sur :guilabel:`Imprimantes`, et sélectionnez "
-"l’imprimante dans la liste. Dans le menu "
-"déroulant :guilabel:`Administration`, cliquez sur :guilabel:`Modifier "
-"l’imprimante`. Suivez les étapes et sélectionnez la *marque* et le *modèle* "
-"de l’imprimante."
+"L'IoT Box utilise le `Common Unix Printing System (CUPS) <https://"
+"www.cups.org/documentation.html>`_ pour gérer les connexions et les pilotes "
+"d'imprimante. Utiliser CUPS pour les configurations avancées d'imprimante, "
+"la gestion des files d'attente et les impressions de test. Pour ouvrir "
+"l'interface CUPS, aller sur la :ref:`page d'accueil de l'IoT Box <iot/iot-"
+"box/homepage>` et cliquer sur :menuselection:`Printer Server`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:150
-msgid "Edit the printer connected to the IoT system."
-msgstr "Modifier l’imprimante connectée au système IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:155
+#: ../../export/content/applications/general/iot/devices/printer.rst:154
 msgid ""
-"Epson receipt printers and Zebra label printers do not need a driver to "
-"work. Make sure that no driver is selected for those printers."
+"Only the :doc:`IoT Box <../iot_box>` uses CUPS. :doc:`Windows virtual IoT "
+"<../windows_iot>` uses the Windows Settings to manage printers and drivers."
 msgstr ""
-"Les imprimantes de reçus Epson et les imprimantes d’étiquettes Zebra n’ont "
-"pas besoin de pilote pour fonctionner. Assurez-vous qu’aucun pilote n’est "
-"sélectionné pour ces imprimantes."
+"Seule l':doc:`IoT Box <../iot_box>` utilise CUPS. L':doc:`IoT virtuel "
+"Windows <../windows_iot>` utilise les Paramètres Windows pour gérer les "
+"imprimantes et les pilotes."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:159
-msgid "Epson configuration special case"
-msgstr "Cas particulier de la configuration Epson"
+#: ../../export/content/applications/general/iot/devices/printer.rst:158
+msgid "Printer not detected"
+msgstr "Imprimante non détectée"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:161
+#: ../../export/content/applications/general/iot/devices/printer.rst:160
 msgid ""
-"Most Epson printers support printing receipts in Odoo Point of Sale using "
-"the `GS v 0` command. However, the following Epson printer models do not "
-"support this command:"
+"If a printer does not appear in :menuselection:`IoT --> Devices`, add the "
+"printer manually as follows:"
 msgstr ""
-"La plupart des imprimantes Epson prennent en charge l’impression de reçus "
-"dans le point de vente d’Odoo à l’aide de la commande `GS v 0`. Toutefois, "
-"les modèles d’imprimantes Epson suivants ne prennent pas en charge cette "
-"commande :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:164
-msgid "TM-U220"
-msgstr "TM-U220"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:165
-msgid "TM-U230"
-msgstr "TM-U230"
+"Si une imprimante n'apparaît pas dans :menuselection:`IoT --> Appareils`, "
+"l'ajouter manuellement comme suit :"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:166
-msgid "TM-P60"
-msgstr "TM-P60"
+#: ../../export/content/applications/general/iot/devices/printer.rst:195
+#: ../../export/content/applications/general/iot/devices/printer.rst:239
+msgid "Go to the :ref:`IoT Box homepage <iot/iot-box/homepage>`."
+msgstr "Aller sur la :ref:`page d'accueil de l'IoT Box <iot/iot-box/homepage>`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:167
-msgid "TMP-P60II"
-msgstr "TMP-P60II"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:169
 msgid ""
-"To bypass this issue, you can configure the printer to use the `ESC *` "
-"command."
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer`."
 msgstr ""
-"Pour contourner ce problème, vous pouvez configurer l’imprimante afin "
-"d’utiliser la commande `ESC *`."
+"Aller dans :menuselection:`Printer Server --> Administration --> Add "
+"Printer`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:168
+msgid ""
+"Select the printer and follow the on-screen instructions to complete the "
+"setup."
+msgstr ""
+"Sélectionner l'imprimante et suivre les instructions à l'écran pour terminer "
+"la configuration."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:171
 msgid ""
-"First, review Epson's website for compatibility for both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands."
+"If the printer is not on the list, the printer is likely :ref:`not connected "
+"correctly <iot/printer/connection>`."
 msgstr ""
-"Commencez par consulter le site web d’Epson pour vérifier la compatibilité "
-"avec les commandes `GS v 0 <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/gs_lv_0.html>`_ et `ESC * <https://download4.epson.biz/"
-"sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ ."
+"Si l'imprimante ne figure pas dans la liste, elle est probablement :ref:`mal "
+"connectée <iot/printer/connection>`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:175
+#: ../../export/content/applications/general/iot/devices/printer.rst:176
 msgid ""
-"If the printer is incompatible with `GS v 0` but supports `ESC *`, configure "
-"the IoT system to use the `ESC *` command as follows:"
+"`Add or install the printer in Windows. <https://support.microsoft.com/en-us/"
+"windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 msgstr ""
-"Si l’imprimante n’est pas compatible avec `GS v 0` mais prend en charge `ESC "
-"*`, configurez le système IoT pour utiliser la commande `ESC *` comme suit :"
+"`Ajouter ou installer l'imprimante dans Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/add-or-install-a-"
+"printer-in-windows>`_"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:178
 msgid ""
-"Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows virtual "
-"IoT's <iot/windows-iot/homepage>` homepage."
+"Restart the :ref:`Windows virtual IoT service <iot/windows_iot/restart>`."
 msgstr ""
-"Accédez à la page d'accueil de :ref:`l'IoT box's <iot/iot-box/homepage>` ou "
-"de :ref:`l'IoT virtuelle Windows <iot/windows-iot/homepage>`."
+"Redémarrer le :ref:`service IoT virtuel Windows <iot/windows_iot/restart>`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:180
+#: ../../export/content/applications/general/iot/devices/printer.rst:181
 msgid ""
-"Click the :guilabel:`Printer server` button, then "
-"click :guilabel:`Administration` on the CUPS page."
+"`Fix printer connection and printing problems in Windows <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-"
+"and-printing-problems-in-windows>`_"
 msgstr ""
-"Cliquez sur le bouton :guilabel:`Serveur d’impression`, puis cliquez "
-"sur :guilabel:`Administration` sur la page CUPS."
+"`Résoudre les problèmes de connexion et d'impression d'imprimante dans "
+"Windows <https://support.microsoft.com/en-us/windows/hardware/printer/fix-"
+"printer-connection-and-printing-problems-in-windows>`_"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:182
+#: ../../export/content/applications/general/iot/devices/printer.rst:185
+msgid "Printer prints random characters"
+msgstr "L'imprimante imprime des caractères aléatoires"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:187
 msgid ""
-"Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
-"the printer, and click :guilabel:`Continue`."
+"For most printers, the IoT gateway automatically detects and selects the "
+"correct driver. However, if no driver or the wrong driver is selected, the "
+"printer might print random characters."
 msgstr ""
-"Cliquez sur :guilabel:`Ajouter une imprimante` dans la "
-"section :guilabel:`Imprimantes`, sélectionnez l’imprimante, puis cliquez "
-"sur :guilabel:`Continuer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:186
-msgid "If the printer's name is still uncertain, take the following steps:"
-msgstr "Si le nom de l’imprimante reste incertain, procédez comme suit :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:188
-msgid "Take note of the listed printers on the CUPS page."
-msgstr "Notez les imprimantes listées sur la page CUPS."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:189
-msgid "Turn the printer off and refresh the page."
-msgstr "Éteignez l'imprimante et actualisez la page."
+"Pour la plupart des imprimantes, la passerelle IoT détecte et sélectionne "
+"automatiquement le bon pilote. Toutefois, si aucun pilote ou un mauvais "
+"pilote est sélectionné, l'imprimante risque d'imprimer des caractères "
+"aléatoires."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:190
-msgid ""
-"Compare the difference with the first list to see which printer disappeared."
-msgstr "Comparez avec la première liste pour voir quelle imprimante a disparu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:191
-msgid "Turn the printer back on and refresh the page again."
-msgstr "Remettez l'imprimante sous tension et actualisez à nouveau la page."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:192
-msgid "Double-check the list again to see if the printer re-appears."
-msgstr "Vérifiez à nouveau la liste pour voir si l'imprimante réapparaît."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:193
-msgid ""
-"The printer that disappeared and reappears again on the listed printers is "
-"the name of the printer in question. It can be :guilabel:`Unknown` "
-"under :guilabel:`Local printers`."
+msgid "Manually select the correct driver for a printer as follows:"
 msgstr ""
-"L’imprimante qui disparaît puis réapparaît dans la liste correspond à "
-"l’imprimante concernée. Elle peut apparaître comme :guilabel:`Inconnue` dans "
-"les :guilabel:`imprimantes locales`."
+"Sélectionner manuellement le pilote approprié pour une imprimante comme suit "
+":"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:196
 msgid ""
-"On the :guilabel:`Add Printer` page, specify the printer's :guilabel:`Name` "
-"using the following convention: "
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
+"Go to :menuselection:`Printer Server --> Printers` and select the printer."
 msgstr ""
-"Sur la page :guilabel:`Ajouter une imprimante`, spécifiez le :guilabel:`Nom` "
-"de l’imprimante en utilisant la convention suivante : "
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, où :"
+"Aller dans :menuselection:`Printer Server --> Printers` et sélectionner "
+"l'imprimante."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:199
+#: ../../export/content/applications/general/iot/devices/printer.rst:197
 msgid ""
-"`printer_name` is the printer's name. It can contain any character except "
-"`_`, `/`, `#`, or ` ` (space character)."
+"Set the :guilabel:`Administration` dropdown menu to :guilabel:`Modify "
+"Printer`."
 msgstr ""
-"`printer_name` est le nom de l’imprimante. Il peut contenir n’importe quel "
-"caractère sauf `_`, `/`, `#`, or ` ` (espace)."
+"Définir le menu déroulant :guilabel:`Administration` sur :guilabel:`Modify "
+"Printer`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:201
+#: ../../export/content/applications/general/iot/devices/printer.rst:198
 msgid ""
-"`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC *`)."
+"Select the printer, then follow the on-screen instructions to choose the "
+"appropriate :guilabel:`Make` and :guilabel:`Model`."
 msgstr ""
-"`IMC` : C'est l'abréviation d'*Image Mode Column* (nom simplifié de `ESC *`)."
+"Sélectionner l'imprimante, puis suivre les instructions à l'écran pour "
+"choisir le :guilabel:`Make` et le :guilabel:`Model` appropriés."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:202
-msgid "`param_1`: This stands for the specific parameter:"
-msgstr "`param_1` : Il s'agit du paramètre spécifique :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:204
 msgid ""
-"`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should be "
-"an integer describing the scale percentage that should be used. For example, "
-"`100` is the original size, `50` is half the size, and `200` is twice the "
-"size."
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver, "
+"choose :guilabel:`Generic` as the :guilabel:`Make` and :guilabel:`Generic "
+"Text-Only Printer (en)` as the :guilabel:`Model`."
 msgstr ""
-"`SCALE<X>` : échelle de l’image (en conservant les proportions). `X` doit "
-"être un entier indiquant le pourcentage d’échelle à utiliser. Par exemple, "
-"`100` correspond à la taille d’origine, `50` à la moitié de la taille et "
-"`200` au double."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:207
-msgid ""
-"`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if not "
-"specified)."
-msgstr ""
-"`LDV` : *Faible densité verticale* (sera défini sur *Densité verticale "
-"élevée* si ce n'est pas précisé)."
+"Les imprimantes de reçus Epson (ESC/POS) et les imprimantes d'étiquettes "
+"Zebra (ZPL) analysent directement les flux de commandes bruts provenant "
+"d'Odoo. Pour sélectionner un pilote générique, choisir :guilabel:`Generic` "
+"comme :guilabel:`Fabricant` et :guilabel:`Generic Text-Only Printer (en)` "
+"comme :guilabel:`Modèle`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:208
 msgid ""
-"`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* if "
+"`Download and install the latest driver in Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/download-and-install-"
+"the-latest-printer-drivers>`_"
+msgstr ""
+"`Télécharger et installer le dernier pilote sous Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/download-and-install-"
+"the-latest-printer-drivers>`_"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:212
+msgid ""
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver in Windows, "
+"follow this `Zebra guide <https://supportcommunity.zebra.com/s/article/Print-"
+"a-zpl-file-using-the-Generic-Text-Printer>`_."
+msgstr ""
+"Les imprimantes de tickets Epson (ESC/POS) et les imprimantes d'étiquettes "
+"Zebra (ZPL) analysent les flux de commandes bruts directement depuis Odoo. "
+"Pour sélectionner un pilote générique sous Windows, suivre ce `guide Zebra "
+"<https://supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-"
+"Generic-Text-Printer>`_."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:217
+msgid "DYMO printers"
+msgstr "Imprimantes DYMO"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:219
+msgid ""
+"The DYMO LabelWriter 450 Duo is the recommended DYMO printer to use with "
+"Odoo IoT gateways."
+msgstr ""
+"La DYMO LabelWriter 450 Duo est l'imprimante DYMO recommandée avec les "
+"passerelles IoT d'Odoo."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:221
+msgid ""
+"DYMO Series 5 printers are not compatible with the :doc:`IoT Box <../"
+"iot_box>` and require :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"Les imprimantes DYMO Series 5 ne sont pas compatibles avec l':doc:`IoT Box "
+"<../iot_box>` et nécessitent l':doc:`IoT virtuel Windows <../windows_iot>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:225
+msgid "Epson ESC * configuration"
+msgstr "Configuration Epson ESC *"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:228
+msgid ""
+"The following section applies only to the :doc:`IoT Box <../iot_box>`, not "
+"to :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"La section suivante s'applique uniquement à l':doc:`IoT Box <../iot_box>`, "
+"et non à l':doc:`IoT virtuel Windows <../windows_iot>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:231
+msgid ""
+"Certain legacy Epson :doc:`receipt printers <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>` (such as the TM-U220, TM-U230, TM-P60, "
+"and TM-P60II) print random characters when connected to an IoT Box. By "
+"default, the IoT Box uses the `GS v 0 <https://download4.epson.biz/sec_pubs/"
+"pos/reference_en/escpos/gs_lv_0.html>`_ command, which is not supported by "
+"those printers. If the printer supports the `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ "
+"command, configure the IoT Box to use the `ESC *` command as follows:"
+msgstr ""
+"Certaines anciennes :doc:`imprimantes de tickets <../../../sales/"
+"point_of_sale/hardware_network/receipt_printers>` Epson (telles que les TM-"
+"U220, TM-U230, TM-P60 et TM-P60II) impriment des caractères aléatoires "
+"lorsqu'elles sont connectées à une IoT Box. Par défaut, l'IoT Box utilise la "
+"commande `GS v 0 <https://download4.epson.biz/sec_pubs/pos/reference_en/"
+"escpos/gs_lv_0.html>`_, qui n'est pas prise en charge par ces imprimantes. "
+"Si l'imprimante prend en charge la commande `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_, "
+"configurer l'IoT Box pour utiliser la commande `ESC *` comme suit :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:240
+msgid ""
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer` and "
+"select the printer."
+msgstr ""
+"Aller dans :menuselection:`Printer Server --> Administration --> Add "
+"Printer` et sélectionner l'imprimante."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:242
+msgid ""
+"Follow the on-screen instructions, and when prompted for the "
+"printer :guilabel:`Name`, use the convention "
+"`<printer_name>__IMC_<param>_<param>_..._<param>__`, where:"
+msgstr ""
+"Suivre les instructions à l'écran et, lorsque le :guilabel:`Nom` de "
+"l'imprimante est demandé, utiliser la convention `<printer_name>__IMC_<param>"
+"_<param>_..._<param>__`, où :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:245
+msgid ""
+"`printer_name` is the printer name. Do not use the following characters in "
+"the name: `_`, `/`, `#`, or ` ` (space character)."
+msgstr ""
+"`printer_name` est le nom de l'imprimante. Ne pas utiliser les caractères "
+"suivants dans le nom : `_`, `/`, `#` ou ` ` (caractère espace)."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:247
+msgid ""
+"`param` is an optional printer parameter. The following parameters are "
+"available:"
+msgstr ""
+"`param` est un paramètre d'imprimante facultatif. Les paramètres suivants "
+"sont disponibles :"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:249
+msgid ""
+"`SCALE<X>`: The receipt size. `X` is an integer, where `100` is the original "
+"size, `50` is half the size, and `200` is twice the size."
+msgstr ""
+"`SCALE<X>` : taille du reçu. `X` est un entier, où `100` est la taille "
+"d'origine, `50` la moitié de la taille et `200` le double de la taille."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:251
+msgid ""
+"`LDV`: *Low Density Vertical* (defaults to *High Density Vertical* if not "
+"specified)."
+msgstr ""
+"`LDV` : *Low Density Vertical* (valeur par défaut : *High Density Vertical* "
+"si non spécifié)."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:252
+msgid ""
+"`LDH`: *Low Density Horizontal* (defaults to *High Density Horizontal* if "
 "not specified)."
 msgstr ""
-"`LDH` : *Faible densité horizontale* (sera défini sur *Densité horizontale "
-"élevée* si ce n'est pas précisé)."
+"`LDH` : *Faible densité horizontale* (par défaut *Haute densité horizontale* "
+"si non spécifié)."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:211
-msgid ""
-"*Density* parameters might need to be configured in a particular way, "
-"depending on the printer model."
-msgstr ""
-"Les paramètres de *densité* peuvent nécessiter une configuration spécifique "
-"selon le modèle de l’imprimante."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:213
+#: ../../export/content/applications/general/iot/devices/printer.rst:255
 msgid ""
 "Refer to `Epson's ESC * documentation <https://download4.epson.biz/sec_pubs/"
 "pos/reference_en/escpos/esc_asterisk.html>`_ to determine if the printer "
@@ -11767,666 +11892,95 @@ msgstr ""
 "sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ pour déterminer si ces "
 "paramètres doivent être définis."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:217
-msgid "The following are examples of proper and improper name formatting:"
-msgstr "Voici des exemples de formatage de nom correct et incorrect :"
+#: ../../export/content/applications/general/iot/devices/printer.rst:258
+msgid "If no parameters are set, the printer name should end with `__IMC__`."
+msgstr ""
+"Si aucun paramètre n'est défini, le nom de l'imprimante doit se terminer par "
+"`__IMC__`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:219
+#: ../../export/content/applications/general/iot/devices/printer.rst:261
 msgid "Proper name formatting:"
 msgstr "Formatage de nom correct :"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:221
+#: ../../export/content/applications/general/iot/devices/printer.rst:263
 msgid "`EPSONTMm30II__IMC__`"
 msgstr "`EPSONTMm30II__IMC__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:222
-msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
-msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#: ../../export/content/applications/general/iot/devices/printer.rst:264
+msgid "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
+msgstr "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:224
+#: ../../export/content/applications/general/iot/devices/printer.rst:266
 msgid ""
-"Improper name formatting (this will not prevent printing, but the result "
-"might not have the expected printed output):"
+"Improper name formatting (does not prevent printing, but may produce "
+"unexpected output):"
 msgstr ""
-"Formatage de nom incorrect (cela n'empêche pas l'impression, mais le "
-"résultat risque de ne pas être celui attendu) :"
+"Formatage incorrect du nom (n'empêche pas l'impression, mais peut produire "
+"un résultat inattendu) :"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:227
+#: ../../export/content/applications/general/iot/devices/printer.rst:268
 msgid "`EPSON TMm 30II`: The name cannot contain spaces."
 msgstr "`EPSON TMm 30II` : le nom ne peut pas contenir d’espaces."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:228
-msgid ""
-"`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
-msgstr "`EPSONTMm30II` : le nom est correct, mais `ESC *` ne sera pas utilisé."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:229
-msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
-msgstr ""
-"`EPSONTMm30II__IMC` : ce nom ne contient pas les caractères de fin `__`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:230
-msgid ""
-"`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any existing "
-"parameters."
-msgstr ""
-"`EPSONTMm30II__IMC_XDV__` : le paramètre `XDV` ne correspond à aucun "
-"paramètre existant."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:231
-msgid ""
-"`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
-"value."
-msgstr ""
-"`EPSONTMm30II__IMC_SCALE__` : le paramètre `SCALE` ne contient pas de valeur."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:233
-msgid ""
-"Once the printer's name has been defined using the appropriate naming "
-"convention, click :guilabel:`Continue`."
-msgstr ""
-"Une fois le nom de l’imprimante défini selon la convention appropriée, "
-"cliquez sur :guilabel:`Continuer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:235
-msgid ""
-"Set the :guilabel:`Make` value to :guilabel:`Raw` and the :guilabel:`Model` "
-"value to :guilabel:`Raw Queue (en)`."
-msgstr ""
-"Définissez la valeur du champ :guilabel:`Fabricant` sur :guilabel:`Raw` et "
-"celle du champ :guilabel:`Modèle` sur :guilabel:`Raw Queue (en)`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:237
-msgid ""
-"Click :guilabel:`Add Printer`. If everything was done correctly, the page "
-"should redirect to the :guilabel:`Banners` page."
-msgstr ""
-"Cliquez sur :guilabel:`Ajouter une imprimante`. Si tout a été correctement "
-"configuré, la page doit rediriger vers la page :guilabel:`Bannières`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:239
-msgid ""
-"Wait a few minutes for the IoT system to detect the printer and sync to "
-"Odoo's server."
-msgstr ""
-"Attendez quelques minutes pour que le système IoT détecte l’imprimante et la "
-"synchronise avec le serveur d’Odoo."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:240
-msgid ""
-":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
-"click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
-"click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
-"section, enable :guilabel:`IoT Box`, and select the printer in "
-"the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
-msgstr ""
-":ref:`Accéder aux paramètres du Point de Vente <pos/use/settings>` et "
-"sélectionner votre Point de Vente, ou cliquer sur le bouton points de "
-"suspension verticaux (:guilabel:`⋮`) sur une carte Point de Vente et cliquer "
-"sur :guilabel:`Modifier`. Faire défiler jusqu'à la "
-"section :guilabel:`Appareils connectés`, activer :guilabel:`Boîtier IoT`, et "
-"sélectionner l'imprimante dans le champ :guilabel:`Imprimante de reçus`. "
-"Cliquer sur :guilabel:`Enregistrer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:246
-msgid ""
-"If the printer was set up incorrectly (e.g., it continues to print random "
-"text, or the printed receipt is too large or too small), it cannot be "
-"modified via the printer's name in CUPS. Instead, configure a new printer "
-"from scratch with modified parameters, following the steps above."
-msgstr ""
-"Si l’imprimante a été configurée incorrectement (par exemple, si elle "
-"continue d’imprimer du texte aléatoire ou si le reçu imprimé est trop grand "
-"ou trop petit), il n’est pas possible de la modifier via le nom de "
-"l’imprimante dans CUPS. Il faut alors configurer une nouvelle imprimante "
-"depuis le début avec des paramètres modifiés, en suivant les étapes ci-"
-"dessus."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:254
-msgid ""
-"The following is an example of the troubleshooting process for a TM-U220B "
-"printer model using the `ESC *` command. The receipt pictured below is an "
-"example of a receipt that is printing correctly due to proper formatting (in "
-"theory):"
-msgstr ""
-"Voici un exemple de processus de dépannage pour un modèle d'imprimante TM-"
-"U220B à l'aide de la commande `ESC *`. Le reçu suivant est un exemple de "
-"reçu qui s'imprime correctement grâce à un formatage adéquat (en théorie) :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:258
-msgid "Properly formatted receipt picture from a demo database."
-msgstr ""
-"Image d'un reçu correctement formaté d'une base de données de démonstration."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:262
-msgid ""
-"Printing this receipt immediately without proper formatting will not work, "
-"as the TM-U220B printer model does not support the `GS v 0` command. "
-"Instead, random characters will be printed:"
-msgstr ""
-"L’impression immédiate de ce reçu sans mise en forme appropriée ne "
-"fonctionnera pas, car le modèle d’imprimante TM-U220B ne prend pas en charge "
-"la commande `GS v 0`. À la place, des caractères aléatoires seront imprimés :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:265
-msgid "Printer paper with seemingly random characters."
-msgstr "Papier d'impression avec des caractères apparemment aléatoires."
-
 #: ../../export/content/applications/general/iot/devices/printer.rst:269
-msgid ""
-"To properly configure formatting for the Epson TM-U220B printer model, "
-"follow these steps:"
-msgstr ""
-"Pour configurer correctement la mise en forme du modèle d’imprimante Epson "
-"TM-U220B, suivez les étapes suivantes :"
+msgid "`EPSONTMm30II`: Valid name, but does not use `ESC *`."
+msgstr "`EPSONTMm30II` : nom valide, mais n'utilise pas `ESC *`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:270
+msgid "`EPSONTMm30II__IMC`: Missing the closing `__`."
+msgstr "`EPSONTMm30II__IMC` : `__` de fermeture manquant."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:271
+msgid "`EPSONTMm30II__IMC_XDV__`: `XDV` is not a valid parameter."
+msgstr "`EPSONTMm30II__IMC_XDV__` : `XDV` n'est pas un paramètre valide."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:272
+msgid "`EPSONTMm30II__IMC_SCALE__`: `SCALE` is missing its integer value."
+msgstr "`EPSONTMm30II__IMC_SCALE__` : il manque la valeur entière de `SCALE`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:274
 msgid ""
-"After checking Epson's website for compatibility with both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer is "
-"indeed incompatible with `GS v 0` but supports `ESC *`."
+"Continue through the setup, and when prompted, set :guilabel:`Make` "
+"to :guilabel:`Raw` and :guilabel:`Model` to :guilabel:`Raw Queue (en)`."
 msgstr ""
-"Après avoir vérifié sur le site web d’Epson la compatibilité avec les "
-"commandes `GS v 0 <https://download4.epson.biz/sec_pubs/pos/reference_en/"
-"escpos/gs_lv_0.html>`_ et `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ , l’imprimante TM-U220B s’avère "
-"effectivement incompatible avec `GS v 0` mais prend en charge `ESC *`."
+"Poursuivre la configuration et, lorsque cela est demandé, définir "
+":guilabel:`Make` sur :guilabel:`Raw` et :guilabel:`Model` sur :guilabel:`Raw "
+"Queue (en)`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:276
-msgid "Epson compatibility evaluation from Epson website."
-msgstr "Évaluation de la compatibilité d'Epson à partir du site web d'Epson."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:279
-msgid "When adding the printer, CUPS displays the list of available printers:"
-msgstr ""
-"Lors de l’ajout de l’imprimante, CUPS affiche la liste des imprimantes "
-"disponibles :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:281
-msgid "Administration menu, add printer selection."
-msgstr "Menu Administration, sélection de l'imprimante à ajouter."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:285
+#: ../../export/content/applications/general/iot/devices/printer.rst:278
 msgid ""
-"In this case, the printer is connected via USB, so it is not part of "
-"the :guilabel:`Discovered Network Printers`. Instead, it is likely part of "
-"the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
-"unplugging the printer's USB cable from the IoT system and refreshing the "
-"page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
-"the printer reappears."
+"If the printer was set up incorrectly (for example, it still prints random "
+"characters, or the printed receipt is the wrong size), you cannot update the "
+"parameters by renaming the printer. Instead, add a new printer from scratch "
+"with the adjusted parameters."
 msgstr ""
-"Dans ce cas, l’imprimante est connectée via USB et ne fait donc pas partie "
-"des :guilabel:`Imprimantes réseau détectées`. Elle fait probablement partie "
-"de la sélection :guilabel:`Inconnu` sous :guilabel:`Imprimantes locales`. En "
-"débranchant le câble USB de l’imprimante du système IoT puis en actualisant "
-"la page, l’imprimante :guilabel:`Inconnu` disparaît. En la rebranchant, "
-"l’imprimante réapparaît."
+"Si l'imprimante a été configurée de manière incorrecte (par exemple, elle "
+"imprime toujours des caractères aléatoires ou le reçu imprimé n'a pas la "
+"bonne taille), vous ne pouvez pas mettre à jour les paramètres en renommant "
+"l'imprimante. À la place, ajouter une nouvelle imprimante à partir de zéro "
+"avec les paramètres ajustés."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:291
-msgid ""
-"For the naming convention, since the printer must print using the `ESC *` "
-"command, it is imperative to add `__IMC`."
+#: ../../export/content/applications/general/iot/devices/printer.rst:282
+msgid "Todo"
+msgstr "À faire"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:283
+msgid "Rewrite and move the barcode section to a new document."
 msgstr ""
-"Concernant la convention de nommage, puisque l’imprimante doit imprimer en "
-"utilisant la commande `ESC *`, il est impératif d’ajouter `__IMC`."
+"Réécrire et déplacer la section sur les codes-barres vers un nouveau "
+"document."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:294
-msgid "Epson TM-U220 specifications on manufacturer's website."
-msgstr ""
-"Spécifications de l'imprimante Epson TM-U220 sur le site web du fabricant."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:297
-msgid ""
-"For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
-"referencing the :guilabel:`Description` table on `Epson's ESC * website "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in this "
-"case, the `m` value **cannot** be 32 or 33 (otherwise, random characters "
-"will be printed)."
-msgstr ""
-"Pour ce modèle spécifique (TM-U220), la valeur m doit être égale à 0 ou 1. "
-"En se référant au tableau :guilabel:`Description` sur le site web `ESC "
-"d'Epson * <https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_, les valeurs possibles pour `m` sont 0, 1, 32 ou 33. "
-"Dans ce cas précis, la valeur `m` **ne peut pas** être 32 ou 33 (sinon, des "
-"caractères aléatoires seront imprimés)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:303
-msgid ""
-"The table includes the numeric values 32 and 33; they both occur if "
-"the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it has a "
-"*High Vertical Density*. In the case of configuring the Epson TM-U220, the "
-"*Low Vertical Density* will need to be forced, as this printer model does "
-"not support *High Vertical Density* for this command `ESC *`."
-msgstr ""
-"Le tableau inclut les valeurs numériques 32 et 33 ; celles-ci apparaissent "
-"lorsque le :guilabel:`Nombre de bits pour les données verticales` est défini "
-"sur 24, c’est-à-dire avec une *densité verticale élevée*. Dans le cas de la "
-"configuration de l’Epson TM-U220, une *faible densité verticale* doit être "
-"imposée, car ce modèle d’imprimante ne prend pas en charge la *densité "
-"verticale élevée* pour la commande `ESC *`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:308
-msgid ""
-"To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
-"convention."
-msgstr ""
-"Pour ajouter une *Faible densité verticale*, ajoutez le paramètre `LDV` à la "
-"convention d'appellation."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:310
-msgid ""
-"Add a *Low Vertical Density* (the `LDV` parameter) to the naming convention."
-msgstr ""
-"Ajoutez une *Faible densité verticale* (le paramètre `LDV`)  à la convention "
-"d'appellation."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:313
-msgid ""
-"Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` value "
-"to :guilabel:`Raw` and the :guilabel:`Model` value to :guilabel:`Raw Queue "
-"(en)`."
-msgstr ""
-"Cliquez sur :guilabel:`Continuer` pour poursuivre. Ensuite, définissez la "
-"valeur :guilabel:`Fabricant` sur :guilabel:`Raw` et la "
-"valeur :guilabel:`Modèle` sur :guilabel:`Raw Queue (en)`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:316
-msgid "Epson TM-U220 specifications on manufacturers website."
-msgstr ""
-"Spécifications de l'imprimante Epson TM-U220 sur le site web du fabricant."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:319
-msgid ""
-"However, when trying to print with the naming convention "
-"`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large and "
-"outside the margin. To resolve this, add a new printer (and naming "
-"convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
-msgstr ""
-"Cependant, lors d’une tentative d’impression avec la convention de nommage "
-"`EpsonTMU220B__IMC_LDV__`, le reçu est bien imprimé, mais il est trop grand "
-"et dépasse des marges. Pour résoudre ce problème, ajoutez une nouvelle "
-"imprimante (et une nouvelle convention de nommage) avec le paramètre "
-"`SCALE<X>` afin d’adapter la taille à celle du reçu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:323
-msgid "Here are some examples:"
-msgstr "Voici quelques exemples :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:328
-msgid "Printer Naming Convention"
-msgstr "Convention d'appellation de l'imprimante"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:329
-msgid "`EpsonTMU220B__IMC_LDV__`"
-msgstr "`EpsonTMU220B__IMC_LDV__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:330
-msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:331
-msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:332
-msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:333
-msgid "Receipt example format."
-msgstr "Exemple de format de reçu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:335
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
-msgstr ""
-"Format de reçu utilisant la convention d'appellation : "
-"EpsonTMU220B__IMC_LDV__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:337
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
-msgstr ""
-"Format de reçu utilisant la convention d'appellation : "
-"EpsonTMU220B__IMC_LDV_SCALE75__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:339
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
-msgstr ""
-"Format de reçu utilisant la convention d'appellation : "
-"EpsonTMU220B__IMC_LDV_LDH__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:341
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-msgstr ""
-"Format de reçu utilisant la convention d'appellation : "
-"EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:345
-msgid "DYMO LabelWriter print issue"
-msgstr "Problème d’impression avec la DYMO LabelWriter"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:347
-msgid ""
-"The DYMO LabelWriter has a known issue in printing with IoT systems. The "
-"OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
-"Printer` drivers. In order to print anything, the correct :guilabel:`Make "
-"and Model` needs to be set to reference the correct driver when using the "
-"device."
-msgstr ""
-"La DYMO LabelWriter présente un problème connu d’impression avec les "
-"systèmes IoT. Le serveur OpenPrinting CUPS installe l’imprimante avec des "
-"pilotes :guilabel:`Local RAW Printer`. Pour pouvoir imprimer correctement, "
-"la valeur :guilabel:`Fabricant et Modèle` doit être définie afin de "
-"référencer le pilote approprié lors de l’utilisation du périphérique."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:352
-msgid ""
-"Additionally, a new printer needs to be added to reduce the print delay that "
-"occurs after updating the driver."
-msgstr ""
-"De plus, une nouvelle imprimante doit être ajoutée afin de réduire le délai "
-"d’impression qui survient après la mise à jour du pilote."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:356
-msgid ""
-"The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for use "
-"with Odoo and IoT systems. This device combines two printers: a label "
-"printer and a tape printer. When configuring the following processes, it is "
-"essential to select the correct model (either DYMO LabelWriter 450 DUO Label "
-"(en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the following "
-"processes outline configuration steps for the DYMO LabelWriter 450 DUO Label "
-"(en) model. Adjust the model selections as needed."
-msgstr ""
-"L’imprimante DYMO LabelWriter 450 DUO est le modèle DYMO recommandé pour une "
-"utilisation avec Odoo et les systèmes IoT. Cet appareil combine deux "
-"imprimantes : une imprimante d’étiquettes et une imprimante de rubans. Lors "
-"de la configuration des processus suivants, il est essentiel de sélectionner "
-"le modèle approprié (DYMO LabelWriter 450 DUO Label (en) ou DYMO LabelWriter "
-"450 DUO Tape (en)). Par souci de cohérence, les processus ci-dessous "
-"décrivent la configuration du modèle DYMO LabelWriter 450 DUO Label (en). "
-"Adaptez la sélection du modèle si nécessaire."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:362
-msgid ""
-"DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
-"iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
-"windows_iot>`."
-msgstr ""
-"Les imprimantes DYMO Series 5 ne sont pas compatibles avec l':doc:`IoT Box "
-"<../iot_box>` et doivent être associées à un :doc:`IoT virtuel Windows <../"
-"windows_iot>`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:368
-msgid "DYMO LabelWriter not printing"
-msgstr "La DYMO LabelWriter n’imprime pas"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:370
-msgid "If the DYMO LabelWriter fails to print, install a new driver:"
-msgstr "Si la DYMO LabelWriter n’imprime pas, installez un nouveau pilote :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:372
-#: ../../export/content/applications/general/iot/devices/printer.rst:408
-msgid ""
-"Access the IoT system's homepage and click :menuselection:`Printer server` "
-"to open the OpenPrinting CUPS console."
-msgstr ""
-"Accédez à la page d’accueil du système IoT et cliquez "
-"sur :menuselection:`Serveur d’impression` pour ouvrir la console "
-"OpenPrinting CUPS."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:374
-msgid ""
-"Click :menuselection:`Printers` in the top menu, then click the printer in "
-"the list."
-msgstr ""
-"Cliquez sur :menuselection:`Imprimantes` dans le menu supérieur, puis "
-"cliquez sur l’imprimante dans la liste."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:375
-msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
-msgstr "Sélectionnez :guilabel:`Maintenance` dans le premier menu déroulant."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:376
-msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
-msgstr ""
-"Sélectionnez :guilabel:`Modifier l’imprimante` dans le second menu déroulant."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:378
-msgid ""
-"Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
-"dropdown\n"
-"menus highlighted."
-msgstr ""
-"Modifiez la marque et le modèle de la DYMO LabelWriter. Menus déroulants "
-"Maintenance et Modifier \n"
-"mis en évidence."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:382
-msgid ""
-"Select the specific network connection/printer on which the modification "
-"should be made and click :guilabel:`Continue`."
-msgstr ""
-"Sélectionnez la connexion réseau ou l’imprimante spécifique sur laquelle la "
-"modification doit être effectuée, puis cliquez sur :guilabel:`Continuer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:384
-msgid ""
-"On the next page, click :guilabel:`Continue`, then select :guilabel:`DYMO` "
-"from the :guilabel:`Make` dropdown list."
-msgstr ""
-"Sur la page suivante, cliquez sur :guilabel:`Continuer`, puis "
-"sélectionnez :guilabel:`DYMO` dans la liste déroulante :guilabel:`Fabricant`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:386
-msgid ""
-"Click on :guilabel:`Continue` and set the :guilabel:`Model` "
-"to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"Cliquez sur :guilabel:`Continuer` et définissez le :guilabel:`Modèle` "
-"sur :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (ou le modèle DYMO "
-"utilisé)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:388
-msgid ""
-"Click :guilabel:`Modify Printer` to set the new driver; a confirmation page "
-"appears."
-msgstr ""
-"Cliquez sur :guilabel:`Modifier l’imprimante` pour définir le nouveau "
-"pilote ; une page de confirmation s’affiche."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:389
-msgid ""
-"Click :menuselection:`Printers` in the top menu; all printers installed on "
-"the OpenPrinting CUPS server appear, including the newly "
-"updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"Cliquez sur :menuselection:`Imprimantes` dans le menu supérieur ; toutes les "
-"imprimantes installées sur le serveur OpenPrinting CUPS apparaissent, y "
-"compris la :guilabel:`DYMO LabelWriter 450 DUO Label` mise à jour (ou le "
-"modèle DYMO utilisé)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:392
-msgid ""
-"Click the newly updated printer, then click the :guilabel:`Maintenance` "
-"dropdown menu and select :guilabel:`Print Test Page` to print a test label. "
-"The test label is printed after a few seconds if the driver update was "
-"successful."
-msgstr ""
-"Cliquez sur l’imprimante mise à jour, puis cliquez sur le menu "
-"déroulant :guilabel:`Maintenance` et sélectionnez :guilabel:`Imprimer une "
-"page de test` pour imprimer une étiquette de test. L’étiquette de test est "
-"imprimée après quelques secondes si la mise à jour du pilote a réussi."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:396
-msgid "To reduce this delay, add a new printer using the steps below."
-msgstr ""
-"Pour réduire ce délai, ajoutez une nouvelle imprimante en suivant les étapes "
-"ci-dessous."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:399
-msgid "DYMO LabelWriter print delay"
-msgstr "Délai d’impression de la DYMO LabelWriter"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:402
-msgid ""
-"If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
-"recognized (i.e., it has a :guilabel:`RAW` driver type), then :ref:`update "
-"the drivers on the device <printer/dymo/update_drivers>`."
-msgstr ""
-"Si l’imprimante DYMO LabelWriter 450 DUO n’imprime pas du tout ou n’est pas "
-"reconnue (par exemple, elle utilise un pilote de "
-"type :guilabel:`RAW`), :ref:`mettez à jour les pilotes du périphérique "
-"<printer/dymo/update_drivers>`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:406
-msgid ""
-"To resolve the delay issue after modifying the driver, reinstall the printer:"
-msgstr ""
-"Pour résoudre le problème de délai après la modification du pilote, "
-"réinstallez l’imprimante :"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:410
-msgid ""
-"Click :menuselection:`Administration` in the top menu, then "
-"click :guilabel:`Add a Printer`."
-msgstr ""
-"Cliquez sur :menuselection:`Administration` dans le menu supérieur, puis "
-"cliquez sur :guilabel:`Ajouter une imprimante`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:411
-msgid ""
-"On the next page, in the :guilabel:`Local Printers` section, "
-"select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 DUO "
-"Label)` (or whichever DYMO printer model is being used) pre-installed "
-"printer. Click :guilabel:`Continue`."
-msgstr ""
-"Sur la page suivante, dans la section :guilabel:`Imprimantes locales`, "
-"sélectionnez l’imprimante préinstallée :guilabel:`DYMO LabelWriter 450 DUO "
-"Label (DYMO LabelWriter 450 DUO Label)` (ou le modèle DYMO utilisé). Cliquez "
-"sur :guilabel:`Continuer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:415
-msgid ""
-"Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
-"Label\n"
-"highlighted."
-msgstr ""
-"Écran Ajouter une imprimante sur OpenPrinting CUPS avec DYMO LabelWriter 450 "
-"DUO Label \n"
-"mis en évidence."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:419
-msgid ""
-"On the following screen, update the :guilabel:`Name` to something easily "
-"identifiable, as the original printer will remain in the list. Then, "
-"click :guilabel:`Continue`."
-msgstr ""
-"Sur l’écran suivant, modifiez le :guilabel:`Nom` afin qu’il soit facilement "
-"identifiable, car l’imprimante d’origine restera dans la liste. Cliquez "
-"ensuite sur :guilabel:`Continuer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:422
-msgid ""
-"Rename printer page in the 'Add a Printer' flow, with the name field "
-"highlighted."
-msgstr ""
-"Page de renommage de l’imprimante dans le flux Ajouter une imprimante, avec "
-"le champ Nom mis en évidence."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:425
-msgid ""
-"Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)` (or whichever DYMO printer model is being used), then "
-"click :guilabel:`Add Printer` to complete the installation."
-msgstr ""
-"Définissez le champ :guilabel:`Modèle` sur :guilabel:`DYMO LabelWriter 450 "
-"DUO Label (en)` (ou le modèle DYMO utilisé), puis cliquez "
-"sur :guilabel:`Ajouter une imprimante` pour terminer l’installation."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:429
-msgid ""
-"Choose model screen on the OpenPrinting CUPS console with model and add a "
-"printer\n"
-"highlighted."
-msgstr ""
-"Écran de sélection du modèle sur la console OpenPrinting CUPS avec le modèle "
-"et le bouton Ajouter une imprimante \n"
-"mis en évidence."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:433
-msgid ""
-"Click :menuselection:`Printers` in the top menu and click the newly "
-"installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever "
-"DYMO printer model is being used) from in the list."
-msgstr ""
-"Cliquez sur :menuselection:`Imprimantes` dans le menu supérieur et "
-"sélectionnez la nouvelle imprimante :guilabel:`DYMO LabelWriter 450 DUO "
-"Label` (ou le modèle DYMO utilisé) dans la liste."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:437
-msgid "Printer page with newly installed printer highlighted."
-msgstr ""
-"Page de l’imprimante avec la nouvelle imprimante installée mise en évidence."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:440
-msgid ""
-"Click the :guilabel:`Maintenance` dropdown list and select :guilabel:`Print "
-"Test Page` to print a test label. The test label should print out "
-"immediately, or after one or two seconds."
-msgstr ""
-"Cliquez sur le menu déroulant :guilabel:`Maintenance` et "
-"sélectionnez :guilabel:`Imprimer une page de test` pour imprimer une "
-"étiquette de test. L’étiquette doit s’imprimer immédiatement ou après une ou "
-"deux secondes."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:444
-msgid "The Zebra printer does not print anything"
-msgstr "L’imprimante Zebra n’imprime rien"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:446
-msgid ""
-"Zebra printers are quite sensitive to the format of the printed Zebra "
-"Programming Language (ZPL) code. If nothing comes out of the printer or "
-"blank labels are printed, try changing the format of the report sent to the "
-"printer. To do so, activate the :ref:`developer mode <developer-mode>`, go "
-"to :menuselection:`Settings --> Technical --> User Interface --> Views`, and "
-"search for the corresponding template."
-msgstr ""
-"Les imprimantes Zebra sont très sensibles au format du code Zebra "
-"Programming Language (ZPL) imprimé. Si rien ne sort de l’imprimante ou si "
-"des étiquettes vierges sont imprimées, essayez de modifier le format du "
-"rapport envoyé à l’imprimante. Pour ce faire, activez le :ref:`mode "
-"développeur <developer-mode>`, allez dans :menuselection:`Paramètres --> "
-"Technique --> Interface utilisateur --> Vues`puis recherchez le modèle "
-"correspondant."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:453
-msgid ""
-"`Zebra's instructions on printing ZPL files <https://"
-"supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-Text-"
-"Printer>`_"
-msgstr ""
-"`Instructions Zebra sur l’impression des fichiers ZPL <https://"
-"supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-Text-"
-"Printer>`_"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:457
+#: ../../export/content/applications/general/iot/devices/printer.rst:286
 msgid "Barcode scanner issues"
 msgstr "Problèmes de lecteur de codes-barres"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:460
+#: ../../export/content/applications/general/iot/devices/printer.rst:289
 msgid "The characters read by the barcode scanner do not match the barcode"
 msgstr ""
 "Les caractères lus par le lecteur de codes-barres ne correspondent pas au "
 "code-barres"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:462
+#: ../../export/content/applications/general/iot/devices/printer.rst:291
 msgid ""
 "By default, most barcode scanners are configured in the US QWERTY format. If "
 "the barcode scanner uses a different layout, go to :menuselection:`IoT --> "
@@ -12439,8 +11993,8 @@ msgstr ""
 "la carte du périphérique du lecteur de codes-barres. Sélectionnez ensuite la "
 "langue appropriée dans le champ :guilabel:`Disposition du clavier`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:467
-#: ../../export/content/applications/general/iot/devices/printer.rst:497
+#: ../../export/content/applications/general/iot/devices/printer.rst:296
+#: ../../export/content/applications/general/iot/devices/printer.rst:326
 msgid ""
 "The :guilabel:`Keyboard Layout` is language-specific, with available options "
 "varying based on the device and the language of the database "
@@ -12451,11 +12005,11 @@ msgstr ""
 "données (par exemple, :guilabel:`English (UK)`, :guilabel:`English (US)`, "
 "etc.)."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:472
+#: ../../export/content/applications/general/iot/devices/printer.rst:301
 msgid "Nothing happens when a barcode is scanned"
 msgstr "Rien ne se passe lorsqu'un code-barres est scanné"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:474
+#: ../../export/content/applications/general/iot/devices/printer.rst:303
 msgid ""
 "Make sure the correct device is selected in the :doc:`Point of Sale settings "
 "</applications/sales/point_of_sale/hardware_network/pos_iot>` (when "
@@ -12467,20 +12021,20 @@ msgstr ""
 "pos_iot>` (le cas échéant) et que le code-barres est configuré pour envoyer "
 "un caractère `ENTER` (code de touche 28) à la fin de chaque code-barres."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:479
+#: ../../export/content/applications/general/iot/devices/printer.rst:308
 msgid "The barcode scanner is detected as a keyboard"
 msgstr "Le lecteur de codes-barres est détecté comme un clavier"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:482
+#: ../../export/content/applications/general/iot/devices/printer.rst:311
 msgid ""
 "Some barcode scanners are identified as USB keyboards rather than barcode "
-"scanners and are not recognized by IoT systems."
+"scanners and are not recognized by IoT gateways."
 msgstr ""
-"Certains lecteurs de codes-barres sont identifiés comme des claviers USB "
-"plutôt que comme des lecteurs de codes-barres et ne sont pas reconnus par "
-"les systèmes IoT."
+"Certains lecteurs de code-barres sont identifiés comme des claviers USB "
+"plutôt que comme des lecteurs de code-barres et ne sont pas reconnus par les "
+"passerelles IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:485
+#: ../../export/content/applications/general/iot/devices/printer.rst:314
 msgid ""
 "To change the device type manually, go to :menuselection:`IoT --> Devices` "
 "and click the barcode device's card. Then, enable :guilabel:`Is scanner`."
@@ -12490,11 +12044,11 @@ msgstr ""
 "périphérique du lecteur de codes-barres. Activez ensuite "
 "l’option :guilabel:`Est un scanner`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:489
+#: ../../export/content/applications/general/iot/devices/printer.rst:318
 msgid "The barcode scanner processes barcode characters individually"
 msgstr "Le lecteur de codes-barres traite les caractères individuellement"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:491
+#: ../../export/content/applications/general/iot/devices/printer.rst:320
 msgid ""
 "When accessing the mobile version of Odoo from a mobile device or tablet "
 "paired with a barcode scanner via the IoT system, the scanner might "
@@ -18156,6 +17710,1068 @@ msgstr ":doc:`Droits d'accès </applications/general/users/access_rights>`"
 #: ../../export/content/applications/general/users/user_portals/updating_portal_info.rst:154
 msgid ":doc:`Portal access documentation <portal_access>`"
 msgstr ":doc:`Documentation sur l'accès portail <portal_access>`"
+
+#~ msgid ""
+#~ "Printer installation can be done in a few easy steps. The printer can be "
+#~ "used to print receipts, labels, orders, or even reports from the "
+#~ "different Odoo apps. In addition, printer actions can be assigned as an "
+#~ "*action on a trigger* during the manufacturing process, or added onto a "
+#~ "quality control point or a quality check."
+#~ msgstr ""
+#~ "Vous pouvez installer une imprimante en quelques étapes faciles. "
+#~ "L'imprimante peut être utilisée pour imprimer des reçus, des étiquettes, "
+#~ "des ordres ou même des rapports des différentes applications d'Odoo. De "
+#~ "plus, les actions de l'imprimante peuvent être assignées comme une "
+#~ "*action sur un déclencheur* pendant le processus de fabrication ou "
+#~ "ajoutées à un point de contrôle qualité ou à un contrôle qualité."
+
+#~ msgid ""
+#~ "The **only** way to connect a printer directly to an Odoo database is "
+#~ "through the use of an IoT system. Without an IoT system, printing can "
+#~ "still occur, but it is managed through the printer itself, which is not "
+#~ "the recommended process."
+#~ msgstr ""
+#~ "La **seule** façon de connecter directement une imprimante à une base de "
+#~ "données Odoo est d’utiliser un système IoT. Sans système IoT, "
+#~ "l’impression reste possible, mais elle est alors gérée directement par "
+#~ "l’imprimante, ce qui n’est pas la méthode recommandée."
+
+#~ msgid ""
+#~ "IoT systems support printers connected through USB or network connection. "
+#~ "`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are "
+#~ "detected automatically, and appear in the :guilabel:`Devices` list of the "
+#~ "IoT app."
+#~ msgstr ""
+#~ "Les systèmes IoT prennent en charge les imprimantes connectées via USB ou "
+#~ "réseau. Les `imprimantes prises en charge <https://www.odoo.com/page/iot-"
+#~ "hardware>`_ sont détectées automatiquement et apparaissent dans la "
+#~ "liste :guilabel:`Appareils` de l'application IoT."
+
+#~ msgid ""
+#~ "Printers connecting to the IoT system via the network must be on the "
+#~ "**same network** as the IoT system."
+#~ msgstr ""
+#~ "Les imprimantes connectées au système IoT via le réseau doivent se "
+#~ "trouver sur le **même réseau** que le système IoT."
+
+#~ msgid ""
+#~ "Printers can take up to two minutes to appear in the IoT "
+#~ "app's :guilabel:`Devices` list."
+#~ msgstr ""
+#~ "L’apparition d’une imprimante dans la liste :guilabel:`Périphériques` de "
+#~ "l’application IoT peut prendre jusqu’à deux minutes."
+
+#~ msgid ""
+#~ "To test the printer, open the IoT app, click the :ref:`IoT system's card "
+#~ "<iot/connect/IoT-form>`, select the printer device, then "
+#~ "click :guilabel:`Test`. A successful test prints a test page. If no page "
+#~ "is printed, ensure the printer is powered on and the connection is "
+#~ "correct."
+#~ msgstr ""
+#~ "Pour tester l'imprimante, ouvrir l'application IoT, cliquer sur "
+#~ "la :ref:`carte du système IoT <iot/connect/IoT-form>`, sélectionner le "
+#~ "périphérique d'impression, puis cliquer sur :guilabel:`Tester`. Un test "
+#~ "réussi imprime une page de test. Si aucune page n'est imprimée, s'assurer "
+#~ "que l'imprimante est allumée et que la connexion est correcte."
+
+#~ msgid "Link a printer"
+#~ msgstr "Connecter une imprimante"
+
+#~ msgid "Link work orders to a printer"
+#~ msgstr "Associer des ordres de travail à une imprimante"
+
+#~ msgid ""
+#~ "Work orders can be linked to printers, via a quality control point, to "
+#~ "print labels for manufactured products."
+#~ msgstr ""
+#~ "Les ordres de travail peuvent être associés à des imprimantes, via un "
+#~ "point de contrôle qualité, afin d’imprimer des étiquettes pour les "
+#~ "produits fabriqués."
+
+#~ msgid ""
+#~ "In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
+#~ "device can be set up on a quality control point. To do so, go to "
+#~ "the :menuselection:`Quality --> Quality Control --> Control Points`, and "
+#~ "open the desired control point."
+#~ msgstr ""
+#~ "Dans :doc:`l’app Qualité </applications/inventory_and_mrp/quality>`, un "
+#~ "périphérique peut être configuré sur un point de contrôle qualité. Pour "
+#~ "ce faire, accédez à :menuselection:`Qualité --> Contrôle qualité --> "
+#~ "Points de contrôle`, puis ouvrez le point de contrôle souhaité."
+
+#~ msgid ""
+#~ "A manufacturing operation and work order operation need to be attached to "
+#~ "a quality control point before the :guilabel:`Type` field allows for "
+#~ "the :guilabel:`Print Label` option to be selected."
+#~ msgstr ""
+#~ "Une opération de fabrication et une opération d’ordre de travail doivent "
+#~ "être associées à un point de contrôle qualité avant que le "
+#~ "champ :guilabel:`Type` ne permette de sélectionner "
+#~ "l’option :guilabel:`Imprimer une étiquette`."
+
+#~ msgid ""
+#~ "From here, edit the control point by selecting the :guilabel:`Type` "
+#~ "field, and selecting :guilabel:`Print Label` from the dropdown menu of "
+#~ "options. Doing so reveals the :guilabel:`Device` field, where the "
+#~ "attached device can be selected."
+#~ msgstr ""
+#~ "À partir de là, modifiez le point de contrôle en sélectionnant le "
+#~ "champ :guilabel:`Type`, puis choisissez :guilabel:`Imprimer une "
+#~ "étiquette` dans le menu déroulant. Cette action fait apparaître le "
+#~ "champ :guilabel:`Périphérique`, dans lequel le périphérique associé peut "
+#~ "être sélectionné."
+
+#~ msgid ""
+#~ "The printer can now be used with the selected quality control point. When "
+#~ "the quality control point is reached during the manufacturing process, "
+#~ "the database presents the option to print labels for a specific product."
+#~ msgstr ""
+#~ "Vous pouvez désormais utiliser l'imprimante sur le point de contrôle "
+#~ "qualité sélectionné. Lorsque vous atteignez ce point de contrôle qualité "
+#~ "pendant le processus de fabrication, la base de données vous donne "
+#~ "l'option d'imprimer des étiquettes pour un produit spécifique."
+
+#~ msgid ""
+#~ "Quality control points can also be accessed by navigating "
+#~ "to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
+#~ "the :guilabel:`Quality Control Points` tab to add them to the device."
+#~ msgstr ""
+#~ "Les points de contrôle qualité sont également accessibles en accédant "
+#~ "à :menuselection:`IoT --> Périphériques`, puis en sélectionnant le "
+#~ "périphérique. Accédez à l’onglet :guilabel:`Points de contrôle qualité` "
+#~ "pour les ajouter au périphérique."
+
+#~ msgid ""
+#~ "On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
+#~ "quality_management/quality_checks>`, the :guilabel:`Type` of check can "
+#~ "also be set to :guilabel:`Print Label`."
+#~ msgstr ""
+#~ "Sur un :doc:`formulaire de contrôle qualité </applications/"
+#~ "inventory_and_mrp/quality/quality_management/quality_checks>`, "
+#~ "le :guilabel:`Type` de contrôle peut également être défini "
+#~ "sur :guilabel:`Imprimer une étiquette`."
+
+#~ msgid "Link reports to a printer"
+#~ msgstr "Associer des rapports à une imprimante"
+
+#~ msgid "It is possible to link report types to a specific printer. To do so:"
+#~ msgstr ""
+#~ "Il est possible d’associer des types de rapports à une imprimante "
+#~ "spécifique. Pour ce faire :"
+
+#~ msgid ""
+#~ "Go to :menuselection:`IoT --> Devices` and select the desired printer."
+#~ msgstr ""
+#~ "Accédez à :menuselection:`IoT --> Périphériques` et sélectionnez "
+#~ "l’imprimante souhaitée."
+
+#~ msgid ""
+#~ "Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a "
+#~ "line`."
+#~ msgstr ""
+#~ "Accédez à l’onglet :guilabel:`Rapports de l’imprimante` et cliquez "
+#~ "sur :guilabel:`Ajouter une ligne`."
+
+#~ msgid ""
+#~ "In the pop-up that opens, select the types of reports to be linked to the "
+#~ "printer and click :guilabel:`Select`."
+#~ msgstr ""
+#~ "Dans la fenêtre contextuelle qui s’ouvre, sélectionnez les types de "
+#~ "rapports à associer à l’imprimante, puis cliquez "
+#~ "sur :guilabel:`Sélectionner`."
+
+#~ msgid "The list of reports assigned to a printer in the IoT app."
+#~ msgstr ""
+#~ "La liste des rapports assignés à une imprimante dans l’application IoT."
+
+#~ msgid ""
+#~ "Reports can also be configured by :ref:`enabling the developer mode "
+#~ "<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
+#~ "Reports`. Select the desired report from the list and set "
+#~ "an :guilabel:`IoT Device`."
+#~ msgstr ""
+#~ "Les rapports peuvent également être configurés en :ref:`activant le mode "
+#~ "développeur <developer-mode>`, puis en accédant "
+#~ "à :menuselection:`Paramètres --> Technique --> Rapports`. Sélectionnez le "
+#~ "rapport souhaité dans la liste et définissez un :guilabel:`périphérique "
+#~ "IoT`."
+
+#~ msgid ""
+#~ "The first time a linked report is selected to print, a :guilabel:`Select "
+#~ "Printers` pop-up window appears. Tick the checkbox next to the correct "
+#~ "printer for the report, and click :guilabel:`Print`. At that point, the "
+#~ "report is linked to the printer."
+#~ msgstr ""
+#~ "La première fois qu’un rapport associé est sélectionné pour l’impression, "
+#~ "une fenêtre contextuelle :guilabel:`Sélectionner des imprimantes` "
+#~ "apparaît. Cochez la case en regard de l’imprimante appropriée pour ce "
+#~ "rapport, puis cliquez sur :guilabel:`Imprimer`. À ce stade, le rapport "
+#~ "est associé à l’imprimante."
+
+#~ msgid "Clear device printer cache"
+#~ msgstr "Vider le cache d’imprimante du périphérique"
+
+#~ msgid ""
+#~ "After a printer is linked to print a report, the setting is saved in a "
+#~ "browser's cache. This means a user can have different devices saved in "
+#~ "their cache for different reports, based on the device they use to access "
+#~ "Odoo. It also means different users can have a report automatically "
+#~ "printed from different printers, based on their preferences."
+#~ msgstr ""
+#~ "Une fois qu’une imprimante est associée à l’impression d’un rapport, ce "
+#~ "paramètre est enregistré dans le cache du navigateur. Cela signifie qu’un "
+#~ "utilisateur peut avoir différents périphériques enregistrés dans son "
+#~ "cache pour différents rapports, en fonction de l’appareil utilisé pour "
+#~ "accéder à Odoo. Cela signifie également que différents utilisateurs "
+#~ "peuvent voir un rapport s’imprimer automatiquement sur différentes "
+#~ "imprimantes, selon leurs préférences."
+
+#~ msgid ""
+#~ "To unlink a report from a printer, navigate to :menuselection:`IoT --> "
+#~ "Configuration --> Reset Linked Printers`. This generates a list of "
+#~ "reports that are linked to a printer on the current device. Click "
+#~ "the :guilabel:`Unlink` button next to each report to remove the link."
+#~ msgstr ""
+#~ "Pour dissocier un rapport d’une imprimante, accédez à :menuselection:`IoT "
+#~ "--> Configuration --> Réinitialiser les imprimantes associées`. Cette "
+#~ "action génère une liste des rapports associés à une imprimante sur "
+#~ "l’appareil actuel. Cliquez sur le bouton :guilabel:`Dissocier` à côté de "
+#~ "chaque rapport pour supprimer l’association."
+
+#~ msgid ""
+#~ "This step **only** prevents the report from automatically printing to the "
+#~ "listed printer from the current browser. The report is still :ref:`linked "
+#~ "<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` "
+#~ "tab."
+#~ msgstr ""
+#~ "Cette étape empêche **uniquement** l’impression automatique du rapport "
+#~ "vers l’imprimante indiquée depuis le navigateur actuel. Le rapport "
+#~ "reste :ref:`associé <iot/link-printer>` au périphérique dans "
+#~ "l’onglet :guilabel:`Rapports de l’imprimante`."
+
+#~ msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
+#~ msgstr ""
+#~ ":ref:`Impression des commandes du PdV <pos/restaurant/orders-printing>`"
+
+#~ msgid "Potential issues"
+#~ msgstr "Problèmes potentiels"
+
+#~ msgid "The printer is not detected"
+#~ msgstr "L'imprimante n'est pas détectée"
+
+#~ msgid ""
+#~ "If a printer does not appear in the devices list, go to the :ref:`IoT "
+#~ "box's <iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-"
+#~ "iot/homepage>` homepage, click :guilabel:`Show` in "
+#~ "the :guilabel:`Devices` section, and make sure the printer is listed."
+#~ msgstr ""
+#~ "Si une imprimante n’apparaît pas dans la liste des Périphériques, accédez "
+#~ "à la page d’accueil de :ref:`l’IoT box <iot/iot-box/homepage>` ou "
+#~ "de :ref:`l’IoT virtuel Windows <iot/windows-iot/homepage>`, cliquez "
+#~ "sur :guilabel:`Afficher` dans la section :guilabel:`Périphériques`, puis "
+#~ "vérifiez que l’imprimante est bien listée."
+
+#~ msgid ""
+#~ "If the printer does not appear on the IoT system's homepage, "
+#~ "click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
+#~ "and :guilabel:`Add Printer`. If the printer is not in the list, it is "
+#~ "likely not connected properly."
+#~ msgstr ""
+#~ "Si l’imprimante n’apparaît pas sur la page d’accueil du système IoT, "
+#~ "cliquez sur :guilabel:`Serveur d’impression`, puis "
+#~ "sur :guilabel:`Administration`, et enfin sur :guilabel:`Ajouter une "
+#~ "imprimante`. Si l’imprimante n’apparaît pas dans la liste, il est "
+#~ "probable qu’elle ne soit pas correctement connectée."
+
+#~ msgid "The printer outputs random text"
+#~ msgstr "L'imprimante produit un texte aléatoire"
+
+#~ msgid ""
+#~ "For most printers, the correct driver should be automatically detected "
+#~ "and selected. However, in some cases, the automatic detection mechanism "
+#~ "might not be enough, and if no driver is found, the printer might print "
+#~ "random characters."
+#~ msgstr ""
+#~ "Pour la plupart des imprimantes, le bon pilote est automatiquement "
+#~ "détecté et sélectionné. Cependant, dans certains cas, il se peut que le "
+#~ "mécanisme de détection automatique ne soit pas suffisant et que, si aucun "
+#~ "pilote n'est trouvé, l'imprimante puisse imprimer des caractères "
+#~ "aléatoires."
+
+#~ msgid ""
+#~ "The solution is to manually select the corresponding driver. On the IoT "
+#~ "system's homepage, click :guilabel:`Printer Server`, "
+#~ "then :guilabel:`Printers`, and select the printer in the list. In "
+#~ "the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
+#~ "Printer`. Follow the steps and select the printer's *make* and *model*."
+#~ msgstr ""
+#~ "La solution consiste à sélectionner manuellement le pilote correspondant. "
+#~ "Sur la page d’accueil du système IoT, cliquez sur :guilabel:`Serveur "
+#~ "d’impression`, puis sur :guilabel:`Imprimantes`, et sélectionnez "
+#~ "l’imprimante dans la liste. Dans le menu "
+#~ "déroulant :guilabel:`Administration`, cliquez sur :guilabel:`Modifier "
+#~ "l’imprimante`. Suivez les étapes et sélectionnez la *marque* et le "
+#~ "*modèle* de l’imprimante."
+
+#~ msgid "Edit the printer connected to the IoT system."
+#~ msgstr "Modifier l’imprimante connectée au système IoT."
+
+#~ msgid ""
+#~ "Epson receipt printers and Zebra label printers do not need a driver to "
+#~ "work. Make sure that no driver is selected for those printers."
+#~ msgstr ""
+#~ "Les imprimantes de reçus Epson et les imprimantes d’étiquettes Zebra "
+#~ "n’ont pas besoin de pilote pour fonctionner. Assurez-vous qu’aucun pilote "
+#~ "n’est sélectionné pour ces imprimantes."
+
+#~ msgid "Epson configuration special case"
+#~ msgstr "Cas particulier de la configuration Epson"
+
+#~ msgid ""
+#~ "Most Epson printers support printing receipts in Odoo Point of Sale using "
+#~ "the `GS v 0` command. However, the following Epson printer models do not "
+#~ "support this command:"
+#~ msgstr ""
+#~ "La plupart des imprimantes Epson prennent en charge l’impression de reçus "
+#~ "dans le point de vente d’Odoo à l’aide de la commande `GS v 0`. "
+#~ "Toutefois, les modèles d’imprimantes Epson suivants ne prennent pas en "
+#~ "charge cette commande :"
+
+#~ msgid "TM-U220"
+#~ msgstr "TM-U220"
+
+#~ msgid "TM-U230"
+#~ msgstr "TM-U230"
+
+#~ msgid "TM-P60"
+#~ msgstr "TM-P60"
+
+#~ msgid "TMP-P60II"
+#~ msgstr "TMP-P60II"
+
+#~ msgid ""
+#~ "To bypass this issue, you can configure the printer to use the `ESC *` "
+#~ "command."
+#~ msgstr ""
+#~ "Pour contourner ce problème, vous pouvez configurer l’imprimante afin "
+#~ "d’utiliser la commande `ESC *`."
+
+#~ msgid ""
+#~ "First, review Epson's website for compatibility for both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands."
+#~ msgstr ""
+#~ "Commencez par consulter le site web d’Epson pour vérifier la "
+#~ "compatibilité avec les commandes `GS v 0 <https://download4.epson.biz/"
+#~ "sec_pubs/pos/reference_en/escpos/gs_lv_0.html>`_ et `ESC * <https://"
+#~ "download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_ ."
+
+#~ msgid ""
+#~ "If the printer is incompatible with `GS v 0` but supports `ESC *`, "
+#~ "configure the IoT system to use the `ESC *` command as follows:"
+#~ msgstr ""
+#~ "Si l’imprimante n’est pas compatible avec `GS v 0` mais prend en charge "
+#~ "`ESC *`, configurez le système IoT pour utiliser la commande `ESC *` "
+#~ "comme suit :"
+
+#~ msgid ""
+#~ "Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows "
+#~ "virtual IoT's <iot/windows-iot/homepage>` homepage."
+#~ msgstr ""
+#~ "Accédez à la page d'accueil de :ref:`l'IoT box's <iot/iot-box/homepage>` "
+#~ "ou de :ref:`l'IoT virtuelle Windows <iot/windows-iot/homepage>`."
+
+#~ msgid ""
+#~ "Click the :guilabel:`Printer server` button, then "
+#~ "click :guilabel:`Administration` on the CUPS page."
+#~ msgstr ""
+#~ "Cliquez sur le bouton :guilabel:`Serveur d’impression`, puis cliquez "
+#~ "sur :guilabel:`Administration` sur la page CUPS."
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
+#~ "the printer, and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Cliquez sur :guilabel:`Ajouter une imprimante` dans la "
+#~ "section :guilabel:`Imprimantes`, sélectionnez l’imprimante, puis cliquez "
+#~ "sur :guilabel:`Continuer`."
+
+#~ msgid "If the printer's name is still uncertain, take the following steps:"
+#~ msgstr "Si le nom de l’imprimante reste incertain, procédez comme suit :"
+
+#~ msgid "Take note of the listed printers on the CUPS page."
+#~ msgstr "Notez les imprimantes listées sur la page CUPS."
+
+#~ msgid "Turn the printer off and refresh the page."
+#~ msgstr "Éteignez l'imprimante et actualisez la page."
+
+#~ msgid ""
+#~ "Compare the difference with the first list to see which printer "
+#~ "disappeared."
+#~ msgstr ""
+#~ "Comparez avec la première liste pour voir quelle imprimante a disparu."
+
+#~ msgid "Turn the printer back on and refresh the page again."
+#~ msgstr "Remettez l'imprimante sous tension et actualisez à nouveau la page."
+
+#~ msgid "Double-check the list again to see if the printer re-appears."
+#~ msgstr "Vérifiez à nouveau la liste pour voir si l'imprimante réapparaît."
+
+#~ msgid ""
+#~ "The printer that disappeared and reappears again on the listed printers "
+#~ "is the name of the printer in question. It can be :guilabel:`Unknown` "
+#~ "under :guilabel:`Local printers`."
+#~ msgstr ""
+#~ "L’imprimante qui disparaît puis réapparaît dans la liste correspond à "
+#~ "l’imprimante concernée. Elle peut apparaître comme :guilabel:`Inconnue` "
+#~ "dans les :guilabel:`imprimantes locales`."
+
+#~ msgid ""
+#~ "On the :guilabel:`Add Printer` page, specify the "
+#~ "printer's :guilabel:`Name` using the following convention: "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
+#~ msgstr ""
+#~ "Sur la page :guilabel:`Ajouter une imprimante`, spécifiez "
+#~ "le :guilabel:`Nom` de l’imprimante en utilisant la convention suivante : "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, où :"
+
+#~ msgid ""
+#~ "`printer_name` is the printer's name. It can contain any character except "
+#~ "`_`, `/`, `#`, or ` ` (space character)."
+#~ msgstr ""
+#~ "`printer_name` est le nom de l’imprimante. Il peut contenir n’importe "
+#~ "quel caractère sauf `_`, `/`, `#`, or ` ` (espace)."
+
+#~ msgid ""
+#~ "`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC "
+#~ "*`)."
+#~ msgstr ""
+#~ "`IMC` : C'est l'abréviation d'*Image Mode Column* (nom simplifié de `ESC "
+#~ "*`)."
+
+#~ msgid "`param_1`: This stands for the specific parameter:"
+#~ msgstr "`param_1` : Il s'agit du paramètre spécifique :"
+
+#~ msgid ""
+#~ "`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should "
+#~ "be an integer describing the scale percentage that should be used. For "
+#~ "example, `100` is the original size, `50` is half the size, and `200` is "
+#~ "twice the size."
+#~ msgstr ""
+#~ "`SCALE<X>` : échelle de l’image (en conservant les proportions). `X` doit "
+#~ "être un entier indiquant le pourcentage d’échelle à utiliser. Par "
+#~ "exemple, `100` correspond à la taille d’origine, `50` à la moitié de la "
+#~ "taille et `200` au double."
+
+#~ msgid ""
+#~ "`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if "
+#~ "not specified)."
+#~ msgstr ""
+#~ "`LDV` : *Faible densité verticale* (sera défini sur *Densité verticale "
+#~ "élevée* si ce n'est pas précisé)."
+
+#~ msgid ""
+#~ "`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* "
+#~ "if not specified)."
+#~ msgstr ""
+#~ "`LDH` : *Faible densité horizontale* (sera défini sur *Densité "
+#~ "horizontale élevée* si ce n'est pas précisé)."
+
+#~ msgid ""
+#~ "*Density* parameters might need to be configured in a particular way, "
+#~ "depending on the printer model."
+#~ msgstr ""
+#~ "Les paramètres de *densité* peuvent nécessiter une configuration "
+#~ "spécifique selon le modèle de l’imprimante."
+
+#~ msgid "The following are examples of proper and improper name formatting:"
+#~ msgstr "Voici des exemples de formatage de nom correct et incorrect :"
+
+#~ msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#~ msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+
+#~ msgid ""
+#~ "Improper name formatting (this will not prevent printing, but the result "
+#~ "might not have the expected printed output):"
+#~ msgstr ""
+#~ "Formatage de nom incorrect (cela n'empêche pas l'impression, mais le "
+#~ "résultat risque de ne pas être celui attendu) :"
+
+#~ msgid ""
+#~ "`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
+#~ msgstr ""
+#~ "`EPSONTMm30II` : le nom est correct, mais `ESC *` ne sera pas utilisé."
+
+#~ msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
+#~ msgstr ""
+#~ "`EPSONTMm30II__IMC` : ce nom ne contient pas les caractères de fin `__`."
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any "
+#~ "existing parameters."
+#~ msgstr ""
+#~ "`EPSONTMm30II__IMC_XDV__` : le paramètre `XDV` ne correspond à aucun "
+#~ "paramètre existant."
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
+#~ "value."
+#~ msgstr ""
+#~ "`EPSONTMm30II__IMC_SCALE__` : le paramètre `SCALE` ne contient pas de "
+#~ "valeur."
+
+#~ msgid ""
+#~ "Once the printer's name has been defined using the appropriate naming "
+#~ "convention, click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Une fois le nom de l’imprimante défini selon la convention appropriée, "
+#~ "cliquez sur :guilabel:`Continuer`."
+
+#~ msgid ""
+#~ "Set the :guilabel:`Make` value to :guilabel:`Raw` and "
+#~ "the :guilabel:`Model` value to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "Définissez la valeur du champ :guilabel:`Fabricant` sur :guilabel:`Raw` "
+#~ "et celle du champ :guilabel:`Modèle` sur :guilabel:`Raw Queue (en)`."
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer`. If everything was done correctly, the page "
+#~ "should redirect to the :guilabel:`Banners` page."
+#~ msgstr ""
+#~ "Cliquez sur :guilabel:`Ajouter une imprimante`. Si tout a été "
+#~ "correctement configuré, la page doit rediriger vers la "
+#~ "page :guilabel:`Bannières`."
+
+#~ msgid ""
+#~ "Wait a few minutes for the IoT system to detect the printer and sync to "
+#~ "Odoo's server."
+#~ msgstr ""
+#~ "Attendez quelques minutes pour que le système IoT détecte l’imprimante et "
+#~ "la synchronise avec le serveur d’Odoo."
+
+#~ msgid ""
+#~ ":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
+#~ "click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
+#~ "click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
+#~ "section, enable :guilabel:`IoT Box`, and select the printer in "
+#~ "the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
+#~ msgstr ""
+#~ ":ref:`Accéder aux paramètres du Point de Vente <pos/use/settings>` et "
+#~ "sélectionner votre Point de Vente, ou cliquer sur le bouton points de "
+#~ "suspension verticaux (:guilabel:`⋮`) sur une carte Point de Vente et "
+#~ "cliquer sur :guilabel:`Modifier`. Faire défiler jusqu'à la "
+#~ "section :guilabel:`Appareils connectés`, activer :guilabel:`Boîtier IoT`, "
+#~ "et sélectionner l'imprimante dans le champ :guilabel:`Imprimante de "
+#~ "reçus`. Cliquer sur :guilabel:`Enregistrer`."
+
+#~ msgid ""
+#~ "If the printer was set up incorrectly (e.g., it continues to print random "
+#~ "text, or the printed receipt is too large or too small), it cannot be "
+#~ "modified via the printer's name in CUPS. Instead, configure a new printer "
+#~ "from scratch with modified parameters, following the steps above."
+#~ msgstr ""
+#~ "Si l’imprimante a été configurée incorrectement (par exemple, si elle "
+#~ "continue d’imprimer du texte aléatoire ou si le reçu imprimé est trop "
+#~ "grand ou trop petit), il n’est pas possible de la modifier via le nom de "
+#~ "l’imprimante dans CUPS. Il faut alors configurer une nouvelle imprimante "
+#~ "depuis le début avec des paramètres modifiés, en suivant les étapes ci-"
+#~ "dessus."
+
+#~ msgid ""
+#~ "The following is an example of the troubleshooting process for a TM-U220B "
+#~ "printer model using the `ESC *` command. The receipt pictured below is an "
+#~ "example of a receipt that is printing correctly due to proper formatting "
+#~ "(in theory):"
+#~ msgstr ""
+#~ "Voici un exemple de processus de dépannage pour un modèle d'imprimante TM-"
+#~ "U220B à l'aide de la commande `ESC *`. Le reçu suivant est un exemple de "
+#~ "reçu qui s'imprime correctement grâce à un formatage adéquat (en "
+#~ "théorie) :"
+
+#~ msgid "Properly formatted receipt picture from a demo database."
+#~ msgstr ""
+#~ "Image d'un reçu correctement formaté d'une base de données de "
+#~ "démonstration."
+
+#~ msgid ""
+#~ "Printing this receipt immediately without proper formatting will not "
+#~ "work, as the TM-U220B printer model does not support the `GS v 0` "
+#~ "command. Instead, random characters will be printed:"
+#~ msgstr ""
+#~ "L’impression immédiate de ce reçu sans mise en forme appropriée ne "
+#~ "fonctionnera pas, car le modèle d’imprimante TM-U220B ne prend pas en "
+#~ "charge la commande `GS v 0`. À la place, des caractères aléatoires seront "
+#~ "imprimés :"
+
+#~ msgid "Printer paper with seemingly random characters."
+#~ msgstr "Papier d'impression avec des caractères apparemment aléatoires."
+
+#~ msgid ""
+#~ "To properly configure formatting for the Epson TM-U220B printer model, "
+#~ "follow these steps:"
+#~ msgstr ""
+#~ "Pour configurer correctement la mise en forme du modèle d’imprimante "
+#~ "Epson TM-U220B, suivez les étapes suivantes :"
+
+#~ msgid ""
+#~ "After checking Epson's website for compatibility with both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer "
+#~ "is indeed incompatible with `GS v 0` but supports `ESC *`."
+#~ msgstr ""
+#~ "Après avoir vérifié sur le site web d’Epson la compatibilité avec les "
+#~ "commandes `GS v 0 <https://download4.epson.biz/sec_pubs/pos/reference_en/"
+#~ "escpos/gs_lv_0.html>`_ et `ESC * <https://download4.epson.biz/sec_pubs/"
+#~ "pos/reference_en/escpos/esc_asterisk.html>`_ , l’imprimante TM-U220B "
+#~ "s’avère effectivement incompatible avec `GS v 0` mais prend en charge "
+#~ "`ESC *`."
+
+#~ msgid "Epson compatibility evaluation from Epson website."
+#~ msgstr ""
+#~ "Évaluation de la compatibilité d'Epson à partir du site web d'Epson."
+
+#~ msgid ""
+#~ "When adding the printer, CUPS displays the list of available printers:"
+#~ msgstr ""
+#~ "Lors de l’ajout de l’imprimante, CUPS affiche la liste des imprimantes "
+#~ "disponibles :"
+
+#~ msgid "Administration menu, add printer selection."
+#~ msgstr "Menu Administration, sélection de l'imprimante à ajouter."
+
+#~ msgid ""
+#~ "In this case, the printer is connected via USB, so it is not part of "
+#~ "the :guilabel:`Discovered Network Printers`. Instead, it is likely part "
+#~ "of the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
+#~ "unplugging the printer's USB cable from the IoT system and refreshing the "
+#~ "page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
+#~ "the printer reappears."
+#~ msgstr ""
+#~ "Dans ce cas, l’imprimante est connectée via USB et ne fait donc pas "
+#~ "partie des :guilabel:`Imprimantes réseau détectées`. Elle fait "
+#~ "probablement partie de la sélection :guilabel:`Inconnu` "
+#~ "sous :guilabel:`Imprimantes locales`. En débranchant le câble USB de "
+#~ "l’imprimante du système IoT puis en actualisant la page, "
+#~ "l’imprimante :guilabel:`Inconnu` disparaît. En la rebranchant, "
+#~ "l’imprimante réapparaît."
+
+#~ msgid ""
+#~ "For the naming convention, since the printer must print using the `ESC *` "
+#~ "command, it is imperative to add `__IMC`."
+#~ msgstr ""
+#~ "Concernant la convention de nommage, puisque l’imprimante doit imprimer "
+#~ "en utilisant la commande `ESC *`, il est impératif d’ajouter `__IMC`."
+
+#~ msgid "Epson TM-U220 specifications on manufacturer's website."
+#~ msgstr ""
+#~ "Spécifications de l'imprimante Epson TM-U220 sur le site web du fabricant."
+
+#~ msgid ""
+#~ "For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
+#~ "referencing the :guilabel:`Description` table on `Epson's ESC * website "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in "
+#~ "this case, the `m` value **cannot** be 32 or 33 (otherwise, random "
+#~ "characters will be printed)."
+#~ msgstr ""
+#~ "Pour ce modèle spécifique (TM-U220), la valeur m doit être égale à 0 ou "
+#~ "1. En se référant au tableau :guilabel:`Description` sur le site web `ESC "
+#~ "d'Epson * <https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, les valeurs possibles pour `m` sont 0, 1, 32 ou 33. "
+#~ "Dans ce cas précis, la valeur `m` **ne peut pas** être 32 ou 33 (sinon, "
+#~ "des caractères aléatoires seront imprimés)."
+
+#~ msgid ""
+#~ "The table includes the numeric values 32 and 33; they both occur if "
+#~ "the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it "
+#~ "has a *High Vertical Density*. In the case of configuring the Epson TM-"
+#~ "U220, the *Low Vertical Density* will need to be forced, as this printer "
+#~ "model does not support *High Vertical Density* for this command `ESC *`."
+#~ msgstr ""
+#~ "Le tableau inclut les valeurs numériques 32 et 33 ; celles-ci "
+#~ "apparaissent lorsque le :guilabel:`Nombre de bits pour les données "
+#~ "verticales` est défini sur 24, c’est-à-dire avec une *densité verticale "
+#~ "élevée*. Dans le cas de la configuration de l’Epson TM-U220, une *faible "
+#~ "densité verticale* doit être imposée, car ce modèle d’imprimante ne prend "
+#~ "pas en charge la *densité verticale élevée* pour la commande `ESC *`."
+
+#~ msgid ""
+#~ "To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
+#~ "convention."
+#~ msgstr ""
+#~ "Pour ajouter une *Faible densité verticale*, ajoutez le paramètre `LDV` à "
+#~ "la convention d'appellation."
+
+#~ msgid ""
+#~ "Add a *Low Vertical Density* (the `LDV` parameter) to the naming "
+#~ "convention."
+#~ msgstr ""
+#~ "Ajoutez une *Faible densité verticale* (le paramètre `LDV`)  à la "
+#~ "convention d'appellation."
+
+#~ msgid ""
+#~ "Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` "
+#~ "value to :guilabel:`Raw` and the :guilabel:`Model` value "
+#~ "to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "Cliquez sur :guilabel:`Continuer` pour poursuivre. Ensuite, définissez la "
+#~ "valeur :guilabel:`Fabricant` sur :guilabel:`Raw` et la "
+#~ "valeur :guilabel:`Modèle` sur :guilabel:`Raw Queue (en)`."
+
+#~ msgid "Epson TM-U220 specifications on manufacturers website."
+#~ msgstr ""
+#~ "Spécifications de l'imprimante Epson TM-U220 sur le site web du fabricant."
+
+#~ msgid ""
+#~ "However, when trying to print with the naming convention "
+#~ "`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large "
+#~ "and outside the margin. To resolve this, add a new printer (and naming "
+#~ "convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
+#~ msgstr ""
+#~ "Cependant, lors d’une tentative d’impression avec la convention de "
+#~ "nommage `EpsonTMU220B__IMC_LDV__`, le reçu est bien imprimé, mais il est "
+#~ "trop grand et dépasse des marges. Pour résoudre ce problème, ajoutez une "
+#~ "nouvelle imprimante (et une nouvelle convention de nommage) avec le "
+#~ "paramètre `SCALE<X>` afin d’adapter la taille à celle du reçu."
+
+#~ msgid "Here are some examples:"
+#~ msgstr "Voici quelques exemples :"
+
+#~ msgid "Printer Naming Convention"
+#~ msgstr "Convention d'appellation de l'imprimante"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+
+#~ msgid "Receipt example format."
+#~ msgstr "Exemple de format de reçu."
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
+#~ msgstr ""
+#~ "Format de reçu utilisant la convention d'appellation : "
+#~ "EpsonTMU220B__IMC_LDV__."
+
+#~ msgid ""
+#~ "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
+#~ msgstr ""
+#~ "Format de reçu utilisant la convention d'appellation : "
+#~ "EpsonTMU220B__IMC_LDV_SCALE75__."
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
+#~ msgstr ""
+#~ "Format de reçu utilisant la convention d'appellation : "
+#~ "EpsonTMU220B__IMC_LDV_LDH__."
+
+#~ msgid ""
+#~ "Receipt format using naming convention: "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+#~ msgstr ""
+#~ "Format de reçu utilisant la convention d'appellation : "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+
+#~ msgid "DYMO LabelWriter print issue"
+#~ msgstr "Problème d’impression avec la DYMO LabelWriter"
+
+#~ msgid ""
+#~ "The DYMO LabelWriter has a known issue in printing with IoT systems. The "
+#~ "OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
+#~ "Printer` drivers. In order to print anything, the correct :guilabel:`Make "
+#~ "and Model` needs to be set to reference the correct driver when using the "
+#~ "device."
+#~ msgstr ""
+#~ "La DYMO LabelWriter présente un problème connu d’impression avec les "
+#~ "systèmes IoT. Le serveur OpenPrinting CUPS installe l’imprimante avec des "
+#~ "pilotes :guilabel:`Local RAW Printer`. Pour pouvoir imprimer "
+#~ "correctement, la valeur :guilabel:`Fabricant et Modèle` doit être définie "
+#~ "afin de référencer le pilote approprié lors de l’utilisation du "
+#~ "périphérique."
+
+#~ msgid ""
+#~ "Additionally, a new printer needs to be added to reduce the print delay "
+#~ "that occurs after updating the driver."
+#~ msgstr ""
+#~ "De plus, une nouvelle imprimante doit être ajoutée afin de réduire le "
+#~ "délai d’impression qui survient après la mise à jour du pilote."
+
+#~ msgid ""
+#~ "The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for "
+#~ "use with Odoo and IoT systems. This device combines two printers: a label "
+#~ "printer and a tape printer. When configuring the following processes, it "
+#~ "is essential to select the correct model (either DYMO LabelWriter 450 DUO "
+#~ "Label (en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the "
+#~ "following processes outline configuration steps for the DYMO LabelWriter "
+#~ "450 DUO Label (en) model. Adjust the model selections as needed."
+#~ msgstr ""
+#~ "L’imprimante DYMO LabelWriter 450 DUO est le modèle DYMO recommandé pour "
+#~ "une utilisation avec Odoo et les systèmes IoT. Cet appareil combine deux "
+#~ "imprimantes : une imprimante d’étiquettes et une imprimante de rubans. "
+#~ "Lors de la configuration des processus suivants, il est essentiel de "
+#~ "sélectionner le modèle approprié (DYMO LabelWriter 450 DUO Label (en) ou "
+#~ "DYMO LabelWriter 450 DUO Tape (en)). Par souci de cohérence, les "
+#~ "processus ci-dessous décrivent la configuration du modèle DYMO "
+#~ "LabelWriter 450 DUO Label (en). Adaptez la sélection du modèle si "
+#~ "nécessaire."
+
+#~ msgid ""
+#~ "DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
+#~ "iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
+#~ "windows_iot>`."
+#~ msgstr ""
+#~ "Les imprimantes DYMO Series 5 ne sont pas compatibles avec l':doc:`IoT "
+#~ "Box <../iot_box>` et doivent être associées à un :doc:`IoT virtuel "
+#~ "Windows <../windows_iot>`."
+
+#~ msgid "DYMO LabelWriter not printing"
+#~ msgstr "La DYMO LabelWriter n’imprime pas"
+
+#~ msgid "If the DYMO LabelWriter fails to print, install a new driver:"
+#~ msgstr "Si la DYMO LabelWriter n’imprime pas, installez un nouveau pilote :"
+
+#~ msgid ""
+#~ "Access the IoT system's homepage and click :menuselection:`Printer "
+#~ "server` to open the OpenPrinting CUPS console."
+#~ msgstr ""
+#~ "Accédez à la page d’accueil du système IoT et cliquez "
+#~ "sur :menuselection:`Serveur d’impression` pour ouvrir la console "
+#~ "OpenPrinting CUPS."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu, then click the printer "
+#~ "in the list."
+#~ msgstr ""
+#~ "Cliquez sur :menuselection:`Imprimantes` dans le menu supérieur, puis "
+#~ "cliquez sur l’imprimante dans la liste."
+
+#~ msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
+#~ msgstr ""
+#~ "Sélectionnez :guilabel:`Maintenance` dans le premier menu déroulant."
+
+#~ msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
+#~ msgstr ""
+#~ "Sélectionnez :guilabel:`Modifier l’imprimante` dans le second menu "
+#~ "déroulant."
+
+#~ msgid ""
+#~ "Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
+#~ "dropdown\n"
+#~ "menus highlighted."
+#~ msgstr ""
+#~ "Modifiez la marque et le modèle de la DYMO LabelWriter. Menus déroulants "
+#~ "Maintenance et Modifier \n"
+#~ "mis en évidence."
+
+#~ msgid ""
+#~ "Select the specific network connection/printer on which the modification "
+#~ "should be made and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Sélectionnez la connexion réseau ou l’imprimante spécifique sur laquelle "
+#~ "la modification doit être effectuée, puis cliquez "
+#~ "sur :guilabel:`Continuer`."
+
+#~ msgid ""
+#~ "On the next page, click :guilabel:`Continue`, then "
+#~ "select :guilabel:`DYMO` from the :guilabel:`Make` dropdown list."
+#~ msgstr ""
+#~ "Sur la page suivante, cliquez sur :guilabel:`Continuer`, puis "
+#~ "sélectionnez :guilabel:`DYMO` dans la liste "
+#~ "déroulante :guilabel:`Fabricant`."
+
+#~ msgid ""
+#~ "Click on :guilabel:`Continue` and set the :guilabel:`Model` "
+#~ "to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "Cliquez sur :guilabel:`Continuer` et définissez le :guilabel:`Modèle` "
+#~ "sur :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (ou le modèle DYMO "
+#~ "utilisé)."
+
+#~ msgid ""
+#~ "Click :guilabel:`Modify Printer` to set the new driver; a confirmation "
+#~ "page appears."
+#~ msgstr ""
+#~ "Cliquez sur :guilabel:`Modifier l’imprimante` pour définir le nouveau "
+#~ "pilote ; une page de confirmation s’affiche."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu; all printers installed "
+#~ "on the OpenPrinting CUPS server appear, including the newly "
+#~ "updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "Cliquez sur :menuselection:`Imprimantes` dans le menu supérieur ; toutes "
+#~ "les imprimantes installées sur le serveur OpenPrinting CUPS apparaissent, "
+#~ "y compris la :guilabel:`DYMO LabelWriter 450 DUO Label` mise à jour (ou "
+#~ "le modèle DYMO utilisé)."
+
+#~ msgid ""
+#~ "Click the newly updated printer, then click the :guilabel:`Maintenance` "
+#~ "dropdown menu and select :guilabel:`Print Test Page` to print a test "
+#~ "label. The test label is printed after a few seconds if the driver update "
+#~ "was successful."
+#~ msgstr ""
+#~ "Cliquez sur l’imprimante mise à jour, puis cliquez sur le menu "
+#~ "déroulant :guilabel:`Maintenance` et sélectionnez :guilabel:`Imprimer une "
+#~ "page de test` pour imprimer une étiquette de test. L’étiquette de test "
+#~ "est imprimée après quelques secondes si la mise à jour du pilote a réussi."
+
+#~ msgid "To reduce this delay, add a new printer using the steps below."
+#~ msgstr ""
+#~ "Pour réduire ce délai, ajoutez une nouvelle imprimante en suivant les "
+#~ "étapes ci-dessous."
+
+#~ msgid "DYMO LabelWriter print delay"
+#~ msgstr "Délai d’impression de la DYMO LabelWriter"
+
+#~ msgid ""
+#~ "If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
+#~ "recognized (i.e., it has a :guilabel:`RAW` driver type), "
+#~ "then :ref:`update the drivers on the device <printer/dymo/"
+#~ "update_drivers>`."
+#~ msgstr ""
+#~ "Si l’imprimante DYMO LabelWriter 450 DUO n’imprime pas du tout ou n’est "
+#~ "pas reconnue (par exemple, elle utilise un pilote de "
+#~ "type :guilabel:`RAW`), :ref:`mettez à jour les pilotes du périphérique "
+#~ "<printer/dymo/update_drivers>`."
+
+#~ msgid ""
+#~ "To resolve the delay issue after modifying the driver, reinstall the "
+#~ "printer:"
+#~ msgstr ""
+#~ "Pour résoudre le problème de délai après la modification du pilote, "
+#~ "réinstallez l’imprimante :"
+
+#~ msgid ""
+#~ "Click :menuselection:`Administration` in the top menu, then "
+#~ "click :guilabel:`Add a Printer`."
+#~ msgstr ""
+#~ "Cliquez sur :menuselection:`Administration` dans le menu supérieur, puis "
+#~ "cliquez sur :guilabel:`Ajouter une imprimante`."
+
+#~ msgid ""
+#~ "On the next page, in the :guilabel:`Local Printers` section, "
+#~ "select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 "
+#~ "DUO Label)` (or whichever DYMO printer model is being used) pre-installed "
+#~ "printer. Click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Sur la page suivante, dans la section :guilabel:`Imprimantes locales`, "
+#~ "sélectionnez l’imprimante préinstallée :guilabel:`DYMO LabelWriter 450 "
+#~ "DUO Label (DYMO LabelWriter 450 DUO Label)` (ou le modèle DYMO utilisé). "
+#~ "Cliquez sur :guilabel:`Continuer`."
+
+#~ msgid ""
+#~ "Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
+#~ "Label\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "Écran Ajouter une imprimante sur OpenPrinting CUPS avec DYMO LabelWriter "
+#~ "450 DUO Label \n"
+#~ "mis en évidence."
+
+#~ msgid ""
+#~ "On the following screen, update the :guilabel:`Name` to something easily "
+#~ "identifiable, as the original printer will remain in the list. Then, "
+#~ "click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Sur l’écran suivant, modifiez le :guilabel:`Nom` afin qu’il soit "
+#~ "facilement identifiable, car l’imprimante d’origine restera dans la "
+#~ "liste. Cliquez ensuite sur :guilabel:`Continuer`."
+
+#~ msgid ""
+#~ "Rename printer page in the 'Add a Printer' flow, with the name field "
+#~ "highlighted."
+#~ msgstr ""
+#~ "Page de renommage de l’imprimante dans le flux Ajouter une imprimante, "
+#~ "avec le champ Nom mis en évidence."
+
+#~ msgid ""
+#~ "Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO "
+#~ "Label (en)` (or whichever DYMO printer model is being used), then "
+#~ "click :guilabel:`Add Printer` to complete the installation."
+#~ msgstr ""
+#~ "Définissez le champ :guilabel:`Modèle` sur :guilabel:`DYMO LabelWriter "
+#~ "450 DUO Label (en)` (ou le modèle DYMO utilisé), puis cliquez "
+#~ "sur :guilabel:`Ajouter une imprimante` pour terminer l’installation."
+
+#~ msgid ""
+#~ "Choose model screen on the OpenPrinting CUPS console with model and add a "
+#~ "printer\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "Écran de sélection du modèle sur la console OpenPrinting CUPS avec le "
+#~ "modèle et le bouton Ajouter une imprimante \n"
+#~ "mis en évidence."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu and click the newly "
+#~ "installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or "
+#~ "whichever DYMO printer model is being used) from in the list."
+#~ msgstr ""
+#~ "Cliquez sur :menuselection:`Imprimantes` dans le menu supérieur et "
+#~ "sélectionnez la nouvelle imprimante :guilabel:`DYMO LabelWriter 450 DUO "
+#~ "Label` (ou le modèle DYMO utilisé) dans la liste."
+
+#~ msgid "Printer page with newly installed printer highlighted."
+#~ msgstr ""
+#~ "Page de l’imprimante avec la nouvelle imprimante installée mise en "
+#~ "évidence."
+
+#~ msgid ""
+#~ "Click the :guilabel:`Maintenance` dropdown list and "
+#~ "select :guilabel:`Print Test Page` to print a test label. The test label "
+#~ "should print out immediately, or after one or two seconds."
+#~ msgstr ""
+#~ "Cliquez sur le menu déroulant :guilabel:`Maintenance` et "
+#~ "sélectionnez :guilabel:`Imprimer une page de test` pour imprimer une "
+#~ "étiquette de test. L’étiquette doit s’imprimer immédiatement ou après une "
+#~ "ou deux secondes."
+
+#~ msgid "The Zebra printer does not print anything"
+#~ msgstr "L’imprimante Zebra n’imprime rien"
+
+#~ msgid ""
+#~ "Zebra printers are quite sensitive to the format of the printed Zebra "
+#~ "Programming Language (ZPL) code. If nothing comes out of the printer or "
+#~ "blank labels are printed, try changing the format of the report sent to "
+#~ "the printer. To do so, activate the :ref:`developer mode <developer-"
+#~ "mode>`, go to :menuselection:`Settings --> Technical --> User Interface --"
+#~ "> Views`, and search for the corresponding template."
+#~ msgstr ""
+#~ "Les imprimantes Zebra sont très sensibles au format du code Zebra "
+#~ "Programming Language (ZPL) imprimé. Si rien ne sort de l’imprimante ou si "
+#~ "des étiquettes vierges sont imprimées, essayez de modifier le format du "
+#~ "rapport envoyé à l’imprimante. Pour ce faire, activez le :ref:`mode "
+#~ "développeur <developer-mode>`, allez dans :menuselection:`Paramètres --> "
+#~ "Technique --> Interface utilisateur --> Vues`puis recherchez le modèle "
+#~ "correspondant."
+
+#~ msgid ""
+#~ "`Zebra's instructions on printing ZPL files <https://"
+#~ "supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-"
+#~ "Text-Printer>`_"
+#~ msgstr ""
+#~ "`Instructions Zebra sur l’impression des fichiers ZPL <https://"
+#~ "supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-"
+#~ "Text-Printer>`_"
+
+#~ msgid ""
+#~ "Some barcode scanners are identified as USB keyboards rather than barcode "
+#~ "scanners and are not recognized by IoT systems."
+#~ msgstr ""
+#~ "Certains lecteurs de codes-barres sont identifiés comme des claviers USB "
+#~ "plutôt que comme des lecteurs de codes-barres et ne sont pas reconnus par "
+#~ "les systèmes IoT."
 
 #~ msgid ""
 #~ "Odoo integrates with the Google Places API to allow the autocompletion of "

@@ -10,9 +10,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:33+0000\n"
-"PO-Revision-Date: 2026-11-07 12:33+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-11-27 18:11+0000\n"
+"PO-Revision-Date: 2026-11-28 12:34+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Vietnamese <https://translate.odoo.com/projects/odoo-20-doc/"
 "general/vi/>\n"
 "Language: vi\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: ../../export/content/applications/general.rst:3
 msgid "General settings"
@@ -2576,6 +2576,7 @@ msgstr ""
 "khoản này."
 
 #: ../../export/content/applications/general/companies/multi_company.rst:253
+#: ../../export/content/applications/general/iot/devices/printer.rst:43
 msgid "Use cases"
 msgstr "Trường hợp vận dụng"
 
@@ -9675,6 +9676,8 @@ msgstr ""
 "chọn này không được Odoo hỗ trợ và sẽ không cung cấp hỗ trợ khắc phục sự cố."
 
 #: ../../export/content/applications/general/iot.rst:28
+#: ../../export/content/applications/general/iot/devices/printer.rst:164
+#: ../../export/content/applications/general/iot/devices/printer.rst:193
 #: ../../export/content/applications/general/iot/iot_box.rst:3
 msgid "IoT Box"
 msgstr "Hộp IoT"
@@ -9685,6 +9688,8 @@ msgstr "Thiết lập một IoT box."
 
 #: ../../export/content/applications/general/iot.rst:34
 #: ../../export/content/applications/general/iot/connect.rst:74
+#: ../../export/content/applications/general/iot/devices/printer.rst:174
+#: ../../export/content/applications/general/iot/devices/printer.rst:206
 #: ../../export/content/applications/general/iot/iot_advanced/updating_iot.rst:41
 #: ../../export/content/applications/general/iot/windows_iot.rst:3
 msgid "Windows virtual IoT"
@@ -9720,6 +9725,7 @@ msgstr ""
 "Kết nối các thiết bị như máy in, màn hình, dụng cụ đo lường,... với cổng IoT."
 
 #: ../../export/content/applications/general/iot.rst:50
+#: ../../export/content/applications/general/iot/devices/printer.rst:126
 #: ../../export/content/applications/general/iot/iot_advanced/troubleshooting.rst:3
 msgid "Troubleshooting"
 msgstr "Khắc phục sự cố"
@@ -9786,7 +9792,7 @@ msgstr ":doc:`windows_iot`"
 #: ../../export/content/applications/general/iot/connect.rst:27
 #: ../../export/content/applications/general/iot/devices/camera.rst:12
 #: ../../export/content/applications/general/iot/devices/footswitch.rst:14
-#: ../../export/content/applications/general/iot/devices/printer.rst:16
+#: ../../export/content/applications/general/iot/devices/printer.rst:11
 #: ../../export/content/applications/general/iot/devices/screen.rst:11
 msgid "Connection"
 msgstr "Kết nối"
@@ -10308,7 +10314,6 @@ msgstr ""
 "mới` để tạo kiểm tra chất lượng mới từ trang :guilabel:`Kiểm tra chất lượng`."
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:58
-#: ../../export/content/applications/general/iot/devices/printer.rst:74
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_control_points`"
@@ -10317,7 +10322,6 @@ msgstr ""
 "quality_control_points`"
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:59
-#: ../../export/content/applications/general/iot/devices/printer.rst:75
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_alerts`"
@@ -10689,508 +10693,619 @@ msgstr "Kết nối máy in"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:5
 msgid ""
-"Printer installation can be done in a few easy steps. The printer can be "
-"used to print receipts, labels, orders, or even reports from the different "
-"Odoo apps. In addition, printer actions can be assigned as an *action on a "
-"trigger* during the manufacturing process, or added onto a quality control "
-"point or a quality check."
+"Connect a printer to an :doc:`IoT gateway <../../iot>` to automatically "
+"print product labels, quotations, and other reports directly from Odoo "
+"applications."
 msgstr ""
-"Việc cài đặt máy in có thể được thực hiện chỉ trong vài bước đơn giản. Máy "
-"in có thể được sử dụng để in hóa đơn, nhãn, đơn hàng hoặc thậm chí là các "
-"báo cáo từ những ứng dụng khác nhau trong Odoo. Ngoài ra, tác vụ máy in cũng "
-"có thể được gán như một *hành động theo kích hoạt* trong quá trình sản xuất, "
-"hoặc được thêm vào một điểm kiểm soát chất lượng hay một bước kiểm tra chất "
-"lượng."
+"Kết nối máy in với một :doc:`cổng IoT <../../iot>` để tự động in nhãn sản "
+"phẩm, báo giá và các báo cáo khác trực tiếp từ các ứng dụng Odoo."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:11
+#: ../../export/content/applications/general/iot/devices/printer.rst:13
 msgid ""
-"The **only** way to connect a printer directly to an Odoo database is "
-"through the use of an IoT system. Without an IoT system, printing can still "
-"occur, but it is managed through the printer itself, which is not the "
-"recommended process."
+"IoT gateways support office, receipt, and `compatible label printers "
+"<https://www.odoo.com/page/iot-hardware>`_ connected to the IoT gateway via "
+"USB or local network. To connect a printer to an IoT gateway, follow these "
+"steps:"
 msgstr ""
-"Cách **duy nhất** để kết nối máy in trực tiếp với cơ sở dữ liệu Odoo là "
-"thông qua việc sử dụng hệ thống IoT. Không có hệ thống IoT, việc in vẫn có "
-"thể xảy ra, nhưng nó được quản lý thông qua chính máy in, đây không phải là "
-"quy trình được khuyến nghị."
+"Cổng IoT hỗ trợ máy in văn phòng, máy in hóa đơn và `máy in nhãn tương thích "
+"<https://www.odoo.com/page/iot-hardware>`_ được kết nối với cổng IoT qua USB "
+"hoặc mạng cục bộ. Để kết nối máy in với cổng IoT, hãy làm theo các bước sau:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:17
+msgid ":doc:`Connect the IoT gateway to Odoo. <../connect>`"
+msgstr ":doc:`Kết nối cổng IoT với Odoo. <../connect>`"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:18
 msgid ""
-"IoT systems support printers connected through USB or network connection. "
-"`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are detected "
-"automatically, and appear in the :guilabel:`Devices` list of the IoT app."
-msgstr ""
-"Các hệ thống IoT hỗ trợ máy in được kết nối qua USB hoặc kết nối mạng. `Các "
-"máy in được hỗ trợ <https://www.odoo.com/page/iot-hardware>`_ được phát hiện "
-"tự động và xuất hiện trong danh sách :guilabel:`Devices` của ứng dụng IoT."
+"Connect the printer to the IoT gateway using one of the following methods:"
+msgstr "Kết nối máy in với cổng IoT bằng một trong các phương pháp sau:"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:22
+#: ../../export/content/applications/general/iot/devices/printer.rst:20
+msgid ""
+"**USB printer:** Plug the printer directly into the IoT gateway with a USB "
+"cable."
+msgstr "**Máy in USB:** Cắm trực tiếp máy in vào cổng IoT bằng cáp USB."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:21
+msgid ""
+"**Network printer:** Connect the printer to the **same** local network as "
+"the IoT gateway through Ethernet or Wi-Fi."
+msgstr ""
+"**Máy in mạng:** Kết nối máy in với **cùng** mạng cục bộ với cổng IoT qua "
+"Ethernet hoặc Wi-Fi."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:24
+msgid ""
+"After establishing a connection to the IoT gateway, the printer "
+"automatically prints a connection status report. The connected printers "
+"appear in :menuselection:`IoT --> Devices`."
+msgstr ""
+"Sau khi thiết lập kết nối với cổng IoT, máy in sẽ tự động in báo cáo trạng "
+"thái kết nối. Các máy in đã kết nối sẽ xuất hiện trong "
+":menuselection:`IoT --> Thiết bị`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:27
 msgid "The printer as it would appear in the IoT app devices list."
 msgstr "Máy in như nó xuất hiện trong danh sách thiết bị của ứng dụng IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:26
+#: ../../export/content/applications/general/iot/devices/printer.rst:31
 msgid ""
-"Printers connecting to the IoT system via the network must be on the **same "
-"network** as the IoT system."
+"To ensure a USB printer is detected during the IoT gateway setup, connect "
+"the printer to the IoT gateway *before* powering on the IoT gateway."
 msgstr ""
-"Máy in kết nối với hệ thống IoT qua mạng phải ở **cùng mạng** với hệ thống "
-"IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:30
-msgid ""
-"Printers can take up to two minutes to appear in the IoT "
-"app's :guilabel:`Devices` list."
-msgstr ""
-"Máy in có thể mất tới hai phút để xuất hiện trong danh sách :guilabel:`Thiết "
-"bị` của ứng dụng IoT."
+"Để đảm bảo máy in USB được phát hiện trong quá trình thiết lập cổng IoT, hãy "
+"kết nối máy in với cổng IoT *trước khi* bật nguồn cổng IoT."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:33
 msgid ""
-"To test the printer, open the IoT app, click the :ref:`IoT system's card "
-"<iot/connect/IoT-form>`, select the printer device, then "
-"click :guilabel:`Test`. A successful test prints a test page. If no page is "
-"printed, ensure the printer is powered on and the connection is correct."
+"To print a test page and confirm a printer is set up correctly, go "
+"to :menuselection:`IoT --> Devices`, click the relevant printer, then "
+"click :guilabel:`Test`."
 msgstr ""
-"Để kiểm tra máy in, mở ứng dụng IoT, nhấp vào :ref:`thẻ hệ thống IoT <iot/"
-"connect/IoT-form>`, chọn thiết bị máy in, sau đó nhấp vào :guilabel:`Kiểm "
-"tra`. Kiểm tra thành công sẽ in một trang thử nghiệm. Nếu không có trang nào "
-"được in, hãy đảm bảo máy in đã được bật nguồn và kết nối đúng."
+"Để in trang kiểm tra và xác nhận máy in được thiết lập đúng cách, hãy đi tới "
+":menuselection:`IoT --> Thiết bị`, nhấp vào máy in tương ứng, rồi nhấp vào "
+":guilabel:`Kiểm tra`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:38
-msgid "Link a printer"
-msgstr "Liên kết máy in"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:41
-msgid "Link work orders to a printer"
-msgstr "Liên kết lệnh sản xuất với máy in"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:43
+#: ../../export/content/applications/general/iot/devices/printer.rst:37
 msgid ""
-"Work orders can be linked to printers, via a quality control point, to print "
-"labels for manufactured products."
+"It is possible to use supported :doc:`point of sale receipt printers "
+"<../../../sales/point_of_sale/hardware_network/receipt_printers>` without an "
+"IoT gateway."
 msgstr ""
-"Lệnh sản xuất có thể được liên kết với máy in thông qua điểm kiểm soát chất "
-"lượng để in nhãn cho sản phẩm được sản xuất."
+"Bạn có thể sử dụng :doc:`máy in hóa đơn POS <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>` được hỗ trợ mà không cần cổng IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:46
+#: ../../export/content/applications/general/iot/devices/printer.rst:39
 msgid ""
-"In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
-"device can be set up on a quality control point. To do so, go to "
-"the :menuselection:`Quality --> Quality Control --> Control Points`, and "
-"open the desired control point."
+"Printers might take up to five minutes to appear in :menuselection:`IoT --> "
+"Devices`."
 msgstr ""
-"Trong :doc:`ứng dụng Chất lượng </applications/inventory_and_mrp/quality>`, "
-"thiết bị có thể được thiết lập trên điểm kiểm soát chất lượng. Để thực hiện, "
-"đi đến :menuselection:`Chất lượng --> Kiểm soát chất lượng --> Điểm kiểm "
-"soát`, và mở điểm kiểm soát mong muốn."
+"Máy in có thể mất tối đa năm phút để xuất hiện trong :menuselection:`IoT --> "
+"Thiết bị`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:51
+#: ../../export/content/applications/general/iot/devices/printer.rst:40
 msgid ""
-"A manufacturing operation and work order operation need to be attached to a "
-"quality control point before the :guilabel:`Type` field allows for "
-"the :guilabel:`Print Label` option to be selected."
+":ref:`Grant Google Chrome local network access if prompted. <pos/lna/browser-"
+"permission>`"
 msgstr ""
-"Hoạt động sản xuất và hoạt động lệnh sản xuất cần được gắn với điểm kiểm "
-"soát chất lượng trước khi trường :guilabel:`Loại` cho phép chọn tùy "
-"chọn :guilabel:`In nhãn`."
+":ref:`Cấp quyền truy cập mạng cục bộ cho Google Chrome nếu được nhắc. <pos/"
+"lna/browser-permission>`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:55
-msgid ""
-"From here, edit the control point by selecting the :guilabel:`Type` field, "
-"and selecting :guilabel:`Print Label` from the dropdown menu of options. "
-"Doing so reveals the :guilabel:`Device` field, where the attached device can "
-"be selected."
-msgstr ""
-"Từ đây, chỉnh sửa điểm kiểm soát bằng cách chọn trường :guilabel:`Loại`, và "
-"chọn :guilabel:`In nhãn` từ menu thả xuống các tùy chọn. Thực hiện như vậy "
-"sẽ hiển thị trường :guilabel:`Thiết bị`, nơi có thể chọn thiết bị đã gắn."
+#: ../../export/content/applications/general/iot/devices/printer.rst:48
+msgid "Automatic printing"
+msgstr "In tự động"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:59
+#: ../../export/content/applications/general/iot/devices/printer.rst:50
 msgid ""
-"The printer can now be used with the selected quality control point. When "
-"the quality control point is reached during the manufacturing process, the "
-"database presents the option to print labels for a specific product."
+"To automatically print reports (invoices, quotations, product labels, etc.) "
+"on a specific printer, go to :menuselection:`IoT --> Configuration --> "
+"Manage Printers`, select the printer, then add the reports to "
+"the :guilabel:`Linked Reports` field."
 msgstr ""
-"Máy in giờ đây có thể được sử dụng với điểm kiểm soát chất lượng đã chọn. "
-"Khi đạt đến điểm kiểm soát chất lượng trong quá trình sản xuất, cơ sở dữ "
-"liệu sẽ hiển thị tùy chọn in nhãn cho sản phẩm cụ thể."
+"Để tự động in báo cáo (hóa đơn, báo giá, nhãn sản phẩm, v.v.) trên một máy "
+"in cụ thể, hãy đi tới :menuselection:`IoT --> Cấu hình --> Quản lý máy in`, "
+"chọn máy in, sau đó thêm các báo cáo vào trường :guilabel:`Báo cáo được liên "
+"kết`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:64
+#: ../../export/content/applications/general/iot/devices/printer.rst:54
 msgid ""
-"Quality control points can also be accessed by navigating "
-"to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
-"the :guilabel:`Quality Control Points` tab to add them to the device."
+"The first time a linked report is selected for printing, a :guilabel:`Select "
+"Printers` pop-up appears. Select the desired :guilabel:`Printer`, and "
+"optionally enable :guilabel:`Do not ask me again` to automatically use the "
+"selected printer for future printouts from the current browser. Then, "
+"click :guilabel:`Print`."
 msgstr ""
-"Các điểm kiểm soát chất lượng cũng có thể được truy cập bằng cách điều hướng "
-"đến :menuselection:`IoT --> Thiết bị`, sau đó chọn thiết bị. Đi đến "
-"tab :guilabel:`Điểm kiểm soát chất lượng` để thêm chúng vào thiết bị."
+"Lần đầu tiên một báo cáo được liên kết được chọn để in, cửa sổ bật lên "
+":guilabel:`Chọn máy in` sẽ xuất hiện. Chọn :guilabel:`Máy in` mong muốn và "
+"tùy chọn bật :guilabel:`Không hỏi lại` để tự động sử dụng máy in đã chọn cho "
+"các lần in sau từ trình duyệt hiện tại. Sau đó, nhấp vào :guilabel:`In`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:60
+msgid ""
+"Alternatively, to assign a report to a printer, :ref:`activate developer "
+"mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> "
+"Reports`, select the report, then select the printer in "
+"the :guilabel:`Printers` field."
+msgstr ""
+"Ngoài ra, để gán một báo cáo cho máy in, hãy :ref:`kích hoạt chế độ nhà phát "
+"triển <developer-mode>`, đi tới :menuselection:`Cài đặt --> Kỹ thuật --> Báo "
+"cáo`, chọn báo cáo, sau đó chọn máy in trong trường :guilabel:`Máy in`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:65
+msgid ""
+"To prevent printing errors, ensure the assigned report format matches the "
+"printer type:"
+msgstr ""
+"Để tránh lỗi in, hãy đảm bảo định dạng báo cáo được chỉ định khớp với loại "
+"máy in:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:67
+msgid ""
+"Office printers can only print :doc:`QWeb (PDF) reports <../../../../"
+"developer/reference/backend/reports>`."
+msgstr ""
+"Máy in văn phòng chỉ có thể in :doc:`báo cáo QWeb (PDF) <../../../../"
+"developer/reference/backend/reports>`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:69
 msgid ""
-"On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
-"quality_management/quality_checks>`, the :guilabel:`Type` of check can also "
-"be set to :guilabel:`Print Label`."
+"`Supported label printers <https://www.odoo.com/page/iot-hardware>`_ can "
+"only print :doc:`Zebra Programming Language (ZPL) <../../../"
+"inventory_and_mrp/inventory/shipping_receiving/setup_configuration/zebra>` "
+"reports."
 msgstr ""
-"Trên :doc:`biểu mẫu kiểm tra chất lượng </applications/inventory_and_mrp/"
-"quality/quality_management/quality_checks>`, :guilabel:`Loại` kiểm tra cũng "
-"có thể được đặt thành :guilabel:`In nhãn`."
+"`Máy in nhãn được hỗ trợ <https://www.odoo.com/page/iot-hardware>`_ chỉ có "
+"thể in báo cáo :doc:`Ngôn ngữ lập trình Zebra (ZPL) <../../../"
+"inventory_and_mrp/inventory/shipping_receiving/setup_configuration/zebra>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:72
+msgid ""
+"Receipt printers *cannot* be used to automatically print reports because "
+"they are :doc:`only used by the point of sale <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`."
+msgstr ""
+"Máy in hóa đơn *không thể* được sử dụng để in báo cáo tự động vì chúng "
+":doc:`chỉ được sử dụng bởi POS <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:78
+msgid "Reset saved printer preferences"
+msgstr "Đặt lại tùy chọn máy in đã lưu"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:80
-msgid "Link reports to a printer"
-msgstr "Liên kết báo cáo với máy in"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:82
-msgid "It is possible to link report types to a specific printer. To do so:"
-msgstr "Có thể liên kết các loại báo cáo với máy in cụ thể. Để thực hiện:"
+msgid ""
+"Every time a user prints a report, the printer choice gets stored in the "
+"browser cache. Accessing a database with different accounts, browsers, or "
+"devices creates separate printer preferences that automatically target "
+"different printers."
+msgstr ""
+"Mỗi khi người dùng in báo cáo, lựa chọn máy in sẽ được lưu vào bộ nhớ đệm "
+"của trình duyệt. Việc truy cập cơ sở dữ liệu bằng các tài khoản, trình duyệt "
+"hoặc thiết bị khác nhau sẽ tạo ra các tùy chọn máy in riêng biệt tự động "
+"hướng đến các máy in khác nhau."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:84
-msgid "Go to :menuselection:`IoT --> Devices` and select the desired printer."
-msgstr "Truy cập :menuselection:`IoT --> Devices` và chọn máy in mong muốn."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:85
 msgid ""
-"Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a line`."
+"To unlink a report from all linked printers on the current browser, go "
+"to :menuselection:`IoT --> Configuration --> Reset Linked Printers`, then "
+"click :guilabel:`Reset Linked Printers` next to the relevant report."
 msgstr ""
-"Chuyển đến tab :guilabel:`Printer Reports` và nhấp :guilabel:`Add a line`."
+"Để hủy liên kết một báo cáo khỏi tất cả máy in đã liên kết trên trình duyệt "
+"hiện tại, hãy đi tới :menuselection:`IoT --> Cấu hình --> Đặt lại máy in đã "
+"liên kết`, sau đó nhấp vào :guilabel:`Đặt lại máy in đã liên kết` bên cạnh "
+"báo cáo tương ứng."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:86
-msgid ""
-"In the pop-up that opens, select the types of reports to be linked to the "
-"printer and click :guilabel:`Select`."
-msgstr ""
-"Trong cửa sổ bật lên, chọn các loại báo cáo cần liên kết với máy in và "
-"nhấp :guilabel:`Select`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:89
-msgid "The list of reports assigned to a printer in the IoT app."
-msgstr "Danh sách các báo cáo được gán cho máy in trong ứng dụng IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:93
-msgid ""
-"Reports can also be configured by :ref:`enabling the developer mode "
-"<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
-"Reports`. Select the desired report from the list and set an :guilabel:`IoT "
-"Device`."
-msgstr ""
-"Các báo cáo cũng có thể được cấu hình bằng cách :ref:`enabling the developer "
-"mode <developer-mode>` và truy cập :menuselection:`Settings --> Technical --"
-"> Reports`. Chọn báo cáo mong muốn từ danh sách và đặt :guilabel:`IoT "
-"Device`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:97
-msgid ""
-"The first time a linked report is selected to print, a :guilabel:`Select "
-"Printers` pop-up window appears. Tick the checkbox next to the correct "
-"printer for the report, and click :guilabel:`Print`. At that point, the "
-"report is linked to the printer."
-msgstr ""
-"Lần đầu tiên chọn in báo cáo đã liên kết, cửa sổ bật lên :guilabel:`Select "
-"Printers` sẽ xuất hiện. Đánh dấu vào ô chọn bên cạnh máy in phù hợp cho báo "
-"cáo và nhấp :guilabel:`Print`. Lúc này, báo cáo đã được liên kết với máy in."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:102
-msgid "Clear device printer cache"
-msgstr "Xóa bộ nhớ cache máy in thiết bị"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:104
-msgid ""
-"After a printer is linked to print a report, the setting is saved in a "
-"browser's cache. This means a user can have different devices saved in their "
-"cache for different reports, based on the device they use to access Odoo. It "
-"also means different users can have a report automatically printed from "
-"different printers, based on their preferences."
-msgstr ""
-"Sau khi một máy in được liên kết để in một báo cáo, cài đặt này sẽ được lưu "
-"trong bộ nhớ cache của trình duyệt. Điều này có nghĩa là người dùng có thể "
-"có các thiết bị khác nhau được lưu trong bộ nhớ cache của họ cho các báo cáo "
-"khác nhau, dựa trên thiết bị mà họ sử dụng để truy cập Odoo. Nó cũng có "
-"nghĩa là những người dùng khác nhau có thể in tự động một báo cáo từ các máy "
-"in khác nhau, dựa trên sở thích của họ."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:109
-msgid ""
-"To unlink a report from a printer, navigate to :menuselection:`IoT --> "
-"Configuration --> Reset Linked Printers`. This generates a list of reports "
-"that are linked to a printer on the current device. Click "
-"the :guilabel:`Unlink` button next to each report to remove the link."
-msgstr ""
-"Để hủy liên kết báo cáo khỏi máy in, điều hướng đến :menuselection:`IoT --> "
-"Configuration --> Reset Linked Printers`. Thao tác này tạo ra danh sách các "
-"báo cáo được liên kết với máy in trên thiết bị hiện tại. Nhấp "
-"nút :guilabel:`Unlink` bên cạnh mỗi báo cáo để xóa liên kết."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:114
-msgid ""
-"This step **only** prevents the report from automatically printing to the "
-"listed printer from the current browser. The report is still :ref:`linked "
-"<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` tab."
-msgstr ""
-"Bước này **chỉ** ngăn báo cáo tự động in sang máy in được liệt kê từ trình "
-"duyệt hiện tại. Báo cáo vẫn được :ref:`linked <iot/link-printer>` trên thiết "
-"bị, trong tab :guilabel:`Printer Reports`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:118
+#: ../../export/content/applications/general/iot/devices/printer.rst:88
 msgid "A list of reports currently linked to a printer in the IoT app."
 msgstr ""
 "Danh sách các báo cáo hiện đang được liên kết với máy in trong ứng dụng IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:122
-msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
-msgstr ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:125
-msgid "Potential issues"
-msgstr "Các vấn đề tiềm ẩn"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:128
-msgid "The printer is not detected"
-msgstr "Máy in không được phát hiện"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:130
+#: ../../export/content/applications/general/iot/devices/printer.rst:92
 msgid ""
-"If a printer does not appear in the devices list, go to the :ref:`IoT box's "
-"<iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-iot/"
-"homepage>` homepage, click :guilabel:`Show` in the :guilabel:`Devices` "
-"section, and make sure the printer is listed."
+"This action only prevents the current browser from automatically printing "
+"the report on the selected printers. The report is still :ref:`linked <iot/"
+"printer/automatic-printing>` to the selected printers, and "
+"the :guilabel:`Select Printers` pop-up appears the next time the report is "
+"printed."
 msgstr ""
-"Nếu máy in không xuất hiện trong danh sách thiết bị, truy cập trang chủ "
-"của :ref:`IoT box's <iot/iot-box/homepage>` hoặc :ref:`Windows virtual IoT's "
-"<iot/windows-iot/homepage>`, nhấp :guilabel:`Show` trong "
-"phần :guilabel:`Devices` và đảm bảo máy in được liệt kê."
+"Hành động này chỉ ngăn trình duyệt hiện tại tự động in báo cáo trên các máy "
+"in đã chọn. Báo cáo vẫn được :ref:`liên kết <iot/printer/automatic-printing>"
+"` với các máy in đã chọn và cửa sổ bật lên :guilabel:`Chọn máy in` sẽ xuất "
+"hiện vào lần in báo cáo tiếp theo."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:98
+msgid "Manufacturing label printing"
+msgstr "In nhãn sản xuất"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:100
+msgid ""
+"To print a label during a manufacturing :doc:`quality check <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>`, assign a "
+"printer to a :doc:`quality control point <../../../inventory_and_mrp/quality/"
+"quality_management/quality_control_points>` as follows:"
+msgstr ""
+"Để in nhãn trong quá trình :doc:`kiểm tra chất lượng <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>` sản xuất, hãy "
+"gán máy in cho một :doc:`điểm kiểm soát chất lượng <../../../"
+"inventory_and_mrp/quality/quality_management/quality_control_points>` như "
+"sau:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:105
+msgid ""
+"Go to :menuselection:`Quality --> Quality Control --> Control Points` and "
+"click the relevant control point."
+msgstr ""
+"Đi tới :menuselection:`Chất lượng --> Kiểm soát chất lượng --> Điểm kiểm "
+"soát` và nhấp vào điểm kiểm soát liên quan."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:107
+msgid ""
+"In the :guilabel:`Operations` field, select the relevant operation, ensuring "
+"it is configured with :guilabel:`Manufacturing` as the :guilabel:`Type of "
+"Operation`."
+msgstr ""
+"Trong trường :guilabel:`Hoạt động`, hãy chọn hoạt động phù hợp. Đảm bảo hoạt "
+"động đó được cấu hình với :guilabel:`Sản xuất` làm :guilabel:`Loại hoạt "
+"động`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:109
+msgid "Select a :guilabel:`Work Order Operation`."
+msgstr "Chọn một :guilabel:`Hoạt động lệnh sản xuất`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:110
+msgid ""
+"In the :guilabel:`Type` field, select :guilabel:`Print Product Label` "
+"or :guilabel:`Print Lot/SN Label`."
+msgstr ""
+"Trong trường :guilabel:`Loại`, chọn :guilabel:`In nhãn sản phẩm` hoặc "
+":guilabel:`In nhãn lô/số sê-ri`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:113
+msgid ""
+"When the quality check created by the quality control point is reached "
+"during manufacturing, a :guilabel:`Select Printers` pop-up appears. Select "
+"the desired :guilabel:`Printer`, and optionally enable :guilabel:`Do not ask "
+"me again` to automatically use the selected printer for future printouts "
+"from the current browser. Then, click :guilabel:`Print`."
+msgstr ""
+"Khi đến bước kiểm tra chất lượng được tạo bởi điểm kiểm soát chất lượng "
+"trong quá trình sản xuất, cửa sổ bật lên :guilabel:`Chọn máy in` sẽ xuất "
+"hiện. Chọn :guilabel:`Máy in` mong muốn và có thể bật tùy chọn "
+":guilabel:`Không hỏi lại tôi` để tự động sử dụng máy in đã chọn cho các lần "
+"in sau từ trình duyệt hiện tại. Sau đó, nhấp vào :guilabel:`In`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:118
+msgid ""
+"The user's printer selections remain stored in the browser cache. Refer to "
+"the instructions for :ref:`resetting saved printer preferences <iot/printer/"
+"reset-saved-printer-preferences>` to restore the selections."
+msgstr ""
+"Các lựa chọn máy in của người dùng vẫn được lưu trong bộ nhớ đệm của trình "
+"duyệt. Tham khảo hướng dẫn :ref:`đặt lại tùy chọn máy in đã lưu <iot/printer/"
+"reset-saved-printer-preferences>` để khôi phục các lựa chọn."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:123
+msgid ":doc:`/applications/inventory_and_mrp/quality`"
+msgstr ":doc:`/applications/inventory_and_mrp/quality`"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:129
+msgid "General guidelines"
+msgstr "Hướng dẫn chung"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:131
+msgid "Perform these checks to resolve common printer problems:"
+msgstr "Thực hiện các bước kiểm tra sau để khắc phục sự cố máy in thường gặp:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:133
+msgid ""
+"Check physical connections (power, USB, or Ethernet) and verify every device "
+"is powered on."
+msgstr ""
+"Kiểm tra các kết nối vật lý (nguồn điện, USB hoặc Ethernet) và xác minh mọi "
+"thiết bị đều đã được bật nguồn."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:134
 msgid ""
-"If the printer does not appear on the IoT system's homepage, "
-"click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
-"and :guilabel:`Add Printer`. If the printer is not in the list, it is likely "
-"not connected properly."
+"Connect the printer to the IoT gateway before powering on the IoT gateway."
+msgstr "Kết nối máy in với cổng IoT trước khi bật nguồn cổng IoT."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:135
+msgid "Turn every device off, then back on."
+msgstr "Tắt tất cả các thiết bị, sau đó bật lại."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:136
+msgid ""
+"Restart the :ref:`IoT Box <iot/iot-box/restart>` or :ref:`Windows virtual "
+"IoT <iot/windows_iot/restart>`."
 msgstr ""
-"Nếu máy in không xuất hiện trên trang chủ của hệ thống IoT, "
-"nhấp :guilabel:`Printer Server`, sau đó :guilabel:`Administration` "
-"và :guilabel:`Add Printer`. Nếu máy in không có trong danh sách, có khả năng "
-"nó chưa được kết nối đúng cách."
+"Khởi động lại :ref:`IoT Box <iot/iot-box/restart>` hoặc :ref:`IoT ảo trên "
+"Windows <iot/windows_iot/restart>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:138
+msgid "Ensure the paper is loaded correctly in the printer."
+msgstr "Đảm bảo giấy được nạp đúng cách vào máy in."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:139
-msgid "The printer outputs random text"
-msgstr "Máy in xuất ra văn bản ngẫu nhiên"
+msgid ""
+"For network printers, confirm that the printer and the IoT gateway are on "
+"the same local network, and check the Wi-Fi signal strength."
+msgstr ""
+"Đối với máy in mạng, hãy xác nhận rằng máy in và cổng IoT đang nằm trên cùng "
+"một mạng cục bộ, đồng thời kiểm tra cường độ tín hiệu Wi-Fi."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:141
+msgid "Install available printer firmware updates."
+msgstr "Cài đặt các bản cập nhật firmware hiện có cho máy in."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:146
+msgid "IoT Box CUPS configuration"
+msgstr "Cấu hình CUPS trên IoT Box"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:148
 msgid ""
-"For most printers, the correct driver should be automatically detected and "
-"selected. However, in some cases, the automatic detection mechanism might "
-"not be enough, and if no driver is found, the printer might print random "
-"characters."
+"The IoT Box uses the `Common Unix Printing System (CUPS) <https://"
+"www.cups.org/documentation.html>`_ to manage printer connections and "
+"drivers. Use CUPS for advanced printer configurations, queue management, and "
+"test printing. To open the CUPS interface, go to the :ref:`IoT Box homepage "
+"<iot/iot-box/homepage>` and click :menuselection:`Printer Server`."
 msgstr ""
-"Với hầu hết các máy in, trình điều khiển chính xác sẽ tự động được phát hiện "
-"và chọn. Tuy nhiên, trong một số trường hợp, cơ chế phát hiện tự động có thể "
-"không đủ và nếu không tìm thấy trình điều khiển, máy in có thể in ra các ký "
-"tự ngẫu nhiên."
+"IoT Box sử dụng `Common Unix Printing System (CUPS) <https://www.cups.org/"
+"documentation.html>`_ để quản lý kết nối máy in và trình điều khiển. Sử dụng "
+"CUPS để cấu hình máy in nâng cao, quản lý hàng đợi và in thử. Để mở giao "
+"diện CUPS, hãy đi tới :ref:`trang chủ IoT Box <iot/iot-box/homepage>` và "
+"nhấp vào :menuselection:`Máy chủ máy in`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:145
+#: ../../export/content/applications/general/iot/devices/printer.rst:154
 msgid ""
-"The solution is to manually select the corresponding driver. On the IoT "
-"system's homepage, click :guilabel:`Printer Server`, "
-"then :guilabel:`Printers`, and select the printer in the list. In "
-"the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
-"Printer`. Follow the steps and select the printer's *make* and *model*."
+"Only the :doc:`IoT Box <../iot_box>` uses CUPS. :doc:`Windows virtual IoT "
+"<../windows_iot>` uses the Windows Settings to manage printers and drivers."
 msgstr ""
-"Giải pháp là chọn trình điều khiển tương ứng theo cách thủ công. Trên trang "
-"chủ của hệ thống IoT, nhấp :guilabel:`Printer Server`, sau "
-"đó :guilabel:`Printers` và chọn máy in trong danh sách. Trong menu thả "
-"xuống :guilabel:`Administration`, nhấp :guilabel:`Modify Printer`. Thực hiện "
-"các bước và chọn *hãng* và *mẫu* của máy in."
+"Chỉ :doc:`IoT Box <../iot_box>` mới sử dụng CUPS. :doc:`IoT ảo trên Windows "
+"<../windows_iot>` sử dụng Cài đặt Windows để quản lý máy in và trình điều "
+"khiển."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:150
-msgid "Edit the printer connected to the IoT system."
-msgstr "Chỉnh sửa máy in được kết nối với hệ thống IoT."
+#: ../../export/content/applications/general/iot/devices/printer.rst:158
+msgid "Printer not detected"
+msgstr "Không phát hiện được máy in"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:155
+#: ../../export/content/applications/general/iot/devices/printer.rst:160
 msgid ""
-"Epson receipt printers and Zebra label printers do not need a driver to "
-"work. Make sure that no driver is selected for those printers."
+"If a printer does not appear in :menuselection:`IoT --> Devices`, add the "
+"printer manually as follows:"
 msgstr ""
-"Máy in hóa đơn Epson và máy in nhãn Zebra không cần trình điều khiển để hoạt "
-"động. Đảm bảo rằng không có trình điều khiển nào được chọn cho các máy in đó."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:159
-msgid "Epson configuration special case"
-msgstr "Trường hợp đặc biệt cấu hình Epson"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:161
-msgid ""
-"Most Epson printers support printing receipts in Odoo Point of Sale using "
-"the `GS v 0` command. However, the following Epson printer models do not "
-"support this command:"
-msgstr ""
-"Hầu hết máy in Epson hỗ trợ in hóa đơn trong Odoo POS bằng lệnh `GS v 0`. "
-"Tuy nhiên, các mẫu máy in Epson sau không hỗ trợ lệnh này:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:164
-msgid "TM-U220"
-msgstr "TM-U220"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:165
-msgid "TM-U230"
-msgstr "TM-U230"
+"Nếu máy in không xuất hiện trong :menuselection:`IoT --> Thiết bị`, hãy thêm "
+"máy in thủ công như sau:"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:166
-msgid "TM-P60"
-msgstr "TM-P60"
+#: ../../export/content/applications/general/iot/devices/printer.rst:195
+#: ../../export/content/applications/general/iot/devices/printer.rst:239
+msgid "Go to the :ref:`IoT Box homepage <iot/iot-box/homepage>`."
+msgstr "Đi tới :ref:`trang chủ IoT Box <iot/iot-box/homepage>`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:167
-msgid "TMP-P60II"
-msgstr "TMP-P60II"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:169
 msgid ""
-"To bypass this issue, you can configure the printer to use the `ESC *` "
-"command."
-msgstr ""
-"Để giải quyết vấn đề này, bạn có thể cấu hình máy in sử dụng lệnh `ESC *`."
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer`."
+msgstr "Đi tới :menuselection:`Máy chủ máy in --> Quản trị --> Thêm máy in`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:168
+msgid ""
+"Select the printer and follow the on-screen instructions to complete the "
+"setup."
+msgstr "Chọn máy in và làm theo hướng dẫn trên màn hình để hoàn tất thiết lập."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:171
 msgid ""
-"First, review Epson's website for compatibility for both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands."
+"If the printer is not on the list, the printer is likely :ref:`not connected "
+"correctly <iot/printer/connection>`."
 msgstr ""
-"Trước tiên, hãy xem lại trang web của Epson để kiểm tra khả năng tương thích "
-"cho cả lệnh `GS v 0 <https://download4.epson.biz/sec_pubs/pos/reference_en/"
-"escpos/gs_lv_0.html>`_ và `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_."
+"Nếu máy in không có trong danh sách, rất có thể máy in :ref:`chưa được kết "
+"nối đúng cách <iot/printer/connection>`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:175
+#: ../../export/content/applications/general/iot/devices/printer.rst:176
 msgid ""
-"If the printer is incompatible with `GS v 0` but supports `ESC *`, configure "
-"the IoT system to use the `ESC *` command as follows:"
+"`Add or install the printer in Windows. <https://support.microsoft.com/en-us/"
+"windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 msgstr ""
-"Nếu máy in không tương thích với `GS v 0` nhưng hỗ trợ `ESC *`, hãy cấu hình "
-"hệ thống IoT để sử dụng lệnh `ESC *` như sau:"
+"`Thêm hoặc cài đặt máy in trong Windows. <https://support.microsoft.com/en-"
+"us/windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:178
 msgid ""
-"Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows virtual "
-"IoT's <iot/windows-iot/homepage>` homepage."
+"Restart the :ref:`Windows virtual IoT service <iot/windows_iot/restart>`."
 msgstr ""
-"Truy cập trang chủ của :ref:`IoT box <iot/iot-box/homepage>` "
-"hoặc :ref:`Windows virtual IoT <iot/windows-iot/homepage>`."
+"Khởi động lại :ref:`dịch vụ IoT ảo trên Windows <iot/windows_iot/restart>`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:180
+#: ../../export/content/applications/general/iot/devices/printer.rst:181
 msgid ""
-"Click the :guilabel:`Printer server` button, then "
-"click :guilabel:`Administration` on the CUPS page."
+"`Fix printer connection and printing problems in Windows <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-"
+"and-printing-problems-in-windows>`_"
 msgstr ""
-"Nhấp vào nút :guilabel:`Máy chủ máy in`, sau đó nhấp vào :guilabel:`Quản "
-"trị` trên trang CUPS."
+"`Khắc phục sự cố kết nối máy in và in ấn trong Windows <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-"
+"and-printing-problems-in-windows>`_"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:182
+#: ../../export/content/applications/general/iot/devices/printer.rst:185
+msgid "Printer prints random characters"
+msgstr "Máy in in ra các ký tự ngẫu nhiên"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:187
 msgid ""
-"Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
-"the printer, and click :guilabel:`Continue`."
+"For most printers, the IoT gateway automatically detects and selects the "
+"correct driver. However, if no driver or the wrong driver is selected, the "
+"printer might print random characters."
 msgstr ""
-"Nhấp vào :guilabel:`Thêm máy in` trong phần :guilabel:`Máy in`, chọn máy in "
-"và nhấp vào :guilabel:`Tiếp tục`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:186
-msgid "If the printer's name is still uncertain, take the following steps:"
-msgstr "Nếu tên máy in vẫn chưa chắc chắn, hãy thực hiện các bước sau:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:188
-msgid "Take note of the listed printers on the CUPS page."
-msgstr "Ghi nhận các máy in được liệt kê trên trang CUPS."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:189
-msgid "Turn the printer off and refresh the page."
-msgstr "Tắt máy in và làm mới trang."
+"Đối với hầu hết các máy in, cổng IoT sẽ tự động phát hiện và chọn đúng trình "
+"điều khiển. Tuy nhiên, nếu không có trình điều khiển nào hoặc chọn sai trình "
+"điều khiển, máy in có thể in ra các ký tự ngẫu nhiên."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:190
-msgid ""
-"Compare the difference with the first list to see which printer disappeared."
-msgstr ""
-"So sánh sự khác biệt với danh sách đầu tiên để xem máy in nào biến mất."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:191
-msgid "Turn the printer back on and refresh the page again."
-msgstr "Bật lại máy in và làm mới trang một lần nữa."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:192
-msgid "Double-check the list again to see if the printer re-appears."
-msgstr "Kiểm tra lại danh sách để xem máy in có xuất hiện trở lại không."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:193
-msgid ""
-"The printer that disappeared and reappears again on the listed printers is "
-"the name of the printer in question. It can be :guilabel:`Unknown` "
-"under :guilabel:`Local printers`."
-msgstr ""
-"Máy in biến mất và xuất hiện lại trong danh sách máy in chính là tên của máy "
-"in cần tìm. Nó có thể là :guilabel:`Unknown` trong :guilabel:`Máy in cục bộ`."
+msgid "Manually select the correct driver for a printer as follows:"
+msgstr "Chọn thủ công trình điều khiển phù hợp cho máy in như sau:"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:196
 msgid ""
-"On the :guilabel:`Add Printer` page, specify the printer's :guilabel:`Name` "
-"using the following convention: "
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
-msgstr ""
-"Trên trang :guilabel:`Thêm máy in`, chỉ định :guilabel:`Tên` của máy in theo "
-"quy ước sau: `<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, "
-"trong đó:"
+"Go to :menuselection:`Printer Server --> Printers` and select the printer."
+msgstr "Đi tới :menuselection:`Máy chủ máy in --> Máy in` và chọn máy in."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:199
+#: ../../export/content/applications/general/iot/devices/printer.rst:197
 msgid ""
-"`printer_name` is the printer's name. It can contain any character except "
-"`_`, `/`, `#`, or ` ` (space character)."
+"Set the :guilabel:`Administration` dropdown menu to :guilabel:`Modify "
+"Printer`."
 msgstr ""
-"`printer_name` là tên máy in. Nó có thể chứa bất kỳ ký tự nào trừ `_`, `/`, "
-"`#` hoặc ` ` (ký tự khoảng trắng)."
+"Đặt menu thả xuống :guilabel:`Quản trị` thành :guilabel:`Sửa đổi máy in`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:201
+#: ../../export/content/applications/general/iot/devices/printer.rst:198
 msgid ""
-"`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC *`)."
+"Select the printer, then follow the on-screen instructions to choose the "
+"appropriate :guilabel:`Make` and :guilabel:`Model`."
 msgstr ""
-"`IMC`: Viết tắt của *Image Mode Column* (tên đơn giản hóa cho `ESC *`)."
+"Chọn máy in, sau đó làm theo hướng dẫn trên màn hình để chọn :guilabel:`Hãng "
+"sản xuất` và :guilabel:`Kiểu máy` phù hợp."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:202
-msgid "`param_1`: This stands for the specific parameter:"
-msgstr "`param_1`: Viết tắt của tham số cụ thể:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:204
 msgid ""
-"`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should be "
-"an integer describing the scale percentage that should be used. For example, "
-"`100` is the original size, `50` is half the size, and `200` is twice the "
-"size."
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver, "
+"choose :guilabel:`Generic` as the :guilabel:`Make` and :guilabel:`Generic "
+"Text-Only Printer (en)` as the :guilabel:`Model`."
 msgstr ""
-"`SCALE<X>`: Tỷ lệ của hình ảnh (với cùng tỷ lệ khung hình). `X` phải là số "
-"nguyên mô tả phần trăm tỷ lệ cần sử dụng. Ví dụ: `100` là kích thước gốc, "
-"`50` là một nửa kích thước và `200` là gấp đôi kích thước."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:207
-msgid ""
-"`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if not "
-"specified)."
-msgstr ""
-"`LDV`: *Dọc Mật độ Thấp* (sẽ được đặt thành *Dọc Mật độ Cao* nếu không chỉ "
-"định)."
+"Máy in hóa đơn Epson (ESC/POS) và máy in nhãn Zebra (ZPL) phân tích trực "
+"tiếp luồng lệnh thô từ Odoo. Để chọn trình điều khiển chung, hãy chọn "
+":guilabel:`Chung` ở mục :guilabel:`Nhà sản xuất` và :guilabel:`Máy in chỉ "
+"văn bản chung (en)` ở mục :guilabel:`Kiểu máy`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:208
 msgid ""
-"`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* if "
+"`Download and install the latest driver in Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/download-and-install-"
+"the-latest-printer-drivers>`_"
+msgstr ""
+"`Tải xuống và cài đặt trình điều khiển mới nhất trên Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/download-and-install-"
+"the-latest-printer-drivers>`_"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:212
+msgid ""
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver in Windows, "
+"follow this `Zebra guide <https://supportcommunity.zebra.com/s/article/Print-"
+"a-zpl-file-using-the-Generic-Text-Printer>`_."
+msgstr ""
+"Máy in hóa đơn Epson (ESC/POS) và máy in nhãn Zebra (ZPL) phân tích trực "
+"tiếp luồng lệnh thô từ Odoo. Để chọn trình điều khiển chung trong Windows, "
+"hãy làm theo `hướng dẫn của Zebra <https://supportcommunity.zebra.com/s/"
+"article/Print-a-zpl-file-using-the-Generic-Text-Printer>`_."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:217
+msgid "DYMO printers"
+msgstr "Máy in DYMO"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:219
+msgid ""
+"The DYMO LabelWriter 450 Duo is the recommended DYMO printer to use with "
+"Odoo IoT gateways."
+msgstr ""
+"DYMO LabelWriter 450 Duo là máy in DYMO được khuyến nghị sử dụng với cổng "
+"IoT của Odoo."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:221
+msgid ""
+"DYMO Series 5 printers are not compatible with the :doc:`IoT Box <../"
+"iot_box>` and require :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"Máy in DYMO Series 5 không tương thích với :doc:`IoT Box <../iot_box>` và "
+"yêu cầu :doc:`IoT ảo trên Windows <../windows_iot>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:225
+msgid "Epson ESC * configuration"
+msgstr "Cấu hình Epson ESC *"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:228
+msgid ""
+"The following section applies only to the :doc:`IoT Box <../iot_box>`, not "
+"to :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"Phần sau đây chỉ áp dụng cho :doc:`IoT Box <../iot_box>`, không áp dụng cho "
+":doc:`IoT ảo trên Windows <../windows_iot>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:231
+msgid ""
+"Certain legacy Epson :doc:`receipt printers <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>` (such as the TM-U220, TM-U230, TM-P60, "
+"and TM-P60II) print random characters when connected to an IoT Box. By "
+"default, the IoT Box uses the `GS v 0 <https://download4.epson.biz/sec_pubs/"
+"pos/reference_en/escpos/gs_lv_0.html>`_ command, which is not supported by "
+"those printers. If the printer supports the `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ "
+"command, configure the IoT Box to use the `ESC *` command as follows:"
+msgstr ""
+"Một số :doc:`máy in hóa đơn <../../../sales/point_of_sale/hardware_network/"
+"receipt_printers>` Epson đời cũ (chẳng hạn như TM-U220, TM-U230, TM-P60 và "
+"TM-P60II) in ra các ký tự ngẫu nhiên khi được kết nối với IoT Box. Theo mặc "
+"định, IoT Box sử dụng lệnh `GS v 0 <https://download4.epson.biz/sec_pubs/pos/"
+"reference_en/escpos/gs_lv_0.html>`_, vốn không được các máy in đó hỗ trợ. "
+"Nếu máy in hỗ trợ lệnh `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+"reference_en/escpos/esc_asterisk.html>`_, hãy cấu hình IoT Box để sử dụng "
+"lệnh `ESC *` như sau:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:240
+msgid ""
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer` and "
+"select the printer."
+msgstr ""
+"Đi tới :menuselection:`Máy chủ máy in --> Quản trị --> Thêm máy in` và chọn "
+"máy in."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:242
+msgid ""
+"Follow the on-screen instructions, and when prompted for the "
+"printer :guilabel:`Name`, use the convention "
+"`<printer_name>__IMC_<param>_<param>_..._<param>__`, where:"
+msgstr ""
+"Làm theo hướng dẫn trên màn hình và khi được nhắc nhập :guilabel:`Tên` máy "
+"in, hãy sử dụng quy ước `<printer_name>__IMC_<param>_<param>_..._<param>__`, "
+"trong đó:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:245
+msgid ""
+"`printer_name` is the printer name. Do not use the following characters in "
+"the name: `_`, `/`, `#`, or ` ` (space character)."
+msgstr ""
+"`printer_name` là tên máy in. Không sử dụng các ký tự sau trong tên: `_`, `/"
+"`, `#`, hoặc ` ` (ký tự khoảng trắng)."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:247
+msgid ""
+"`param` is an optional printer parameter. The following parameters are "
+"available:"
+msgstr "`param` là một tham số máy in tùy chọn. Hiện có các tham số sau:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:249
+msgid ""
+"`SCALE<X>`: The receipt size. `X` is an integer, where `100` is the original "
+"size, `50` is half the size, and `200` is twice the size."
+msgstr ""
+"`SCALE<X>`: Kích thước hóa đơn. `X` là một số nguyên, trong đó `100` là kích "
+"thước gốc, `50` là một nửa kích thước và `200` là kích thước gấp đôi."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:251
+msgid ""
+"`LDV`: *Low Density Vertical* (defaults to *High Density Vertical* if not "
+"specified)."
+msgstr ""
+"`LDV`: *Mật độ dọc thấp* (mặc định là *Mật độ dọc cao* nếu không được chỉ "
+"định)."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:252
+msgid ""
+"`LDH`: *Low Density Horizontal* (defaults to *High Density Horizontal* if "
 "not specified)."
 msgstr ""
-"`LDH`: *Ngang Mật độ Thấp* (sẽ được đặt thành *Ngang Mật độ Cao* nếu không "
+"`LDH`: *Mật độ ngang thấp* (mặc định là *Mật độ ngang cao* nếu không được "
 "chỉ định)."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:211
-msgid ""
-"*Density* parameters might need to be configured in a particular way, "
-"depending on the printer model."
-msgstr ""
-"Các tham số *Mật độ* có thể cần được cấu hình theo cách cụ thể, tùy thuộc "
-"vào model máy in."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:213
+#: ../../export/content/applications/general/iot/devices/printer.rst:255
 msgid ""
 "Refer to `Epson's ESC * documentation <https://download4.epson.biz/sec_pubs/"
 "pos/reference_en/escpos/esc_asterisk.html>`_ to determine if the printer "
@@ -11200,626 +11315,90 @@ msgstr ""
 "pos/reference_en/escpos/esc_asterisk.html>`_ để xác định xem máy in có yêu "
 "cầu thiết lập các tham số này hay không."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:217
-msgid "The following are examples of proper and improper name formatting:"
-msgstr "Sau đây là các ví dụ về định dạng tên đúng và không đúng:"
+#: ../../export/content/applications/general/iot/devices/printer.rst:258
+msgid "If no parameters are set, the printer name should end with `__IMC__`."
+msgstr ""
+"Nếu không có tham số nào được thiết lập, tên máy in nên kết thúc bằng "
+"`__IMC__`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:219
+#: ../../export/content/applications/general/iot/devices/printer.rst:261
 msgid "Proper name formatting:"
 msgstr "Định dạng tên đúng:"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:221
+#: ../../export/content/applications/general/iot/devices/printer.rst:263
 msgid "`EPSONTMm30II__IMC__`"
 msgstr "`EPSONTMm30II__IMC__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:222
-msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
-msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#: ../../export/content/applications/general/iot/devices/printer.rst:264
+msgid "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
+msgstr "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:224
+#: ../../export/content/applications/general/iot/devices/printer.rst:266
 msgid ""
-"Improper name formatting (this will not prevent printing, but the result "
-"might not have the expected printed output):"
+"Improper name formatting (does not prevent printing, but may produce "
+"unexpected output):"
 msgstr ""
-"Định dạng tên không đúng (điều này sẽ không ngăn in, nhưng kết quả có thể "
-"không có đầu ra in như mong đợi):"
+"Định dạng tên không đúng cách (không ngăn việc in, nhưng có thể tạo ra kết "
+"quả không mong muốn):"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:227
+#: ../../export/content/applications/general/iot/devices/printer.rst:268
 msgid "`EPSON TMm 30II`: The name cannot contain spaces."
 msgstr "`EPSON TMm 30II`: Tên không được chứa khoảng trắng."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:228
-msgid ""
-"`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
-msgstr ""
-"`EPSONTMm30II`: Bản thân tên là đúng, nhưng nó sẽ không sử dụng `ESC *`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:229
-msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
-msgstr "`EPSONTMm30II__IMC`: Tên này thiếu `__` ở cuối."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:230
-msgid ""
-"`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any existing "
-"parameters."
-msgstr ""
-"`EPSONTMm30II__IMC_XDV__`: Tham số `XDV` không khớp với bất kỳ tham số hiện "
-"có nào."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:231
-msgid ""
-"`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
-"value."
-msgstr "`EPSONTMm30II__IMC_SCALE__`: Tham số `SCALE` thiếu giá trị tỷ lệ."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:233
-msgid ""
-"Once the printer's name has been defined using the appropriate naming "
-"convention, click :guilabel:`Continue`."
-msgstr ""
-"Sau khi tên máy in đã được xác định bằng quy ước đặt tên thích hợp, nhấp "
-"vào :guilabel:`Tiếp tục`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:235
-msgid ""
-"Set the :guilabel:`Make` value to :guilabel:`Raw` and the :guilabel:`Model` "
-"value to :guilabel:`Raw Queue (en)`."
-msgstr ""
-"Đặt giá trị :guilabel:`Make` thành :guilabel:`Raw` và giá "
-"trị :guilabel:`Model` thành :guilabel:`Raw Queue (en)`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:237
-msgid ""
-"Click :guilabel:`Add Printer`. If everything was done correctly, the page "
-"should redirect to the :guilabel:`Banners` page."
-msgstr ""
-"Nhấp vào :guilabel:`Add Printer`. Nếu mọi thứ đã được thực hiện đúng, trang "
-"sẽ chuyển hướng đến trang :guilabel:`Banners`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:239
-msgid ""
-"Wait a few minutes for the IoT system to detect the printer and sync to "
-"Odoo's server."
-msgstr ""
-"Đợi vài phút để hệ thống IoT phát hiện máy in và đồng bộ với máy chủ của "
-"Odoo."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:240
-msgid ""
-":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
-"click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
-"click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
-"section, enable :guilabel:`IoT Box`, and select the printer in "
-"the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
-msgstr ""
-":ref:`Truy cập cài đặt POS <pos/use/settings>` và chọn POS của bạn, hoặc "
-"nhấp vào nút dấu ba chấm dọc (:guilabel:`⋮`) trên thẻ POS và "
-"nhấp :guilabel:`Chỉnh sửa`. Cuộn xuống phần :guilabel:`Thiết bị được kết "
-"nối`, bật :guilabel:`IoT Box`, và chọn máy in trong trường :guilabel:`Máy in "
-"hóa đơn`. Nhấp :guilabel:`Lưu`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:246
-msgid ""
-"If the printer was set up incorrectly (e.g., it continues to print random "
-"text, or the printed receipt is too large or too small), it cannot be "
-"modified via the printer's name in CUPS. Instead, configure a new printer "
-"from scratch with modified parameters, following the steps above."
-msgstr ""
-"Nếu máy in được thiết lập không chính xác (ví dụ: nó tiếp tục in văn bản "
-"ngẫu nhiên hoặc hóa đơn in quá lớn hoặc quá nhỏ), nó không thể được sửa đổi "
-"thông qua tên máy in trong CUPS. Thay vào đó, hãy cấu hình một máy in mới từ "
-"đầu với các tham số đã sửa đổi, theo các bước trên."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:254
-msgid ""
-"The following is an example of the troubleshooting process for a TM-U220B "
-"printer model using the `ESC *` command. The receipt pictured below is an "
-"example of a receipt that is printing correctly due to proper formatting (in "
-"theory):"
-msgstr ""
-"Sau đây là ví dụ về quy trình khắc phục sự cố cho model máy in TM-U220B sử "
-"dụng lệnh `ESC *`. Hóa đơn được minh họa bên dưới là ví dụ về hóa đơn đang "
-"in chính xác do định dạng đúng (về lý thuyết):"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:258
-msgid "Properly formatted receipt picture from a demo database."
-msgstr "Hình ảnh hóa đơn được định dạng đúng từ cơ sở dữ liệu demo."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:262
-msgid ""
-"Printing this receipt immediately without proper formatting will not work, "
-"as the TM-U220B printer model does not support the `GS v 0` command. "
-"Instead, random characters will be printed:"
-msgstr ""
-"In ngay hóa đơn này mà không định dạng đúng sẽ không hoạt động, vì máy in TM-"
-"U220B không hỗ trợ lệnh `GS v 0`. Thay vào đó, các ký tự ngẫu nhiên sẽ được "
-"in:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:265
-msgid "Printer paper with seemingly random characters."
-msgstr "Giấy in với các ký tự xuất hiện ngẫu nhiên."
-
 #: ../../export/content/applications/general/iot/devices/printer.rst:269
-msgid ""
-"To properly configure formatting for the Epson TM-U220B printer model, "
-"follow these steps:"
-msgstr ""
-"Để cấu hình định dạng đúng cho máy in Epson TM-U220B, hãy thực hiện các bước "
-"sau:"
+msgid "`EPSONTMm30II`: Valid name, but does not use `ESC *`."
+msgstr "`EPSONTMm30II`: Tên hợp lệ, nhưng không sử dụng `ESC *`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:270
+msgid "`EPSONTMm30II__IMC`: Missing the closing `__`."
+msgstr "`EPSONTMm30II__IMC`: Thiếu dấu `__` đóng."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:271
+msgid "`EPSONTMm30II__IMC_XDV__`: `XDV` is not a valid parameter."
+msgstr "`EPSONTMm30II__IMC_XDV__`: `XDV` không phải là tham số hợp lệ."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:272
+msgid "`EPSONTMm30II__IMC_SCALE__`: `SCALE` is missing its integer value."
+msgstr "`EPSONTMm30II__IMC_SCALE__`: `SCALE` bị thiếu giá trị số nguyên."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:274
 msgid ""
-"After checking Epson's website for compatibility with both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer is "
-"indeed incompatible with `GS v 0` but supports `ESC *`."
+"Continue through the setup, and when prompted, set :guilabel:`Make` "
+"to :guilabel:`Raw` and :guilabel:`Model` to :guilabel:`Raw Queue (en)`."
 msgstr ""
-"Sau khi kiểm tra trang web của Epson về tính tương thích với cả lệnh `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ và `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_, máy in TM-U220B thực sự không "
-"tương thích với `GS v 0` nhưng hỗ trợ `ESC *`."
+"Tiếp tục quá trình thiết lập và khi được nhắc, hãy đặt :guilabel:`Nhà sản "
+"xuất` thành :guilabel:`Raw` và :guilabel:`Kiểu máy` thành :guilabel:`Raw "
+"Queue (en)`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:276
-msgid "Epson compatibility evaluation from Epson website."
-msgstr "Đánh giá tính tương thích của Epson từ trang web Epson."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:279
-msgid "When adding the printer, CUPS displays the list of available printers:"
-msgstr "Khi thêm máy in, CUPS hiển thị danh sách các máy in khả dụng:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:281
-msgid "Administration menu, add printer selection."
-msgstr "Menu quản trị, lựa chọn thêm máy in."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:285
+#: ../../export/content/applications/general/iot/devices/printer.rst:278
 msgid ""
-"In this case, the printer is connected via USB, so it is not part of "
-"the :guilabel:`Discovered Network Printers`. Instead, it is likely part of "
-"the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
-"unplugging the printer's USB cable from the IoT system and refreshing the "
-"page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
-"the printer reappears."
+"If the printer was set up incorrectly (for example, it still prints random "
+"characters, or the printed receipt is the wrong size), you cannot update the "
+"parameters by renaming the printer. Instead, add a new printer from scratch "
+"with the adjusted parameters."
 msgstr ""
-"Trong trường hợp này, máy in được kết nối qua USB, vì vậy nó không phải là "
-"một phần của :guilabel:`Máy in mạng được phát hiện`. Thay vào đó, nó có thể "
-"là một phần của lựa chọn :guilabel:`Không xác định` trong :guilabel:`Máy in "
-"cục bộ`. Khi rút cáp USB của máy in khỏi hệ thống IoT và làm mới trang, máy "
-"in :guilabel:`Không xác định` sẽ biến mất. Khi cắm lại cáp USB, máy in sẽ "
-"xuất hiện trở lại."
+"Nếu máy in được thiết lập không đúng cách (ví dụ: máy vẫn in ra các ký tự "
+"ngẫu nhiên hoặc hóa đơn in ra bị sai kích thước), bạn không thể cập nhật "
+"tham số bằng cách đổi tên máy in. Thay vào đó, hãy thêm một máy in mới từ "
+"đầu với các tham số đã điều chỉnh."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:291
-msgid ""
-"For the naming convention, since the printer must print using the `ESC *` "
-"command, it is imperative to add `__IMC`."
-msgstr ""
-"Đối với quy ước đặt tên, vì máy in phải in bằng lệnh `ESC *`, bắt buộc phải "
-"thêm `__IMC`."
+#: ../../export/content/applications/general/iot/devices/printer.rst:282
+msgid "Todo"
+msgstr "Việc cần làm"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:294
-msgid "Epson TM-U220 specifications on manufacturer's website."
-msgstr "Thông số kỹ thuật Epson TM-U220 trên trang web của nhà sản xuất."
+#: ../../export/content/applications/general/iot/devices/printer.rst:283
+msgid "Rewrite and move the barcode section to a new document."
+msgstr "Viết lại và di chuyển phần mã vạch sang một tài liệu mới."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:297
-msgid ""
-"For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
-"referencing the :guilabel:`Description` table on `Epson's ESC * website "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in this "
-"case, the `m` value **cannot** be 32 or 33 (otherwise, random characters "
-"will be printed)."
-msgstr ""
-"Đối với mẫu máy cụ thể này (TM-U220), `m` phải bằng 0 hoặc 1. Khi tham khảo "
-"bảng :guilabel:`Mô tả` trên `trang web ESC * của Epson <https://"
-"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_, "
-"giá trị `m` có thể là 0, 1, 32 hoặc 33. Vì vậy, trong trường hợp này, giá "
-"trị `m` **không thể** là 32 hoặc 33 (nếu không, các ký tự ngẫu nhiên sẽ được "
-"in)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:303
-msgid ""
-"The table includes the numeric values 32 and 33; they both occur if "
-"the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it has a "
-"*High Vertical Density*. In the case of configuring the Epson TM-U220, the "
-"*Low Vertical Density* will need to be forced, as this printer model does "
-"not support *High Vertical Density* for this command `ESC *`."
-msgstr ""
-"Bảng bao gồm các giá trị số 32 và 33; cả hai xuất hiện nếu :guilabel:`Số bit "
-"cho dữ liệu dọc` được đặt là 24, tức là có *Mật độ dọc cao*. Khi cấu hình "
-"máy in Epson TM-U220, cần buộc sử dụng *Mật độ dọc thấp* vì mẫu máy in này "
-"không hỗ trợ *Mật độ dọc cao* cho lệnh `ESC *`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:308
-msgid ""
-"To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
-"convention."
-msgstr "Để thêm *Mật độ dọc thấp*, hãy thêm tham số `LDV` vào quy ước đặt tên."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:310
-msgid ""
-"Add a *Low Vertical Density* (the `LDV` parameter) to the naming convention."
-msgstr "Thêm *Mật độ dọc thấp* (tham số `LDV`) vào quy ước đặt tên."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:313
-msgid ""
-"Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` value "
-"to :guilabel:`Raw` and the :guilabel:`Model` value to :guilabel:`Raw Queue "
-"(en)`."
-msgstr ""
-"Nhấp :guilabel:`Tiếp tục` để tiếp tục. Tiếp theo, đặt giá "
-"trị :guilabel:`Hãng sản xuất` thành :guilabel:`Raw` và giá "
-"trị :guilabel:`Mẫu má` thành :guilabel:`Raw Queue (en)`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:316
-msgid "Epson TM-U220 specifications on manufacturers website."
-msgstr "Thông số kỹ thuật Epson TM-U220 trên trang web của nhà sản xuất."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:319
-msgid ""
-"However, when trying to print with the naming convention "
-"`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large and "
-"outside the margin. To resolve this, add a new printer (and naming "
-"convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
-msgstr ""
-"Tuy nhiên, khi thử in với quy ước đặt tên `EpsonTMU220B__IMC_LDV__`, hóa đơn "
-"được in nhưng nó quá lớn và nằm ngoài lề. Để giải quyết vấn đề này, hãy thêm "
-"một máy in mới (và quy ước đặt tên) với tham số `SCALE<X>` để điều chỉnh "
-"theo kích thước hóa đơn."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:323
-msgid "Here are some examples:"
-msgstr "Dưới đây là một số ví dụ:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:328
-msgid "Printer Naming Convention"
-msgstr "Quy ước đặt tên máy in"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:329
-msgid "`EpsonTMU220B__IMC_LDV__`"
-msgstr "`EpsonTMU220B__IMC_LDV__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:330
-msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:331
-msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:332
-msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:333
-msgid "Receipt example format."
-msgstr "Ví dụ về định dạng hóa đơn."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:335
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
-msgstr "Định dạng hóa đơn sử dụng quy ước đặt tên: EpsonTMU220B__IMC_LDV__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:337
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
-msgstr ""
-"Định dạng hóa đơn sử dụng quy ước đặt tên: EpsonTMU220B__IMC_LDV_SCALE75__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:339
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
-msgstr ""
-"Định dạng biên lai sử dụng quy ước đặt tên: EpsonTMU220B__IMC_LDV_LDH__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:341
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-msgstr ""
-"Định dạng biên lai sử dụng quy ước đặt tên: "
-"EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:345
-msgid "DYMO LabelWriter print issue"
-msgstr "Sự cố in DYMO LabelWriter"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:347
-msgid ""
-"The DYMO LabelWriter has a known issue in printing with IoT systems. The "
-"OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
-"Printer` drivers. In order to print anything, the correct :guilabel:`Make "
-"and Model` needs to be set to reference the correct driver when using the "
-"device."
-msgstr ""
-"DYMO LabelWriter có sự cố đã biết khi in với hệ thống IoT. Máy chủ "
-"OpenPrinting CUPS cài đặt máy in bằng trình điều khiển :guilabel:`Local RAW "
-"Printer`. Để in bất kỳ thứ gì, cần đặt đúng :guilabel:`Make and Model` để "
-"tham chiếu trình điều khiển chính xác khi sử dụng thiết bị."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:352
-msgid ""
-"Additionally, a new printer needs to be added to reduce the print delay that "
-"occurs after updating the driver."
-msgstr ""
-"Ngoài ra, cần thêm máy in mới để giảm độ trễ in xảy ra sau khi cập nhật "
-"trình điều khiển."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:356
-msgid ""
-"The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for use "
-"with Odoo and IoT systems. This device combines two printers: a label "
-"printer and a tape printer. When configuring the following processes, it is "
-"essential to select the correct model (either DYMO LabelWriter 450 DUO Label "
-"(en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the following "
-"processes outline configuration steps for the DYMO LabelWriter 450 DUO Label "
-"(en) model. Adjust the model selections as needed."
-msgstr ""
-"Máy in DYMO LabelWriter 450 DUO là máy in DYMO được khuyến nghị sử dụng với "
-"Odoo và các hệ thống IoT. Thiết bị này kết hợp hai loại máy in: một máy in "
-"nhãn và một máy in băng. Khi cấu hình các quy trình sau, cần đảm bảo chọn "
-"đúng mẫu máy (DYMO LabelWriter 450 DUO Label (en) hoặc DYMO LabelWriter 450 "
-"DUO Tape (en)). Để đảm bảo tính nhất quán, các quy trình sau đây hướng dẫn "
-"các bước cấu hình cho mẫu DYMO LabelWriter 450 DUO Label (en). Điều chỉnh "
-"lựa chọn mẫu máy theo nhu cầu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:362
-msgid ""
-"DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
-"iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
-"windows_iot>`."
-msgstr ""
-"Máy in DYMO dòng 5 không tương thích với :doc:`IoT box <../iot_box>` và cần "
-"được ghép nối với :doc:`IoT ảo trên Windows <../windows_iot>`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:368
-msgid "DYMO LabelWriter not printing"
-msgstr "DYMO LabelWriter không in được"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:370
-msgid "If the DYMO LabelWriter fails to print, install a new driver:"
-msgstr "Nếu DYMO LabelWriter không in được, hãy cài đặt trình điều khiển mới:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:372
-#: ../../export/content/applications/general/iot/devices/printer.rst:408
-msgid ""
-"Access the IoT system's homepage and click :menuselection:`Printer server` "
-"to open the OpenPrinting CUPS console."
-msgstr ""
-"Truy cập trang chủ của hệ thống IoT và nhấp :menuselection:`Printer server` "
-"để mở bảng điều khiển OpenPrinting CUPS."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:374
-msgid ""
-"Click :menuselection:`Printers` in the top menu, then click the printer in "
-"the list."
-msgstr ""
-"Nhấp :menuselection:`Printers` trong menu trên cùng, sau đó nhấp vào máy in "
-"trong danh sách."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:375
-msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
-msgstr "Chọn :guilabel:`Bảo dưỡng` trong menu thả xuống đầu tiên."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:376
-msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
-msgstr "Chọn :guilabel:`Modify Printer` trong menu thả xuống thứ hai."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:378
-msgid ""
-"Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
-"dropdown\n"
-"menus highlighted."
-msgstr ""
-"Sửa đổi make và model của DYMO LabelWriter. Menu thả xuống Maintenance và "
-"Modify được đánh dấu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:382
-msgid ""
-"Select the specific network connection/printer on which the modification "
-"should be made and click :guilabel:`Continue`."
-msgstr ""
-"Chọn kết nối mạng/máy in cụ thể mà sửa đổi cần được thực hiện và "
-"nhấp :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:384
-msgid ""
-"On the next page, click :guilabel:`Continue`, then select :guilabel:`DYMO` "
-"from the :guilabel:`Make` dropdown list."
-msgstr ""
-"Ở trang tiếp theo, nhấp :guilabel:`Continue`, sau đó chọn :guilabel:`DYMO` "
-"từ danh sách thả xuống :guilabel:`Make`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:386
-msgid ""
-"Click on :guilabel:`Continue` and set the :guilabel:`Model` "
-"to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"Nhấp vào :guilabel:`Continue` và đặt :guilabel:`Model` thành :guilabel:`DYMO "
-"LabelWriter 450 DUO Label (en)` (hoặc bất kỳ mẫu máy in DYMO nào đang được "
-"sử dụng)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:388
-msgid ""
-"Click :guilabel:`Modify Printer` to set the new driver; a confirmation page "
-"appears."
-msgstr ""
-"Nhấp :guilabel:`Modify Printer` để đặt trình điều khiển mới; trang xác nhận "
-"xuất hiện."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:389
-msgid ""
-"Click :menuselection:`Printers` in the top menu; all printers installed on "
-"the OpenPrinting CUPS server appear, including the newly "
-"updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"Nhấp :menuselection:`Printers` trong menu trên cùng; tất cả máy in được cài "
-"đặt trên máy chủ OpenPrinting CUPS xuất hiện, bao gồm :guilabel:`DYMO "
-"LabelWriter 450 DUO Label` vừa cập nhật (hoặc bất kỳ mẫu máy in DYMO nào "
-"đang được sử dụng)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:392
-msgid ""
-"Click the newly updated printer, then click the :guilabel:`Maintenance` "
-"dropdown menu and select :guilabel:`Print Test Page` to print a test label. "
-"The test label is printed after a few seconds if the driver update was "
-"successful."
-msgstr ""
-"Nhấp vào máy in vừa cập nhật, sau đó nhấp vào menu thả xuống :guilabel:`Bảo "
-"dưỡng` và chọn :guilabel:`Print Test Page` để in nhãn thử nghiệm. Nhãn thử "
-"nghiệm được in sau vài giây nếu cập nhật trình điều khiển thành công."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:396
-msgid "To reduce this delay, add a new printer using the steps below."
-msgstr "Để giảm độ trễ này, hãy thêm máy in mới bằng các bước dưới đây."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:399
-msgid "DYMO LabelWriter print delay"
-msgstr "Độ trễ in DYMO LabelWriter"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:402
-msgid ""
-"If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
-"recognized (i.e., it has a :guilabel:`RAW` driver type), then :ref:`update "
-"the drivers on the device <printer/dymo/update_drivers>`."
-msgstr ""
-"Nếu máy in DYMO LabelWriter 450 DUO không in được hoặc không được nhận dạng "
-"(tức là có kiểu trình điều khiển :guilabel:`RAW`), hãy :ref:`cập nhật trình "
-"điều khiển trên thiết bị <printer/dymo/update_drivers>`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:406
-msgid ""
-"To resolve the delay issue after modifying the driver, reinstall the printer:"
-msgstr ""
-"Để giải quyết vấn đề chậm trễ sau khi sửa đổi trình điều khiển, hãy cài đặt "
-"lại máy in:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:410
-msgid ""
-"Click :menuselection:`Administration` in the top menu, then "
-"click :guilabel:`Add a Printer`."
-msgstr ""
-"Nhấp vào :menuselection:`Administration` trong menu trên cùng, sau đó nhấp "
-"vào :guilabel:`Add a Printer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:411
-msgid ""
-"On the next page, in the :guilabel:`Local Printers` section, "
-"select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 DUO "
-"Label)` (or whichever DYMO printer model is being used) pre-installed "
-"printer. Click :guilabel:`Continue`."
-msgstr ""
-"Trên trang tiếp theo, trong phần :guilabel:`Local Printers`, chọn máy in "
-"được cài đặt sẵn :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter "
-"450 DUO Label)` (hoặc bất kỳ mẫu máy in DYMO nào đang được sử dụng). Nhấp "
-"vào :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:415
-msgid ""
-"Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
-"Label\n"
-"highlighted."
-msgstr ""
-"Màn hình thêm máy in trên OpenPrinting CUPS với DYMO LabelWriter 450 DUO "
-"Label được đánh dấu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:419
-msgid ""
-"On the following screen, update the :guilabel:`Name` to something easily "
-"identifiable, as the original printer will remain in the list. Then, "
-"click :guilabel:`Continue`."
-msgstr ""
-"Trên màn hình tiếp theo, cập nhật :guilabel:`Name` thành tên dễ nhận biết, "
-"vì máy in ban đầu sẽ vẫn còn trong danh sách. Sau đó, nhấp "
-"vào :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:422
-msgid ""
-"Rename printer page in the 'Add a Printer' flow, with the name field "
-"highlighted."
-msgstr ""
-"Trang đổi tên máy in trong quy trình 'Add a Printer', với trường tên được "
-"đánh dấu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:425
-msgid ""
-"Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)` (or whichever DYMO printer model is being used), then "
-"click :guilabel:`Add Printer` to complete the installation."
-msgstr ""
-"Đặt trường :guilabel:`Model` thành :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)` (hoặc bất kỳ mẫu máy in DYMO nào đang được sử dụng), sau đó nhấp "
-"vào :guilabel:`Add Printer` để hoàn tất cài đặt."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:429
-msgid ""
-"Choose model screen on the OpenPrinting CUPS console with model and add a "
-"printer\n"
-"highlighted."
-msgstr ""
-"Màn hình chọn model trên bảng điều khiển OpenPrinting CUPS với model và add "
-"a printer được đánh dấu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:433
-msgid ""
-"Click :menuselection:`Printers` in the top menu and click the newly "
-"installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever "
-"DYMO printer model is being used) from in the list."
-msgstr ""
-"Nhấp vào :menuselection:`Printers` trong menu trên cùng và nhấp vào máy in "
-"mới cài đặt :guilabel:`DYMO LabelWriter 450 DUO Label` (hoặc bất kỳ mẫu máy "
-"in DYMO nào đang được sử dụng) trong danh sách."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:437
-msgid "Printer page with newly installed printer highlighted."
-msgstr "Trang máy in với máy in mới cài đặt được đánh dấu."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:440
-msgid ""
-"Click the :guilabel:`Maintenance` dropdown list and select :guilabel:`Print "
-"Test Page` to print a test label. The test label should print out "
-"immediately, or after one or two seconds."
-msgstr ""
-"Nhấp vào danh sách thả xuống :guilabel:`Bảo dưỡng` và chọn :guilabel:`Print "
-"Test Page` để in nhãn thử nghiệm. Nhãn thử nghiệm sẽ được in ngay lập tức "
-"hoặc sau một hoặc hai giây."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:444
-msgid "The Zebra printer does not print anything"
-msgstr "Máy in Zebra không in được gì"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:446
-msgid ""
-"Zebra printers are quite sensitive to the format of the printed Zebra "
-"Programming Language (ZPL) code. If nothing comes out of the printer or "
-"blank labels are printed, try changing the format of the report sent to the "
-"printer. To do so, activate the :ref:`developer mode <developer-mode>`, go "
-"to :menuselection:`Settings --> Technical --> User Interface --> Views`, and "
-"search for the corresponding template."
-msgstr ""
-"Máy in Zebra khá nhạy cảm với định dạng mã Ngôn ngữ lập trình Zebra (ZPL). "
-"Nếu không in được gì hoặc in ra nhãn trống, hãy thử thay đổi định dạng báo "
-"cáo gửi đến máy in. Để thực hiện, kích hoạt :ref:`chế độ lập trình viên "
-"<developer-mode>`, truy cập :menuselection:`Cài đặt --> Kỹ thuật --> Giao "
-"diện người dùng --> Chế độ xem`, và tìm kiếm mẫu tương ứng."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:453
-msgid ""
-"`Zebra's instructions on printing ZPL files <https://"
-"supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-Text-"
-"Printer>`_"
-msgstr ""
-"`Hướng dẫn của Zebra về in tệp ZPL <https://supportcommunity.zebra.com/s/"
-"article/Print-a-zpl-file-using-the-Generic-Text-Printer>`_"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:457
+#: ../../export/content/applications/general/iot/devices/printer.rst:286
 msgid "Barcode scanner issues"
 msgstr "Vấn đề về máy quét mã vạch"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:460
+#: ../../export/content/applications/general/iot/devices/printer.rst:289
 msgid "The characters read by the barcode scanner do not match the barcode"
 msgstr "Các ký tự được đọc bởi máy quét mã vạch không khớp với mã vạch"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:462
+#: ../../export/content/applications/general/iot/devices/printer.rst:291
 msgid ""
 "By default, most barcode scanners are configured in the US QWERTY format. If "
 "the barcode scanner uses a different layout, go to :menuselection:`IoT --> "
@@ -11831,8 +11410,8 @@ msgstr ""
 "vào :menuselection:`IoT --> Devices` và nhấp vào thẻ thiết bị quét mã vạch. "
 "Sau đó, chọn ngôn ngữ chính xác trong trường :guilabel:`Keyboard Layout`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:467
-#: ../../export/content/applications/general/iot/devices/printer.rst:497
+#: ../../export/content/applications/general/iot/devices/printer.rst:296
+#: ../../export/content/applications/general/iot/devices/printer.rst:326
 msgid ""
 "The :guilabel:`Keyboard Layout` is language-specific, with available options "
 "varying based on the device and the language of the database "
@@ -11842,11 +11421,11 @@ msgstr ""
 "khác nhau tùy theo thiết bị và ngôn ngữ của cơ sở dữ liệu (ví "
 "dụ: :guilabel:`English (UK)`, :guilabel:`English (US)`, v.v.)."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:472
+#: ../../export/content/applications/general/iot/devices/printer.rst:301
 msgid "Nothing happens when a barcode is scanned"
 msgstr "Không có gì xảy ra khi quét mã vạch"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:474
+#: ../../export/content/applications/general/iot/devices/printer.rst:303
 msgid ""
 "Make sure the correct device is selected in the :doc:`Point of Sale settings "
 "</applications/sales/point_of_sale/hardware_network/pos_iot>` (when "
@@ -11858,19 +11437,19 @@ msgstr ""
 "dụng) và mã vạch được cấu hình để gửi ký tự `ENTER` (keycode 28) ở cuối mỗi "
 "mã vạch."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:479
+#: ../../export/content/applications/general/iot/devices/printer.rst:308
 msgid "The barcode scanner is detected as a keyboard"
 msgstr "Máy quét mã vạch được phát hiện là bàn phím"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:482
+#: ../../export/content/applications/general/iot/devices/printer.rst:311
 msgid ""
 "Some barcode scanners are identified as USB keyboards rather than barcode "
-"scanners and are not recognized by IoT systems."
+"scanners and are not recognized by IoT gateways."
 msgstr ""
 "Một số máy quét mã vạch được nhận dạng là bàn phím USB thay vì máy quét mã "
-"vạch và không được hệ thống IoT nhận diện."
+"vạch nên không được các cổng IoT nhận diện."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:485
+#: ../../export/content/applications/general/iot/devices/printer.rst:314
 msgid ""
 "To change the device type manually, go to :menuselection:`IoT --> Devices` "
 "and click the barcode device's card. Then, enable :guilabel:`Is scanner`."
@@ -11879,11 +11458,11 @@ msgstr ""
 "Thiết bị` và nhấp vào thẻ thiết bị quét mã vạch. Sau đó, bật :guilabel:`Là "
 "máy quét`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:489
+#: ../../export/content/applications/general/iot/devices/printer.rst:318
 msgid "The barcode scanner processes barcode characters individually"
 msgstr "Máy quét mã vạch xử lý từng ký tự mã vạch riêng lẻ"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:491
+#: ../../export/content/applications/general/iot/devices/printer.rst:320
 msgid ""
 "When accessing the mobile version of Odoo from a mobile device or tablet "
 "paired with a barcode scanner via the IoT system, the scanner might "
@@ -17281,6 +16860,984 @@ msgstr ":doc:`Quyền truy cập </applications/general/users/access_rights>`"
 #: ../../export/content/applications/general/users/user_portals/updating_portal_info.rst:154
 msgid ":doc:`Portal access documentation <portal_access>`"
 msgstr ":doc:`Tài liệu truy cập cổng thông tin <portal_access>`"
+
+#~ msgid ""
+#~ "Printer installation can be done in a few easy steps. The printer can be "
+#~ "used to print receipts, labels, orders, or even reports from the "
+#~ "different Odoo apps. In addition, printer actions can be assigned as an "
+#~ "*action on a trigger* during the manufacturing process, or added onto a "
+#~ "quality control point or a quality check."
+#~ msgstr ""
+#~ "Việc cài đặt máy in có thể được thực hiện chỉ trong vài bước đơn giản. "
+#~ "Máy in có thể được sử dụng để in hóa đơn, nhãn, đơn hàng hoặc thậm chí là "
+#~ "các báo cáo từ những ứng dụng khác nhau trong Odoo. Ngoài ra, tác vụ máy "
+#~ "in cũng có thể được gán như một *hành động theo kích hoạt* trong quá "
+#~ "trình sản xuất, hoặc được thêm vào một điểm kiểm soát chất lượng hay một "
+#~ "bước kiểm tra chất lượng."
+
+#~ msgid ""
+#~ "The **only** way to connect a printer directly to an Odoo database is "
+#~ "through the use of an IoT system. Without an IoT system, printing can "
+#~ "still occur, but it is managed through the printer itself, which is not "
+#~ "the recommended process."
+#~ msgstr ""
+#~ "Cách **duy nhất** để kết nối máy in trực tiếp với cơ sở dữ liệu Odoo là "
+#~ "thông qua việc sử dụng hệ thống IoT. Không có hệ thống IoT, việc in vẫn "
+#~ "có thể xảy ra, nhưng nó được quản lý thông qua chính máy in, đây không "
+#~ "phải là quy trình được khuyến nghị."
+
+#~ msgid ""
+#~ "IoT systems support printers connected through USB or network connection. "
+#~ "`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are "
+#~ "detected automatically, and appear in the :guilabel:`Devices` list of the "
+#~ "IoT app."
+#~ msgstr ""
+#~ "Các hệ thống IoT hỗ trợ máy in được kết nối qua USB hoặc kết nối mạng. "
+#~ "`Các máy in được hỗ trợ <https://www.odoo.com/page/iot-hardware>`_ được "
+#~ "phát hiện tự động và xuất hiện trong danh sách :guilabel:`Devices` của "
+#~ "ứng dụng IoT."
+
+#~ msgid ""
+#~ "Printers connecting to the IoT system via the network must be on the "
+#~ "**same network** as the IoT system."
+#~ msgstr ""
+#~ "Máy in kết nối với hệ thống IoT qua mạng phải ở **cùng mạng** với hệ "
+#~ "thống IoT."
+
+#~ msgid ""
+#~ "Printers can take up to two minutes to appear in the IoT "
+#~ "app's :guilabel:`Devices` list."
+#~ msgstr ""
+#~ "Máy in có thể mất tới hai phút để xuất hiện trong danh "
+#~ "sách :guilabel:`Thiết bị` của ứng dụng IoT."
+
+#~ msgid ""
+#~ "To test the printer, open the IoT app, click the :ref:`IoT system's card "
+#~ "<iot/connect/IoT-form>`, select the printer device, then "
+#~ "click :guilabel:`Test`. A successful test prints a test page. If no page "
+#~ "is printed, ensure the printer is powered on and the connection is "
+#~ "correct."
+#~ msgstr ""
+#~ "Để kiểm tra máy in, mở ứng dụng IoT, nhấp vào :ref:`thẻ hệ thống IoT <iot/"
+#~ "connect/IoT-form>`, chọn thiết bị máy in, sau đó nhấp vào :guilabel:`Kiểm "
+#~ "tra`. Kiểm tra thành công sẽ in một trang thử nghiệm. Nếu không có trang "
+#~ "nào được in, hãy đảm bảo máy in đã được bật nguồn và kết nối đúng."
+
+#~ msgid "Link a printer"
+#~ msgstr "Liên kết máy in"
+
+#~ msgid "Link work orders to a printer"
+#~ msgstr "Liên kết lệnh sản xuất với máy in"
+
+#~ msgid ""
+#~ "Work orders can be linked to printers, via a quality control point, to "
+#~ "print labels for manufactured products."
+#~ msgstr ""
+#~ "Lệnh sản xuất có thể được liên kết với máy in thông qua điểm kiểm soát "
+#~ "chất lượng để in nhãn cho sản phẩm được sản xuất."
+
+#~ msgid ""
+#~ "In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
+#~ "device can be set up on a quality control point. To do so, go to "
+#~ "the :menuselection:`Quality --> Quality Control --> Control Points`, and "
+#~ "open the desired control point."
+#~ msgstr ""
+#~ "Trong :doc:`ứng dụng Chất lượng </applications/inventory_and_mrp/"
+#~ "quality>`, thiết bị có thể được thiết lập trên điểm kiểm soát chất lượng. "
+#~ "Để thực hiện, đi đến :menuselection:`Chất lượng --> Kiểm soát chất lượng "
+#~ "--> Điểm kiểm soát`, và mở điểm kiểm soát mong muốn."
+
+#~ msgid ""
+#~ "A manufacturing operation and work order operation need to be attached to "
+#~ "a quality control point before the :guilabel:`Type` field allows for "
+#~ "the :guilabel:`Print Label` option to be selected."
+#~ msgstr ""
+#~ "Hoạt động sản xuất và hoạt động lệnh sản xuất cần được gắn với điểm kiểm "
+#~ "soát chất lượng trước khi trường :guilabel:`Loại` cho phép chọn tùy "
+#~ "chọn :guilabel:`In nhãn`."
+
+#~ msgid ""
+#~ "From here, edit the control point by selecting the :guilabel:`Type` "
+#~ "field, and selecting :guilabel:`Print Label` from the dropdown menu of "
+#~ "options. Doing so reveals the :guilabel:`Device` field, where the "
+#~ "attached device can be selected."
+#~ msgstr ""
+#~ "Từ đây, chỉnh sửa điểm kiểm soát bằng cách chọn trường :guilabel:`Loại`, "
+#~ "và chọn :guilabel:`In nhãn` từ menu thả xuống các tùy chọn. Thực hiện như "
+#~ "vậy sẽ hiển thị trường :guilabel:`Thiết bị`, nơi có thể chọn thiết bị đã "
+#~ "gắn."
+
+#~ msgid ""
+#~ "The printer can now be used with the selected quality control point. When "
+#~ "the quality control point is reached during the manufacturing process, "
+#~ "the database presents the option to print labels for a specific product."
+#~ msgstr ""
+#~ "Máy in giờ đây có thể được sử dụng với điểm kiểm soát chất lượng đã chọn. "
+#~ "Khi đạt đến điểm kiểm soát chất lượng trong quá trình sản xuất, cơ sở dữ "
+#~ "liệu sẽ hiển thị tùy chọn in nhãn cho sản phẩm cụ thể."
+
+#~ msgid ""
+#~ "Quality control points can also be accessed by navigating "
+#~ "to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
+#~ "the :guilabel:`Quality Control Points` tab to add them to the device."
+#~ msgstr ""
+#~ "Các điểm kiểm soát chất lượng cũng có thể được truy cập bằng cách điều "
+#~ "hướng đến :menuselection:`IoT --> Thiết bị`, sau đó chọn thiết bị. Đi đến "
+#~ "tab :guilabel:`Điểm kiểm soát chất lượng` để thêm chúng vào thiết bị."
+
+#~ msgid ""
+#~ "On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
+#~ "quality_management/quality_checks>`, the :guilabel:`Type` of check can "
+#~ "also be set to :guilabel:`Print Label`."
+#~ msgstr ""
+#~ "Trên :doc:`biểu mẫu kiểm tra chất lượng </applications/inventory_and_mrp/"
+#~ "quality/quality_management/quality_checks>`, :guilabel:`Loại` kiểm tra "
+#~ "cũng có thể được đặt thành :guilabel:`In nhãn`."
+
+#~ msgid "Link reports to a printer"
+#~ msgstr "Liên kết báo cáo với máy in"
+
+#~ msgid "It is possible to link report types to a specific printer. To do so:"
+#~ msgstr "Có thể liên kết các loại báo cáo với máy in cụ thể. Để thực hiện:"
+
+#~ msgid ""
+#~ "Go to :menuselection:`IoT --> Devices` and select the desired printer."
+#~ msgstr "Truy cập :menuselection:`IoT --> Devices` và chọn máy in mong muốn."
+
+#~ msgid ""
+#~ "Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a "
+#~ "line`."
+#~ msgstr ""
+#~ "Chuyển đến tab :guilabel:`Printer Reports` và nhấp :guilabel:`Add a line`."
+
+#~ msgid ""
+#~ "In the pop-up that opens, select the types of reports to be linked to the "
+#~ "printer and click :guilabel:`Select`."
+#~ msgstr ""
+#~ "Trong cửa sổ bật lên, chọn các loại báo cáo cần liên kết với máy in và "
+#~ "nhấp :guilabel:`Select`."
+
+#~ msgid "The list of reports assigned to a printer in the IoT app."
+#~ msgstr "Danh sách các báo cáo được gán cho máy in trong ứng dụng IoT."
+
+#~ msgid ""
+#~ "Reports can also be configured by :ref:`enabling the developer mode "
+#~ "<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
+#~ "Reports`. Select the desired report from the list and set "
+#~ "an :guilabel:`IoT Device`."
+#~ msgstr ""
+#~ "Các báo cáo cũng có thể được cấu hình bằng cách :ref:`enabling the "
+#~ "developer mode <developer-mode>` và truy cập :menuselection:`Settings --> "
+#~ "Technical --> Reports`. Chọn báo cáo mong muốn từ danh sách và "
+#~ "đặt :guilabel:`IoT Device`."
+
+#~ msgid ""
+#~ "The first time a linked report is selected to print, a :guilabel:`Select "
+#~ "Printers` pop-up window appears. Tick the checkbox next to the correct "
+#~ "printer for the report, and click :guilabel:`Print`. At that point, the "
+#~ "report is linked to the printer."
+#~ msgstr ""
+#~ "Lần đầu tiên chọn in báo cáo đã liên kết, cửa sổ bật "
+#~ "lên :guilabel:`Select Printers` sẽ xuất hiện. Đánh dấu vào ô chọn bên "
+#~ "cạnh máy in phù hợp cho báo cáo và nhấp :guilabel:`Print`. Lúc này, báo "
+#~ "cáo đã được liên kết với máy in."
+
+#~ msgid "Clear device printer cache"
+#~ msgstr "Xóa bộ nhớ cache máy in thiết bị"
+
+#~ msgid ""
+#~ "After a printer is linked to print a report, the setting is saved in a "
+#~ "browser's cache. This means a user can have different devices saved in "
+#~ "their cache for different reports, based on the device they use to access "
+#~ "Odoo. It also means different users can have a report automatically "
+#~ "printed from different printers, based on their preferences."
+#~ msgstr ""
+#~ "Sau khi một máy in được liên kết để in một báo cáo, cài đặt này sẽ được "
+#~ "lưu trong bộ nhớ cache của trình duyệt. Điều này có nghĩa là người dùng "
+#~ "có thể có các thiết bị khác nhau được lưu trong bộ nhớ cache của họ cho "
+#~ "các báo cáo khác nhau, dựa trên thiết bị mà họ sử dụng để truy cập Odoo. "
+#~ "Nó cũng có nghĩa là những người dùng khác nhau có thể in tự động một báo "
+#~ "cáo từ các máy in khác nhau, dựa trên sở thích của họ."
+
+#~ msgid ""
+#~ "To unlink a report from a printer, navigate to :menuselection:`IoT --> "
+#~ "Configuration --> Reset Linked Printers`. This generates a list of "
+#~ "reports that are linked to a printer on the current device. Click "
+#~ "the :guilabel:`Unlink` button next to each report to remove the link."
+#~ msgstr ""
+#~ "Để hủy liên kết báo cáo khỏi máy in, điều hướng đến :menuselection:`IoT --"
+#~ "> Configuration --> Reset Linked Printers`. Thao tác này tạo ra danh sách "
+#~ "các báo cáo được liên kết với máy in trên thiết bị hiện tại. Nhấp "
+#~ "nút :guilabel:`Unlink` bên cạnh mỗi báo cáo để xóa liên kết."
+
+#~ msgid ""
+#~ "This step **only** prevents the report from automatically printing to the "
+#~ "listed printer from the current browser. The report is still :ref:`linked "
+#~ "<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` "
+#~ "tab."
+#~ msgstr ""
+#~ "Bước này **chỉ** ngăn báo cáo tự động in sang máy in được liệt kê từ "
+#~ "trình duyệt hiện tại. Báo cáo vẫn được :ref:`linked <iot/link-printer>` "
+#~ "trên thiết bị, trong tab :guilabel:`Printer Reports`."
+
+#~ msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
+#~ msgstr ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
+
+#~ msgid "Potential issues"
+#~ msgstr "Các vấn đề tiềm ẩn"
+
+#~ msgid "The printer is not detected"
+#~ msgstr "Máy in không được phát hiện"
+
+#~ msgid ""
+#~ "If a printer does not appear in the devices list, go to the :ref:`IoT "
+#~ "box's <iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-"
+#~ "iot/homepage>` homepage, click :guilabel:`Show` in "
+#~ "the :guilabel:`Devices` section, and make sure the printer is listed."
+#~ msgstr ""
+#~ "Nếu máy in không xuất hiện trong danh sách thiết bị, truy cập trang chủ "
+#~ "của :ref:`IoT box's <iot/iot-box/homepage>` hoặc :ref:`Windows virtual "
+#~ "IoT's <iot/windows-iot/homepage>`, nhấp :guilabel:`Show` trong "
+#~ "phần :guilabel:`Devices` và đảm bảo máy in được liệt kê."
+
+#~ msgid ""
+#~ "If the printer does not appear on the IoT system's homepage, "
+#~ "click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
+#~ "and :guilabel:`Add Printer`. If the printer is not in the list, it is "
+#~ "likely not connected properly."
+#~ msgstr ""
+#~ "Nếu máy in không xuất hiện trên trang chủ của hệ thống IoT, "
+#~ "nhấp :guilabel:`Printer Server`, sau đó :guilabel:`Administration` "
+#~ "và :guilabel:`Add Printer`. Nếu máy in không có trong danh sách, có khả "
+#~ "năng nó chưa được kết nối đúng cách."
+
+#~ msgid "The printer outputs random text"
+#~ msgstr "Máy in xuất ra văn bản ngẫu nhiên"
+
+#~ msgid ""
+#~ "For most printers, the correct driver should be automatically detected "
+#~ "and selected. However, in some cases, the automatic detection mechanism "
+#~ "might not be enough, and if no driver is found, the printer might print "
+#~ "random characters."
+#~ msgstr ""
+#~ "Với hầu hết các máy in, trình điều khiển chính xác sẽ tự động được phát "
+#~ "hiện và chọn. Tuy nhiên, trong một số trường hợp, cơ chế phát hiện tự "
+#~ "động có thể không đủ và nếu không tìm thấy trình điều khiển, máy in có "
+#~ "thể in ra các ký tự ngẫu nhiên."
+
+#~ msgid ""
+#~ "The solution is to manually select the corresponding driver. On the IoT "
+#~ "system's homepage, click :guilabel:`Printer Server`, "
+#~ "then :guilabel:`Printers`, and select the printer in the list. In "
+#~ "the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
+#~ "Printer`. Follow the steps and select the printer's *make* and *model*."
+#~ msgstr ""
+#~ "Giải pháp là chọn trình điều khiển tương ứng theo cách thủ công. Trên "
+#~ "trang chủ của hệ thống IoT, nhấp :guilabel:`Printer Server`, sau "
+#~ "đó :guilabel:`Printers` và chọn máy in trong danh sách. Trong menu thả "
+#~ "xuống :guilabel:`Administration`, nhấp :guilabel:`Modify Printer`. Thực "
+#~ "hiện các bước và chọn *hãng* và *mẫu* của máy in."
+
+#~ msgid "Edit the printer connected to the IoT system."
+#~ msgstr "Chỉnh sửa máy in được kết nối với hệ thống IoT."
+
+#~ msgid ""
+#~ "Epson receipt printers and Zebra label printers do not need a driver to "
+#~ "work. Make sure that no driver is selected for those printers."
+#~ msgstr ""
+#~ "Máy in hóa đơn Epson và máy in nhãn Zebra không cần trình điều khiển để "
+#~ "hoạt động. Đảm bảo rằng không có trình điều khiển nào được chọn cho các "
+#~ "máy in đó."
+
+#~ msgid "Epson configuration special case"
+#~ msgstr "Trường hợp đặc biệt cấu hình Epson"
+
+#~ msgid ""
+#~ "Most Epson printers support printing receipts in Odoo Point of Sale using "
+#~ "the `GS v 0` command. However, the following Epson printer models do not "
+#~ "support this command:"
+#~ msgstr ""
+#~ "Hầu hết máy in Epson hỗ trợ in hóa đơn trong Odoo POS bằng lệnh `GS v 0`. "
+#~ "Tuy nhiên, các mẫu máy in Epson sau không hỗ trợ lệnh này:"
+
+#~ msgid "TM-U220"
+#~ msgstr "TM-U220"
+
+#~ msgid "TM-U230"
+#~ msgstr "TM-U230"
+
+#~ msgid "TM-P60"
+#~ msgstr "TM-P60"
+
+#~ msgid "TMP-P60II"
+#~ msgstr "TMP-P60II"
+
+#~ msgid ""
+#~ "To bypass this issue, you can configure the printer to use the `ESC *` "
+#~ "command."
+#~ msgstr ""
+#~ "Để giải quyết vấn đề này, bạn có thể cấu hình máy in sử dụng lệnh `ESC *`."
+
+#~ msgid ""
+#~ "First, review Epson's website for compatibility for both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands."
+#~ msgstr ""
+#~ "Trước tiên, hãy xem lại trang web của Epson để kiểm tra khả năng tương "
+#~ "thích cho cả lệnh `GS v 0 <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/gs_lv_0.html>`_ và `ESC * <https://"
+#~ "download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_."
+
+#~ msgid ""
+#~ "If the printer is incompatible with `GS v 0` but supports `ESC *`, "
+#~ "configure the IoT system to use the `ESC *` command as follows:"
+#~ msgstr ""
+#~ "Nếu máy in không tương thích với `GS v 0` nhưng hỗ trợ `ESC *`, hãy cấu "
+#~ "hình hệ thống IoT để sử dụng lệnh `ESC *` như sau:"
+
+#~ msgid ""
+#~ "Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows "
+#~ "virtual IoT's <iot/windows-iot/homepage>` homepage."
+#~ msgstr ""
+#~ "Truy cập trang chủ của :ref:`IoT box <iot/iot-box/homepage>` "
+#~ "hoặc :ref:`Windows virtual IoT <iot/windows-iot/homepage>`."
+
+#~ msgid ""
+#~ "Click the :guilabel:`Printer server` button, then "
+#~ "click :guilabel:`Administration` on the CUPS page."
+#~ msgstr ""
+#~ "Nhấp vào nút :guilabel:`Máy chủ máy in`, sau đó nhấp vào :guilabel:`Quản "
+#~ "trị` trên trang CUPS."
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
+#~ "the printer, and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Nhấp vào :guilabel:`Thêm máy in` trong phần :guilabel:`Máy in`, chọn máy "
+#~ "in và nhấp vào :guilabel:`Tiếp tục`."
+
+#~ msgid "If the printer's name is still uncertain, take the following steps:"
+#~ msgstr "Nếu tên máy in vẫn chưa chắc chắn, hãy thực hiện các bước sau:"
+
+#~ msgid "Take note of the listed printers on the CUPS page."
+#~ msgstr "Ghi nhận các máy in được liệt kê trên trang CUPS."
+
+#~ msgid "Turn the printer off and refresh the page."
+#~ msgstr "Tắt máy in và làm mới trang."
+
+#~ msgid ""
+#~ "Compare the difference with the first list to see which printer "
+#~ "disappeared."
+#~ msgstr ""
+#~ "So sánh sự khác biệt với danh sách đầu tiên để xem máy in nào biến mất."
+
+#~ msgid "Turn the printer back on and refresh the page again."
+#~ msgstr "Bật lại máy in và làm mới trang một lần nữa."
+
+#~ msgid "Double-check the list again to see if the printer re-appears."
+#~ msgstr "Kiểm tra lại danh sách để xem máy in có xuất hiện trở lại không."
+
+#~ msgid ""
+#~ "The printer that disappeared and reappears again on the listed printers "
+#~ "is the name of the printer in question. It can be :guilabel:`Unknown` "
+#~ "under :guilabel:`Local printers`."
+#~ msgstr ""
+#~ "Máy in biến mất và xuất hiện lại trong danh sách máy in chính là tên của "
+#~ "máy in cần tìm. Nó có thể là :guilabel:`Unknown` trong :guilabel:`Máy in "
+#~ "cục bộ`."
+
+#~ msgid ""
+#~ "On the :guilabel:`Add Printer` page, specify the "
+#~ "printer's :guilabel:`Name` using the following convention: "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
+#~ msgstr ""
+#~ "Trên trang :guilabel:`Thêm máy in`, chỉ định :guilabel:`Tên` của máy in "
+#~ "theo quy ước sau: "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, trong đó:"
+
+#~ msgid ""
+#~ "`printer_name` is the printer's name. It can contain any character except "
+#~ "`_`, `/`, `#`, or ` ` (space character)."
+#~ msgstr ""
+#~ "`printer_name` là tên máy in. Nó có thể chứa bất kỳ ký tự nào trừ `_`, `/"
+#~ "`, `#` hoặc ` ` (ký tự khoảng trắng)."
+
+#~ msgid ""
+#~ "`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC "
+#~ "*`)."
+#~ msgstr ""
+#~ "`IMC`: Viết tắt của *Image Mode Column* (tên đơn giản hóa cho `ESC *`)."
+
+#~ msgid "`param_1`: This stands for the specific parameter:"
+#~ msgstr "`param_1`: Viết tắt của tham số cụ thể:"
+
+#~ msgid ""
+#~ "`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should "
+#~ "be an integer describing the scale percentage that should be used. For "
+#~ "example, `100` is the original size, `50` is half the size, and `200` is "
+#~ "twice the size."
+#~ msgstr ""
+#~ "`SCALE<X>`: Tỷ lệ của hình ảnh (với cùng tỷ lệ khung hình). `X` phải là "
+#~ "số nguyên mô tả phần trăm tỷ lệ cần sử dụng. Ví dụ: `100` là kích thước "
+#~ "gốc, `50` là một nửa kích thước và `200` là gấp đôi kích thước."
+
+#~ msgid ""
+#~ "`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if "
+#~ "not specified)."
+#~ msgstr ""
+#~ "`LDV`: *Dọc Mật độ Thấp* (sẽ được đặt thành *Dọc Mật độ Cao* nếu không "
+#~ "chỉ định)."
+
+#~ msgid ""
+#~ "`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* "
+#~ "if not specified)."
+#~ msgstr ""
+#~ "`LDH`: *Ngang Mật độ Thấp* (sẽ được đặt thành *Ngang Mật độ Cao* nếu "
+#~ "không chỉ định)."
+
+#~ msgid ""
+#~ "*Density* parameters might need to be configured in a particular way, "
+#~ "depending on the printer model."
+#~ msgstr ""
+#~ "Các tham số *Mật độ* có thể cần được cấu hình theo cách cụ thể, tùy thuộc "
+#~ "vào model máy in."
+
+#~ msgid "The following are examples of proper and improper name formatting:"
+#~ msgstr "Sau đây là các ví dụ về định dạng tên đúng và không đúng:"
+
+#~ msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#~ msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+
+#~ msgid ""
+#~ "Improper name formatting (this will not prevent printing, but the result "
+#~ "might not have the expected printed output):"
+#~ msgstr ""
+#~ "Định dạng tên không đúng (điều này sẽ không ngăn in, nhưng kết quả có thể "
+#~ "không có đầu ra in như mong đợi):"
+
+#~ msgid ""
+#~ "`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
+#~ msgstr ""
+#~ "`EPSONTMm30II`: Bản thân tên là đúng, nhưng nó sẽ không sử dụng `ESC *`."
+
+#~ msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
+#~ msgstr "`EPSONTMm30II__IMC`: Tên này thiếu `__` ở cuối."
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any "
+#~ "existing parameters."
+#~ msgstr ""
+#~ "`EPSONTMm30II__IMC_XDV__`: Tham số `XDV` không khớp với bất kỳ tham số "
+#~ "hiện có nào."
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
+#~ "value."
+#~ msgstr "`EPSONTMm30II__IMC_SCALE__`: Tham số `SCALE` thiếu giá trị tỷ lệ."
+
+#~ msgid ""
+#~ "Once the printer's name has been defined using the appropriate naming "
+#~ "convention, click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Sau khi tên máy in đã được xác định bằng quy ước đặt tên thích hợp, nhấp "
+#~ "vào :guilabel:`Tiếp tục`."
+
+#~ msgid ""
+#~ "Set the :guilabel:`Make` value to :guilabel:`Raw` and "
+#~ "the :guilabel:`Model` value to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "Đặt giá trị :guilabel:`Make` thành :guilabel:`Raw` và giá "
+#~ "trị :guilabel:`Model` thành :guilabel:`Raw Queue (en)`."
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer`. If everything was done correctly, the page "
+#~ "should redirect to the :guilabel:`Banners` page."
+#~ msgstr ""
+#~ "Nhấp vào :guilabel:`Add Printer`. Nếu mọi thứ đã được thực hiện đúng, "
+#~ "trang sẽ chuyển hướng đến trang :guilabel:`Banners`."
+
+#~ msgid ""
+#~ "Wait a few minutes for the IoT system to detect the printer and sync to "
+#~ "Odoo's server."
+#~ msgstr ""
+#~ "Đợi vài phút để hệ thống IoT phát hiện máy in và đồng bộ với máy chủ của "
+#~ "Odoo."
+
+#~ msgid ""
+#~ ":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
+#~ "click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
+#~ "click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
+#~ "section, enable :guilabel:`IoT Box`, and select the printer in "
+#~ "the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
+#~ msgstr ""
+#~ ":ref:`Truy cập cài đặt POS <pos/use/settings>` và chọn POS của bạn, hoặc "
+#~ "nhấp vào nút dấu ba chấm dọc (:guilabel:`⋮`) trên thẻ POS và "
+#~ "nhấp :guilabel:`Chỉnh sửa`. Cuộn xuống phần :guilabel:`Thiết bị được kết "
+#~ "nối`, bật :guilabel:`IoT Box`, và chọn máy in trong trường :guilabel:`Máy "
+#~ "in hóa đơn`. Nhấp :guilabel:`Lưu`."
+
+#~ msgid ""
+#~ "If the printer was set up incorrectly (e.g., it continues to print random "
+#~ "text, or the printed receipt is too large or too small), it cannot be "
+#~ "modified via the printer's name in CUPS. Instead, configure a new printer "
+#~ "from scratch with modified parameters, following the steps above."
+#~ msgstr ""
+#~ "Nếu máy in được thiết lập không chính xác (ví dụ: nó tiếp tục in văn bản "
+#~ "ngẫu nhiên hoặc hóa đơn in quá lớn hoặc quá nhỏ), nó không thể được sửa "
+#~ "đổi thông qua tên máy in trong CUPS. Thay vào đó, hãy cấu hình một máy in "
+#~ "mới từ đầu với các tham số đã sửa đổi, theo các bước trên."
+
+#~ msgid ""
+#~ "The following is an example of the troubleshooting process for a TM-U220B "
+#~ "printer model using the `ESC *` command. The receipt pictured below is an "
+#~ "example of a receipt that is printing correctly due to proper formatting "
+#~ "(in theory):"
+#~ msgstr ""
+#~ "Sau đây là ví dụ về quy trình khắc phục sự cố cho model máy in TM-U220B "
+#~ "sử dụng lệnh `ESC *`. Hóa đơn được minh họa bên dưới là ví dụ về hóa đơn "
+#~ "đang in chính xác do định dạng đúng (về lý thuyết):"
+
+#~ msgid "Properly formatted receipt picture from a demo database."
+#~ msgstr "Hình ảnh hóa đơn được định dạng đúng từ cơ sở dữ liệu demo."
+
+#~ msgid ""
+#~ "Printing this receipt immediately without proper formatting will not "
+#~ "work, as the TM-U220B printer model does not support the `GS v 0` "
+#~ "command. Instead, random characters will be printed:"
+#~ msgstr ""
+#~ "In ngay hóa đơn này mà không định dạng đúng sẽ không hoạt động, vì máy in "
+#~ "TM-U220B không hỗ trợ lệnh `GS v 0`. Thay vào đó, các ký tự ngẫu nhiên sẽ "
+#~ "được in:"
+
+#~ msgid "Printer paper with seemingly random characters."
+#~ msgstr "Giấy in với các ký tự xuất hiện ngẫu nhiên."
+
+#~ msgid ""
+#~ "To properly configure formatting for the Epson TM-U220B printer model, "
+#~ "follow these steps:"
+#~ msgstr ""
+#~ "Để cấu hình định dạng đúng cho máy in Epson TM-U220B, hãy thực hiện các "
+#~ "bước sau:"
+
+#~ msgid ""
+#~ "After checking Epson's website for compatibility with both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer "
+#~ "is indeed incompatible with `GS v 0` but supports `ESC *`."
+#~ msgstr ""
+#~ "Sau khi kiểm tra trang web của Epson về tính tương thích với cả lệnh `GS "
+#~ "v 0 <https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ và `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_, máy in TM-U220B thực sự không "
+#~ "tương thích với `GS v 0` nhưng hỗ trợ `ESC *`."
+
+#~ msgid "Epson compatibility evaluation from Epson website."
+#~ msgstr "Đánh giá tính tương thích của Epson từ trang web Epson."
+
+#~ msgid ""
+#~ "When adding the printer, CUPS displays the list of available printers:"
+#~ msgstr "Khi thêm máy in, CUPS hiển thị danh sách các máy in khả dụng:"
+
+#~ msgid "Administration menu, add printer selection."
+#~ msgstr "Menu quản trị, lựa chọn thêm máy in."
+
+#~ msgid ""
+#~ "In this case, the printer is connected via USB, so it is not part of "
+#~ "the :guilabel:`Discovered Network Printers`. Instead, it is likely part "
+#~ "of the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
+#~ "unplugging the printer's USB cable from the IoT system and refreshing the "
+#~ "page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
+#~ "the printer reappears."
+#~ msgstr ""
+#~ "Trong trường hợp này, máy in được kết nối qua USB, vì vậy nó không phải "
+#~ "là một phần của :guilabel:`Máy in mạng được phát hiện`. Thay vào đó, nó "
+#~ "có thể là một phần của lựa chọn :guilabel:`Không xác định` "
+#~ "trong :guilabel:`Máy in cục bộ`. Khi rút cáp USB của máy in khỏi hệ thống "
+#~ "IoT và làm mới trang, máy in :guilabel:`Không xác định` sẽ biến mất. Khi "
+#~ "cắm lại cáp USB, máy in sẽ xuất hiện trở lại."
+
+#~ msgid ""
+#~ "For the naming convention, since the printer must print using the `ESC *` "
+#~ "command, it is imperative to add `__IMC`."
+#~ msgstr ""
+#~ "Đối với quy ước đặt tên, vì máy in phải in bằng lệnh `ESC *`, bắt buộc "
+#~ "phải thêm `__IMC`."
+
+#~ msgid "Epson TM-U220 specifications on manufacturer's website."
+#~ msgstr "Thông số kỹ thuật Epson TM-U220 trên trang web của nhà sản xuất."
+
+#~ msgid ""
+#~ "For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
+#~ "referencing the :guilabel:`Description` table on `Epson's ESC * website "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in "
+#~ "this case, the `m` value **cannot** be 32 or 33 (otherwise, random "
+#~ "characters will be printed)."
+#~ msgstr ""
+#~ "Đối với mẫu máy cụ thể này (TM-U220), `m` phải bằng 0 hoặc 1. Khi tham "
+#~ "khảo bảng :guilabel:`Mô tả` trên `trang web ESC * của Epson <https://"
+#~ "download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, giá trị `m` có thể là 0, 1, 32 hoặc 33. Vì vậy, "
+#~ "trong trường hợp này, giá trị `m` **không thể** là 32 hoặc 33 (nếu không, "
+#~ "các ký tự ngẫu nhiên sẽ được in)."
+
+#~ msgid ""
+#~ "The table includes the numeric values 32 and 33; they both occur if "
+#~ "the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it "
+#~ "has a *High Vertical Density*. In the case of configuring the Epson TM-"
+#~ "U220, the *Low Vertical Density* will need to be forced, as this printer "
+#~ "model does not support *High Vertical Density* for this command `ESC *`."
+#~ msgstr ""
+#~ "Bảng bao gồm các giá trị số 32 và 33; cả hai xuất hiện nếu :guilabel:`Số "
+#~ "bit cho dữ liệu dọc` được đặt là 24, tức là có *Mật độ dọc cao*. Khi cấu "
+#~ "hình máy in Epson TM-U220, cần buộc sử dụng *Mật độ dọc thấp* vì mẫu máy "
+#~ "in này không hỗ trợ *Mật độ dọc cao* cho lệnh `ESC *`."
+
+#~ msgid ""
+#~ "To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
+#~ "convention."
+#~ msgstr ""
+#~ "Để thêm *Mật độ dọc thấp*, hãy thêm tham số `LDV` vào quy ước đặt tên."
+
+#~ msgid ""
+#~ "Add a *Low Vertical Density* (the `LDV` parameter) to the naming "
+#~ "convention."
+#~ msgstr "Thêm *Mật độ dọc thấp* (tham số `LDV`) vào quy ước đặt tên."
+
+#~ msgid ""
+#~ "Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` "
+#~ "value to :guilabel:`Raw` and the :guilabel:`Model` value "
+#~ "to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "Nhấp :guilabel:`Tiếp tục` để tiếp tục. Tiếp theo, đặt giá "
+#~ "trị :guilabel:`Hãng sản xuất` thành :guilabel:`Raw` và giá "
+#~ "trị :guilabel:`Mẫu má` thành :guilabel:`Raw Queue (en)`."
+
+#~ msgid "Epson TM-U220 specifications on manufacturers website."
+#~ msgstr "Thông số kỹ thuật Epson TM-U220 trên trang web của nhà sản xuất."
+
+#~ msgid ""
+#~ "However, when trying to print with the naming convention "
+#~ "`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large "
+#~ "and outside the margin. To resolve this, add a new printer (and naming "
+#~ "convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
+#~ msgstr ""
+#~ "Tuy nhiên, khi thử in với quy ước đặt tên `EpsonTMU220B__IMC_LDV__`, hóa "
+#~ "đơn được in nhưng nó quá lớn và nằm ngoài lề. Để giải quyết vấn đề này, "
+#~ "hãy thêm một máy in mới (và quy ước đặt tên) với tham số `SCALE<X>` để "
+#~ "điều chỉnh theo kích thước hóa đơn."
+
+#~ msgid "Here are some examples:"
+#~ msgstr "Dưới đây là một số ví dụ:"
+
+#~ msgid "Printer Naming Convention"
+#~ msgstr "Quy ước đặt tên máy in"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+
+#~ msgid "Receipt example format."
+#~ msgstr "Ví dụ về định dạng hóa đơn."
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
+#~ msgstr "Định dạng hóa đơn sử dụng quy ước đặt tên: EpsonTMU220B__IMC_LDV__."
+
+#~ msgid ""
+#~ "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
+#~ msgstr ""
+#~ "Định dạng hóa đơn sử dụng quy ước đặt tên: "
+#~ "EpsonTMU220B__IMC_LDV_SCALE75__."
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
+#~ msgstr ""
+#~ "Định dạng biên lai sử dụng quy ước đặt tên: EpsonTMU220B__IMC_LDV_LDH__."
+
+#~ msgid ""
+#~ "Receipt format using naming convention: "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+#~ msgstr ""
+#~ "Định dạng biên lai sử dụng quy ước đặt tên: "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+
+#~ msgid "DYMO LabelWriter print issue"
+#~ msgstr "Sự cố in DYMO LabelWriter"
+
+#~ msgid ""
+#~ "The DYMO LabelWriter has a known issue in printing with IoT systems. The "
+#~ "OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
+#~ "Printer` drivers. In order to print anything, the correct :guilabel:`Make "
+#~ "and Model` needs to be set to reference the correct driver when using the "
+#~ "device."
+#~ msgstr ""
+#~ "DYMO LabelWriter có sự cố đã biết khi in với hệ thống IoT. Máy chủ "
+#~ "OpenPrinting CUPS cài đặt máy in bằng trình điều khiển :guilabel:`Local "
+#~ "RAW Printer`. Để in bất kỳ thứ gì, cần đặt đúng :guilabel:`Make and "
+#~ "Model` để tham chiếu trình điều khiển chính xác khi sử dụng thiết bị."
+
+#~ msgid ""
+#~ "Additionally, a new printer needs to be added to reduce the print delay "
+#~ "that occurs after updating the driver."
+#~ msgstr ""
+#~ "Ngoài ra, cần thêm máy in mới để giảm độ trễ in xảy ra sau khi cập nhật "
+#~ "trình điều khiển."
+
+#~ msgid ""
+#~ "The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for "
+#~ "use with Odoo and IoT systems. This device combines two printers: a label "
+#~ "printer and a tape printer. When configuring the following processes, it "
+#~ "is essential to select the correct model (either DYMO LabelWriter 450 DUO "
+#~ "Label (en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the "
+#~ "following processes outline configuration steps for the DYMO LabelWriter "
+#~ "450 DUO Label (en) model. Adjust the model selections as needed."
+#~ msgstr ""
+#~ "Máy in DYMO LabelWriter 450 DUO là máy in DYMO được khuyến nghị sử dụng "
+#~ "với Odoo và các hệ thống IoT. Thiết bị này kết hợp hai loại máy in: một "
+#~ "máy in nhãn và một máy in băng. Khi cấu hình các quy trình sau, cần đảm "
+#~ "bảo chọn đúng mẫu máy (DYMO LabelWriter 450 DUO Label (en) hoặc DYMO "
+#~ "LabelWriter 450 DUO Tape (en)). Để đảm bảo tính nhất quán, các quy trình "
+#~ "sau đây hướng dẫn các bước cấu hình cho mẫu DYMO LabelWriter 450 DUO "
+#~ "Label (en). Điều chỉnh lựa chọn mẫu máy theo nhu cầu."
+
+#~ msgid ""
+#~ "DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
+#~ "iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
+#~ "windows_iot>`."
+#~ msgstr ""
+#~ "Máy in DYMO dòng 5 không tương thích với :doc:`IoT box <../iot_box>` và "
+#~ "cần được ghép nối với :doc:`IoT ảo trên Windows <../windows_iot>`."
+
+#~ msgid "DYMO LabelWriter not printing"
+#~ msgstr "DYMO LabelWriter không in được"
+
+#~ msgid "If the DYMO LabelWriter fails to print, install a new driver:"
+#~ msgstr ""
+#~ "Nếu DYMO LabelWriter không in được, hãy cài đặt trình điều khiển mới:"
+
+#~ msgid ""
+#~ "Access the IoT system's homepage and click :menuselection:`Printer "
+#~ "server` to open the OpenPrinting CUPS console."
+#~ msgstr ""
+#~ "Truy cập trang chủ của hệ thống IoT và nhấp :menuselection:`Printer "
+#~ "server` để mở bảng điều khiển OpenPrinting CUPS."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu, then click the printer "
+#~ "in the list."
+#~ msgstr ""
+#~ "Nhấp :menuselection:`Printers` trong menu trên cùng, sau đó nhấp vào máy "
+#~ "in trong danh sách."
+
+#~ msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
+#~ msgstr "Chọn :guilabel:`Bảo dưỡng` trong menu thả xuống đầu tiên."
+
+#~ msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
+#~ msgstr "Chọn :guilabel:`Modify Printer` trong menu thả xuống thứ hai."
+
+#~ msgid ""
+#~ "Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
+#~ "dropdown\n"
+#~ "menus highlighted."
+#~ msgstr ""
+#~ "Sửa đổi make và model của DYMO LabelWriter. Menu thả xuống Maintenance và "
+#~ "Modify được đánh dấu."
+
+#~ msgid ""
+#~ "Select the specific network connection/printer on which the modification "
+#~ "should be made and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Chọn kết nối mạng/máy in cụ thể mà sửa đổi cần được thực hiện và "
+#~ "nhấp :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "On the next page, click :guilabel:`Continue`, then "
+#~ "select :guilabel:`DYMO` from the :guilabel:`Make` dropdown list."
+#~ msgstr ""
+#~ "Ở trang tiếp theo, nhấp :guilabel:`Continue`, sau đó "
+#~ "chọn :guilabel:`DYMO` từ danh sách thả xuống :guilabel:`Make`."
+
+#~ msgid ""
+#~ "Click on :guilabel:`Continue` and set the :guilabel:`Model` "
+#~ "to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "Nhấp vào :guilabel:`Continue` và đặt :guilabel:`Model` "
+#~ "thành :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (hoặc bất kỳ mẫu "
+#~ "máy in DYMO nào đang được sử dụng)."
+
+#~ msgid ""
+#~ "Click :guilabel:`Modify Printer` to set the new driver; a confirmation "
+#~ "page appears."
+#~ msgstr ""
+#~ "Nhấp :guilabel:`Modify Printer` để đặt trình điều khiển mới; trang xác "
+#~ "nhận xuất hiện."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu; all printers installed "
+#~ "on the OpenPrinting CUPS server appear, including the newly "
+#~ "updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "Nhấp :menuselection:`Printers` trong menu trên cùng; tất cả máy in được "
+#~ "cài đặt trên máy chủ OpenPrinting CUPS xuất hiện, bao gồm :guilabel:`DYMO "
+#~ "LabelWriter 450 DUO Label` vừa cập nhật (hoặc bất kỳ mẫu máy in DYMO nào "
+#~ "đang được sử dụng)."
+
+#~ msgid ""
+#~ "Click the newly updated printer, then click the :guilabel:`Maintenance` "
+#~ "dropdown menu and select :guilabel:`Print Test Page` to print a test "
+#~ "label. The test label is printed after a few seconds if the driver update "
+#~ "was successful."
+#~ msgstr ""
+#~ "Nhấp vào máy in vừa cập nhật, sau đó nhấp vào menu thả "
+#~ "xuống :guilabel:`Bảo dưỡng` và chọn :guilabel:`Print Test Page` để in "
+#~ "nhãn thử nghiệm. Nhãn thử nghiệm được in sau vài giây nếu cập nhật trình "
+#~ "điều khiển thành công."
+
+#~ msgid "To reduce this delay, add a new printer using the steps below."
+#~ msgstr "Để giảm độ trễ này, hãy thêm máy in mới bằng các bước dưới đây."
+
+#~ msgid "DYMO LabelWriter print delay"
+#~ msgstr "Độ trễ in DYMO LabelWriter"
+
+#~ msgid ""
+#~ "If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
+#~ "recognized (i.e., it has a :guilabel:`RAW` driver type), "
+#~ "then :ref:`update the drivers on the device <printer/dymo/"
+#~ "update_drivers>`."
+#~ msgstr ""
+#~ "Nếu máy in DYMO LabelWriter 450 DUO không in được hoặc không được nhận "
+#~ "dạng (tức là có kiểu trình điều khiển :guilabel:`RAW`), hãy :ref:`cập "
+#~ "nhật trình điều khiển trên thiết bị <printer/dymo/update_drivers>`."
+
+#~ msgid ""
+#~ "To resolve the delay issue after modifying the driver, reinstall the "
+#~ "printer:"
+#~ msgstr ""
+#~ "Để giải quyết vấn đề chậm trễ sau khi sửa đổi trình điều khiển, hãy cài "
+#~ "đặt lại máy in:"
+
+#~ msgid ""
+#~ "Click :menuselection:`Administration` in the top menu, then "
+#~ "click :guilabel:`Add a Printer`."
+#~ msgstr ""
+#~ "Nhấp vào :menuselection:`Administration` trong menu trên cùng, sau đó "
+#~ "nhấp vào :guilabel:`Add a Printer`."
+
+#~ msgid ""
+#~ "On the next page, in the :guilabel:`Local Printers` section, "
+#~ "select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 "
+#~ "DUO Label)` (or whichever DYMO printer model is being used) pre-installed "
+#~ "printer. Click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Trên trang tiếp theo, trong phần :guilabel:`Local Printers`, chọn máy in "
+#~ "được cài đặt sẵn :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO "
+#~ "LabelWriter 450 DUO Label)` (hoặc bất kỳ mẫu máy in DYMO nào đang được sử "
+#~ "dụng). Nhấp vào :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
+#~ "Label\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "Màn hình thêm máy in trên OpenPrinting CUPS với DYMO LabelWriter 450 DUO "
+#~ "Label được đánh dấu."
+
+#~ msgid ""
+#~ "On the following screen, update the :guilabel:`Name` to something easily "
+#~ "identifiable, as the original printer will remain in the list. Then, "
+#~ "click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Trên màn hình tiếp theo, cập nhật :guilabel:`Name` thành tên dễ nhận "
+#~ "biết, vì máy in ban đầu sẽ vẫn còn trong danh sách. Sau đó, nhấp "
+#~ "vào :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "Rename printer page in the 'Add a Printer' flow, with the name field "
+#~ "highlighted."
+#~ msgstr ""
+#~ "Trang đổi tên máy in trong quy trình 'Add a Printer', với trường tên được "
+#~ "đánh dấu."
+
+#~ msgid ""
+#~ "Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO "
+#~ "Label (en)` (or whichever DYMO printer model is being used), then "
+#~ "click :guilabel:`Add Printer` to complete the installation."
+#~ msgstr ""
+#~ "Đặt trường :guilabel:`Model` thành :guilabel:`DYMO LabelWriter 450 DUO "
+#~ "Label (en)` (hoặc bất kỳ mẫu máy in DYMO nào đang được sử dụng), sau đó "
+#~ "nhấp vào :guilabel:`Add Printer` để hoàn tất cài đặt."
+
+#~ msgid ""
+#~ "Choose model screen on the OpenPrinting CUPS console with model and add a "
+#~ "printer\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "Màn hình chọn model trên bảng điều khiển OpenPrinting CUPS với model và "
+#~ "add a printer được đánh dấu."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu and click the newly "
+#~ "installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or "
+#~ "whichever DYMO printer model is being used) from in the list."
+#~ msgstr ""
+#~ "Nhấp vào :menuselection:`Printers` trong menu trên cùng và nhấp vào máy "
+#~ "in mới cài đặt :guilabel:`DYMO LabelWriter 450 DUO Label` (hoặc bất kỳ "
+#~ "mẫu máy in DYMO nào đang được sử dụng) trong danh sách."
+
+#~ msgid "Printer page with newly installed printer highlighted."
+#~ msgstr "Trang máy in với máy in mới cài đặt được đánh dấu."
+
+#~ msgid ""
+#~ "Click the :guilabel:`Maintenance` dropdown list and "
+#~ "select :guilabel:`Print Test Page` to print a test label. The test label "
+#~ "should print out immediately, or after one or two seconds."
+#~ msgstr ""
+#~ "Nhấp vào danh sách thả xuống :guilabel:`Bảo dưỡng` và "
+#~ "chọn :guilabel:`Print Test Page` để in nhãn thử nghiệm. Nhãn thử nghiệm "
+#~ "sẽ được in ngay lập tức hoặc sau một hoặc hai giây."
+
+#~ msgid "The Zebra printer does not print anything"
+#~ msgstr "Máy in Zebra không in được gì"
+
+#~ msgid ""
+#~ "Zebra printers are quite sensitive to the format of the printed Zebra "
+#~ "Programming Language (ZPL) code. If nothing comes out of the printer or "
+#~ "blank labels are printed, try changing the format of the report sent to "
+#~ "the printer. To do so, activate the :ref:`developer mode <developer-"
+#~ "mode>`, go to :menuselection:`Settings --> Technical --> User Interface --"
+#~ "> Views`, and search for the corresponding template."
+#~ msgstr ""
+#~ "Máy in Zebra khá nhạy cảm với định dạng mã Ngôn ngữ lập trình Zebra "
+#~ "(ZPL). Nếu không in được gì hoặc in ra nhãn trống, hãy thử thay đổi định "
+#~ "dạng báo cáo gửi đến máy in. Để thực hiện, kích hoạt :ref:`chế độ lập "
+#~ "trình viên <developer-mode>`, truy cập :menuselection:`Cài đặt --> Kỹ "
+#~ "thuật --> Giao diện người dùng --> Chế độ xem`, và tìm kiếm mẫu tương ứng."
+
+#~ msgid ""
+#~ "`Zebra's instructions on printing ZPL files <https://"
+#~ "supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-"
+#~ "Text-Printer>`_"
+#~ msgstr ""
+#~ "`Hướng dẫn của Zebra về in tệp ZPL <https://supportcommunity.zebra.com/s/"
+#~ "article/Print-a-zpl-file-using-the-Generic-Text-Printer>`_"
+
+#~ msgid ""
+#~ "Some barcode scanners are identified as USB keyboards rather than barcode "
+#~ "scanners and are not recognized by IoT systems."
+#~ msgstr ""
+#~ "Một số máy quét mã vạch được nhận dạng là bàn phím USB thay vì máy quét "
+#~ "mã vạch và không được hệ thống IoT nhận diện."
 
 #~ msgid ""
 #~ "Odoo integrates with the Google Places API to allow the autocompletion of "

@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:33+0000\n"
-"PO-Revision-Date: 2026-11-20 16:32+0000\n"
+"POT-Creation-Date: 2026-11-27 18:11+0000\n"
+"PO-Revision-Date: 2026-11-28 12:34+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.odoo.com/"
 "projects/odoo-20-doc/general/zh_Hant/>\n"
@@ -2392,6 +2392,7 @@ msgstr ""
 "用應付及應收清算帳戶，並在這些帳戶上啟用\\ :guilabel:`非營業`\\ 選項。"
 
 #: ../../export/content/applications/general/companies/multi_company.rst:253
+#: ../../export/content/applications/general/iot/devices/printer.rst:43
 msgid "Use cases"
 msgstr "使用例子"
 
@@ -8999,6 +9000,8 @@ msgstr ""
 "涵蓋此選項，不會提供故障排除協助。"
 
 #: ../../export/content/applications/general/iot.rst:28
+#: ../../export/content/applications/general/iot/devices/printer.rst:164
+#: ../../export/content/applications/general/iot/devices/printer.rst:193
 #: ../../export/content/applications/general/iot/iot_box.rst:3
 msgid "IoT Box"
 msgstr "IoT Box"
@@ -9009,6 +9012,8 @@ msgstr "設定 IoT Box。"
 
 #: ../../export/content/applications/general/iot.rst:34
 #: ../../export/content/applications/general/iot/connect.rst:74
+#: ../../export/content/applications/general/iot/devices/printer.rst:174
+#: ../../export/content/applications/general/iot/devices/printer.rst:206
 #: ../../export/content/applications/general/iot/iot_advanced/updating_iot.rst:41
 #: ../../export/content/applications/general/iot/windows_iot.rst:3
 msgid "Windows virtual IoT"
@@ -9041,6 +9046,7 @@ msgid ""
 msgstr "將列印機、螢幕、測量工具等裝置連線至 IoT 閘道。"
 
 #: ../../export/content/applications/general/iot.rst:50
+#: ../../export/content/applications/general/iot/devices/printer.rst:126
 #: ../../export/content/applications/general/iot/iot_advanced/troubleshooting.rst:3
 msgid "Troubleshooting"
 msgstr "疑難排解"
@@ -9107,7 +9113,7 @@ msgstr ":doc:`windows_iot`"
 #: ../../export/content/applications/general/iot/connect.rst:27
 #: ../../export/content/applications/general/iot/devices/camera.rst:12
 #: ../../export/content/applications/general/iot/devices/footswitch.rst:14
-#: ../../export/content/applications/general/iot/devices/printer.rst:16
+#: ../../export/content/applications/general/iot/devices/printer.rst:11
 #: ../../export/content/applications/general/iot/devices/screen.rst:11
 msgid "Connection"
 msgstr "連接"
@@ -9596,7 +9602,6 @@ msgstr ""
 "> 新建`\\ ，從\\ :guilabel:`品質檢查`\\ 頁面建立新的品質檢查。"
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:58
-#: ../../export/content/applications/general/iot/devices/printer.rst:74
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_control_points`"
@@ -9605,7 +9610,6 @@ msgstr ""
 "quality_control_points`"
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:59
-#: ../../export/content/applications/general/iot/devices/printer.rst:75
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_alerts`"
@@ -9948,469 +9952,584 @@ msgstr "連接打印機"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:5
 msgid ""
-"Printer installation can be done in a few easy steps. The printer can be "
-"used to print receipts, labels, orders, or even reports from the different "
-"Odoo apps. In addition, printer actions can be assigned as an *action on a "
-"trigger* during the manufacturing process, or added onto a quality control "
-"point or a quality check."
+"Connect a printer to an :doc:`IoT gateway <../../iot>` to automatically "
+"print product labels, quotations, and other reports directly from Odoo "
+"applications."
 msgstr ""
-"安裝打印機過程簡單，只需幾個簡易步驟，即可完成。打印機可用作列印收據、標籤、"
-"訂單等，甚至列印由不同 Odoo 應用程式產生的報表。此外，打印機操作可在製造過程"
-"中指定為 **觸發器觸發的操作** ，或加入至品質控制點或品質檢查。"
+"將印表機連線至\\ :doc:`IoT 閘道 <../../iot>`\\ ，即可直接從 Odoo 應用程式自動"
+"列印產品標籤、報價單和其他報表。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:11
+#: ../../export/content/applications/general/iot/devices/printer.rst:13
 msgid ""
-"The **only** way to connect a printer directly to an Odoo database is "
-"through the use of an IoT system. Without an IoT system, printing can still "
-"occur, but it is managed through the printer itself, which is not the "
-"recommended process."
+"IoT gateways support office, receipt, and `compatible label printers "
+"<https://www.odoo.com/page/iot-hardware>`_ connected to the IoT gateway via "
+"USB or local network. To connect a printer to an IoT gateway, follow these "
+"steps:"
 msgstr ""
-"將印表機直接連線至 Odoo 資料庫的**唯一**方法是透過使用 IoT 系統。若沒有 IoT "
-"系統，仍可進行列印，但會由印表機本身管理，這不是建議的流程。"
+"IoT 閘道支援透過 USB 或區域網路連線至 IoT 閘道的辦公印表機、收據印表機以及\\ "
+"`相容的標籤印表機 <https://www.odoo.com/page/iot-hardware>`_\\ 。若要將印表機"
+"連線至 IoT 閘道，請依照下列步驟操作："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:17
+msgid ":doc:`Connect the IoT gateway to Odoo. <../connect>`"
+msgstr ":doc:`將 IoT 閘道器連線至 Odoo。 <../connect>`"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:18
 msgid ""
-"IoT systems support printers connected through USB or network connection. "
-"`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are detected "
-"automatically, and appear in the :guilabel:`Devices` list of the IoT app."
-msgstr ""
-"IoT 系統支援透過 USB 或網路連線的印表機。`支援的印表機<https://www.odoo.com/"
-"page/iot-hardware>`_ 會自動偵測，並顯示在 IoT 應用程式的:guilabel:`裝置`清單"
-"中。"
+"Connect the printer to the IoT gateway using one of the following methods:"
+msgstr "使用下列其中一種方法將印表機連線至 IoT 閘道："
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:22
+#: ../../export/content/applications/general/iot/devices/printer.rst:20
+msgid ""
+"**USB printer:** Plug the printer directly into the IoT gateway with a USB "
+"cable."
+msgstr "**USB 印表機：**\\ 使用 USB 連接線將印表機直接插入 IoT 閘道。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:21
+msgid ""
+"**Network printer:** Connect the printer to the **same** local network as "
+"the IoT gateway through Ethernet or Wi-Fi."
+msgstr ""
+"**網路印表機：**\\ 透過乙太網路或 Wi-Fi，將印表機連線至與 IoT 閘道\\ **相"
+"同**\\ 的區域網路。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:24
+msgid ""
+"After establishing a connection to the IoT gateway, the printer "
+"automatically prints a connection status report. The connected printers "
+"appear in :menuselection:`IoT --> Devices`."
+msgstr ""
+"與 IoT 閘道建立連線後，印表機將自動列印連線狀態報告。已連線的印表機將顯示在\\"
+" :menuselection:`IoT --> 裝置`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:27
 msgid "The printer as it would appear in the IoT app devices list."
 msgstr "打印機會顯示在物聯網應用程式的裝置清單中。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:26
+#: ../../export/content/applications/general/iot/devices/printer.rst:31
 msgid ""
-"Printers connecting to the IoT system via the network must be on the **same "
-"network** as the IoT system."
-msgstr "透過網路連線至 IoT 系統的印表機必須與 IoT 系統位於**相同網路**上。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:30
-msgid ""
-"Printers can take up to two minutes to appear in the IoT "
-"app's :guilabel:`Devices` list."
+"To ensure a USB printer is detected during the IoT gateway setup, connect "
+"the printer to the IoT gateway *before* powering on the IoT gateway."
 msgstr ""
-"印表機最多可能需要兩分鐘才會出現在 IoT 應用程式的 :guilabel:`裝置` 清單中。"
+"為確保在 IoT 閘道器設定期間能偵測到 USB 印表機，請在開啟 IoT 閘道器電源\\ *之"
+"前*，將印表機連線至 IoT 閘道器。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:33
 msgid ""
-"To test the printer, open the IoT app, click the :ref:`IoT system's card "
-"<iot/connect/IoT-form>`, select the printer device, then "
-"click :guilabel:`Test`. A successful test prints a test page. If no page is "
-"printed, ensure the printer is powered on and the connection is correct."
+"To print a test page and confirm a printer is set up correctly, go "
+"to :menuselection:`IoT --> Devices`, click the relevant printer, then "
+"click :guilabel:`Test`."
 msgstr ""
-"若要測試印表機，請開啟 IoT 應用程式，按一下\\ :ref:`IoT 系統的卡片 <iot/"
-"connect/IoT-form>`\\ ，選取印表機裝置，然後按一下\\ :guilabel:`測試`\\ 。成功"
-"的測試會列印測試頁。如果未列印任何頁面，請確保印表機已開啟電源且連線正確。"
+"若要列印測試頁並確認印表機設定正確，請前往\\ :menuselection:`IoT --> 裝置`，"
+"按一下相關印表機，然後按一下\\ :guilabel:`測試`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:38
-msgid "Link a printer"
-msgstr "連結印表機"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:41
-msgid "Link work orders to a printer"
-msgstr "將工單連結到印表機"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:43
+#: ../../export/content/applications/general/iot/devices/printer.rst:37
 msgid ""
-"Work orders can be linked to printers, via a quality control point, to print "
-"labels for manufactured products."
-msgstr "工單可以透過品質控制點連結到印表機，為製造的產品列印標籤。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:46
-msgid ""
-"In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
-"device can be set up on a quality control point. To do so, go to "
-"the :menuselection:`Quality --> Quality Control --> Control Points`, and "
-"open the desired control point."
+"It is possible to use supported :doc:`point of sale receipt printers "
+"<../../../sales/point_of_sale/hardware_network/receipt_printers>` without an "
+"IoT gateway."
 msgstr ""
-"在:doc:`品質應用程式 </applications/inventory_and_mrp/quality>`中，可以在品質"
-"控制點上設定裝置。請前往:menuselection:`品質 --> 品質控制 --> 控制點`，並開啟"
-"所需的控制點。"
+"無需 IoT 閘道器，即可使用支援的\\ :doc:`POS 收據印表機 <../../../sales/"
+"point_of_sale/hardware_network/receipt_printers>`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:51
+#: ../../export/content/applications/general/iot/devices/printer.rst:39
 msgid ""
-"A manufacturing operation and work order operation need to be attached to a "
-"quality control point before the :guilabel:`Type` field allows for "
-"the :guilabel:`Print Label` option to be selected."
-msgstr ""
-"在品質控制點允許選擇:guilabel:`列印標籤`選項之前，需要先將製造作業和工單作業"
-"附加到品質控制點的:guilabel:`類型`欄位。"
+"Printers might take up to five minutes to appear in :menuselection:`IoT --> "
+"Devices`."
+msgstr "印表機可能需要最多五分鐘才會顯示在\\ :menuselection:`IoT --> 裝置`\\ 中。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:55
+#: ../../export/content/applications/general/iot/devices/printer.rst:40
 msgid ""
-"From here, edit the control point by selecting the :guilabel:`Type` field, "
-"and selecting :guilabel:`Print Label` from the dropdown menu of options. "
-"Doing so reveals the :guilabel:`Device` field, where the attached device can "
-"be selected."
+":ref:`Grant Google Chrome local network access if prompted. <pos/lna/browser-"
+"permission>`"
 msgstr ""
-"在此處編輯控制點，選擇:guilabel:`類型`欄位，然後從下拉式選單中選擇:guilabel:`"
-"列印標籤`。這樣做會顯示:guilabel:`裝置`欄位，可在其中選擇附加的裝置。"
+":ref:`若出現提示，請授予 Google Chrome 區域網路存取權。 <pos/lna/browser-"
+"permission>`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:59
-msgid ""
-"The printer can now be used with the selected quality control point. When "
-"the quality control point is reached during the manufacturing process, the "
-"database presents the option to print labels for a specific product."
-msgstr ""
-"打印機現在可以與選定的品質控制點一起使用。當達到製造過程中的品質控制點時，資"
-"料庫會提供選項，供列印特定產品標籤。"
+#: ../../export/content/applications/general/iot/devices/printer.rst:48
+msgid "Automatic printing"
+msgstr "自動列印"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:64
+#: ../../export/content/applications/general/iot/devices/printer.rst:50
 msgid ""
-"Quality control points can also be accessed by navigating "
-"to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
-"the :guilabel:`Quality Control Points` tab to add them to the device."
+"To automatically print reports (invoices, quotations, product labels, etc.) "
+"on a specific printer, go to :menuselection:`IoT --> Configuration --> "
+"Manage Printers`, select the printer, then add the reports to "
+"the :guilabel:`Linked Reports` field."
 msgstr ""
-"也可以透過前往:menuselection:`IoT --> 裝置`來存取品質控制點，然後選擇裝置。前"
-"往:guilabel:`品質控制點`分頁將它們加入到裝置。"
+"若要在特定印表機上自動列印報表（發票、報價單、產品標籤等），請前往\\ "
+":menuselection:`IoT --> 配置 --> 管理印表機`\\ ，選取印表機，然後將報表加入\\"
+" :guilabel:`已連結報表`\\ 欄位。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:54
+msgid ""
+"The first time a linked report is selected for printing, a :guilabel:`Select "
+"Printers` pop-up appears. Select the desired :guilabel:`Printer`, and "
+"optionally enable :guilabel:`Do not ask me again` to automatically use the "
+"selected printer for future printouts from the current browser. Then, "
+"click :guilabel:`Print`."
+msgstr ""
+"首次選取已連結報表進行列印時，會出現\\ :guilabel:`選取印表機`\\ 彈出式視窗。"
+"請選取所需的\\ :guilabel:`印表機`\\ ，並可選擇啟用\\ :guilabel:`不再詢問`\\ "
+"，以便目前瀏覽器日後的列印作業自動使用所選印表機。接著，按一下\\ "
+":guilabel:`列印`\\ 。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:60
+msgid ""
+"Alternatively, to assign a report to a printer, :ref:`activate developer "
+"mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> "
+"Reports`, select the report, then select the printer in "
+"the :guilabel:`Printers` field."
+msgstr ""
+"或者，若要將報表指派給印表機，請\\ :ref:`啟動開發人員模式 <developer-mode>`，"
+"前往\\ :menuselection:`設定 --> 技術 --> 報表`，選取該報表，然後在\\ "
+":guilabel:`印表機`\\ 欄位中選取印表機。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:65
+msgid ""
+"To prevent printing errors, ensure the assigned report format matches the "
+"printer type:"
+msgstr "為防止列印錯誤，請確保指派的報表格式與印表機類型相符："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:67
+msgid ""
+"Office printers can only print :doc:`QWeb (PDF) reports <../../../../"
+"developer/reference/backend/reports>`."
+msgstr ""
+"辦公室印表機只能列印\\ :doc:`QWeb (PDF) 報表 <../../../../developer/"
+"reference/backend/reports>`。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:69
 msgid ""
-"On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
-"quality_management/quality_checks>`, the :guilabel:`Type` of check can also "
-"be set to :guilabel:`Print Label`."
+"`Supported label printers <https://www.odoo.com/page/iot-hardware>`_ can "
+"only print :doc:`Zebra Programming Language (ZPL) <../../../"
+"inventory_and_mrp/inventory/shipping_receiving/setup_configuration/zebra>` "
+"reports."
 msgstr ""
-"在:doc:`品質檢查表單 </applications/inventory_and_mrp/quality/"
-"quality_management/quality_checks>`上，檢查的:guilabel:`類型`也可以設定"
-"為:guilabel:`列印標籤`。"
+"`支援的標籤印表機 <https://www.odoo.com/page/iot-hardware>`_\\ 只能列印\\ "
+":doc:`Zebra 程式語言 (ZPL) <../../../inventory_and_mrp/inventory/"
+"shipping_receiving/setup_configuration/zebra>`\\ 報表。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:72
+msgid ""
+"Receipt printers *cannot* be used to automatically print reports because "
+"they are :doc:`only used by the point of sale <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`."
+msgstr ""
+"收據印表機\\ *無法*\\ 用於自動列印報表，因為這類印表機\\ :doc:`僅供 POS 使用 "
+"<../../../sales/point_of_sale/hardware_network/receipt_printers>`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:78
+msgid "Reset saved printer preferences"
+msgstr "重設已儲存的印表機偏好設定"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:80
-msgid "Link reports to a printer"
-msgstr "將報表連結到印表機"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:82
-msgid "It is possible to link report types to a specific printer. To do so:"
-msgstr "可以將報表類型連結到特定印表機。請執行以下操作："
+msgid ""
+"Every time a user prints a report, the printer choice gets stored in the "
+"browser cache. Accessing a database with different accounts, browsers, or "
+"devices creates separate printer preferences that automatically target "
+"different printers."
+msgstr ""
+"每次使用者列印報表時，印表機選擇都會儲存在瀏覽器快取中。使用不同的帳戶、瀏覽"
+"器或裝置存取資料庫時，系統會建立個別的印表機偏好設定，並自動對應至不同的印表"
+"機。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:84
-msgid "Go to :menuselection:`IoT --> Devices` and select the desired printer."
-msgstr "前往:menuselection:`IoT --> 裝置`並選擇所需的印表機。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:85
 msgid ""
-"Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a line`."
-msgstr "前往:guilabel:`印表機報表`分頁，然後按一下:guilabel:`加入資料行`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:86
-msgid ""
-"In the pop-up that opens, select the types of reports to be linked to the "
-"printer and click :guilabel:`Select`."
+"To unlink a report from all linked printers on the current browser, go "
+"to :menuselection:`IoT --> Configuration --> Reset Linked Printers`, then "
+"click :guilabel:`Reset Linked Printers` next to the relevant report."
 msgstr ""
-"在開啟的彈出視窗中，選擇要連結到印表機的報表類型，然後按一下:guilabel:`選擇"
-"`。"
+"若要在目前瀏覽器中取消報表與所有已連結印表機的連結，請前往\\ "
+":menuselection:`IoT --> 配置 --> 重設已連結的印表機`，然後按一下相關報表旁"
+"的\\ :guilabel:`重設已連結的印表機`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:89
-msgid "The list of reports assigned to a printer in the IoT app."
-msgstr "物聯網應用程式中，指派給打印機的報告清單。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:93
-msgid ""
-"Reports can also be configured by :ref:`enabling the developer mode "
-"<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
-"Reports`. Select the desired report from the list and set an :guilabel:`IoT "
-"Device`."
-msgstr ""
-"也可以透過:ref:`啟用開發者模式 <developer-mode>`並前往:menuselection:`設定 --"
-"> 技術 --> 報表`來配置報表。從清單中選擇所需的報表，並設定:guilabel:`IoT 裝置"
-"`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:97
-msgid ""
-"The first time a linked report is selected to print, a :guilabel:`Select "
-"Printers` pop-up window appears. Tick the checkbox next to the correct "
-"printer for the report, and click :guilabel:`Print`. At that point, the "
-"report is linked to the printer."
-msgstr ""
-"第一次選擇要列印的連結報告時，會出現 :guilabel:`選擇打印機` 彈出視窗。勾選報"
-"告需要使用的正確打印機旁邊的勾選方格，然後按一下 :guilabel:`列印`。此時，報告"
-"已連結至打印機。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:102
-msgid "Clear device printer cache"
-msgstr "清除裝置打印機的快取記憶"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:104
-msgid ""
-"After a printer is linked to print a report, the setting is saved in a "
-"browser's cache. This means a user can have different devices saved in their "
-"cache for different reports, based on the device they use to access Odoo. It "
-"also means different users can have a report automatically printed from "
-"different printers, based on their preferences."
-msgstr ""
-"打印機完成連結用作列印報告後，相關設定會儲存在瀏覽器的快取記憶中。這意味使用"
-"者可以根據他們使用哪個裝置去存取 Odoo，為不同報告儲存不同的裝置在快取內。這也"
-"表示不同使用者可根據自己的喜好，在不同的打印機自動列印報告。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:109
-msgid ""
-"To unlink a report from a printer, navigate to :menuselection:`IoT --> "
-"Configuration --> Reset Linked Printers`. This generates a list of reports "
-"that are linked to a printer on the current device. Click "
-"the :guilabel:`Unlink` button next to each report to remove the link."
-msgstr ""
-"若要取消報表與印表機的連結，請前往:menuselection:`IoT --> 配置 --> 重設已連結"
-"的印表機`。這會產生一份在目前裝置上連結到印表機的報表清單。按一下每份報表旁"
-"的:guilabel:`取消連結`按鈕以移除連結。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:114
-msgid ""
-"This step **only** prevents the report from automatically printing to the "
-"listed printer from the current browser. The report is still :ref:`linked "
-"<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` tab."
-msgstr ""
-"此步驟 **只會** 防止報告從目前瀏覽器自動列印至清單列出的打印機。相關報告仍"
-"是 :ref:`連結 <iot/link-printer>` 在裝置上的，可在 :guilabel:`打印機報告` 分"
-"頁查看。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:118
+#: ../../export/content/applications/general/iot/devices/printer.rst:88
 msgid "A list of reports currently linked to a printer in the IoT app."
 msgstr "物聯網應用程式中，目前已連結至打印機的報告的清單。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:122
-msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
-msgstr ":ref:`POS 訂單列印 <pos/restaurant/orders-printing>`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:125
-msgid "Potential issues"
-msgstr "Potential issues"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:128
-msgid "The printer is not detected"
-msgstr "偵測不到印表機"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:130
+#: ../../export/content/applications/general/iot/devices/printer.rst:92
 msgid ""
-"If a printer does not appear in the devices list, go to the :ref:`IoT box's "
-"<iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-iot/"
-"homepage>` homepage, click :guilabel:`Show` in the :guilabel:`Devices` "
-"section, and make sure the printer is listed."
+"This action only prevents the current browser from automatically printing "
+"the report on the selected printers. The report is still :ref:`linked <iot/"
+"printer/automatic-printing>` to the selected printers, and "
+"the :guilabel:`Select Printers` pop-up appears the next time the report is "
+"printed."
 msgstr ""
-"如果印表機未出現在裝置清單中，請前往:ref:`IoT Box <iot/iot-box/homepage>`"
-"或:ref:`Windows 虛擬 IoT <iot/windows-iot/homepage>`首頁，在:guilabel:`裝置`"
-"區段中按一下:guilabel:`顯示`，並確認印表機已列出。"
+"此動作僅會防止目前的瀏覽器在所選印表機上自動列印報表。該報表仍\\ :ref:`已連"
+"結 <iot/printer/automatic-printing>`\\ 至所選印表機，且下次列印報表時，會顯"
+"示\\ :guilabel:`選擇印表機`\\ 彈出視窗。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:98
+msgid "Manufacturing label printing"
+msgstr "製造標籤列印"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:100
+msgid ""
+"To print a label during a manufacturing :doc:`quality check <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>`, assign a "
+"printer to a :doc:`quality control point <../../../inventory_and_mrp/quality/"
+"quality_management/quality_control_points>` as follows:"
+msgstr ""
+"若要在製造\\ :doc:`品質檢查 <../../../inventory_and_mrp/quality/"
+"quality_management/quality_checks>`\\ 期間列印標籤，請依下列步驟將印表機指派"
+"給\\ :doc:`品質管制點 <../../../inventory_and_mrp/quality/quality_management/"
+"quality_control_points>`\\ ："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:105
+msgid ""
+"Go to :menuselection:`Quality --> Quality Control --> Control Points` and "
+"click the relevant control point."
+msgstr "前往\\ :menuselection:`品質 --> 品質管制 --> 管制點`\\ 並按一下相關的管制點。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:107
+msgid ""
+"In the :guilabel:`Operations` field, select the relevant operation, ensuring "
+"it is configured with :guilabel:`Manufacturing` as the :guilabel:`Type of "
+"Operation`."
+msgstr ""
+"在\\ :guilabel:`作業`\\ 欄位中，選擇相關作業，並確保其配置為以\\ "
+":guilabel:`製造`\\ 作為\\ :guilabel:`作業類型`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:109
+msgid "Select a :guilabel:`Work Order Operation`."
+msgstr "選取\\ :guilabel:`工單作業`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:110
+msgid ""
+"In the :guilabel:`Type` field, select :guilabel:`Print Product Label` "
+"or :guilabel:`Print Lot/SN Label`."
+msgstr ""
+"在\\ :guilabel:`類型`\\ 欄位中，選擇\\ :guilabel:`列印產品標籤`\\ 或\\ "
+":guilabel:`列印批次/序號標籤`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:113
+msgid ""
+"When the quality check created by the quality control point is reached "
+"during manufacturing, a :guilabel:`Select Printers` pop-up appears. Select "
+"the desired :guilabel:`Printer`, and optionally enable :guilabel:`Do not ask "
+"me again` to automatically use the selected printer for future printouts "
+"from the current browser. Then, click :guilabel:`Print`."
+msgstr ""
+"在製造過程中到達品質控制點所建立的品質檢查時，會顯示\\ :guilabel:`選擇印表"
+"機`\\ 彈出視窗。選擇所需的\\ :guilabel:`印表機`，並可選擇啟用\\ :guilabel:`不"
+"再詢問`，以在日後從目前瀏覽器列印時自動使用所選印表機。然後，按一下\\ "
+":guilabel:`列印`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:118
+msgid ""
+"The user's printer selections remain stored in the browser cache. Refer to "
+"the instructions for :ref:`resetting saved printer preferences <iot/printer/"
+"reset-saved-printer-preferences>` to restore the selections."
+msgstr ""
+"使用者的印表機選項仍儲存在瀏覽器快取中。請參閱\\ :ref:`重設已儲存的印表機偏好"
+"設定 <iot/printer/reset-saved-printer-preferences>`\\ 的說明以還原選項。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:123
+msgid ":doc:`/applications/inventory_and_mrp/quality`"
+msgstr ":doc:`/applications/inventory_and_mrp/quality`"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:129
+msgid "General guidelines"
+msgstr "一般準則"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:131
+msgid "Perform these checks to resolve common printer problems:"
+msgstr "請執行下列檢查以解決常見的印表機問題："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:133
+msgid ""
+"Check physical connections (power, USB, or Ethernet) and verify every device "
+"is powered on."
+msgstr "檢查實體連線（電源、USB 或乙太網路），並確認每部裝置均已開啟電源。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:134
 msgid ""
-"If the printer does not appear on the IoT system's homepage, "
-"click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
-"and :guilabel:`Add Printer`. If the printer is not in the list, it is likely "
-"not connected properly."
+"Connect the printer to the IoT gateway before powering on the IoT gateway."
+msgstr "在開啟 IoT 閘道器電源之前，先將印表機連線至 IoT 閘道器。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:135
+msgid "Turn every device off, then back on."
+msgstr "將所有裝置關閉後再重新開啟。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:136
+msgid ""
+"Restart the :ref:`IoT Box <iot/iot-box/restart>` or :ref:`Windows virtual "
+"IoT <iot/windows_iot/restart>`."
 msgstr ""
-"如果印表機未出現在 IoT 系統的首頁上，請按一下:guilabel:`印表機伺服器`，然後按"
-"一下:guilabel:`管理`，再按一下:guilabel:`加入印表機`。如果印表機不在清單中，"
-"可能是連線不正確。"
+"重新啟動\\ :ref:`IoT Box <iot/iot-box/restart>`\\ 或\\ :ref:`Windows 虛擬 "
+"IoT <iot/windows_iot/restart>`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:138
+msgid "Ensure the paper is loaded correctly in the printer."
+msgstr "確認紙張已正確裝入印表機。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:139
-msgid "The printer outputs random text"
-msgstr "印表機輸出隨機文字"
+msgid ""
+"For network printers, confirm that the printer and the IoT gateway are on "
+"the same local network, and check the Wi-Fi signal strength."
+msgstr ""
+"若為網路印表機，請確認印表機與 IoT 閘道器位於同一個區域網路上，並檢查 Wi-Fi "
+"訊號強度。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:141
+msgid "Install available printer firmware updates."
+msgstr "安裝可用的印表機韌體更新。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:146
+msgid "IoT Box CUPS configuration"
+msgstr "IoT Box CUPS 配置"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:148
 msgid ""
-"For most printers, the correct driver should be automatically detected and "
-"selected. However, in some cases, the automatic detection mechanism might "
-"not be enough, and if no driver is found, the printer might print random "
-"characters."
+"The IoT Box uses the `Common Unix Printing System (CUPS) <https://"
+"www.cups.org/documentation.html>`_ to manage printer connections and "
+"drivers. Use CUPS for advanced printer configurations, queue management, and "
+"test printing. To open the CUPS interface, go to the :ref:`IoT Box homepage "
+"<iot/iot-box/homepage>` and click :menuselection:`Printer Server`."
 msgstr ""
-"對於大多數印表機，應該會自動偵測並選擇正確的驅動程式。但是，在某些情況下，自"
-"動偵測機制可能不夠完善，如果找不到驅動程式，印表機可能會列印隨機字元。"
+"IoT Box 使用\\ `通用 Unix 列印系統 (CUPS) <https://www.cups.org/"
+"documentation.html>`_\\ 來管理印表機連線與驅動程式。請使用 CUPS 進行進階印表"
+"機配置、佇列管理及測試列印。若要開啟 CUPS 介面，請前往\\ :ref:`IoT Box 首頁 "
+"<iot/iot-box/homepage>`\\ 並按一下\\ :menuselection:`印表機伺服器`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:145
+#: ../../export/content/applications/general/iot/devices/printer.rst:154
 msgid ""
-"The solution is to manually select the corresponding driver. On the IoT "
-"system's homepage, click :guilabel:`Printer Server`, "
-"then :guilabel:`Printers`, and select the printer in the list. In "
-"the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
-"Printer`. Follow the steps and select the printer's *make* and *model*."
+"Only the :doc:`IoT Box <../iot_box>` uses CUPS. :doc:`Windows virtual IoT "
+"<../windows_iot>` uses the Windows Settings to manage printers and drivers."
 msgstr ""
-"解決方法是手動選擇對應的驅動程式。在 IoT 系統的首頁上，按一下 :guilabel:`印表"
-"機伺服器`，然後按一下 :guilabel:`印表機`，並在清單中選擇印表機。"
-"在 :guilabel:`管理` 下拉式選單中，按一下 :guilabel:`修改印表機`。依照步驟選擇"
-"印表機的*製造商*和*型號*。"
+"只有\\ :doc:`IoT Box <../iot_box>`\\ 會使用 CUPS。:doc:`Windows 虛擬 IoT <../"
+"windows_iot>`\\ 則是使用 Windows 設定來管理印表機與驅動程式。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:150
-msgid "Edit the printer connected to the IoT system."
-msgstr "編輯連線到 IoT 系統的印表機。"
+#: ../../export/content/applications/general/iot/devices/printer.rst:158
+msgid "Printer not detected"
+msgstr "未偵測到印表機"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:155
+#: ../../export/content/applications/general/iot/devices/printer.rst:160
 msgid ""
-"Epson receipt printers and Zebra label printers do not need a driver to "
-"work. Make sure that no driver is selected for those printers."
+"If a printer does not appear in :menuselection:`IoT --> Devices`, add the "
+"printer manually as follows:"
 msgstr ""
-"Epson 收據印表機和 Zebra 標籤印表機無需驅動程式即可運作。請確保這些印表機未選"
-"擇任何驅動程式。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:159
-msgid "Epson configuration special case"
-msgstr "Epson 配置特殊情況"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:161
-msgid ""
-"Most Epson printers support printing receipts in Odoo Point of Sale using "
-"the `GS v 0` command. However, the following Epson printer models do not "
-"support this command:"
-msgstr ""
-"大多數 Epson 印表機支援在 Odoo POS 中使用 `GS v 0` 指令列印收據。但是,以下 "
-"Epson 印表機型號不支援此指令:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:164
-msgid "TM-U220"
-msgstr "TM-U220"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:165
-msgid "TM-U230"
-msgstr "TM-U230"
+"如果印表機未出現在\\ :menuselection:`IoT --> 裝置`\\ 中，請按照以下步驟手動加"
+"入印表機："
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:166
-msgid "TM-P60"
-msgstr "TM-P60"
+#: ../../export/content/applications/general/iot/devices/printer.rst:195
+#: ../../export/content/applications/general/iot/devices/printer.rst:239
+msgid "Go to the :ref:`IoT Box homepage <iot/iot-box/homepage>`."
+msgstr "前往\\ :ref:`IoT Box 首頁 <iot/iot-box/homepage>`。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:167
-msgid "TMP-P60II"
-msgstr "TMP-P60II"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:169
 msgid ""
-"To bypass this issue, you can configure the printer to use the `ESC *` "
-"command."
-msgstr "要解決此問題,您可以配置印表機使用 `ESC *` 指令。"
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer`."
+msgstr "前往\\ :menuselection:`印表機伺服器 --> 管理 --> 新增印表機`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:168
+msgid ""
+"Select the printer and follow the on-screen instructions to complete the "
+"setup."
+msgstr "選擇印表機，並按照畫面上的指示完成設定。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:171
 msgid ""
-"First, review Epson's website for compatibility for both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands."
+"If the printer is not on the list, the printer is likely :ref:`not connected "
+"correctly <iot/printer/connection>`."
 msgstr ""
-"首先,請查閱 Epson 的網站以了解 `GS v 0 <https://download4.epson.biz/sec_pubs/"
-"pos/reference_en/escpos/gs_lv_0.html>`_ 和 `ESC * <https://"
-"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ 指"
-"令的相容性。"
+"如果印表機未出現在清單中，該印表機可能\\ :ref:`未正確連線 <iot/printer/"
+"connection>`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:175
+#: ../../export/content/applications/general/iot/devices/printer.rst:176
 msgid ""
-"If the printer is incompatible with `GS v 0` but supports `ESC *`, configure "
-"the IoT system to use the `ESC *` command as follows:"
+"`Add or install the printer in Windows. <https://support.microsoft.com/en-us/"
+"windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 msgstr ""
-"如果印表機與 `GS v 0` 不相容但支援 `ESC *`,請依照以下步驟配置 IoT 系統使用 "
-"`ESC *` 指令:"
+"`在 Windows 中新增或安裝印表機。 <https://support.microsoft.com/en-us/"
+"windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:178
 msgid ""
-"Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows virtual "
-"IoT's <iot/windows-iot/homepage>` homepage."
-msgstr ""
-"存取 :ref:`IoT box <iot/iot-box/homepage>` 或 :ref:`Windows 虛擬 IoT <iot/"
-"windows-iot/homepage>` 的首頁。"
+"Restart the :ref:`Windows virtual IoT service <iot/windows_iot/restart>`."
+msgstr "重新啟動\\ :ref:`Windows 虛擬 IoT 服務 <iot/windows_iot/restart>`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:180
+#: ../../export/content/applications/general/iot/devices/printer.rst:181
 msgid ""
-"Click the :guilabel:`Printer server` button, then "
-"click :guilabel:`Administration` on the CUPS page."
+"`Fix printer connection and printing problems in Windows <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-"
+"and-printing-problems-in-windows>`_"
 msgstr ""
-"按一下 :guilabel:`印表機伺服器` 按鈕,然後在 CUPS 頁面上按一下 :guilabel:`管理"
-"`。"
+"`修正 Windows 中的印表機連線與列印問題 <https://support.microsoft.com/en-us/"
+"windows/hardware/printer/fix-printer-connection-and-printing-problems-in-"
+"windows>`_"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:182
+#: ../../export/content/applications/general/iot/devices/printer.rst:185
+msgid "Printer prints random characters"
+msgstr "印表機列印出隨機字元"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:187
 msgid ""
-"Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
-"the printer, and click :guilabel:`Continue`."
+"For most printers, the IoT gateway automatically detects and selects the "
+"correct driver. However, if no driver or the wrong driver is selected, the "
+"printer might print random characters."
 msgstr ""
-"在 :guilabel:`印表機` 區段中按一下 :guilabel:`加入印表機`,選擇印表機,然後按一"
-"下 :guilabel:`繼續`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:186
-msgid "If the printer's name is still uncertain, take the following steps:"
-msgstr "如果仍不確定印表機的名稱,請執行以下步驟:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:188
-msgid "Take note of the listed printers on the CUPS page."
-msgstr "記下 CUPS 頁面上列出的印表機。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:189
-msgid "Turn the printer off and refresh the page."
-msgstr "關閉印表機並重新整理頁面。"
+"對於大多數印表機，IoT 閘道器會自動偵測並選擇正確的驅動程式。不過，如果未選擇"
+"驅動程式或選錯驅動程式，印表機可能會列印出亂碼。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:190
-msgid ""
-"Compare the difference with the first list to see which printer disappeared."
-msgstr "比較與第一份清單的差異,查看哪台印表機消失了。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:191
-msgid "Turn the printer back on and refresh the page again."
-msgstr "將印表機重新開機，然後再次重新整理頁面。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:192
-msgid "Double-check the list again to see if the printer re-appears."
-msgstr "再次仔細檢查清單，查看印表機是否重新出現。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:193
-msgid ""
-"The printer that disappeared and reappears again on the listed printers is "
-"the name of the printer in question. It can be :guilabel:`Unknown` "
-"under :guilabel:`Local printers`."
-msgstr ""
-"在列出的印表機中消失後又重新出現的印表機，就是有問題的印表機名稱。它可能"
-"在:guilabel:`本機印表機`下顯示為:guilabel:`未知`。"
+msgid "Manually select the correct driver for a printer as follows:"
+msgstr "手動為印表機選取正確驅動程式的步驟如下："
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:196
 msgid ""
-"On the :guilabel:`Add Printer` page, specify the printer's :guilabel:`Name` "
-"using the following convention: "
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
-msgstr ""
-"在:guilabel:`加入印表機`頁面上，使用以下慣例指定印表機的:guilabel:`名稱`："
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`，其中："
+"Go to :menuselection:`Printer Server --> Printers` and select the printer."
+msgstr "前往\\ :menuselection:`印表機伺服器 --> 印表機`\\ 並選擇印表機。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:199
+#: ../../export/content/applications/general/iot/devices/printer.rst:197
 msgid ""
-"`printer_name` is the printer's name. It can contain any character except "
-"`_`, `/`, `#`, or ` ` (space character)."
-msgstr ""
-"`printer_name` 是印表機名稱。它可以包含任何字元，但不能包含 `_`、`/`、`#` 或 "
-"` `（空格字元）。"
+"Set the :guilabel:`Administration` dropdown menu to :guilabel:`Modify "
+"Printer`."
+msgstr "將\\ :guilabel:`管理`\\ 下拉式選單設為\\ :guilabel:`修改印表機`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:201
+#: ../../export/content/applications/general/iot/devices/printer.rst:198
 msgid ""
-"`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC *`)."
-msgstr "`IMC`：代表*圖片模式欄*（`ESC *` 的簡化名稱）。"
+"Select the printer, then follow the on-screen instructions to choose the "
+"appropriate :guilabel:`Make` and :guilabel:`Model`."
+msgstr ""
+"選擇印表機，然後按照畫面上的指示選取適當的\\ :guilabel:`製造商`\\ 與\\ "
+":guilabel:`型號`。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:202
-msgid "`param_1`: This stands for the specific parameter:"
-msgstr "`param_1`：代表特定參數："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:204
 msgid ""
-"`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should be "
-"an integer describing the scale percentage that should be used. For example, "
-"`100` is the original size, `50` is half the size, and `200` is twice the "
-"size."
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver, "
+"choose :guilabel:`Generic` as the :guilabel:`Make` and :guilabel:`Generic "
+"Text-Only Printer (en)` as the :guilabel:`Model`."
 msgstr ""
-"`SCALE<X>`：圖片的縮放比例（保持相同的長寬比）。`X` 應為整數，描述應使用的縮"
-"放百分比。例如，`100` 為原始大小，`50` 為一半大小，`200` 為兩倍大小。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:207
-msgid ""
-"`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if not "
-"specified)."
-msgstr "`LDV`：*低密度垂直*（若未指定則設定為*高密度垂直*）。"
+"Epson 收據印表機 (ESC/POS) 與 Zebra 標籤印表機 (ZPL) 會直接剖析來自 Odoo 的原"
+"始指令串流。若要選取通用驅動程式，請選擇\\ :guilabel:`通用`\\ 作為\\ "
+":guilabel:`製造商`，並選擇\\ :guilabel:`通用純文字印表機 (en)`\\ 作為\\ "
+":guilabel:`型號`。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:208
 msgid ""
-"`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* if "
-"not specified)."
-msgstr "`LDH`：*低密度水平*（若未指定則設定為*高密度水平*）。"
+"`Download and install the latest driver in Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/download-and-install-"
+"the-latest-printer-drivers>`_"
+msgstr ""
+"`在 Windows 中下載並安裝最新的驅動程式。 <https://support.microsoft.com/en-"
+"us/windows/hardware/printer/download-and-install-the-latest-printer-drivers>"
+"`_"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:211
+#: ../../export/content/applications/general/iot/devices/printer.rst:212
 msgid ""
-"*Density* parameters might need to be configured in a particular way, "
-"depending on the printer model."
-msgstr "*密度*參數可能需要以特定方式設定，具體取決於印表機型號。"
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver in Windows, "
+"follow this `Zebra guide <https://supportcommunity.zebra.com/s/article/Print-"
+"a-zpl-file-using-the-Generic-Text-Printer>`_."
+msgstr ""
+"Epson 收據印表機（ESC/POS）與 Zebra 標籤印表機（ZPL）會直接剖析來自 Odoo 的原"
+"始指令串流。若要在 Windows 中選取通用驅動程式，請參閱這份\\ `Zebra 指南 "
+"<https://supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-"
+"Generic-Text-Printer>`_\\ 。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:213
+#: ../../export/content/applications/general/iot/devices/printer.rst:217
+msgid "DYMO printers"
+msgstr "DYMO 印表機"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:219
+msgid ""
+"The DYMO LabelWriter 450 Duo is the recommended DYMO printer to use with "
+"Odoo IoT gateways."
+msgstr "DYMO LabelWriter 450 Duo 是建議搭配 Odoo IoT 閘道器使用的 DYMO 印表機。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:221
+msgid ""
+"DYMO Series 5 printers are not compatible with the :doc:`IoT Box <../"
+"iot_box>` and require :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"DYMO Series 5 印表機與\\ :doc:`IoT Box <../iot_box>`\\ 不相容，且需要\\ "
+":doc:`Windows 虛擬 IoT <../windows_iot>`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:225
+msgid "Epson ESC * configuration"
+msgstr "Epson ESC * 配置"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:228
+msgid ""
+"The following section applies only to the :doc:`IoT Box <../iot_box>`, not "
+"to :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"以下章節僅適用於\\ :doc:`IoT Box <../iot_box>`，不適用於\\ :doc:`Windows 虛"
+"擬 IoT <../windows_iot>`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:231
+msgid ""
+"Certain legacy Epson :doc:`receipt printers <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>` (such as the TM-U220, TM-U230, TM-P60, "
+"and TM-P60II) print random characters when connected to an IoT Box. By "
+"default, the IoT Box uses the `GS v 0 <https://download4.epson.biz/sec_pubs/"
+"pos/reference_en/escpos/gs_lv_0.html>`_ command, which is not supported by "
+"those printers. If the printer supports the `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ "
+"command, configure the IoT Box to use the `ESC *` command as follows:"
+msgstr ""
+"部分舊款 Epson :doc:`收據印表機 <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`\\ （例如 TM-U220、TM-U230、TM-P60 和 TM-"
+"P60II）在連線至 IoT Box 時會列印出亂碼。IoT Box 預設使用\\ `GS v 0 <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lv_0.html>`_\\ 指令，"
+"但這些印表機並不支援該指令。如果印表機支援\\ `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_\\ "
+"指令，請依下列步驟將 IoT Box 配置為使用 `ESC *` 指令："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:240
+msgid ""
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer` and "
+"select the printer."
+msgstr "前往\\ :menuselection:`印表機伺服器 --> 管理 --> 新增印表機`\\ 並選擇印表機。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:242
+msgid ""
+"Follow the on-screen instructions, and when prompted for the "
+"printer :guilabel:`Name`, use the convention "
+"`<printer_name>__IMC_<param>_<param>_..._<param>__`, where:"
+msgstr ""
+"依照畫面上的指示操作，當系統提示輸入印表機\\ :guilabel:`名稱`\\ 時，請使用命"
+"名慣例\\ `<printer_name>__IMC_<param>_<param>_..._<param>__`，其中："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:245
+msgid ""
+"`printer_name` is the printer name. Do not use the following characters in "
+"the name: `_`, `/`, `#`, or ` ` (space character)."
+msgstr ""
+"`printer_name` 是印表機名稱。請勿在名稱中使用以下字元：`_`、`/`、`#` 或 ` `（"
+"空白字元）。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:247
+msgid ""
+"`param` is an optional printer parameter. The following parameters are "
+"available:"
+msgstr "`param` 是選用的印表機參數。可用的參數如下："
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:249
+msgid ""
+"`SCALE<X>`: The receipt size. `X` is an integer, where `100` is the original "
+"size, `50` is half the size, and `200` is twice the size."
+msgstr ""
+"`SCALE<X>`：收據大小。`X`\\ 為整數，其中\\ `100`\\ 為原始大小，`50`\\ 為一半"
+"大小，而\\ `200`\\ 為兩倍大小。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:251
+msgid ""
+"`LDV`: *Low Density Vertical* (defaults to *High Density Vertical* if not "
+"specified)."
+msgstr "`LDV`：*垂直低密度*（未指定時預設為\\ *垂直高密度*）。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:252
+msgid ""
+"`LDH`: *Low Density Horizontal* (defaults to *High Density Horizontal* if "
+"not specified)."
+msgstr "`LDH`：*低密度水平*\\ （若未指定，預設為 *高密度水平*\\ ）。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:255
 msgid ""
 "Refer to `Epson's ESC * documentation <https://download4.epson.biz/sec_pubs/"
 "pos/reference_en/escpos/esc_asterisk.html>`_ to determine if the printer "
@@ -10419,576 +10538,84 @@ msgstr ""
 "請參閱 `Epson 的 ESC * 使用說明<https://download4.epson.biz/sec_pubs/pos/"
 "reference_en/escpos/esc_asterisk.html>`_ 以確定印表機是否需要設定這些參數。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:217
-msgid "The following are examples of proper and improper name formatting:"
-msgstr "以下是正確和錯誤名稱格式的範例："
+#: ../../export/content/applications/general/iot/devices/printer.rst:258
+msgid "If no parameters are set, the printer name should end with `__IMC__`."
+msgstr "若未設定任何參數，印表機名稱應以 `__IMC__` 結尾。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:219
+#: ../../export/content/applications/general/iot/devices/printer.rst:261
 msgid "Proper name formatting:"
 msgstr "正確的名稱格式："
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:221
+#: ../../export/content/applications/general/iot/devices/printer.rst:263
 msgid "`EPSONTMm30II__IMC__`"
 msgstr "`EPSONTMm30II__IMC__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:222
-msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
-msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#: ../../export/content/applications/general/iot/devices/printer.rst:264
+msgid "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
+msgstr "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:224
+#: ../../export/content/applications/general/iot/devices/printer.rst:266
 msgid ""
-"Improper name formatting (this will not prevent printing, but the result "
-"might not have the expected printed output):"
-msgstr "錯誤的名稱格式（這不會阻止列印，但結果可能不符合預期的列印輸出）："
+"Improper name formatting (does not prevent printing, but may produce "
+"unexpected output):"
+msgstr "名稱格式不正確（不會阻止列印，但可能會產生非預期的輸出）："
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:227
+#: ../../export/content/applications/general/iot/devices/printer.rst:268
 msgid "`EPSON TMm 30II`: The name cannot contain spaces."
 msgstr "`EPSON TMm 30II`：名稱不能包含空格。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:228
-msgid ""
-"`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
-msgstr "`EPSONTMm30II`：名稱本身正確，但不會使用 `ESC *`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:229
-msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
-msgstr "`EPSONTMm30II__IMC`：此名稱缺少結尾的 `__`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:230
-msgid ""
-"`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any existing "
-"parameters."
-msgstr "`EPSONTMm30II__IMC_XDV__`：參數\\ `XDV`\\ 與任何現有參數不符。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:231
-msgid ""
-"`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
-"value."
-msgstr "`EPSONTMm30II__IMC_SCALE__`：參數\\ `SCALE`\\ 缺少比例值。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:233
-msgid ""
-"Once the printer's name has been defined using the appropriate naming "
-"convention, click :guilabel:`Continue`."
-msgstr "使用適當的命名慣例定義印表機名稱後，按一下\\ :guilabel:`繼續`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:235
-msgid ""
-"Set the :guilabel:`Make` value to :guilabel:`Raw` and the :guilabel:`Model` "
-"value to :guilabel:`Raw Queue (en)`."
-msgstr ""
-"將\\ :guilabel:`製造商`\\ 值設為\\ :guilabel:`Raw`，並將\\ :guilabel:`型號"
-"`\\ 值設為\\ :guilabel:`Raw Queue (en)`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:237
-msgid ""
-"Click :guilabel:`Add Printer`. If everything was done correctly, the page "
-"should redirect to the :guilabel:`Banners` page."
-msgstr ""
-"按一下\\ :guilabel:`加入印表機`。如果一切操作正確，頁面應重新導向至"
-"\\ :guilabel:`橫幅`\\ 頁面。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:239
-msgid ""
-"Wait a few minutes for the IoT system to detect the printer and sync to "
-"Odoo's server."
-msgstr "等待幾分鐘，讓 IoT 系統偵測印表機並同步至 Odoo 伺服器。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:240
-msgid ""
-":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
-"click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
-"click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
-"section, enable :guilabel:`IoT Box`, and select the printer in "
-"the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
-msgstr ""
-":ref:`存取 POS 設定 <pos/use/settings>`並選擇您的 POS，或按一下 POS 卡片上的"
-"垂直省略號按鈕（:guilabel:`⋮`）並按一下:guilabel:`編輯`。向下捲動"
-"至:guilabel:`連線裝置`區段，啟用:guilabel:`IoT Box`，並在:guilabel:`收據印表"
-"機`欄位中選擇印表機。按一下:guilabel:`儲存`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:246
-msgid ""
-"If the printer was set up incorrectly (e.g., it continues to print random "
-"text, or the printed receipt is too large or too small), it cannot be "
-"modified via the printer's name in CUPS. Instead, configure a new printer "
-"from scratch with modified parameters, following the steps above."
-msgstr ""
-"如果印表機配置不正確（例如，它持續列印隨機文字，或列印的收據過大或過小），則"
-"無法透過 CUPS 中的印表機名稱進行修改。相反，請依照上述步驟使用修改後的參數從"
-"頭開始配置新印表機。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:254
-msgid ""
-"The following is an example of the troubleshooting process for a TM-U220B "
-"printer model using the `ESC *` command. The receipt pictured below is an "
-"example of a receipt that is printing correctly due to proper formatting (in "
-"theory):"
-msgstr ""
-"以下是使用\\ `ESC *`\\ 命令對 TM-U220B 印表機型號進行故障排除的範例。下圖中的"
-"收據是由於適當格式化（理論上）而正確列印的收據範例："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:258
-msgid "Properly formatted receipt picture from a demo database."
-msgstr "來自示範資料庫的格式正確的收據圖片。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:262
-msgid ""
-"Printing this receipt immediately without proper formatting will not work, "
-"as the TM-U220B printer model does not support the `GS v 0` command. "
-"Instead, random characters will be printed:"
-msgstr ""
-"在沒有適當格式化的情況下立即列印此收據將無法正常運作，因為 TM-U220B 印表機型"
-"號不支援\\ `GS v 0`\\ 命令。相反，會列印隨機字元："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:265
-msgid "Printer paper with seemingly random characters."
-msgstr "印有看似隨機字元的印表機紙張。"
-
 #: ../../export/content/applications/general/iot/devices/printer.rst:269
-msgid ""
-"To properly configure formatting for the Epson TM-U220B printer model, "
-"follow these steps:"
-msgstr "若要為 Epson TM-U220B 印表機型號正確配置格式，請依照以下步驟操作："
+msgid "`EPSONTMm30II`: Valid name, but does not use `ESC *`."
+msgstr "`EPSONTMm30II`：有效名稱，但未使用 `ESC *`。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:270
+msgid "`EPSONTMm30II__IMC`: Missing the closing `__`."
+msgstr "`EPSONTMm30II__IMC`：缺少結尾的 `__`。"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:271
+msgid "`EPSONTMm30II__IMC_XDV__`: `XDV` is not a valid parameter."
+msgstr "`EPSONTMm30II__IMC_XDV__`：`XDV` 不是有效的參數。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:272
+msgid "`EPSONTMm30II__IMC_SCALE__`: `SCALE` is missing its integer value."
+msgstr "`EPSONTMm30II__IMC_SCALE__`：`SCALE`\\ 缺少整數值。"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:274
 msgid ""
-"After checking Epson's website for compatibility with both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer is "
-"indeed incompatible with `GS v 0` but supports `ESC *`."
+"Continue through the setup, and when prompted, set :guilabel:`Make` "
+"to :guilabel:`Raw` and :guilabel:`Model` to :guilabel:`Raw Queue (en)`."
 msgstr ""
-"在檢查 Epson 網站以確認與\\ `GS v 0 <https://download4.epson.biz/sec_pubs/"
-"pos/reference_en/escpos/gs_lv_0.html>`_\\ 和\\ `ESC * <https://"
-"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_\\ "
-"命令的相容性後，TM-U220B 印表機確實與\\ `GS v 0`\\ 不相容，但支援\\ `ESC *`。"
+"繼續進行設定，並在出現提示時，將\\ :guilabel:`製造商`\\ 設為\\ "
+":guilabel:`Raw`，並將\\ :guilabel:`型號`\\ 設為\\ :guilabel:`Raw Queue (en)"
+"`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:276
-msgid "Epson compatibility evaluation from Epson website."
-msgstr "來自 Epson 網站的 Epson 相容性評估。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:279
-msgid "When adding the printer, CUPS displays the list of available printers:"
-msgstr "加入印表機時，CUPS 會顯示可用印表機清單："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:281
-msgid "Administration menu, add printer selection."
-msgstr "管理選單，加入印表機選擇。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:285
+#: ../../export/content/applications/general/iot/devices/printer.rst:278
 msgid ""
-"In this case, the printer is connected via USB, so it is not part of "
-"the :guilabel:`Discovered Network Printers`. Instead, it is likely part of "
-"the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
-"unplugging the printer's USB cable from the IoT system and refreshing the "
-"page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
-"the printer reappears."
+"If the printer was set up incorrectly (for example, it still prints random "
+"characters, or the printed receipt is the wrong size), you cannot update the "
+"parameters by renaming the printer. Instead, add a new printer from scratch "
+"with the adjusted parameters."
 msgstr ""
-"在此情況下，印表機透過 USB 連線，因此它不屬於\\ :guilabel:`發現的網路印表機"
-"`。相反，它可能屬於\\ :guilabel:`本機印表機`\\ 下的\\ :guilabel:`未知`\\ 選"
-"擇。透過從 IoT 系統拔下印表機的 USB 纜線並重新整理頁面，:guilabel:`未知`\\ 印"
-"表機會消失。重新插入後，印表機會重新出現。"
+"如果印表機設定不正確（例如，仍列印出亂碼，或列印的收據尺寸不正確），您無法透"
+"過重新命名印表機來更新參數。請改用調整後的參數，從頭加入新的印表機。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:291
-msgid ""
-"For the naming convention, since the printer must print using the `ESC *` "
-"command, it is imperative to add `__IMC`."
-msgstr ""
-"對於命名慣例，由於印表機必須使用\\ `ESC *`\\ 命令列印，因此必須加入\\ "
-"`__IMC`。"
+#: ../../export/content/applications/general/iot/devices/printer.rst:282
+msgid "Todo"
+msgstr "待辦事項"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:294
-msgid "Epson TM-U220 specifications on manufacturer's website."
-msgstr "製造商網站上的 Epson TM-U220 規格。"
+#: ../../export/content/applications/general/iot/devices/printer.rst:283
+msgid "Rewrite and move the barcode section to a new document."
+msgstr "重寫條碼章節並將其移至新文件。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:297
-msgid ""
-"For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
-"referencing the :guilabel:`Description` table on `Epson's ESC * website "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in this "
-"case, the `m` value **cannot** be 32 or 33 (otherwise, random characters "
-"will be printed)."
-msgstr ""
-"對於此特定型號（TM-U220），`m`\\ 應等於 0 或 1。參考\\ `Epson ESC * 網站 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_\\ 上的\\ :guilabel:`說明`\\ 表格，`m`\\ 值可以是 0、1、"
-"32 或 33。因此，在此情況下，`m`\\ 值**不能**是 32 或 33（否則會列印隨機字"
-"元）。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:303
-msgid ""
-"The table includes the numeric values 32 and 33; they both occur if "
-"the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it has a "
-"*High Vertical Density*. In the case of configuring the Epson TM-U220, the "
-"*Low Vertical Density* will need to be forced, as this printer model does "
-"not support *High Vertical Density* for this command `ESC *`."
-msgstr ""
-"表格包含數值 32 和 33；當:guilabel:`垂直資料位元數`設定為 24 時，這兩個數值都"
-"會出現，即具有*高垂直密度*。在配置 Epson TM-U220 的情況下，需要強制使用*低垂"
-"直密度*，因為此印表機型號不支援此指令 `ESC *` 的*高垂直密度*。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:308
-msgid ""
-"To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
-"convention."
-msgstr "若要加入*低垂直密度*，請在命名慣例中加入 `LDV` 參數。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:310
-msgid ""
-"Add a *Low Vertical Density* (the `LDV` parameter) to the naming convention."
-msgstr "在命名慣例中加入*低垂直密度*（`LDV` 參數）。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:313
-msgid ""
-"Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` value "
-"to :guilabel:`Raw` and the :guilabel:`Model` value to :guilabel:`Raw Queue "
-"(en)`."
-msgstr ""
-"按一下:guilabel:`繼續`以繼續。接下來，將:guilabel:`製造商`值設定"
-"為:guilabel:`Raw`，並將:guilabel:`型號`值設定為:guilabel:`Raw Queue (en)`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:316
-msgid "Epson TM-U220 specifications on manufacturers website."
-msgstr "製造商網站上的 Epson TM-U220 規格。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:319
-msgid ""
-"However, when trying to print with the naming convention "
-"`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large and "
-"outside the margin. To resolve this, add a new printer (and naming "
-"convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
-msgstr ""
-"然而，當嘗試使用命名慣例 `EpsonTMU220B__IMC_LDV__` 列印時，收據會被列印出來，"
-"但尺寸過大且超出邊界。要解決此問題，請加入新的印表機（和命名慣例）並使用 "
-"`SCALE<X>` 參數來調整收據的大小。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:323
-msgid "Here are some examples:"
-msgstr "以下是一些範例："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:328
-msgid "Printer Naming Convention"
-msgstr "印表機命名慣例"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:329
-msgid "`EpsonTMU220B__IMC_LDV__`"
-msgstr "`EpsonTMU220B__IMC_LDV__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:330
-msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:331
-msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:332
-msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:333
-msgid "Receipt example format."
-msgstr "收據範例格式。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:335
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
-msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV__。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:337
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
-msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV_SCALE75__。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:339
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
-msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV_LDH__。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:341
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV_LDH_SCALE35__。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:345
-msgid "DYMO LabelWriter print issue"
-msgstr "DYMO LabelWriter 列印問題"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:347
-msgid ""
-"The DYMO LabelWriter has a known issue in printing with IoT systems. The "
-"OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
-"Printer` drivers. In order to print anything, the correct :guilabel:`Make "
-"and Model` needs to be set to reference the correct driver when using the "
-"device."
-msgstr ""
-"DYMO LabelWriter 在使用 IoT 系統列印時有已知問題。OpenPrinting CUPS 伺服器使"
-"用:guilabel:`本地 RAW 印表機`驅動程式安裝印表機。要列印任何內容，需要設定正確"
-"的:guilabel:`製造商和型號`，以便在使用裝置時參照正確的驅動程式。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:352
-msgid ""
-"Additionally, a new printer needs to be added to reduce the print delay that "
-"occurs after updating the driver."
-msgstr "此外，需要加入新的印表機，以減少更新驅動程式後發生的列印延遲。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:356
-msgid ""
-"The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for use "
-"with Odoo and IoT systems. This device combines two printers: a label "
-"printer and a tape printer. When configuring the following processes, it is "
-"essential to select the correct model (either DYMO LabelWriter 450 DUO Label "
-"(en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the following "
-"processes outline configuration steps for the DYMO LabelWriter 450 DUO Label "
-"(en) model. Adjust the model selections as needed."
-msgstr ""
-"DYMO LabelWriter 450 DUO 印表機是推薦與 Odoo 和 IoT 系統搭配使用的 DYMO 印表"
-"機。此裝置結合了兩台印表機：標籤印表機和膠帶印表機。在配置以下流程時，必須選"
-"擇正確的型號（DYMO LabelWriter 450 DUO Label (en) 或 DYMO LabelWriter 450 "
-"DUO Tape (en)）。為保持一致性，以下流程概述了 DYMO LabelWriter 450 DUO Label "
-"(en) 型號的配置步驟。請根據需要調整型號選擇。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:362
-msgid ""
-"DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
-"iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
-"windows_iot>`."
-msgstr ""
-"DYMO Series 5 印表機與\\ :doc:`IoT 盒 <../iot_box>`\\ 不相容，需要與"
-"\\ :doc:`Windows 虛擬 IoT <../windows_iot>`\\ 配對。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:368
-msgid "DYMO LabelWriter not printing"
-msgstr "DYMO LabelWriter 無法列印"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:370
-msgid "If the DYMO LabelWriter fails to print, install a new driver:"
-msgstr "如果 DYMO LabelWriter 無法列印，請安裝新的驅動程式："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:372
-#: ../../export/content/applications/general/iot/devices/printer.rst:408
-msgid ""
-"Access the IoT system's homepage and click :menuselection:`Printer server` "
-"to open the OpenPrinting CUPS console."
-msgstr ""
-"存取 IoT 系統的首頁，然後按一下 :menuselection:`印表機伺服器` 以開啟 "
-"OpenPrinting CUPS 主控台。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:374
-msgid ""
-"Click :menuselection:`Printers` in the top menu, then click the printer in "
-"the list."
-msgstr ""
-"在頂部選單中按一下 :menuselection:`印表機`，然後在清單中按一下該印表機。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:375
-msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
-msgstr "在第一個下拉式選單中選擇 :guilabel:`保養維護`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:376
-msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
-msgstr "在第二個下拉式選單中選擇 :guilabel:`修改印表機`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:378
-msgid ""
-"Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
-"dropdown\n"
-"menus highlighted."
-msgstr ""
-"修改 DYMO LabelWriter 的製造商和型號。保養維護和修改下拉式選單已反白顯示。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:382
-msgid ""
-"Select the specific network connection/printer on which the modification "
-"should be made and click :guilabel:`Continue`."
-msgstr "選擇要進行修改的特定網路連線/印表機，然後按一下 :guilabel:`繼續`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:384
-msgid ""
-"On the next page, click :guilabel:`Continue`, then select :guilabel:`DYMO` "
-"from the :guilabel:`Make` dropdown list."
-msgstr ""
-"在下一頁中，按一下 :guilabel:`繼續`，然後從 :guilabel:`製造商` 下拉式清單中選"
-"擇 :guilabel:`DYMO`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:386
-msgid ""
-"Click on :guilabel:`Continue` and set the :guilabel:`Model` "
-"to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"按一下 :guilabel:`繼續`，並將 :guilabel:`型號` 設定為 :guilabel:`DYMO "
-"LabelWriter 450 DUO Label (en)`（或正在使用的任何 DYMO 印表機型號）。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:388
-msgid ""
-"Click :guilabel:`Modify Printer` to set the new driver; a confirmation page "
-"appears."
-msgstr "按一下 :guilabel:`修改印表機` 以設定新驅動程式；確認頁面隨即出現。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:389
-msgid ""
-"Click :menuselection:`Printers` in the top menu; all printers installed on "
-"the OpenPrinting CUPS server appear, including the newly "
-"updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"在頂部選單中按一下 :menuselection:`印表機`；所有安裝在 OpenPrinting CUPS 伺服"
-"器上的印表機都會出現，包括新更新的 :guilabel:`DYMO LabelWriter 450 DUO Label`"
-"（或正在使用的任何 DYMO 印表機型號）。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:392
-msgid ""
-"Click the newly updated printer, then click the :guilabel:`Maintenance` "
-"dropdown menu and select :guilabel:`Print Test Page` to print a test label. "
-"The test label is printed after a few seconds if the driver update was "
-"successful."
-msgstr ""
-"按一下新更新的印表機，然後按一下 :guilabel:`保養維護` 下拉式選單並選"
-"擇 :guilabel:`列印測試頁` 以列印測試標籤。如果驅動程式更新成功，測試標籤會在"
-"幾秒鐘後列印出來。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:396
-msgid "To reduce this delay, add a new printer using the steps below."
-msgstr "若要減少此延遲，請使用以下步驟加入新印表機。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:399
-msgid "DYMO LabelWriter print delay"
-msgstr "DYMO LabelWriter 列印延遲"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:402
-msgid ""
-"If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
-"recognized (i.e., it has a :guilabel:`RAW` driver type), then :ref:`update "
-"the drivers on the device <printer/dymo/update_drivers>`."
-msgstr ""
-"如果 DYMO LabelWriter 450 DUO 印表機完全無法列印，或未被識別（即具"
-"有 :guilabel:`RAW` 驅動程式類型），則請 :ref:`更新裝置上的驅動程式 <printer/"
-"dymo/update_drivers>`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:406
-msgid ""
-"To resolve the delay issue after modifying the driver, reinstall the printer:"
-msgstr "若要在修改驅動程式後解決延遲問題，請重新安裝印表機："
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:410
-msgid ""
-"Click :menuselection:`Administration` in the top menu, then "
-"click :guilabel:`Add a Printer`."
-msgstr ""
-"在頂部選單中按一下 :menuselection:`管理`，然後按一下 :guilabel:`加入印表機`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:411
-msgid ""
-"On the next page, in the :guilabel:`Local Printers` section, "
-"select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 DUO "
-"Label)` (or whichever DYMO printer model is being used) pre-installed "
-"printer. Click :guilabel:`Continue`."
-msgstr ""
-"在下一頁的 :guilabel:`本機印表機` 區段中，選擇預先安裝的 :guilabel:`DYMO "
-"LabelWriter 450 DUO Label (DYMO LabelWriter 450 DUO Label)` 印表機（或正在使"
-"用的任何 DYMO 印表機型號）。按一下 :guilabel:`繼續`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:415
-msgid ""
-"Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
-"Label\n"
-"highlighted."
-msgstr ""
-"在 OpenPrinting CUPS 上加入印表機畫面，其中 DYMO LabelWriter 450 DUO Label 已"
-"反白標示。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:419
-msgid ""
-"On the following screen, update the :guilabel:`Name` to something easily "
-"identifiable, as the original printer will remain in the list. Then, "
-"click :guilabel:`Continue`."
-msgstr ""
-"在下列畫面中，將 :guilabel:`名稱` 更新為容易識別的名稱，因為原始印表機會保留"
-"在清單中。然後，按一下 :guilabel:`繼續`。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:422
-msgid ""
-"Rename printer page in the 'Add a Printer' flow, with the name field "
-"highlighted."
-msgstr "「加入印表機」流程中的重新命名印表機頁面，其中名稱欄位已反白標示。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:425
-msgid ""
-"Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)` (or whichever DYMO printer model is being used), then "
-"click :guilabel:`Add Printer` to complete the installation."
-msgstr ""
-"將 :guilabel:`型號` 欄位設定為 :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)`(或正在使用的 DYMO 印表機型號),然後按一下 :guilabel:`加入印表機` 以完成"
-"安裝。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:429
-msgid ""
-"Choose model screen on the OpenPrinting CUPS console with model and add a "
-"printer\n"
-"highlighted."
-msgstr ""
-"OpenPrinting CUPS 控制台上的選擇型號畫面,其中型號和加入印表機已反白標示。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:433
-msgid ""
-"Click :menuselection:`Printers` in the top menu and click the newly "
-"installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever "
-"DYMO printer model is being used) from in the list."
-msgstr ""
-"按一下頂端選單中的 :menuselection:`印表機`,然後從清單中按一下新安裝的印表"
-"機 :guilabel:`DYMO LabelWriter 450 DUO Label`(或正在使用的 DYMO 印表機型號)。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:437
-msgid "Printer page with newly installed printer highlighted."
-msgstr "印表機頁面,其中新安裝的印表機已反白標示。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:440
-msgid ""
-"Click the :guilabel:`Maintenance` dropdown list and select :guilabel:`Print "
-"Test Page` to print a test label. The test label should print out "
-"immediately, or after one or two seconds."
-msgstr ""
-"按一下 :guilabel:`保養維護` 下拉式選單,然後選擇 :guilabel:`列印測試頁` 以列印"
-"測試標籤。測試標籤應該會立即列印出來,或在一到兩秒後列印出來。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:444
-msgid "The Zebra printer does not print anything"
-msgstr "Zebra 印表機無法列印任何內容"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:446
-msgid ""
-"Zebra printers are quite sensitive to the format of the printed Zebra "
-"Programming Language (ZPL) code. If nothing comes out of the printer or "
-"blank labels are printed, try changing the format of the report sent to the "
-"printer. To do so, activate the :ref:`developer mode <developer-mode>`, go "
-"to :menuselection:`Settings --> Technical --> User Interface --> Views`, and "
-"search for the corresponding template."
-msgstr ""
-"Zebra 印表機對列印的 Zebra Programming Language (ZPL) 程式碼格式相當敏感。如"
-"果印表機沒有列印任何內容或列印出空白標籤,請嘗試變更傳送到印表機的報表格式。若"
-"要這樣做,請啟動 :ref:`開發人員模式 <developer-mode>`,前往 :menuselection:`設"
-"定 --> 技術 --> 使用者介面 --> 檢視`,然後搜尋對應的範本。"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:453
-msgid ""
-"`Zebra's instructions on printing ZPL files <https://"
-"supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-Text-"
-"Printer>`_"
-msgstr ""
-"`Zebra 關於列印 ZPL 檔案的說明 <https://supportcommunity.zebra.com/s/article/"
-"Print-a-zpl-file-using-the-Generic-Text-Printer>`_"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:457
+#: ../../export/content/applications/general/iot/devices/printer.rst:286
 msgid "Barcode scanner issues"
 msgstr "條碼掃描器問題"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:460
+#: ../../export/content/applications/general/iot/devices/printer.rst:289
 msgid "The characters read by the barcode scanner do not match the barcode"
 msgstr "條碼掃描器讀取的字元與條碼不符"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:462
+#: ../../export/content/applications/general/iot/devices/printer.rst:291
 msgid ""
 "By default, most barcode scanners are configured in the US QWERTY format. If "
 "the barcode scanner uses a different layout, go to :menuselection:`IoT --> "
@@ -10999,8 +10626,8 @@ msgstr ""
 "配置,請前往 :menuselection:`IoT --> 裝置` 並按一下條碼裝置的卡片。然後,"
 "在 :guilabel:`鍵盤配置` 欄位中選擇正確的語言。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:467
-#: ../../export/content/applications/general/iot/devices/printer.rst:497
+#: ../../export/content/applications/general/iot/devices/printer.rst:296
+#: ../../export/content/applications/general/iot/devices/printer.rst:326
 msgid ""
 "The :guilabel:`Keyboard Layout` is language-specific, with available options "
 "varying based on the device and the language of the database "
@@ -11009,11 +10636,11 @@ msgstr ""
 ":guilabel:`鍵盤配置` 是特定語言的,可用選項會根據裝置和資料庫的語言而有所不同"
 "(例如 :guilabel:`英文 (UK)`、:guilabel:`英文 (US)` 等)。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:472
+#: ../../export/content/applications/general/iot/devices/printer.rst:301
 msgid "Nothing happens when a barcode is scanned"
 msgstr "掃描條碼時沒有任何反應"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:474
+#: ../../export/content/applications/general/iot/devices/printer.rst:303
 msgid ""
 "Make sure the correct device is selected in the :doc:`Point of Sale settings "
 "</applications/sales/point_of_sale/hardware_network/pos_iot>` (when "
@@ -11024,18 +10651,17 @@ msgstr ""
 "pos_iot>`中選擇了正確的裝置（如適用），並且條碼已配置為在每個條碼結尾傳送 "
 "`ENTER` 字元（鍵碼 28）。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:479
+#: ../../export/content/applications/general/iot/devices/printer.rst:308
 msgid "The barcode scanner is detected as a keyboard"
 msgstr "條碼掃描器被偵測為鍵盤"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:482
+#: ../../export/content/applications/general/iot/devices/printer.rst:311
 msgid ""
 "Some barcode scanners are identified as USB keyboards rather than barcode "
-"scanners and are not recognized by IoT systems."
-msgstr ""
-"某些條碼掃描器會被識別為 USB 鍵盤而非條碼掃描器,因此不會被 IoT 系統識別。"
+"scanners and are not recognized by IoT gateways."
+msgstr "部分條碼掃描器會被識別為 USB 鍵盤而非條碼掃描器，因此無法被 IoT 閘道器辨識。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:485
+#: ../../export/content/applications/general/iot/devices/printer.rst:314
 msgid ""
 "To change the device type manually, go to :menuselection:`IoT --> Devices` "
 "and click the barcode device's card. Then, enable :guilabel:`Is scanner`."
@@ -11043,11 +10669,11 @@ msgstr ""
 "若要手動變更裝置類型,請前往 :menuselection:`IoT --> 裝置` 並按一下條碼裝置的"
 "卡片。然後,啟用 :guilabel:`是掃描器`。"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:489
+#: ../../export/content/applications/general/iot/devices/printer.rst:318
 msgid "The barcode scanner processes barcode characters individually"
 msgstr "條碼掃描器逐個處理條碼字元"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:491
+#: ../../export/content/applications/general/iot/devices/printer.rst:320
 msgid ""
 "When accessing the mobile version of Odoo from a mobile device or tablet "
 "paired with a barcode scanner via the IoT system, the scanner might "
@@ -16038,6 +15664,894 @@ msgstr ":doc:`存取權限 </applications/general/users/access_rights>`"
 #: ../../export/content/applications/general/users/user_portals/updating_portal_info.rst:154
 msgid ":doc:`Portal access documentation <portal_access>`"
 msgstr ":doc:`門戶網站存取使用說明 <portal_access>`"
+
+#~ msgid ""
+#~ "Printer installation can be done in a few easy steps. The printer can be "
+#~ "used to print receipts, labels, orders, or even reports from the "
+#~ "different Odoo apps. In addition, printer actions can be assigned as an "
+#~ "*action on a trigger* during the manufacturing process, or added onto a "
+#~ "quality control point or a quality check."
+#~ msgstr ""
+#~ "安裝打印機過程簡單，只需幾個簡易步驟，即可完成。打印機可用作列印收據、標"
+#~ "籤、訂單等，甚至列印由不同 Odoo 應用程式產生的報表。此外，打印機操作可在製"
+#~ "造過程中指定為 **觸發器觸發的操作** ，或加入至品質控制點或品質檢查。"
+
+#~ msgid ""
+#~ "The **only** way to connect a printer directly to an Odoo database is "
+#~ "through the use of an IoT system. Without an IoT system, printing can "
+#~ "still occur, but it is managed through the printer itself, which is not "
+#~ "the recommended process."
+#~ msgstr ""
+#~ "將印表機直接連線至 Odoo 資料庫的**唯一**方法是透過使用 IoT 系統。若沒有 "
+#~ "IoT 系統，仍可進行列印，但會由印表機本身管理，這不是建議的流程。"
+
+#~ msgid ""
+#~ "IoT systems support printers connected through USB or network connection. "
+#~ "`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are "
+#~ "detected automatically, and appear in the :guilabel:`Devices` list of the "
+#~ "IoT app."
+#~ msgstr ""
+#~ "IoT 系統支援透過 USB 或網路連線的印表機。`支援的印表機<https://"
+#~ "www.odoo.com/page/iot-hardware>`_ 會自動偵測，並顯示在 IoT 應用程式"
+#~ "的:guilabel:`裝置`清單中。"
+
+#~ msgid ""
+#~ "Printers connecting to the IoT system via the network must be on the "
+#~ "**same network** as the IoT system."
+#~ msgstr "透過網路連線至 IoT 系統的印表機必須與 IoT 系統位於**相同網路**上。"
+
+#~ msgid ""
+#~ "Printers can take up to two minutes to appear in the IoT "
+#~ "app's :guilabel:`Devices` list."
+#~ msgstr ""
+#~ "印表機最多可能需要兩分鐘才會出現在 IoT 應用程式的 :guilabel:`裝置` 清單"
+#~ "中。"
+
+#~ msgid ""
+#~ "To test the printer, open the IoT app, click the :ref:`IoT system's card "
+#~ "<iot/connect/IoT-form>`, select the printer device, then "
+#~ "click :guilabel:`Test`. A successful test prints a test page. If no page "
+#~ "is printed, ensure the printer is powered on and the connection is "
+#~ "correct."
+#~ msgstr ""
+#~ "若要測試印表機，請開啟 IoT 應用程式，按一下\\ :ref:`IoT 系統的卡片 <iot/"
+#~ "connect/IoT-form>`\\ ，選取印表機裝置，然後按一下\\ :guilabel:`測試`\\ 。"
+#~ "成功的測試會列印測試頁。如果未列印任何頁面，請確保印表機已開啟電源且連線正"
+#~ "確。"
+
+#~ msgid "Link a printer"
+#~ msgstr "連結印表機"
+
+#~ msgid "Link work orders to a printer"
+#~ msgstr "將工單連結到印表機"
+
+#~ msgid ""
+#~ "Work orders can be linked to printers, via a quality control point, to "
+#~ "print labels for manufactured products."
+#~ msgstr "工單可以透過品質控制點連結到印表機，為製造的產品列印標籤。"
+
+#~ msgid ""
+#~ "In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
+#~ "device can be set up on a quality control point. To do so, go to "
+#~ "the :menuselection:`Quality --> Quality Control --> Control Points`, and "
+#~ "open the desired control point."
+#~ msgstr ""
+#~ "在:doc:`品質應用程式 </applications/inventory_and_mrp/quality>`中，可以在"
+#~ "品質控制點上設定裝置。請前往:menuselection:`品質 --> 品質控制 --> 控制點"
+#~ "`，並開啟所需的控制點。"
+
+#~ msgid ""
+#~ "A manufacturing operation and work order operation need to be attached to "
+#~ "a quality control point before the :guilabel:`Type` field allows for "
+#~ "the :guilabel:`Print Label` option to be selected."
+#~ msgstr ""
+#~ "在品質控制點允許選擇:guilabel:`列印標籤`選項之前，需要先將製造作業和工單作"
+#~ "業附加到品質控制點的:guilabel:`類型`欄位。"
+
+#~ msgid ""
+#~ "From here, edit the control point by selecting the :guilabel:`Type` "
+#~ "field, and selecting :guilabel:`Print Label` from the dropdown menu of "
+#~ "options. Doing so reveals the :guilabel:`Device` field, where the "
+#~ "attached device can be selected."
+#~ msgstr ""
+#~ "在此處編輯控制點，選擇:guilabel:`類型`欄位，然後從下拉式選單中選"
+#~ "擇:guilabel:`列印標籤`。這樣做會顯示:guilabel:`裝置`欄位，可在其中選擇附加"
+#~ "的裝置。"
+
+#~ msgid ""
+#~ "The printer can now be used with the selected quality control point. When "
+#~ "the quality control point is reached during the manufacturing process, "
+#~ "the database presents the option to print labels for a specific product."
+#~ msgstr ""
+#~ "打印機現在可以與選定的品質控制點一起使用。當達到製造過程中的品質控制點時，"
+#~ "資料庫會提供選項，供列印特定產品標籤。"
+
+#~ msgid ""
+#~ "Quality control points can also be accessed by navigating "
+#~ "to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
+#~ "the :guilabel:`Quality Control Points` tab to add them to the device."
+#~ msgstr ""
+#~ "也可以透過前往:menuselection:`IoT --> 裝置`來存取品質控制點，然後選擇裝"
+#~ "置。前往:guilabel:`品質控制點`分頁將它們加入到裝置。"
+
+#~ msgid ""
+#~ "On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
+#~ "quality_management/quality_checks>`, the :guilabel:`Type` of check can "
+#~ "also be set to :guilabel:`Print Label`."
+#~ msgstr ""
+#~ "在:doc:`品質檢查表單 </applications/inventory_and_mrp/quality/"
+#~ "quality_management/quality_checks>`上，檢查的:guilabel:`類型`也可以設定"
+#~ "為:guilabel:`列印標籤`。"
+
+#~ msgid "Link reports to a printer"
+#~ msgstr "將報表連結到印表機"
+
+#~ msgid "It is possible to link report types to a specific printer. To do so:"
+#~ msgstr "可以將報表類型連結到特定印表機。請執行以下操作："
+
+#~ msgid ""
+#~ "Go to :menuselection:`IoT --> Devices` and select the desired printer."
+#~ msgstr "前往:menuselection:`IoT --> 裝置`並選擇所需的印表機。"
+
+#~ msgid ""
+#~ "Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a "
+#~ "line`."
+#~ msgstr "前往:guilabel:`印表機報表`分頁，然後按一下:guilabel:`加入資料行`。"
+
+#~ msgid ""
+#~ "In the pop-up that opens, select the types of reports to be linked to the "
+#~ "printer and click :guilabel:`Select`."
+#~ msgstr ""
+#~ "在開啟的彈出視窗中，選擇要連結到印表機的報表類型，然後按一下:guilabel:`選"
+#~ "擇`。"
+
+#~ msgid "The list of reports assigned to a printer in the IoT app."
+#~ msgstr "物聯網應用程式中，指派給打印機的報告清單。"
+
+#~ msgid ""
+#~ "Reports can also be configured by :ref:`enabling the developer mode "
+#~ "<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
+#~ "Reports`. Select the desired report from the list and set "
+#~ "an :guilabel:`IoT Device`."
+#~ msgstr ""
+#~ "也可以透過:ref:`啟用開發者模式 <developer-mode>`並前往:menuselection:`設"
+#~ "定 --> 技術 --> 報表`來配置報表。從清單中選擇所需的報表，並設"
+#~ "定:guilabel:`IoT 裝置`。"
+
+#~ msgid ""
+#~ "The first time a linked report is selected to print, a :guilabel:`Select "
+#~ "Printers` pop-up window appears. Tick the checkbox next to the correct "
+#~ "printer for the report, and click :guilabel:`Print`. At that point, the "
+#~ "report is linked to the printer."
+#~ msgstr ""
+#~ "第一次選擇要列印的連結報告時，會出現 :guilabel:`選擇打印機` 彈出視窗。勾選"
+#~ "報告需要使用的正確打印機旁邊的勾選方格，然後按一下 :guilabel:`列印`。此"
+#~ "時，報告已連結至打印機。"
+
+#~ msgid "Clear device printer cache"
+#~ msgstr "清除裝置打印機的快取記憶"
+
+#~ msgid ""
+#~ "After a printer is linked to print a report, the setting is saved in a "
+#~ "browser's cache. This means a user can have different devices saved in "
+#~ "their cache for different reports, based on the device they use to access "
+#~ "Odoo. It also means different users can have a report automatically "
+#~ "printed from different printers, based on their preferences."
+#~ msgstr ""
+#~ "打印機完成連結用作列印報告後，相關設定會儲存在瀏覽器的快取記憶中。這意味使"
+#~ "用者可以根據他們使用哪個裝置去存取 Odoo，為不同報告儲存不同的裝置在快取"
+#~ "內。這也表示不同使用者可根據自己的喜好，在不同的打印機自動列印報告。"
+
+#~ msgid ""
+#~ "To unlink a report from a printer, navigate to :menuselection:`IoT --> "
+#~ "Configuration --> Reset Linked Printers`. This generates a list of "
+#~ "reports that are linked to a printer on the current device. Click "
+#~ "the :guilabel:`Unlink` button next to each report to remove the link."
+#~ msgstr ""
+#~ "若要取消報表與印表機的連結，請前往:menuselection:`IoT --> 配置 --> 重設已"
+#~ "連結的印表機`。這會產生一份在目前裝置上連結到印表機的報表清單。按一下每份"
+#~ "報表旁的:guilabel:`取消連結`按鈕以移除連結。"
+
+#~ msgid ""
+#~ "This step **only** prevents the report from automatically printing to the "
+#~ "listed printer from the current browser. The report is still :ref:`linked "
+#~ "<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` "
+#~ "tab."
+#~ msgstr ""
+#~ "此步驟 **只會** 防止報告從目前瀏覽器自動列印至清單列出的打印機。相關報告仍"
+#~ "是 :ref:`連結 <iot/link-printer>` 在裝置上的，可在 :guilabel:`打印機報告` "
+#~ "分頁查看。"
+
+#~ msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
+#~ msgstr ":ref:`POS 訂單列印 <pos/restaurant/orders-printing>`"
+
+#~ msgid "Potential issues"
+#~ msgstr "Potential issues"
+
+#~ msgid "The printer is not detected"
+#~ msgstr "偵測不到印表機"
+
+#~ msgid ""
+#~ "If a printer does not appear in the devices list, go to the :ref:`IoT "
+#~ "box's <iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-"
+#~ "iot/homepage>` homepage, click :guilabel:`Show` in "
+#~ "the :guilabel:`Devices` section, and make sure the printer is listed."
+#~ msgstr ""
+#~ "如果印表機未出現在裝置清單中，請前往:ref:`IoT Box <iot/iot-box/homepage>`"
+#~ "或:ref:`Windows 虛擬 IoT <iot/windows-iot/homepage>`首頁，在:guilabel:`裝"
+#~ "置`區段中按一下:guilabel:`顯示`，並確認印表機已列出。"
+
+#~ msgid ""
+#~ "If the printer does not appear on the IoT system's homepage, "
+#~ "click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
+#~ "and :guilabel:`Add Printer`. If the printer is not in the list, it is "
+#~ "likely not connected properly."
+#~ msgstr ""
+#~ "如果印表機未出現在 IoT 系統的首頁上，請按一下:guilabel:`印表機伺服器`，然"
+#~ "後按一下:guilabel:`管理`，再按一下:guilabel:`加入印表機`。如果印表機不在清"
+#~ "單中，可能是連線不正確。"
+
+#~ msgid "The printer outputs random text"
+#~ msgstr "印表機輸出隨機文字"
+
+#~ msgid ""
+#~ "For most printers, the correct driver should be automatically detected "
+#~ "and selected. However, in some cases, the automatic detection mechanism "
+#~ "might not be enough, and if no driver is found, the printer might print "
+#~ "random characters."
+#~ msgstr ""
+#~ "對於大多數印表機，應該會自動偵測並選擇正確的驅動程式。但是，在某些情況下，"
+#~ "自動偵測機制可能不夠完善，如果找不到驅動程式，印表機可能會列印隨機字元。"
+
+#~ msgid ""
+#~ "The solution is to manually select the corresponding driver. On the IoT "
+#~ "system's homepage, click :guilabel:`Printer Server`, "
+#~ "then :guilabel:`Printers`, and select the printer in the list. In "
+#~ "the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
+#~ "Printer`. Follow the steps and select the printer's *make* and *model*."
+#~ msgstr ""
+#~ "解決方法是手動選擇對應的驅動程式。在 IoT 系統的首頁上，按一下 :guilabel:`"
+#~ "印表機伺服器`，然後按一下 :guilabel:`印表機`，並在清單中選擇印表機。"
+#~ "在 :guilabel:`管理` 下拉式選單中，按一下 :guilabel:`修改印表機`。依照步驟"
+#~ "選擇印表機的*製造商*和*型號*。"
+
+#~ msgid "Edit the printer connected to the IoT system."
+#~ msgstr "編輯連線到 IoT 系統的印表機。"
+
+#~ msgid ""
+#~ "Epson receipt printers and Zebra label printers do not need a driver to "
+#~ "work. Make sure that no driver is selected for those printers."
+#~ msgstr ""
+#~ "Epson 收據印表機和 Zebra 標籤印表機無需驅動程式即可運作。請確保這些印表機"
+#~ "未選擇任何驅動程式。"
+
+#~ msgid "Epson configuration special case"
+#~ msgstr "Epson 配置特殊情況"
+
+#~ msgid ""
+#~ "Most Epson printers support printing receipts in Odoo Point of Sale using "
+#~ "the `GS v 0` command. However, the following Epson printer models do not "
+#~ "support this command:"
+#~ msgstr ""
+#~ "大多數 Epson 印表機支援在 Odoo POS 中使用 `GS v 0` 指令列印收據。但是,以"
+#~ "下 Epson 印表機型號不支援此指令:"
+
+#~ msgid "TM-U220"
+#~ msgstr "TM-U220"
+
+#~ msgid "TM-U230"
+#~ msgstr "TM-U230"
+
+#~ msgid "TM-P60"
+#~ msgstr "TM-P60"
+
+#~ msgid "TMP-P60II"
+#~ msgstr "TMP-P60II"
+
+#~ msgid ""
+#~ "To bypass this issue, you can configure the printer to use the `ESC *` "
+#~ "command."
+#~ msgstr "要解決此問題,您可以配置印表機使用 `ESC *` 指令。"
+
+#~ msgid ""
+#~ "First, review Epson's website for compatibility for both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands."
+#~ msgstr ""
+#~ "首先,請查閱 Epson 的網站以了解 `GS v 0 <https://download4.epson.biz/"
+#~ "sec_pubs/pos/reference_en/escpos/gs_lv_0.html>`_ 和 `ESC * <https://"
+#~ "download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ "
+#~ "指令的相容性。"
+
+#~ msgid ""
+#~ "If the printer is incompatible with `GS v 0` but supports `ESC *`, "
+#~ "configure the IoT system to use the `ESC *` command as follows:"
+#~ msgstr ""
+#~ "如果印表機與 `GS v 0` 不相容但支援 `ESC *`,請依照以下步驟配置 IoT 系統使"
+#~ "用 `ESC *` 指令:"
+
+#~ msgid ""
+#~ "Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows "
+#~ "virtual IoT's <iot/windows-iot/homepage>` homepage."
+#~ msgstr ""
+#~ "存取 :ref:`IoT box <iot/iot-box/homepage>` 或 :ref:`Windows 虛擬 IoT <iot/"
+#~ "windows-iot/homepage>` 的首頁。"
+
+#~ msgid ""
+#~ "Click the :guilabel:`Printer server` button, then "
+#~ "click :guilabel:`Administration` on the CUPS page."
+#~ msgstr ""
+#~ "按一下 :guilabel:`印表機伺服器` 按鈕,然後在 CUPS 頁面上按一下 :guilabel:`"
+#~ "管理`。"
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
+#~ "the printer, and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "在 :guilabel:`印表機` 區段中按一下 :guilabel:`加入印表機`,選擇印表機,然後"
+#~ "按一下 :guilabel:`繼續`。"
+
+#~ msgid "If the printer's name is still uncertain, take the following steps:"
+#~ msgstr "如果仍不確定印表機的名稱,請執行以下步驟:"
+
+#~ msgid "Take note of the listed printers on the CUPS page."
+#~ msgstr "記下 CUPS 頁面上列出的印表機。"
+
+#~ msgid "Turn the printer off and refresh the page."
+#~ msgstr "關閉印表機並重新整理頁面。"
+
+#~ msgid ""
+#~ "Compare the difference with the first list to see which printer "
+#~ "disappeared."
+#~ msgstr "比較與第一份清單的差異,查看哪台印表機消失了。"
+
+#~ msgid "Turn the printer back on and refresh the page again."
+#~ msgstr "將印表機重新開機，然後再次重新整理頁面。"
+
+#~ msgid "Double-check the list again to see if the printer re-appears."
+#~ msgstr "再次仔細檢查清單，查看印表機是否重新出現。"
+
+#~ msgid ""
+#~ "The printer that disappeared and reappears again on the listed printers "
+#~ "is the name of the printer in question. It can be :guilabel:`Unknown` "
+#~ "under :guilabel:`Local printers`."
+#~ msgstr ""
+#~ "在列出的印表機中消失後又重新出現的印表機，就是有問題的印表機名稱。它可能"
+#~ "在:guilabel:`本機印表機`下顯示為:guilabel:`未知`。"
+
+#~ msgid ""
+#~ "On the :guilabel:`Add Printer` page, specify the "
+#~ "printer's :guilabel:`Name` using the following convention: "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
+#~ msgstr ""
+#~ "在:guilabel:`加入印表機`頁面上，使用以下慣例指定印表機的:guilabel:`名稱`："
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`，其中："
+
+#~ msgid ""
+#~ "`printer_name` is the printer's name. It can contain any character except "
+#~ "`_`, `/`, `#`, or ` ` (space character)."
+#~ msgstr ""
+#~ "`printer_name` 是印表機名稱。它可以包含任何字元，但不能包含 `_`、`/`、`#` "
+#~ "或 ` `（空格字元）。"
+
+#~ msgid ""
+#~ "`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC "
+#~ "*`)."
+#~ msgstr "`IMC`：代表*圖片模式欄*（`ESC *` 的簡化名稱）。"
+
+#~ msgid "`param_1`: This stands for the specific parameter:"
+#~ msgstr "`param_1`：代表特定參數："
+
+#~ msgid ""
+#~ "`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should "
+#~ "be an integer describing the scale percentage that should be used. For "
+#~ "example, `100` is the original size, `50` is half the size, and `200` is "
+#~ "twice the size."
+#~ msgstr ""
+#~ "`SCALE<X>`：圖片的縮放比例（保持相同的長寬比）。`X` 應為整數，描述應使用的"
+#~ "縮放百分比。例如，`100` 為原始大小，`50` 為一半大小，`200` 為兩倍大小。"
+
+#~ msgid ""
+#~ "`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if "
+#~ "not specified)."
+#~ msgstr "`LDV`：*低密度垂直*（若未指定則設定為*高密度垂直*）。"
+
+#~ msgid ""
+#~ "`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* "
+#~ "if not specified)."
+#~ msgstr "`LDH`：*低密度水平*（若未指定則設定為*高密度水平*）。"
+
+#~ msgid ""
+#~ "*Density* parameters might need to be configured in a particular way, "
+#~ "depending on the printer model."
+#~ msgstr "*密度*參數可能需要以特定方式設定，具體取決於印表機型號。"
+
+#~ msgid "The following are examples of proper and improper name formatting:"
+#~ msgstr "以下是正確和錯誤名稱格式的範例："
+
+#~ msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#~ msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+
+#~ msgid ""
+#~ "Improper name formatting (this will not prevent printing, but the result "
+#~ "might not have the expected printed output):"
+#~ msgstr "錯誤的名稱格式（這不會阻止列印，但結果可能不符合預期的列印輸出）："
+
+#~ msgid ""
+#~ "`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
+#~ msgstr "`EPSONTMm30II`：名稱本身正確，但不會使用 `ESC *`。"
+
+#~ msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
+#~ msgstr "`EPSONTMm30II__IMC`：此名稱缺少結尾的 `__`。"
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any "
+#~ "existing parameters."
+#~ msgstr "`EPSONTMm30II__IMC_XDV__`：參數\\ `XDV`\\ 與任何現有參數不符。"
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
+#~ "value."
+#~ msgstr "`EPSONTMm30II__IMC_SCALE__`：參數\\ `SCALE`\\ 缺少比例值。"
+
+#~ msgid ""
+#~ "Once the printer's name has been defined using the appropriate naming "
+#~ "convention, click :guilabel:`Continue`."
+#~ msgstr "使用適當的命名慣例定義印表機名稱後，按一下\\ :guilabel:`繼續`。"
+
+#~ msgid ""
+#~ "Set the :guilabel:`Make` value to :guilabel:`Raw` and "
+#~ "the :guilabel:`Model` value to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "將\\ :guilabel:`製造商`\\ 值設為\\ :guilabel:`Raw`，並將\\ :guilabel:`型號"
+#~ "`\\ 值設為\\ :guilabel:`Raw Queue (en)`。"
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer`. If everything was done correctly, the page "
+#~ "should redirect to the :guilabel:`Banners` page."
+#~ msgstr ""
+#~ "按一下\\ :guilabel:`加入印表機`。如果一切操作正確，頁面應重新導向至"
+#~ "\\ :guilabel:`橫幅`\\ 頁面。"
+
+#~ msgid ""
+#~ "Wait a few minutes for the IoT system to detect the printer and sync to "
+#~ "Odoo's server."
+#~ msgstr "等待幾分鐘，讓 IoT 系統偵測印表機並同步至 Odoo 伺服器。"
+
+#~ msgid ""
+#~ ":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
+#~ "click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
+#~ "click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
+#~ "section, enable :guilabel:`IoT Box`, and select the printer in "
+#~ "the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
+#~ msgstr ""
+#~ ":ref:`存取 POS 設定 <pos/use/settings>`並選擇您的 POS，或按一下 POS 卡片上"
+#~ "的垂直省略號按鈕（:guilabel:`⋮`）並按一下:guilabel:`編輯`。向下捲動"
+#~ "至:guilabel:`連線裝置`區段，啟用:guilabel:`IoT Box`，並在:guilabel:`收據印"
+#~ "表機`欄位中選擇印表機。按一下:guilabel:`儲存`。"
+
+#~ msgid ""
+#~ "If the printer was set up incorrectly (e.g., it continues to print random "
+#~ "text, or the printed receipt is too large or too small), it cannot be "
+#~ "modified via the printer's name in CUPS. Instead, configure a new printer "
+#~ "from scratch with modified parameters, following the steps above."
+#~ msgstr ""
+#~ "如果印表機配置不正確（例如，它持續列印隨機文字，或列印的收據過大或過小），"
+#~ "則無法透過 CUPS 中的印表機名稱進行修改。相反，請依照上述步驟使用修改後的參"
+#~ "數從頭開始配置新印表機。"
+
+#~ msgid ""
+#~ "The following is an example of the troubleshooting process for a TM-U220B "
+#~ "printer model using the `ESC *` command. The receipt pictured below is an "
+#~ "example of a receipt that is printing correctly due to proper formatting "
+#~ "(in theory):"
+#~ msgstr ""
+#~ "以下是使用\\ `ESC *`\\ 命令對 TM-U220B 印表機型號進行故障排除的範例。下圖"
+#~ "中的收據是由於適當格式化（理論上）而正確列印的收據範例："
+
+#~ msgid "Properly formatted receipt picture from a demo database."
+#~ msgstr "來自示範資料庫的格式正確的收據圖片。"
+
+#~ msgid ""
+#~ "Printing this receipt immediately without proper formatting will not "
+#~ "work, as the TM-U220B printer model does not support the `GS v 0` "
+#~ "command. Instead, random characters will be printed:"
+#~ msgstr ""
+#~ "在沒有適當格式化的情況下立即列印此收據將無法正常運作，因為 TM-U220B 印表機"
+#~ "型號不支援\\ `GS v 0`\\ 命令。相反，會列印隨機字元："
+
+#~ msgid "Printer paper with seemingly random characters."
+#~ msgstr "印有看似隨機字元的印表機紙張。"
+
+#~ msgid ""
+#~ "To properly configure formatting for the Epson TM-U220B printer model, "
+#~ "follow these steps:"
+#~ msgstr "若要為 Epson TM-U220B 印表機型號正確配置格式，請依照以下步驟操作："
+
+#~ msgid ""
+#~ "After checking Epson's website for compatibility with both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer "
+#~ "is indeed incompatible with `GS v 0` but supports `ESC *`."
+#~ msgstr ""
+#~ "在檢查 Epson 網站以確認與\\ `GS v 0 <https://download4.epson.biz/sec_pubs/"
+#~ "pos/reference_en/escpos/gs_lv_0.html>`_\\ 和\\ `ESC * <https://"
+#~ "download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_\\ 命令的相容性後，TM-U220B 印表機確實與\\ `GS v 0`\\ "
+#~ "不相容，但支援\\ `ESC *`。"
+
+#~ msgid "Epson compatibility evaluation from Epson website."
+#~ msgstr "來自 Epson 網站的 Epson 相容性評估。"
+
+#~ msgid ""
+#~ "When adding the printer, CUPS displays the list of available printers:"
+#~ msgstr "加入印表機時，CUPS 會顯示可用印表機清單："
+
+#~ msgid "Administration menu, add printer selection."
+#~ msgstr "管理選單，加入印表機選擇。"
+
+#~ msgid ""
+#~ "In this case, the printer is connected via USB, so it is not part of "
+#~ "the :guilabel:`Discovered Network Printers`. Instead, it is likely part "
+#~ "of the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
+#~ "unplugging the printer's USB cable from the IoT system and refreshing the "
+#~ "page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
+#~ "the printer reappears."
+#~ msgstr ""
+#~ "在此情況下，印表機透過 USB 連線，因此它不屬於\\ :guilabel:`發現的網路印表"
+#~ "機`。相反，它可能屬於\\ :guilabel:`本機印表機`\\ 下的\\ :guilabel:`未知"
+#~ "`\\ 選擇。透過從 IoT 系統拔下印表機的 USB 纜線並重新整理頁面，:guilabel:`"
+#~ "未知`\\ 印表機會消失。重新插入後，印表機會重新出現。"
+
+#~ msgid ""
+#~ "For the naming convention, since the printer must print using the `ESC *` "
+#~ "command, it is imperative to add `__IMC`."
+#~ msgstr ""
+#~ "對於命名慣例，由於印表機必須使用\\ `ESC *`\\ 命令列印，因此必須加入\\ "
+#~ "`__IMC`。"
+
+#~ msgid "Epson TM-U220 specifications on manufacturer's website."
+#~ msgstr "製造商網站上的 Epson TM-U220 規格。"
+
+#~ msgid ""
+#~ "For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
+#~ "referencing the :guilabel:`Description` table on `Epson's ESC * website "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in "
+#~ "this case, the `m` value **cannot** be 32 or 33 (otherwise, random "
+#~ "characters will be printed)."
+#~ msgstr ""
+#~ "對於此特定型號（TM-U220），`m`\\ 應等於 0 或 1。參考\\ `Epson ESC * 網站 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_\\ 上的\\ :guilabel:`說明`\\ 表格，`m`\\ 值可以是 0、"
+#~ "1、32 或 33。因此，在此情況下，`m`\\ 值**不能**是 32 或 33（否則會列印隨機"
+#~ "字元）。"
+
+#~ msgid ""
+#~ "The table includes the numeric values 32 and 33; they both occur if "
+#~ "the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it "
+#~ "has a *High Vertical Density*. In the case of configuring the Epson TM-"
+#~ "U220, the *Low Vertical Density* will need to be forced, as this printer "
+#~ "model does not support *High Vertical Density* for this command `ESC *`."
+#~ msgstr ""
+#~ "表格包含數值 32 和 33；當:guilabel:`垂直資料位元數`設定為 24 時，這兩個數"
+#~ "值都會出現，即具有*高垂直密度*。在配置 Epson TM-U220 的情況下，需要強制使"
+#~ "用*低垂直密度*，因為此印表機型號不支援此指令 `ESC *` 的*高垂直密度*。"
+
+#~ msgid ""
+#~ "To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
+#~ "convention."
+#~ msgstr "若要加入*低垂直密度*，請在命名慣例中加入 `LDV` 參數。"
+
+#~ msgid ""
+#~ "Add a *Low Vertical Density* (the `LDV` parameter) to the naming "
+#~ "convention."
+#~ msgstr "在命名慣例中加入*低垂直密度*（`LDV` 參數）。"
+
+#~ msgid ""
+#~ "Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` "
+#~ "value to :guilabel:`Raw` and the :guilabel:`Model` value "
+#~ "to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "按一下:guilabel:`繼續`以繼續。接下來，將:guilabel:`製造商`值設定"
+#~ "為:guilabel:`Raw`，並將:guilabel:`型號`值設定為:guilabel:`Raw Queue "
+#~ "(en)`。"
+
+#~ msgid "Epson TM-U220 specifications on manufacturers website."
+#~ msgstr "製造商網站上的 Epson TM-U220 規格。"
+
+#~ msgid ""
+#~ "However, when trying to print with the naming convention "
+#~ "`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large "
+#~ "and outside the margin. To resolve this, add a new printer (and naming "
+#~ "convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
+#~ msgstr ""
+#~ "然而，當嘗試使用命名慣例 `EpsonTMU220B__IMC_LDV__` 列印時，收據會被列印出"
+#~ "來，但尺寸過大且超出邊界。要解決此問題，請加入新的印表機（和命名慣例）並使"
+#~ "用 `SCALE<X>` 參數來調整收據的大小。"
+
+#~ msgid "Here are some examples:"
+#~ msgstr "以下是一些範例："
+
+#~ msgid "Printer Naming Convention"
+#~ msgstr "印表機命名慣例"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+
+#~ msgid "Receipt example format."
+#~ msgstr "收據範例格式。"
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
+#~ msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV__。"
+
+#~ msgid ""
+#~ "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
+#~ msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV_SCALE75__。"
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
+#~ msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV_LDH__。"
+
+#~ msgid ""
+#~ "Receipt format using naming convention: "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+#~ msgstr "使用命名慣例的收據格式：EpsonTMU220B__IMC_LDV_LDH_SCALE35__。"
+
+#~ msgid "DYMO LabelWriter print issue"
+#~ msgstr "DYMO LabelWriter 列印問題"
+
+#~ msgid ""
+#~ "The DYMO LabelWriter has a known issue in printing with IoT systems. The "
+#~ "OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
+#~ "Printer` drivers. In order to print anything, the correct :guilabel:`Make "
+#~ "and Model` needs to be set to reference the correct driver when using the "
+#~ "device."
+#~ msgstr ""
+#~ "DYMO LabelWriter 在使用 IoT 系統列印時有已知問題。OpenPrinting CUPS 伺服器"
+#~ "使用:guilabel:`本地 RAW 印表機`驅動程式安裝印表機。要列印任何內容，需要設"
+#~ "定正確的:guilabel:`製造商和型號`，以便在使用裝置時參照正確的驅動程式。"
+
+#~ msgid ""
+#~ "Additionally, a new printer needs to be added to reduce the print delay "
+#~ "that occurs after updating the driver."
+#~ msgstr "此外，需要加入新的印表機，以減少更新驅動程式後發生的列印延遲。"
+
+#~ msgid ""
+#~ "The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for "
+#~ "use with Odoo and IoT systems. This device combines two printers: a label "
+#~ "printer and a tape printer. When configuring the following processes, it "
+#~ "is essential to select the correct model (either DYMO LabelWriter 450 DUO "
+#~ "Label (en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the "
+#~ "following processes outline configuration steps for the DYMO LabelWriter "
+#~ "450 DUO Label (en) model. Adjust the model selections as needed."
+#~ msgstr ""
+#~ "DYMO LabelWriter 450 DUO 印表機是推薦與 Odoo 和 IoT 系統搭配使用的 DYMO 印"
+#~ "表機。此裝置結合了兩台印表機：標籤印表機和膠帶印表機。在配置以下流程時，必"
+#~ "須選擇正確的型號（DYMO LabelWriter 450 DUO Label (en) 或 DYMO LabelWriter "
+#~ "450 DUO Tape (en)）。為保持一致性，以下流程概述了 DYMO LabelWriter 450 "
+#~ "DUO Label (en) 型號的配置步驟。請根據需要調整型號選擇。"
+
+#~ msgid ""
+#~ "DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
+#~ "iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
+#~ "windows_iot>`."
+#~ msgstr ""
+#~ "DYMO Series 5 印表機與\\ :doc:`IoT 盒 <../iot_box>`\\ 不相容，需要與"
+#~ "\\ :doc:`Windows 虛擬 IoT <../windows_iot>`\\ 配對。"
+
+#~ msgid "DYMO LabelWriter not printing"
+#~ msgstr "DYMO LabelWriter 無法列印"
+
+#~ msgid "If the DYMO LabelWriter fails to print, install a new driver:"
+#~ msgstr "如果 DYMO LabelWriter 無法列印，請安裝新的驅動程式："
+
+#~ msgid ""
+#~ "Access the IoT system's homepage and click :menuselection:`Printer "
+#~ "server` to open the OpenPrinting CUPS console."
+#~ msgstr ""
+#~ "存取 IoT 系統的首頁，然後按一下 :menuselection:`印表機伺服器` 以開啟 "
+#~ "OpenPrinting CUPS 主控台。"
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu, then click the printer "
+#~ "in the list."
+#~ msgstr ""
+#~ "在頂部選單中按一下 :menuselection:`印表機`，然後在清單中按一下該印表機。"
+
+#~ msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
+#~ msgstr "在第一個下拉式選單中選擇 :guilabel:`保養維護`。"
+
+#~ msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
+#~ msgstr "在第二個下拉式選單中選擇 :guilabel:`修改印表機`。"
+
+#~ msgid ""
+#~ "Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
+#~ "dropdown\n"
+#~ "menus highlighted."
+#~ msgstr ""
+#~ "修改 DYMO LabelWriter 的製造商和型號。保養維護和修改下拉式選單已反白顯示。"
+
+#~ msgid ""
+#~ "Select the specific network connection/printer on which the modification "
+#~ "should be made and click :guilabel:`Continue`."
+#~ msgstr "選擇要進行修改的特定網路連線/印表機，然後按一下 :guilabel:`繼續`。"
+
+#~ msgid ""
+#~ "On the next page, click :guilabel:`Continue`, then "
+#~ "select :guilabel:`DYMO` from the :guilabel:`Make` dropdown list."
+#~ msgstr ""
+#~ "在下一頁中，按一下 :guilabel:`繼續`，然後從 :guilabel:`製造商` 下拉式清單"
+#~ "中選擇 :guilabel:`DYMO`。"
+
+#~ msgid ""
+#~ "Click on :guilabel:`Continue` and set the :guilabel:`Model` "
+#~ "to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "按一下 :guilabel:`繼續`，並將 :guilabel:`型號` 設定為 :guilabel:`DYMO "
+#~ "LabelWriter 450 DUO Label (en)`（或正在使用的任何 DYMO 印表機型號）。"
+
+#~ msgid ""
+#~ "Click :guilabel:`Modify Printer` to set the new driver; a confirmation "
+#~ "page appears."
+#~ msgstr "按一下 :guilabel:`修改印表機` 以設定新驅動程式；確認頁面隨即出現。"
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu; all printers installed "
+#~ "on the OpenPrinting CUPS server appear, including the newly "
+#~ "updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "在頂部選單中按一下 :menuselection:`印表機`；所有安裝在 OpenPrinting CUPS "
+#~ "伺服器上的印表機都會出現，包括新更新的 :guilabel:`DYMO LabelWriter 450 "
+#~ "DUO Label`（或正在使用的任何 DYMO 印表機型號）。"
+
+#~ msgid ""
+#~ "Click the newly updated printer, then click the :guilabel:`Maintenance` "
+#~ "dropdown menu and select :guilabel:`Print Test Page` to print a test "
+#~ "label. The test label is printed after a few seconds if the driver update "
+#~ "was successful."
+#~ msgstr ""
+#~ "按一下新更新的印表機，然後按一下 :guilabel:`保養維護` 下拉式選單並選"
+#~ "擇 :guilabel:`列印測試頁` 以列印測試標籤。如果驅動程式更新成功，測試標籤會"
+#~ "在幾秒鐘後列印出來。"
+
+#~ msgid "To reduce this delay, add a new printer using the steps below."
+#~ msgstr "若要減少此延遲，請使用以下步驟加入新印表機。"
+
+#~ msgid "DYMO LabelWriter print delay"
+#~ msgstr "DYMO LabelWriter 列印延遲"
+
+#~ msgid ""
+#~ "If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
+#~ "recognized (i.e., it has a :guilabel:`RAW` driver type), "
+#~ "then :ref:`update the drivers on the device <printer/dymo/"
+#~ "update_drivers>`."
+#~ msgstr ""
+#~ "如果 DYMO LabelWriter 450 DUO 印表機完全無法列印，或未被識別（即具"
+#~ "有 :guilabel:`RAW` 驅動程式類型），則請 :ref:`更新裝置上的驅動程式 "
+#~ "<printer/dymo/update_drivers>`。"
+
+#~ msgid ""
+#~ "To resolve the delay issue after modifying the driver, reinstall the "
+#~ "printer:"
+#~ msgstr "若要在修改驅動程式後解決延遲問題，請重新安裝印表機："
+
+#~ msgid ""
+#~ "Click :menuselection:`Administration` in the top menu, then "
+#~ "click :guilabel:`Add a Printer`."
+#~ msgstr ""
+#~ "在頂部選單中按一下 :menuselection:`管理`，然後按一下 :guilabel:`加入印表機"
+#~ "`。"
+
+#~ msgid ""
+#~ "On the next page, in the :guilabel:`Local Printers` section, "
+#~ "select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 "
+#~ "DUO Label)` (or whichever DYMO printer model is being used) pre-installed "
+#~ "printer. Click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "在下一頁的 :guilabel:`本機印表機` 區段中，選擇預先安裝的 :guilabel:`DYMO "
+#~ "LabelWriter 450 DUO Label (DYMO LabelWriter 450 DUO Label)` 印表機（或正在"
+#~ "使用的任何 DYMO 印表機型號）。按一下 :guilabel:`繼續`。"
+
+#~ msgid ""
+#~ "Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
+#~ "Label\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "在 OpenPrinting CUPS 上加入印表機畫面，其中 DYMO LabelWriter 450 DUO "
+#~ "Label 已反白標示。"
+
+#~ msgid ""
+#~ "On the following screen, update the :guilabel:`Name` to something easily "
+#~ "identifiable, as the original printer will remain in the list. Then, "
+#~ "click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "在下列畫面中，將 :guilabel:`名稱` 更新為容易識別的名稱，因為原始印表機會保"
+#~ "留在清單中。然後，按一下 :guilabel:`繼續`。"
+
+#~ msgid ""
+#~ "Rename printer page in the 'Add a Printer' flow, with the name field "
+#~ "highlighted."
+#~ msgstr "「加入印表機」流程中的重新命名印表機頁面，其中名稱欄位已反白標示。"
+
+#~ msgid ""
+#~ "Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO "
+#~ "Label (en)` (or whichever DYMO printer model is being used), then "
+#~ "click :guilabel:`Add Printer` to complete the installation."
+#~ msgstr ""
+#~ "將 :guilabel:`型號` 欄位設定為 :guilabel:`DYMO LabelWriter 450 DUO Label "
+#~ "(en)`(或正在使用的 DYMO 印表機型號),然後按一下 :guilabel:`加入印表機` 以完"
+#~ "成安裝。"
+
+#~ msgid ""
+#~ "Choose model screen on the OpenPrinting CUPS console with model and add a "
+#~ "printer\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "OpenPrinting CUPS 控制台上的選擇型號畫面,其中型號和加入印表機已反白標示。"
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu and click the newly "
+#~ "installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or "
+#~ "whichever DYMO printer model is being used) from in the list."
+#~ msgstr ""
+#~ "按一下頂端選單中的 :menuselection:`印表機`,然後從清單中按一下新安裝的印表"
+#~ "機 :guilabel:`DYMO LabelWriter 450 DUO Label`(或正在使用的 DYMO 印表機型"
+#~ "號)。"
+
+#~ msgid "Printer page with newly installed printer highlighted."
+#~ msgstr "印表機頁面,其中新安裝的印表機已反白標示。"
+
+#~ msgid ""
+#~ "Click the :guilabel:`Maintenance` dropdown list and "
+#~ "select :guilabel:`Print Test Page` to print a test label. The test label "
+#~ "should print out immediately, or after one or two seconds."
+#~ msgstr ""
+#~ "按一下 :guilabel:`保養維護` 下拉式選單,然後選擇 :guilabel:`列印測試頁` 以"
+#~ "列印測試標籤。測試標籤應該會立即列印出來,或在一到兩秒後列印出來。"
+
+#~ msgid "The Zebra printer does not print anything"
+#~ msgstr "Zebra 印表機無法列印任何內容"
+
+#~ msgid ""
+#~ "Zebra printers are quite sensitive to the format of the printed Zebra "
+#~ "Programming Language (ZPL) code. If nothing comes out of the printer or "
+#~ "blank labels are printed, try changing the format of the report sent to "
+#~ "the printer. To do so, activate the :ref:`developer mode <developer-"
+#~ "mode>`, go to :menuselection:`Settings --> Technical --> User Interface --"
+#~ "> Views`, and search for the corresponding template."
+#~ msgstr ""
+#~ "Zebra 印表機對列印的 Zebra Programming Language (ZPL) 程式碼格式相當敏感。"
+#~ "如果印表機沒有列印任何內容或列印出空白標籤,請嘗試變更傳送到印表機的報表格"
+#~ "式。若要這樣做,請啟動 :ref:`開發人員模式 <developer-mode>`,前"
+#~ "往 :menuselection:`設定 --> 技術 --> 使用者介面 --> 檢視`,然後搜尋對應的範"
+#~ "本。"
+
+#~ msgid ""
+#~ "`Zebra's instructions on printing ZPL files <https://"
+#~ "supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-"
+#~ "Text-Printer>`_"
+#~ msgstr ""
+#~ "`Zebra 關於列印 ZPL 檔案的說明 <https://supportcommunity.zebra.com/s/"
+#~ "article/Print-a-zpl-file-using-the-Generic-Text-Printer>`_"
+
+#~ msgid ""
+#~ "Some barcode scanners are identified as USB keyboards rather than barcode "
+#~ "scanners and are not recognized by IoT systems."
+#~ msgstr ""
+#~ "某些條碼掃描器會被識別為 USB 鍵盤而非條碼掃描器,因此不會被 IoT 系統識別。"
 
 #~ msgid ""
 #~ "Odoo integrates with the Google Places API to allow the autocompletion of "

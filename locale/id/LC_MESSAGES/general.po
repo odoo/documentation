@@ -9,9 +9,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:33+0000\n"
-"PO-Revision-Date: 2026-11-07 12:33+0000\n"
-"Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
+"POT-Creation-Date: 2026-11-27 18:11+0000\n"
+"PO-Revision-Date: 2026-11-28 12:33+0000\n"
+"Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-20-doc/"
 "general/id/>\n"
 "Language: id\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: ../../export/content/applications/general.rst:3
 msgid "General settings"
@@ -2595,6 +2595,7 @@ msgstr ""
 "umum, dan aktifkan opsi :guilabel:`Bukan Dagang` pada akun-akun ini."
 
 #: ../../export/content/applications/general/companies/multi_company.rst:253
+#: ../../export/content/applications/general/iot/devices/printer.rst:43
 msgid "Use cases"
 msgstr "Kasus penggunaan"
 
@@ -9740,6 +9741,8 @@ msgstr ""
 "penyelesaian masalah yang akan diberikan."
 
 #: ../../export/content/applications/general/iot.rst:28
+#: ../../export/content/applications/general/iot/devices/printer.rst:164
+#: ../../export/content/applications/general/iot/devices/printer.rst:193
 #: ../../export/content/applications/general/iot/iot_box.rst:3
 msgid "IoT Box"
 msgstr "IoT Box"
@@ -9750,6 +9753,8 @@ msgstr "Siapkan kotak IoT."
 
 #: ../../export/content/applications/general/iot.rst:34
 #: ../../export/content/applications/general/iot/connect.rst:74
+#: ../../export/content/applications/general/iot/devices/printer.rst:174
+#: ../../export/content/applications/general/iot/devices/printer.rst:206
 #: ../../export/content/applications/general/iot/iot_advanced/updating_iot.rst:41
 #: ../../export/content/applications/general/iot/windows_iot.rst:3
 msgid "Windows virtual IoT"
@@ -9786,6 +9791,7 @@ msgstr ""
 "IoT."
 
 #: ../../export/content/applications/general/iot.rst:50
+#: ../../export/content/applications/general/iot/devices/printer.rst:126
 #: ../../export/content/applications/general/iot/iot_advanced/troubleshooting.rst:3
 msgid "Troubleshooting"
 msgstr "Troubleshooting"
@@ -9855,7 +9861,7 @@ msgstr ":doc:`windows_iot`"
 #: ../../export/content/applications/general/iot/connect.rst:27
 #: ../../export/content/applications/general/iot/devices/camera.rst:12
 #: ../../export/content/applications/general/iot/devices/footswitch.rst:14
-#: ../../export/content/applications/general/iot/devices/printer.rst:16
+#: ../../export/content/applications/general/iot/devices/printer.rst:11
 #: ../../export/content/applications/general/iot/devices/screen.rst:11
 msgid "Connection"
 msgstr "Connection"
@@ -10382,7 +10388,6 @@ msgstr ""
 "Kualitas`."
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:58
-#: ../../export/content/applications/general/iot/devices/printer.rst:74
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_control_points`"
@@ -10391,7 +10396,6 @@ msgstr ""
 "quality_control_points`"
 
 #: ../../export/content/applications/general/iot/devices/camera.rst:59
-#: ../../export/content/applications/general/iot/devices/printer.rst:75
 msgid ""
 ":doc:`/applications/inventory_and_mrp/quality/quality_management/"
 "quality_alerts`"
@@ -10765,517 +10769,628 @@ msgstr "Hubungkan printer"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:5
 msgid ""
-"Printer installation can be done in a few easy steps. The printer can be "
-"used to print receipts, labels, orders, or even reports from the different "
-"Odoo apps. In addition, printer actions can be assigned as an *action on a "
-"trigger* during the manufacturing process, or added onto a quality control "
-"point or a quality check."
+"Connect a printer to an :doc:`IoT gateway <../../iot>` to automatically "
+"print product labels, quotations, and other reports directly from Odoo "
+"applications."
 msgstr ""
-"Instalasi printer dapat dilakukan dalam beberapa langkah mudah. Printer "
-"dapat digunakan untuk mencetak tanda terima, label, pesanan, atau bahkan "
-"laporan dari berbagai aplikasi Odoo. Selain itu, tindakan printer dapat "
-"ditetapkan sebagai *tindakan pada pemicu* selama proses manufaktur, atau "
-"ditambahkan ke titik kontrol kualitas atau pemeriksaan kualitas."
+"Hubungkan printer ke :doc:`gateway IoT <../../iot>` untuk mencetak label "
+"produk, penawaran, dan laporan lainnya secara otomatis langsung dari "
+"aplikasi Odoo."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:11
+#: ../../export/content/applications/general/iot/devices/printer.rst:13
 msgid ""
-"The **only** way to connect a printer directly to an Odoo database is "
-"through the use of an IoT system. Without an IoT system, printing can still "
-"occur, but it is managed through the printer itself, which is not the "
-"recommended process."
+"IoT gateways support office, receipt, and `compatible label printers "
+"<https://www.odoo.com/page/iot-hardware>`_ connected to the IoT gateway via "
+"USB or local network. To connect a printer to an IoT gateway, follow these "
+"steps:"
 msgstr ""
-"Satu-satunya cara untuk menghubungkan printer secara langsung ke database "
-"Odoo adalah melalui penggunaan sistem IoT. Tanpa sistem IoT, pencetakan "
-"masih dapat dilakukan, tetapi dikelola melalui printer itu sendiri, yang "
-"bukan proses yang direkomendasikan."
+"Gateway IoT mendukung printer kantor, printer struk, dan `printer label yang "
+"kompatibel <https://www.odoo.com/page/iot-hardware>`_ yang terhubung ke "
+"gateway IoT melalui USB atau jaringan lokal. Untuk menghubungkan printer ke "
+"gateway IoT, ikuti langkah-langkah berikut:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:17
+msgid ":doc:`Connect the IoT gateway to Odoo. <../connect>`"
+msgstr ":doc:`Hubungkan gateway IoT ke Odoo. <../connect>`"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:18
 msgid ""
-"IoT systems support printers connected through USB or network connection. "
-"`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are detected "
-"automatically, and appear in the :guilabel:`Devices` list of the IoT app."
-msgstr ""
-"Sistem IoT mendukung printer yang terhubung melalui USB atau koneksi "
-"jaringan. `Printer yang didukung <https://www.odoo.com/page/iot-hardware>`_ "
-"terdeteksi secara otomatis, dan muncul dalam daftar :guilabel:`Devices` di "
-"aplikasi IoT."
+"Connect the printer to the IoT gateway using one of the following methods:"
+msgstr "Hubungkan printer ke gateway IoT menggunakan salah satu metode berikut:"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:22
+#: ../../export/content/applications/general/iot/devices/printer.rst:20
+msgid ""
+"**USB printer:** Plug the printer directly into the IoT gateway with a USB "
+"cable."
+msgstr ""
+"**Printer USB:** Colokkan printer langsung ke gateway IoT dengan kabel USB."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:21
+msgid ""
+"**Network printer:** Connect the printer to the **same** local network as "
+"the IoT gateway through Ethernet or Wi-Fi."
+msgstr ""
+"**Printer jaringan:** Hubungkan printer ke jaringan lokal yang **sama** "
+"dengan gateway IoT melalui Ethernet atau Wi-Fi."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:24
+msgid ""
+"After establishing a connection to the IoT gateway, the printer "
+"automatically prints a connection status report. The connected printers "
+"appear in :menuselection:`IoT --> Devices`."
+msgstr ""
+"Setelah terhubung ke gateway IoT, printer akan secara otomatis mencetak "
+"laporan status koneksi. Printer yang terhubung akan muncul di "
+":menuselection:`IoT --> Perangkat`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:27
 msgid "The printer as it would appear in the IoT app devices list."
 msgstr "Printer seperti yang akan muncul dalam daftar perangkat aplikasi IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:26
+#: ../../export/content/applications/general/iot/devices/printer.rst:31
 msgid ""
-"Printers connecting to the IoT system via the network must be on the **same "
-"network** as the IoT system."
+"To ensure a USB printer is detected during the IoT gateway setup, connect "
+"the printer to the IoT gateway *before* powering on the IoT gateway."
 msgstr ""
-"Printer yang terhubung ke sistem IoT melalui jaringan harus berada di "
-"**jaringan yang sama** dengan sistem IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:30
-msgid ""
-"Printers can take up to two minutes to appear in the IoT "
-"app's :guilabel:`Devices` list."
-msgstr ""
-"Printer dapat memakan waktu hingga dua menit untuk muncul dalam "
-"daftar :guilabel:`Devices` aplikasi IoT."
+"Untuk memastikan printer USB terdeteksi selama penyiapan gateway IoT, "
+"sambungkan printer ke gateway IoT *sebelum* menyalakan gateway IoT."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:33
 msgid ""
-"To test the printer, open the IoT app, click the :ref:`IoT system's card "
-"<iot/connect/IoT-form>`, select the printer device, then "
-"click :guilabel:`Test`. A successful test prints a test page. If no page is "
-"printed, ensure the printer is powered on and the connection is correct."
+"To print a test page and confirm a printer is set up correctly, go "
+"to :menuselection:`IoT --> Devices`, click the relevant printer, then "
+"click :guilabel:`Test`."
 msgstr ""
-"Untuk menguji printer, buka aplikasi IoT, klik :ref:`kartu sistem IoT <iot/"
-"connect/IoT-form>`, pilih perangkat printer, lalu klik :guilabel:`Test`. "
-"Pengujian yang berhasil akan mencetak halaman uji. Jika tidak ada halaman "
-"yang dicetak, pastikan printer sudah menyala dan koneksinya benar."
+"Untuk mencetak halaman uji dan memastikan printer telah disiapkan dengan "
+"benar, buka :menuselection:`IoT --> Perangkat`, klik printer yang dimaksud, "
+"lalu klik :guilabel:`Tes`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:38
-msgid "Link a printer"
-msgstr "Hubungkan printer"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:41
-msgid "Link work orders to a printer"
-msgstr "Hubungkan perintah kerja ke printer"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:43
+#: ../../export/content/applications/general/iot/devices/printer.rst:37
 msgid ""
-"Work orders can be linked to printers, via a quality control point, to print "
-"labels for manufactured products."
+"It is possible to use supported :doc:`point of sale receipt printers "
+"<../../../sales/point_of_sale/hardware_network/receipt_printers>` without an "
+"IoT gateway."
 msgstr ""
-"Perintah kerja dapat dihubungkan ke printer, melalui titik kontrol kualitas, "
-"untuk mencetak label produk yang diproduksi."
+"Anda dapat menggunakan :doc:`printer struk POS <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>` yang didukung tanpa gateway IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:46
+#: ../../export/content/applications/general/iot/devices/printer.rst:39
 msgid ""
-"In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
-"device can be set up on a quality control point. To do so, go to "
-"the :menuselection:`Quality --> Quality Control --> Control Points`, and "
-"open the desired control point."
+"Printers might take up to five minutes to appear in :menuselection:`IoT --> "
+"Devices`."
 msgstr ""
-"Di :doc:`aplikasi Kualitas </applications/inventory_and_mrp/quality>`, "
-"perangkat dapat diatur pada titik kontrol kualitas. Untuk melakukannya, "
-"buka :menuselection:`Kualitas --> Kontrol Kualitas --> Titik Kontrol`, dan "
-"buka titik kontrol yang diinginkan."
+"Printer mungkin memerlukan waktu hingga lima menit untuk muncul di "
+":menuselection:`IoT --> Perangkat`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:51
+#: ../../export/content/applications/general/iot/devices/printer.rst:40
 msgid ""
-"A manufacturing operation and work order operation need to be attached to a "
-"quality control point before the :guilabel:`Type` field allows for "
-"the :guilabel:`Print Label` option to be selected."
+":ref:`Grant Google Chrome local network access if prompted. <pos/lna/browser-"
+"permission>`"
 msgstr ""
-"Operasi manufaktur dan operasi perintah kerja perlu dilampirkan ke titik "
-"kontrol kualitas sebelum kolom :guilabel:`Tipe` mengizinkan "
-"opsi :guilabel:`Cetak Label` untuk dipilih."
+":ref:`Berikan akses jaringan lokal kepada Google Chrome jika diminta. <pos/"
+"lna/browser-permission>`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:55
-msgid ""
-"From here, edit the control point by selecting the :guilabel:`Type` field, "
-"and selecting :guilabel:`Print Label` from the dropdown menu of options. "
-"Doing so reveals the :guilabel:`Device` field, where the attached device can "
-"be selected."
-msgstr ""
-"Dari sini, edit titik kontrol dengan memilih kolom :guilabel:`Tipe`, dan "
-"pilih :guilabel:`Cetak Label` dari menu dropdown opsi. Melakukan hal ini "
-"akan menampilkan kolom :guilabel:`Perangkat`, di mana perangkat yang "
-"dilampirkan dapat dipilih."
+#: ../../export/content/applications/general/iot/devices/printer.rst:48
+msgid "Automatic printing"
+msgstr "Pencetakan otomatis"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:59
+#: ../../export/content/applications/general/iot/devices/printer.rst:50
 msgid ""
-"The printer can now be used with the selected quality control point. When "
-"the quality control point is reached during the manufacturing process, the "
-"database presents the option to print labels for a specific product."
+"To automatically print reports (invoices, quotations, product labels, etc.) "
+"on a specific printer, go to :menuselection:`IoT --> Configuration --> "
+"Manage Printers`, select the printer, then add the reports to "
+"the :guilabel:`Linked Reports` field."
 msgstr ""
-"Printer sekarang dapat digunakan dengan titik kontrol kualitas yang dipilih. "
-"Ketika titik kontrol kualitas tercapai selama proses manufaktur, database "
-"menampilkan opsi untuk mencetak label untuk produk tertentu."
+"Untuk mencetak laporan secara otomatis (faktur, penawaran, label produk, "
+"dll.) pada printer tertentu, buka :menuselection:`IoT --> Konfigurasi --> "
+"Kelola Printer`, pilih printer, lalu tambahkan laporan ke field "
+":guilabel:`Laporan Tertaut`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:64
+#: ../../export/content/applications/general/iot/devices/printer.rst:54
 msgid ""
-"Quality control points can also be accessed by navigating "
-"to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
-"the :guilabel:`Quality Control Points` tab to add them to the device."
+"The first time a linked report is selected for printing, a :guilabel:`Select "
+"Printers` pop-up appears. Select the desired :guilabel:`Printer`, and "
+"optionally enable :guilabel:`Do not ask me again` to automatically use the "
+"selected printer for future printouts from the current browser. Then, "
+"click :guilabel:`Print`."
 msgstr ""
-"Titik kontrol kualitas juga dapat diakses dengan membuka :menuselection:`IoT "
-"--> Perangkat`, lalu pilih perangkat. Buka tab :guilabel:`Titik Kontrol "
-"Kualitas` untuk menambahkannya ke perangkat."
+"Saat laporan tertaut pertama kali dipilih untuk dicetak, pop-up "
+":guilabel:`Pilih Printer` akan muncul. Pilih :guilabel:`Printer` yang "
+"diinginkan, dan secara opsional aktifkan :guilabel:`Jangan tanya saya lagi` "
+"untuk menggunakan printer yang dipilih secara otomatis untuk cetakan "
+"berikutnya dari browser saat ini. Lalu, klik :guilabel:`Cetak`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:60
+msgid ""
+"Alternatively, to assign a report to a printer, :ref:`activate developer "
+"mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> "
+"Reports`, select the report, then select the printer in "
+"the :guilabel:`Printers` field."
+msgstr ""
+"Atau, untuk menetapkan laporan ke printer, :ref:`aktifkan mode pengembang "
+"<developer-mode>`, buka :menuselection:`Pengaturan --> Teknis --> Laporan`, "
+"pilih laporan, lalu pilih printer di field :guilabel:`Printer`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:65
+msgid ""
+"To prevent printing errors, ensure the assigned report format matches the "
+"printer type:"
+msgstr ""
+"Untuk mencegah kesalahan pencetakan, pastikan format laporan yang ditetapkan "
+"sesuai dengan jenis printer:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:67
+msgid ""
+"Office printers can only print :doc:`QWeb (PDF) reports <../../../../"
+"developer/reference/backend/reports>`."
+msgstr ""
+"Printer kantor hanya dapat mencetak :doc:`laporan QWeb (PDF) <../../../../"
+"developer/reference/backend/reports>`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:69
 msgid ""
-"On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
-"quality_management/quality_checks>`, the :guilabel:`Type` of check can also "
-"be set to :guilabel:`Print Label`."
+"`Supported label printers <https://www.odoo.com/page/iot-hardware>`_ can "
+"only print :doc:`Zebra Programming Language (ZPL) <../../../"
+"inventory_and_mrp/inventory/shipping_receiving/setup_configuration/zebra>` "
+"reports."
 msgstr ""
-"Pada :doc:`formulir pemeriksaan kualitas </applications/inventory_and_mrp/"
-"quality/quality_management/quality_checks>`, :guilabel:`Tipe` pemeriksaan "
-"juga dapat diatur ke :guilabel:`Cetak Label`."
+"`Printer label yang didukung <https://www.odoo.com/page/iot-hardware>`_ "
+"hanya dapat mencetak laporan :doc:`Zebra Programming Language (ZPL) <../../"
+"../inventory_and_mrp/inventory/shipping_receiving/setup_configuration/zebra>"
+"`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:72
+msgid ""
+"Receipt printers *cannot* be used to automatically print reports because "
+"they are :doc:`only used by the point of sale <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`."
+msgstr ""
+"Printer struk *tidak dapat* digunakan untuk mencetak laporan secara otomatis "
+"karena :doc:`hanya digunakan oleh POS <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:78
+msgid "Reset saved printer preferences"
+msgstr "Atur ulang preferensi printer yang tersimpan"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:80
-msgid "Link reports to a printer"
-msgstr "Tautkan laporan ke printer"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:82
-msgid "It is possible to link report types to a specific printer. To do so:"
+msgid ""
+"Every time a user prints a report, the printer choice gets stored in the "
+"browser cache. Accessing a database with different accounts, browsers, or "
+"devices creates separate printer preferences that automatically target "
+"different printers."
 msgstr ""
-"Dimungkinkan untuk menautkan jenis laporan ke printer tertentu. Untuk "
-"melakukannya:"
+"Setiap kali user mencetak laporan, pilihan printer disimpan di cache "
+"browser. Mengakses database dengan akun, browser, atau perangkat yang "
+"berbeda akan membuat preferensi printer terpisah yang secara otomatis "
+"menargetkan printer yang berbeda."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:84
-msgid "Go to :menuselection:`IoT --> Devices` and select the desired printer."
-msgstr ""
-"Buka :menuselection:`IoT --> Perangkat` dan pilih printer yang diinginkan."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:85
 msgid ""
-"Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a line`."
+"To unlink a report from all linked printers on the current browser, go "
+"to :menuselection:`IoT --> Configuration --> Reset Linked Printers`, then "
+"click :guilabel:`Reset Linked Printers` next to the relevant report."
 msgstr ""
-"Buka tab :guilabel:`Laporan Printer` dan klik :guilabel:`Tambahkan baris`."
+"Untuk memutuskan tautan laporan dari semua printer yang tertaut di browser "
+"saat ini, buka :menuselection:`IoT --> Konfigurasi --> Reset Printer "
+"Tertaut`, lalu klik :guilabel:`Reset Printer Tertaut` di samping laporan "
+"yang relevan."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:86
-msgid ""
-"In the pop-up that opens, select the types of reports to be linked to the "
-"printer and click :guilabel:`Select`."
-msgstr ""
-"Di pop-up yang terbuka, pilih jenis laporan yang akan ditautkan ke printer "
-"dan klik :guilabel:`Pilih`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:89
-msgid "The list of reports assigned to a printer in the IoT app."
-msgstr "Daftar laporan yang ditetapkan ke printer di aplikasi IoT."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:93
-msgid ""
-"Reports can also be configured by :ref:`enabling the developer mode "
-"<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
-"Reports`. Select the desired report from the list and set an :guilabel:`IoT "
-"Device`."
-msgstr ""
-"Laporan juga dapat dikonfigurasi dengan :ref:`mengaktifkan mode pengembang "
-"<developer-mode>` dan membuka :menuselection:`Pengaturan --> Teknis --> "
-"Laporan`. Pilih laporan yang diinginkan dari daftar dan "
-"atur :guilabel:`Perangkat IoT`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:97
-msgid ""
-"The first time a linked report is selected to print, a :guilabel:`Select "
-"Printers` pop-up window appears. Tick the checkbox next to the correct "
-"printer for the report, and click :guilabel:`Print`. At that point, the "
-"report is linked to the printer."
-msgstr ""
-"Pertama kali laporan tertaut dipilih untuk dicetak, jendela pop-"
-"up :guilabel:`Pilih Printer` muncul. Centang kotak di samping printer yang "
-"benar untuk laporan, dan klik :guilabel:`Cetak`. Pada saat itu, laporan "
-"tertaut ke printer."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:102
-msgid "Clear device printer cache"
-msgstr "Hapus cache printer perangkat"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:104
-msgid ""
-"After a printer is linked to print a report, the setting is saved in a "
-"browser's cache. This means a user can have different devices saved in their "
-"cache for different reports, based on the device they use to access Odoo. It "
-"also means different users can have a report automatically printed from "
-"different printers, based on their preferences."
-msgstr ""
-"Setelah printer ditautkan untuk mencetak laporan, pengaturan disimpan dalam "
-"cache browser. Ini berarti user dapat memiliki perangkat berbeda yang "
-"disimpan dalam cache mereka untuk laporan berbeda, berdasarkan perangkat "
-"yang mereka gunakan untuk mengakses Odoo. Ini juga berarti user berbeda "
-"dapat memiliki laporan yang secara otomatis dicetak dari printer berbeda, "
-"berdasarkan preferensi mereka."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:109
-msgid ""
-"To unlink a report from a printer, navigate to :menuselection:`IoT --> "
-"Configuration --> Reset Linked Printers`. This generates a list of reports "
-"that are linked to a printer on the current device. Click "
-"the :guilabel:`Unlink` button next to each report to remove the link."
-msgstr ""
-"Untuk melepas tautan laporan dari printer, buka :menuselection:`IoT --> "
-"Konfigurasi --> Reset Printer Tertaut`. Ini menghasilkan daftar laporan yang "
-"tertaut ke printer pada perangkat saat ini. Klik tombol :guilabel:`Lepas "
-"Tautan` di samping setiap laporan untuk menghapus tautan."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:114
-msgid ""
-"This step **only** prevents the report from automatically printing to the "
-"listed printer from the current browser. The report is still :ref:`linked "
-"<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` tab."
-msgstr ""
-"Langkah ini **hanya** mencegah laporan dari pencetakan otomatis ke printer "
-"yang terdaftar dari browser saat ini. Laporan masih :ref:`tertaut <iot/link-"
-"printer>` pada perangkat, di bawah tab :guilabel:`Laporan Printer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:118
+#: ../../export/content/applications/general/iot/devices/printer.rst:88
 msgid "A list of reports currently linked to a printer in the IoT app."
 msgstr "Daftar laporan yang saat ini tertaut ke printer di aplikasi IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:122
-msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
-msgstr ":ref:`Pencetakan Pesanan POS <pos/restaurant/orders-printing>`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:125
-msgid "Potential issues"
-msgstr "Masalah potensial"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:128
-msgid "The printer is not detected"
-msgstr "Printer tidak terdeteksi"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:130
+#: ../../export/content/applications/general/iot/devices/printer.rst:92
 msgid ""
-"If a printer does not appear in the devices list, go to the :ref:`IoT box's "
-"<iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-iot/"
-"homepage>` homepage, click :guilabel:`Show` in the :guilabel:`Devices` "
-"section, and make sure the printer is listed."
+"This action only prevents the current browser from automatically printing "
+"the report on the selected printers. The report is still :ref:`linked <iot/"
+"printer/automatic-printing>` to the selected printers, and "
+"the :guilabel:`Select Printers` pop-up appears the next time the report is "
+"printed."
 msgstr ""
-"Jika printer tidak muncul dalam daftar perangkat, buka halaman "
-"beranda :ref:`IoT box <iot/iot-box/homepage>` atau :ref:`Windows virtual IoT "
-"<iot/windows-iot/homepage>`, klik :guilabel:`Show` di "
-"bagian :guilabel:`Devices`, dan pastikan printer terdaftar."
+"Tindakan ini hanya mencegah browser saat ini mencetak laporan secara "
+"otomatis pada printer yang dipilih. Laporan masih :ref:`tertaut <iot/printer/"
+"automatic-printing>` ke printer yang dipilih, dan pop-up :guilabel:`Pilih "
+"Printer` akan muncul saat laporan dicetak berikutnya."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:98
+msgid "Manufacturing label printing"
+msgstr "Pencetakan label produksi"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:100
+msgid ""
+"To print a label during a manufacturing :doc:`quality check <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>`, assign a "
+"printer to a :doc:`quality control point <../../../inventory_and_mrp/quality/"
+"quality_management/quality_control_points>` as follows:"
+msgstr ""
+"Untuk mencetak label selama :doc:`pemeriksaan kualitas <../../../"
+"inventory_and_mrp/quality/quality_management/quality_checks>` produksi, "
+"tetapkan printer ke :doc:`titik kontrol kualitas <../../../inventory_and_mrp/"
+"quality/quality_management/quality_control_points>` sebagai berikut:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:105
+msgid ""
+"Go to :menuselection:`Quality --> Quality Control --> Control Points` and "
+"click the relevant control point."
+msgstr ""
+"Buka :menuselection:`Kualitas --> Kontrol Kualitas --> Titik Kontrol` dan "
+"klik titik kontrol yang relevan."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:107
+msgid ""
+"In the :guilabel:`Operations` field, select the relevant operation, ensuring "
+"it is configured with :guilabel:`Manufacturing` as the :guilabel:`Type of "
+"Operation`."
+msgstr ""
+"Pada field :guilabel:`Operasi`, pilih operasi yang relevan, dan pastikan "
+"operasi tersebut dikonfigurasi dengan :guilabel:`Produksi` sebagai "
+":guilabel:`Tipe Operasi`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:109
+msgid "Select a :guilabel:`Work Order Operation`."
+msgstr "Pilih :guilabel:`Operasi Perintah Kerja`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:110
+msgid ""
+"In the :guilabel:`Type` field, select :guilabel:`Print Product Label` "
+"or :guilabel:`Print Lot/SN Label`."
+msgstr ""
+"Di field :guilabel:`Tipe`, pilih :guilabel:`Cetak Label Produk` atau "
+":guilabel:`Cetak Label Lot/SN`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:113
+msgid ""
+"When the quality check created by the quality control point is reached "
+"during manufacturing, a :guilabel:`Select Printers` pop-up appears. Select "
+"the desired :guilabel:`Printer`, and optionally enable :guilabel:`Do not ask "
+"me again` to automatically use the selected printer for future printouts "
+"from the current browser. Then, click :guilabel:`Print`."
+msgstr ""
+"Saat pemeriksaan kualitas yang dibuat oleh titik kontrol kualitas tercapai "
+"selama produksi, pop-up :guilabel:`Pilih Printer` akan muncul. Pilih "
+":guilabel:`Printer` yang diinginkan, dan secara opsional aktifkan "
+":guilabel:`Jangan tanyakan lagi` untuk menggunakan printer yang dipilih "
+"secara otomatis untuk cetakan berikutnya dari browser saat ini. Lalu, klik "
+":guilabel:`Cetak`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:118
+msgid ""
+"The user's printer selections remain stored in the browser cache. Refer to "
+"the instructions for :ref:`resetting saved printer preferences <iot/printer/"
+"reset-saved-printer-preferences>` to restore the selections."
+msgstr ""
+"Pilihan printer user tetap tersimpan di cache browser. Lihat petunjuk "
+"mengenai :ref:`mengatur ulang preferensi printer yang tersimpan <iot/printer/"
+"reset-saved-printer-preferences>` untuk memulihkan pilihan tersebut."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:123
+msgid ":doc:`/applications/inventory_and_mrp/quality`"
+msgstr ":doc:`/applications/inventory_and_mrp/quality`"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:129
+msgid "General guidelines"
+msgstr "Panduan umum"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:131
+msgid "Perform these checks to resolve common printer problems:"
+msgstr ""
+"Lakukan pemeriksaan berikut untuk mengatasi masalah printer yang umum "
+"terjadi:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:133
+msgid ""
+"Check physical connections (power, USB, or Ethernet) and verify every device "
+"is powered on."
+msgstr ""
+"Periksa koneksi fisik (daya, USB, atau Ethernet) dan pastikan setiap "
+"perangkat dalam keadaan menyala."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:134
 msgid ""
-"If the printer does not appear on the IoT system's homepage, "
-"click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
-"and :guilabel:`Add Printer`. If the printer is not in the list, it is likely "
-"not connected properly."
+"Connect the printer to the IoT gateway before powering on the IoT gateway."
+msgstr "Sambungkan printer ke gateway IoT sebelum menyalakan gateway IoT."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:135
+msgid "Turn every device off, then back on."
+msgstr "Matikan semua perangkat, lalu nyalakan kembali."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:136
+msgid ""
+"Restart the :ref:`IoT Box <iot/iot-box/restart>` or :ref:`Windows virtual "
+"IoT <iot/windows_iot/restart>`."
 msgstr ""
-"Jika printer tidak muncul di halaman beranda sistem IoT, "
-"klik :guilabel:`Printer Server`, lalu :guilabel:`Administration`, "
-"dan :guilabel:`Add Printer`. Jika printer tidak ada dalam daftar, "
-"kemungkinan tidak terhubung dengan benar."
+"Mulai ulang :ref:`IoT Box <iot/iot-box/restart>` atau :ref:`IoT virtual "
+"Windows <iot/windows_iot/restart>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:138
+msgid "Ensure the paper is loaded correctly in the printer."
+msgstr "Pastikan kertas terpasang dengan benar di printer."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:139
-msgid "The printer outputs random text"
-msgstr "Printer mengeluarkan teks acak"
+msgid ""
+"For network printers, confirm that the printer and the IoT gateway are on "
+"the same local network, and check the Wi-Fi signal strength."
+msgstr ""
+"Untuk printer jaringan, pastikan printer dan gateway IoT berada di jaringan "
+"lokal yang sama, lalu periksa kekuatan sinyal Wi-Fi."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:141
+msgid "Install available printer firmware updates."
+msgstr "Instal pembaruan firmware printer yang tersedia."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:146
+msgid "IoT Box CUPS configuration"
+msgstr "Konfigurasi CUPS IoT Box"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:148
 msgid ""
-"For most printers, the correct driver should be automatically detected and "
-"selected. However, in some cases, the automatic detection mechanism might "
-"not be enough, and if no driver is found, the printer might print random "
-"characters."
+"The IoT Box uses the `Common Unix Printing System (CUPS) <https://"
+"www.cups.org/documentation.html>`_ to manage printer connections and "
+"drivers. Use CUPS for advanced printer configurations, queue management, and "
+"test printing. To open the CUPS interface, go to the :ref:`IoT Box homepage "
+"<iot/iot-box/homepage>` and click :menuselection:`Printer Server`."
 msgstr ""
-"Untuk sebagian besar printer, driver yang benar seharusnya terdeteksi dan "
-"dipilih secara otomatis. Namun, dalam beberapa kasus, mekanisme deteksi "
-"otomatis mungkin tidak cukup, dan jika tidak ada driver yang ditemukan, "
-"printer mungkin mencetak karakter acak."
+"IoT Box menggunakan `Common Unix Printing System (CUPS) <https://"
+"www.cups.org/documentation.html>`_ untuk mengelola koneksi dan driver "
+"printer. Gunakan CUPS untuk konfigurasi printer lanjutan, pengelolaan "
+"antrean, dan uji cetak. Untuk membuka antarmuka CUPS, buka :ref:`halaman "
+"beranda IoT Box <iot/iot-box/homepage>` dan klik :menuselection:`Server "
+"Printer`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:145
+#: ../../export/content/applications/general/iot/devices/printer.rst:154
 msgid ""
-"The solution is to manually select the corresponding driver. On the IoT "
-"system's homepage, click :guilabel:`Printer Server`, "
-"then :guilabel:`Printers`, and select the printer in the list. In "
-"the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
-"Printer`. Follow the steps and select the printer's *make* and *model*."
+"Only the :doc:`IoT Box <../iot_box>` uses CUPS. :doc:`Windows virtual IoT "
+"<../windows_iot>` uses the Windows Settings to manage printers and drivers."
 msgstr ""
-"Solusinya adalah memilih driver yang sesuai secara manual. Di halaman "
-"beranda sistem IoT, klik :guilabel:`Printer Server`, "
-"lalu :guilabel:`Printers`, dan pilih printer dalam daftar. Dalam menu "
-"dropdown :guilabel:`Administration`, klik :guilabel:`Modify Printer`. Ikuti "
-"langkah-langkahnya dan pilih *make* dan *model* printer."
+"Hanya :doc:`IoT Box <../iot_box>` yang menggunakan CUPS. :doc:`Windows "
+"virtual IoT <../windows_iot>` menggunakan Pengaturan Windows untuk mengelola "
+"printer dan driver."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:150
-msgid "Edit the printer connected to the IoT system."
-msgstr "Edit printer yang terhubung ke sistem IoT."
+#: ../../export/content/applications/general/iot/devices/printer.rst:158
+msgid "Printer not detected"
+msgstr "Printer tidak terdeteksi"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:155
+#: ../../export/content/applications/general/iot/devices/printer.rst:160
 msgid ""
-"Epson receipt printers and Zebra label printers do not need a driver to "
-"work. Make sure that no driver is selected for those printers."
+"If a printer does not appear in :menuselection:`IoT --> Devices`, add the "
+"printer manually as follows:"
 msgstr ""
-"Printer receipt Epson dan printer label Zebra tidak memerlukan driver untuk "
-"bekerja. Pastikan tidak ada driver yang dipilih untuk printer tersebut."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:159
-msgid "Epson configuration special case"
-msgstr "Kasus khusus konfigurasi Epson"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:161
-msgid ""
-"Most Epson printers support printing receipts in Odoo Point of Sale using "
-"the `GS v 0` command. However, the following Epson printer models do not "
-"support this command:"
-msgstr ""
-"Sebagian besar printer Epson mendukung pencetakan struk di Odoo POS "
-"menggunakan perintah `GS v 0`. Namun, model printer Epson berikut tidak "
-"mendukung perintah ini:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:164
-msgid "TM-U220"
-msgstr "TM-U220"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:165
-msgid "TM-U230"
-msgstr "TM-U230"
+"Jika printer tidak muncul di :menuselection:`IoT --> Perangkat`, tambahkan "
+"printer secara manual sebagai berikut:"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:166
-msgid "TM-P60"
-msgstr "TM-P60"
+#: ../../export/content/applications/general/iot/devices/printer.rst:195
+#: ../../export/content/applications/general/iot/devices/printer.rst:239
+msgid "Go to the :ref:`IoT Box homepage <iot/iot-box/homepage>`."
+msgstr "Buka :ref:`halaman beranda IoT Box <iot/iot-box/homepage>`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:167
-msgid "TMP-P60II"
-msgstr "TMP-P60II"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:169
 msgid ""
-"To bypass this issue, you can configure the printer to use the `ESC *` "
-"command."
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer`."
 msgstr ""
-"Untuk mengatasi masalah ini, Anda dapat mengonfigurasi printer agar "
-"menggunakan perintah `ESC *`."
+"Buka :menuselection:`Server Printer --> Administrasi --> Tambah Printer`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:168
+msgid ""
+"Select the printer and follow the on-screen instructions to complete the "
+"setup."
+msgstr ""
+"Pilih printer dan ikuti petunjuk di layar untuk menyelesaikan penyiapan."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:171
 msgid ""
-"First, review Epson's website for compatibility for both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands."
+"If the printer is not on the list, the printer is likely :ref:`not connected "
+"correctly <iot/printer/connection>`."
 msgstr ""
-"Pertama, tinjau situs web Epson untuk kompatibilitas perintah `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ dan `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_."
+"Jika printer tidak ada dalam daftar, kemungkinan printer :ref:`tidak "
+"terhubung dengan benar <iot/printer/connection>`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:175
+#: ../../export/content/applications/general/iot/devices/printer.rst:176
 msgid ""
-"If the printer is incompatible with `GS v 0` but supports `ESC *`, configure "
-"the IoT system to use the `ESC *` command as follows:"
+"`Add or install the printer in Windows. <https://support.microsoft.com/en-us/"
+"windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 msgstr ""
-"Jika printer tidak kompatibel dengan `GS v 0` tetapi mendukung `ESC *`, "
-"konfigurasikan sistem IoT untuk menggunakan perintah `ESC *` sebagai berikut:"
+"`Tambahkan atau instal printer di Windows. <https://support.microsoft.com/en-"
+"us/windows/hardware/printer/add-or-install-a-printer-in-windows>`_"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:178
 msgid ""
-"Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows virtual "
-"IoT's <iot/windows-iot/homepage>` homepage."
+"Restart the :ref:`Windows virtual IoT service <iot/windows_iot/restart>`."
 msgstr ""
-"Akses beranda :ref:`IoT box <iot/iot-box/homepage>` atau :ref:`Windows "
-"virtual IoT <iot/windows-iot/homepage>`."
+"Mulai ulang :ref:`layanan Windows virtual IoT <iot/windows_iot/restart>`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:180
+#: ../../export/content/applications/general/iot/devices/printer.rst:181
 msgid ""
-"Click the :guilabel:`Printer server` button, then "
-"click :guilabel:`Administration` on the CUPS page."
+"`Fix printer connection and printing problems in Windows <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-"
+"and-printing-problems-in-windows>`_"
 msgstr ""
-"Klik tombol :guilabel:`Printer server`, lalu klik :guilabel:`Administration` "
-"pada halaman CUPS."
+"`Memperbaiki masalah koneksi printer dan pencetakan di Windows <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/fix-printer-connection-"
+"and-printing-problems-in-windows>`_"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:182
+#: ../../export/content/applications/general/iot/devices/printer.rst:185
+msgid "Printer prints random characters"
+msgstr "Printer mencetak karakter acak"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:187
 msgid ""
-"Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
-"the printer, and click :guilabel:`Continue`."
+"For most printers, the IoT gateway automatically detects and selects the "
+"correct driver. However, if no driver or the wrong driver is selected, the "
+"printer might print random characters."
 msgstr ""
-"Klik :guilabel:`Add Printer` di bagian :guilabel:`Printers`, pilih printer, "
-"dan klik :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:186
-msgid "If the printer's name is still uncertain, take the following steps:"
-msgstr "Jika nama printer masih tidak pasti, lakukan langkah-langkah berikut:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:188
-msgid "Take note of the listed printers on the CUPS page."
-msgstr "Catat printer yang terdaftar pada halaman CUPS."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:189
-msgid "Turn the printer off and refresh the page."
-msgstr "Matikan printer dan muat ulang halaman."
+"Untuk sebagian besar printer, gateway IoT secara otomatis mendeteksi dan "
+"memilih driver yang tepat. Namun, jika tidak ada driver atau driver yang "
+"salah dipilih, printer mungkin mencetak karakter acak."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:190
-msgid ""
-"Compare the difference with the first list to see which printer disappeared."
-msgstr ""
-"Bandingkan perbedaan dengan daftar pertama untuk melihat printer mana yang "
-"hilang."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:191
-msgid "Turn the printer back on and refresh the page again."
-msgstr "Nyalakan kembali printer dan muat ulang halaman lagi."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:192
-msgid "Double-check the list again to see if the printer re-appears."
-msgstr "Periksa kembali daftar untuk melihat apakah printer muncul kembali."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:193
-msgid ""
-"The printer that disappeared and reappears again on the listed printers is "
-"the name of the printer in question. It can be :guilabel:`Unknown` "
-"under :guilabel:`Local printers`."
-msgstr ""
-"Printer yang hilang dan muncul kembali pada daftar printer adalah nama "
-"printer yang dimaksud. Bisa jadi muncul sebagai :guilabel:`Unknown` di "
-"bawah :guilabel:`Local printers`."
+msgid "Manually select the correct driver for a printer as follows:"
+msgstr "Pilih driver yang tepat secara manual untuk printer sebagai berikut:"
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:196
 msgid ""
-"On the :guilabel:`Add Printer` page, specify the printer's :guilabel:`Name` "
-"using the following convention: "
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
-msgstr ""
-"Pada halaman :guilabel:`Add Printer`, tentukan :guilabel:`Name` printer "
-"menggunakan konvensi berikut: "
-"`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, di mana:"
+"Go to :menuselection:`Printer Server --> Printers` and select the printer."
+msgstr "Buka :menuselection:`Server Printer --> Printer` dan pilih printer."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:199
+#: ../../export/content/applications/general/iot/devices/printer.rst:197
 msgid ""
-"`printer_name` is the printer's name. It can contain any character except "
-"`_`, `/`, `#`, or ` ` (space character)."
+"Set the :guilabel:`Administration` dropdown menu to :guilabel:`Modify "
+"Printer`."
 msgstr ""
-"`printer_name` adalah nama printer. Dapat berisi karakter apa pun kecuali "
-"`_`, `/`, `#`, atau ` ` (karakter spasi)."
+"Atur menu dropdown :guilabel:`Administration` ke :guilabel:`Modify Printer`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:201
+#: ../../export/content/applications/general/iot/devices/printer.rst:198
 msgid ""
-"`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC *`)."
+"Select the printer, then follow the on-screen instructions to choose the "
+"appropriate :guilabel:`Make` and :guilabel:`Model`."
 msgstr ""
-"`IMC`: Singkatan dari *Image Mode Column* (nama sederhana untuk `ESC *`)."
+"Pilih printer, lalu ikuti petunjuk di layar untuk memilih :guilabel:`Merek` "
+"dan :guilabel:`Model` yang sesuai."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:202
-msgid "`param_1`: This stands for the specific parameter:"
-msgstr "`param_1`: Singkatan dari parameter spesifik:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:204
 msgid ""
-"`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should be "
-"an integer describing the scale percentage that should be used. For example, "
-"`100` is the original size, `50` is half the size, and `200` is twice the "
-"size."
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver, "
+"choose :guilabel:`Generic` as the :guilabel:`Make` and :guilabel:`Generic "
+"Text-Only Printer (en)` as the :guilabel:`Model`."
 msgstr ""
-"`SCALE<X>`: Skala gambar (dengan rasio aspek yang sama). `X` harus berupa "
-"bilangan bulat yang menjelaskan persentase skala yang akan digunakan. "
-"Misalnya, `100` adalah ukuran asli, `50` adalah setengah ukuran, dan `200` "
-"adalah dua kali ukuran."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:207
-msgid ""
-"`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if not "
-"specified)."
-msgstr ""
-"`LDV`: *Low Density Vertical* (akan diatur ke *High Density Vertical* jika "
-"tidak ditentukan)."
+"Printer struk Epson (ESC/POS) dan printer label Zebra (ZPL) mengurai aliran "
+"perintah mentah langsung dari Odoo. Untuk memilih driver generik, pilih "
+":guilabel:`Generic` sebagai :guilabel:`Make` dan :guilabel:`Generic Text-"
+"Only Printer (en)` sebagai :guilabel:`Model`."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:208
 msgid ""
-"`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* if "
+"`Download and install the latest driver in Windows. <https://"
+"support.microsoft.com/en-us/windows/hardware/printer/download-and-install-"
+"the-latest-printer-drivers>`_"
+msgstr ""
+"`Unduh dan instal driver terbaru di Windows. <https://support.microsoft.com/"
+"en-us/windows/hardware/printer/download-and-install-the-latest-printer-"
+"drivers>`_"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:212
+msgid ""
+"Epson receipt printers (ESC/POS) and Zebra label printers (ZPL) parse raw "
+"command streams directly from Odoo. To select a generic driver in Windows, "
+"follow this `Zebra guide <https://supportcommunity.zebra.com/s/article/Print-"
+"a-zpl-file-using-the-Generic-Text-Printer>`_."
+msgstr ""
+"Printer struk Epson (ESC/POS) dan printer label Zebra (ZPL) mengurai aliran "
+"perintah mentah langsung dari Odoo. Untuk memilih driver generik di Windows, "
+"ikuti `panduan Zebra <https://supportcommunity.zebra.com/s/article/Print-a-"
+"zpl-file-using-the-Generic-Text-Printer>`_ ini."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:217
+msgid "DYMO printers"
+msgstr "Printer DYMO"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:219
+msgid ""
+"The DYMO LabelWriter 450 Duo is the recommended DYMO printer to use with "
+"Odoo IoT gateways."
+msgstr ""
+"DYMO LabelWriter 450 Duo adalah printer DYMO yang direkomendasikan untuk "
+"digunakan dengan gateway IoT Odoo."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:221
+msgid ""
+"DYMO Series 5 printers are not compatible with the :doc:`IoT Box <../"
+"iot_box>` and require :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"Printer DYMO Series 5 tidak kompatibel dengan :doc:`IoT Box <../iot_box>` "
+"dan memerlukan :doc:`Windows virtual IoT <../windows_iot>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:225
+msgid "Epson ESC * configuration"
+msgstr "Konfigurasi Epson ESC *"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:228
+msgid ""
+"The following section applies only to the :doc:`IoT Box <../iot_box>`, not "
+"to :doc:`Windows virtual IoT <../windows_iot>`."
+msgstr ""
+"Bagian berikut hanya berlaku untuk :doc:`IoT Box <../iot_box>`, bukan untuk "
+":doc:`Windows virtual IoT <../windows_iot>`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:231
+msgid ""
+"Certain legacy Epson :doc:`receipt printers <../../../sales/point_of_sale/"
+"hardware_network/receipt_printers>` (such as the TM-U220, TM-U230, TM-P60, "
+"and TM-P60II) print random characters when connected to an IoT Box. By "
+"default, the IoT Box uses the `GS v 0 <https://download4.epson.biz/sec_pubs/"
+"pos/reference_en/escpos/gs_lv_0.html>`_ command, which is not supported by "
+"those printers. If the printer supports the `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_ "
+"command, configure the IoT Box to use the `ESC *` command as follows:"
+msgstr ""
+"Beberapa :doc:`printer struk <../../../sales/point_of_sale/hardware_network/"
+"receipt_printers>` Epson lama (seperti TM-U220, TM-U230, TM-P60, dan TM-"
+"P60II) mencetak karakter acak saat terhubung ke IoT Box. Secara default, IoT "
+"Box menggunakan perintah `GS v 0 <https://download4.epson.biz/sec_pubs/pos/"
+"reference_en/escpos/gs_lv_0.html>`_, yang tidak didukung oleh printer "
+"tersebut. Jika printer mendukung perintah `ESC * <https://"
+"download4.epson.biz/sec_pubs/pos/reference_en/escpos/esc_asterisk.html>`_, "
+"konfigurasikan IoT Box untuk menggunakan perintah `ESC *` sebagai berikut:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:240
+msgid ""
+"Go to :menuselection:`Printer Server --> Administration --> Add Printer` and "
+"select the printer."
+msgstr ""
+"Buka :menuselection:`Server Printer --> Administrasi --> Tambah Printer` dan "
+"pilih printer."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:242
+msgid ""
+"Follow the on-screen instructions, and when prompted for the "
+"printer :guilabel:`Name`, use the convention "
+"`<printer_name>__IMC_<param>_<param>_..._<param>__`, where:"
+msgstr ""
+"Ikuti petunjuk di layar, dan saat diminta memasukkan :guilabel:`Name` "
+"printer, gunakan format `<printer_name>__IMC_<param>_<param>_..._<param>__`, "
+"dengan keterangan:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:245
+msgid ""
+"`printer_name` is the printer name. Do not use the following characters in "
+"the name: `_`, `/`, `#`, or ` ` (space character)."
+msgstr ""
+"`printer_name` adalah nama printer. Jangan gunakan karakter berikut pada "
+"nama: `_`, `/`, `#`, atau ` ` (karakter spasi)."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:247
+msgid ""
+"`param` is an optional printer parameter. The following parameters are "
+"available:"
+msgstr "`param` adalah parameter printer opsional. Parameter berikut tersedia:"
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:249
+msgid ""
+"`SCALE<X>`: The receipt size. `X` is an integer, where `100` is the original "
+"size, `50` is half the size, and `200` is twice the size."
+msgstr ""
+"`SCALE<X>`: Ukuran struk. `X` adalah bilangan bulat, dengan `100` adalah "
+"ukuran asli, `50` adalah setengah ukuran, dan `200` adalah dua kali ukuran."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:251
+msgid ""
+"`LDV`: *Low Density Vertical* (defaults to *High Density Vertical* if not "
+"specified)."
+msgstr ""
+"`LDV`: *Low Density Vertical* (secara default menggunakan *High Density "
+"Vertical* jika tidak ditentukan)."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:252
+msgid ""
+"`LDH`: *Low Density Horizontal* (defaults to *High Density Horizontal* if "
 "not specified)."
 msgstr ""
-"`LDH`: *Low Density Horizontal* (akan diatur ke *High Density Horizontal* "
-"jika tidak ditentukan)."
+"`LDH`: *Low Density Horizontal* (secara default adalah *High Density "
+"Horizontal* jika tidak ditentukan)."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:211
-msgid ""
-"*Density* parameters might need to be configured in a particular way, "
-"depending on the printer model."
-msgstr ""
-"Parameter *Density* mungkin perlu dikonfigurasi dengan cara tertentu, "
-"tergantung pada model printer."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:213
+#: ../../export/content/applications/general/iot/devices/printer.rst:255
 msgid ""
 "Refer to `Epson's ESC * documentation <https://download4.epson.biz/sec_pubs/"
 "pos/reference_en/escpos/esc_asterisk.html>`_ to determine if the printer "
@@ -11285,645 +11400,89 @@ msgstr ""
 "reference_en/escpos/esc_asterisk.html>`_ untuk menentukan apakah printer "
 "memerlukan parameter ini diatur."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:217
-msgid "The following are examples of proper and improper name formatting:"
-msgstr "Berikut adalah contoh format nama yang benar dan tidak benar:"
+#: ../../export/content/applications/general/iot/devices/printer.rst:258
+msgid "If no parameters are set, the printer name should end with `__IMC__`."
+msgstr ""
+"Jika tidak ada parameter yang diatur, nama printer harus diakhiri dengan "
+"`__IMC__`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:219
+#: ../../export/content/applications/general/iot/devices/printer.rst:261
 msgid "Proper name formatting:"
 msgstr "Format nama yang benar:"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:221
+#: ../../export/content/applications/general/iot/devices/printer.rst:263
 msgid "`EPSONTMm30II__IMC__`"
 msgstr "`EPSONTMm30II__IMC__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:222
-msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
-msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#: ../../export/content/applications/general/iot/devices/printer.rst:264
+msgid "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
+msgstr "`EPSONTMU220__IMC_LDV_LDH_SCALE80__`"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:224
+#: ../../export/content/applications/general/iot/devices/printer.rst:266
 msgid ""
-"Improper name formatting (this will not prevent printing, but the result "
-"might not have the expected printed output):"
+"Improper name formatting (does not prevent printing, but may produce "
+"unexpected output):"
 msgstr ""
-"Format nama yang tidak tepat (ini tidak akan mencegah pencetakan, tetapi "
-"hasilnya mungkin tidak sesuai dengan output cetakan yang diharapkan):"
+"Pemformatan nama yang salah (tidak menghalangi pencetakan, tetapi dapat "
+"menghasilkan output yang tidak terduga):"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:227
+#: ../../export/content/applications/general/iot/devices/printer.rst:268
 msgid "`EPSON TMm 30II`: The name cannot contain spaces."
 msgstr "`EPSON TMm 30II`: Nama tidak boleh mengandung spasi."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:228
-msgid ""
-"`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
-msgstr ""
-"`EPSONTMm30II`: Nama itu sendiri sudah benar, tetapi tidak akan menggunakan "
-"`ESC *`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:229
-msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
-msgstr "`EPSONTMm30II__IMC`: Nama ini tidak memiliki `__` di akhir."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:230
-msgid ""
-"`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any existing "
-"parameters."
-msgstr ""
-"`EPSONTMm30II__IMC_XDV__`: Parameter `XDV` tidak cocok dengan parameter yang "
-"ada."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:231
-msgid ""
-"`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
-"value."
-msgstr ""
-"`EPSONTMm30II__IMC_SCALE__`: Parameter `SCALE` tidak memiliki nilai skala."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:233
-msgid ""
-"Once the printer's name has been defined using the appropriate naming "
-"convention, click :guilabel:`Continue`."
-msgstr ""
-"Setelah nama printer ditentukan menggunakan konvensi penamaan yang sesuai, "
-"klik :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:235
-msgid ""
-"Set the :guilabel:`Make` value to :guilabel:`Raw` and the :guilabel:`Model` "
-"value to :guilabel:`Raw Queue (en)`."
-msgstr ""
-"Atur nilai :guilabel:`Make` ke :guilabel:`Raw` dan nilai :guilabel:`Model` "
-"ke :guilabel:`Raw Queue (en)`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:237
-msgid ""
-"Click :guilabel:`Add Printer`. If everything was done correctly, the page "
-"should redirect to the :guilabel:`Banners` page."
-msgstr ""
-"Klik :guilabel:`Add Printer`. Jika semuanya dilakukan dengan benar, halaman "
-"akan dialihkan ke halaman :guilabel:`Banners`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:239
-msgid ""
-"Wait a few minutes for the IoT system to detect the printer and sync to "
-"Odoo's server."
-msgstr ""
-"Tunggu beberapa menit agar sistem IoT mendeteksi printer dan sinkronisasi ke "
-"server Odoo."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:240
-msgid ""
-":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
-"click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
-"click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
-"section, enable :guilabel:`IoT Box`, and select the printer in "
-"the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
-msgstr ""
-":ref:`Akses pengaturan POS <pos/use/settings>` dan pilih POS Anda, atau klik "
-"tombol elipsis vertikal (:guilabel:`⋮`) pada kartu POS dan "
-"klik :guilabel:`Edit`. Gulir ke bawah ke bagian :guilabel:`Connected "
-"Devices`, aktifkan :guilabel:`IoT Box`, dan pilih printer di "
-"field :guilabel:`Receipt Printer`. Klik :guilabel:`Save`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:246
-msgid ""
-"If the printer was set up incorrectly (e.g., it continues to print random "
-"text, or the printed receipt is too large or too small), it cannot be "
-"modified via the printer's name in CUPS. Instead, configure a new printer "
-"from scratch with modified parameters, following the steps above."
-msgstr ""
-"Jika printer dikonfigurasi dengan tidak benar (misalnya, terus mencetak teks "
-"acak, atau struk yang dicetak terlalu besar atau terlalu kecil), printer "
-"tidak dapat dimodifikasi melalui nama printer di CUPS. Sebagai gantinya, "
-"konfigurasikan printer baru dari awal dengan parameter yang dimodifikasi, "
-"mengikuti langkah-langkah di atas."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:254
-msgid ""
-"The following is an example of the troubleshooting process for a TM-U220B "
-"printer model using the `ESC *` command. The receipt pictured below is an "
-"example of a receipt that is printing correctly due to proper formatting (in "
-"theory):"
-msgstr ""
-"Berikut adalah contoh proses pemecahan masalah untuk model printer TM-U220B "
-"menggunakan perintah `ESC *`. Struk yang digambarkan di bawah ini adalah "
-"contoh struk yang mencetak dengan benar karena format yang tepat (secara "
-"teori):"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:258
-msgid "Properly formatted receipt picture from a demo database."
-msgstr "Gambar struk yang diformat dengan benar dari database demo."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:262
-msgid ""
-"Printing this receipt immediately without proper formatting will not work, "
-"as the TM-U220B printer model does not support the `GS v 0` command. "
-"Instead, random characters will be printed:"
-msgstr ""
-"Mencetak struk ini segera tanpa format yang tepat tidak akan berfungsi, "
-"karena model printer TM-U220B tidak mendukung perintah `GS v 0`. Sebagai "
-"gantinya, karakter acak akan dicetak:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:265
-msgid "Printer paper with seemingly random characters."
-msgstr "Kertas printer dengan karakter yang tampak acak."
-
 #: ../../export/content/applications/general/iot/devices/printer.rst:269
-msgid ""
-"To properly configure formatting for the Epson TM-U220B printer model, "
-"follow these steps:"
-msgstr ""
-"Untuk mengkonfigurasi format dengan benar untuk model printer Epson TM-"
-"U220B, ikuti langkah-langkah berikut:"
+msgid "`EPSONTMm30II`: Valid name, but does not use `ESC *`."
+msgstr "`EPSONTMm30II`: Nama valid, tetapi tidak menggunakan `ESC *`."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:270
+msgid "`EPSONTMm30II__IMC`: Missing the closing `__`."
+msgstr "`EPSONTMm30II__IMC`: Tidak ada `__` penutup."
 
 #: ../../export/content/applications/general/iot/devices/printer.rst:271
+msgid "`EPSONTMm30II__IMC_XDV__`: `XDV` is not a valid parameter."
+msgstr "`EPSONTMm30II__IMC_XDV__`: `XDV` bukan parameter yang valid."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:272
+msgid "`EPSONTMm30II__IMC_SCALE__`: `SCALE` is missing its integer value."
+msgstr "`EPSONTMm30II__IMC_SCALE__`: `SCALE` tidak memiliki nilai integer."
+
+#: ../../export/content/applications/general/iot/devices/printer.rst:274
 msgid ""
-"After checking Epson's website for compatibility with both the `GS v 0 "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer is "
-"indeed incompatible with `GS v 0` but supports `ESC *`."
+"Continue through the setup, and when prompted, set :guilabel:`Make` "
+"to :guilabel:`Raw` and :guilabel:`Model` to :guilabel:`Raw Queue (en)`."
 msgstr ""
-"Setelah memeriksa situs web Epson untuk kompatibilitas dengan perintah `GS v "
-"0 <https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"gs_lv_0.html>`_ dan `ESC * <https://download4.epson.biz/sec_pubs/pos/"
-"reference_en/escpos/esc_asterisk.html>`_, printer TM-U220B memang tidak "
-"kompatibel dengan `GS v 0` tetapi mendukung `ESC *`."
+"Lanjutkan penyiapan, dan saat diminta, atur :guilabel:`Make` ke "
+":guilabel:`Raw` dan :guilabel:`Model` ke :guilabel:`Raw Queue (en)`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:276
-msgid "Epson compatibility evaluation from Epson website."
-msgstr "Evaluasi kompatibilitas Epson dari situs web Epson."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:279
-msgid "When adding the printer, CUPS displays the list of available printers:"
-msgstr ""
-"Saat menambahkan printer, CUPS menampilkan daftar printer yang tersedia:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:281
-msgid "Administration menu, add printer selection."
-msgstr "Menu administrasi, pilihan tambah printer."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:285
+#: ../../export/content/applications/general/iot/devices/printer.rst:278
 msgid ""
-"In this case, the printer is connected via USB, so it is not part of "
-"the :guilabel:`Discovered Network Printers`. Instead, it is likely part of "
-"the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
-"unplugging the printer's USB cable from the IoT system and refreshing the "
-"page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
-"the printer reappears."
+"If the printer was set up incorrectly (for example, it still prints random "
+"characters, or the printed receipt is the wrong size), you cannot update the "
+"parameters by renaming the printer. Instead, add a new printer from scratch "
+"with the adjusted parameters."
 msgstr ""
-"Dalam kasus ini, printer terhubung melalui USB, sehingga tidak termasuk "
-"dalam :guilabel:`Discovered Network Printers`. Sebaliknya, kemungkinan "
-"termasuk dalam pilihan :guilabel:`Unknown` di bawah :guilabel:`Local "
-"Printers`. Dengan mencabut kabel USB printer dari sistem IoT dan menyegarkan "
-"halaman, printer :guilabel:`Unknown` menghilang. Dengan mencolokkannya "
-"kembali, printer muncul kembali."
+"Jika printer tidak disiapkan dengan benar (misalnya masih mencetak karakter "
+"acak atau ukuran struk yang dicetak salah), Anda tidak dapat memperbarui "
+"parameter dengan mengganti nama printer. Sebagai gantinya, tambahkan printer "
+"baru dari awal dengan parameter yang telah disesuaikan."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:291
-msgid ""
-"For the naming convention, since the printer must print using the `ESC *` "
-"command, it is imperative to add `__IMC`."
-msgstr ""
-"Untuk konvensi penamaan, karena printer harus mencetak menggunakan perintah "
-"`ESC *`, sangat penting untuk menambahkan `__IMC`."
+#: ../../export/content/applications/general/iot/devices/printer.rst:282
+msgid "Todo"
+msgstr "Daftar tugas"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:294
-msgid "Epson TM-U220 specifications on manufacturer's website."
-msgstr "Spesifikasi Epson TM-U220 pada situs web produsen."
+#: ../../export/content/applications/general/iot/devices/printer.rst:283
+msgid "Rewrite and move the barcode section to a new document."
+msgstr "Tulis ulang dan pindahkan bagian barcode ke dokumen baru."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:297
-msgid ""
-"For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
-"referencing the :guilabel:`Description` table on `Epson's ESC * website "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in this "
-"case, the `m` value **cannot** be 32 or 33 (otherwise, random characters "
-"will be printed)."
-msgstr ""
-"Untuk model tertentu ini (TM-U220) `m` harus sama dengan 0 atau 1. Saat "
-"merujuk pada tabel :guilabel:`Description` di `situs web ESC * Epson "
-"<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
-"esc_asterisk.html>`_, nilai `m` bisa 0, 1, 32, atau 33. Jadi, dalam kasus "
-"ini, nilai `m` **tidak boleh** 32 atau 33 (jika tidak, karakter acak akan "
-"dicetak)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:303
-msgid ""
-"The table includes the numeric values 32 and 33; they both occur if "
-"the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it has a "
-"*High Vertical Density*. In the case of configuring the Epson TM-U220, the "
-"*Low Vertical Density* will need to be forced, as this printer model does "
-"not support *High Vertical Density* for this command `ESC *`."
-msgstr ""
-"Tabel tersebut mencakup nilai numerik 32 dan 33; keduanya terjadi "
-"jika :guilabel:`Number of bits for vertical data` diatur ke 24, yaitu "
-"memiliki *High Vertical Density*. Dalam kasus konfigurasi Epson TM-U220, "
-"*Low Vertical Density* perlu dipaksakan, karena model printer ini tidak "
-"mendukung *High Vertical Density* untuk perintah `ESC *` ini."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:308
-msgid ""
-"To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
-"convention."
-msgstr ""
-"Untuk menambahkan *Low Vertical Density*, tambahkan parameter `LDV` ke "
-"konvensi penamaan."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:310
-msgid ""
-"Add a *Low Vertical Density* (the `LDV` parameter) to the naming convention."
-msgstr ""
-"Tambahkan *Low Vertical Density* (parameter `LDV`) ke konvensi penamaan."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:313
-msgid ""
-"Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` value "
-"to :guilabel:`Raw` and the :guilabel:`Model` value to :guilabel:`Raw Queue "
-"(en)`."
-msgstr ""
-"Klik :guilabel:`Continue` untuk melanjutkan. Selanjutnya, atur "
-"nilai :guilabel:`Make` ke :guilabel:`Raw` dan nilai :guilabel:`Model` "
-"ke :guilabel:`Raw Queue (en)`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:316
-msgid "Epson TM-U220 specifications on manufacturers website."
-msgstr "Spesifikasi Epson TM-U220 pada situs web produsen."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:319
-msgid ""
-"However, when trying to print with the naming convention "
-"`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large and "
-"outside the margin. To resolve this, add a new printer (and naming "
-"convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
-msgstr ""
-"Namun, saat mencoba mencetak dengan konvensi penamaan "
-"`EpsonTMU220B__IMC_LDV__`, struk tercetak, tetapi terlalu besar dan di luar "
-"margin. Untuk mengatasi ini, tambahkan printer baru (dan konvensi penamaan) "
-"dengan parameter `SCALE<X>` untuk menyesuaikan dengan ukuran struk."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:323
-msgid "Here are some examples:"
-msgstr "Berikut adalah beberapa contoh:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:328
-msgid "Printer Naming Convention"
-msgstr "Konvensi Penamaan Printer"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:329
-msgid "`EpsonTMU220B__IMC_LDV__`"
-msgstr "`EpsonTMU220B__IMC_LDV__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:330
-msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:331
-msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:332
-msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:333
-msgid "Receipt example format."
-msgstr "Contoh format struk."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:335
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
-msgstr "Format struk menggunakan konvensi penamaan: EpsonTMU220B__IMC_LDV__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:337
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
-msgstr ""
-"Format tanda terima menggunakan konvensi penamaan: "
-"EpsonTMU220B__IMC_LDV_SCALE75__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:339
-msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
-msgstr ""
-"Format tanda terima menggunakan konvensi penamaan: "
-"EpsonTMU220B__IMC_LDV_LDH__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:341
-msgid ""
-"Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-msgstr ""
-"Format tanda terima menggunakan konvensi penamaan: "
-"EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:345
-msgid "DYMO LabelWriter print issue"
-msgstr "Masalah cetak DYMO LabelWriter"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:347
-msgid ""
-"The DYMO LabelWriter has a known issue in printing with IoT systems. The "
-"OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
-"Printer` drivers. In order to print anything, the correct :guilabel:`Make "
-"and Model` needs to be set to reference the correct driver when using the "
-"device."
-msgstr ""
-"DYMO LabelWriter memiliki masalah yang diketahui dalam pencetakan dengan "
-"sistem IoT. Server OpenPrinting CUPS menginstal printer menggunakan "
-"driver :guilabel:`Local RAW Printer`. Untuk mencetak apa "
-"pun, :guilabel:`Make and Model` yang benar perlu diatur untuk mereferensikan "
-"driver yang tepat saat menggunakan perangkat."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:352
-msgid ""
-"Additionally, a new printer needs to be added to reduce the print delay that "
-"occurs after updating the driver."
-msgstr ""
-"Selain itu, printer baru perlu ditambahkan untuk mengurangi penundaan cetak "
-"yang terjadi setelah memperbarui driver."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:356
-msgid ""
-"The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for use "
-"with Odoo and IoT systems. This device combines two printers: a label "
-"printer and a tape printer. When configuring the following processes, it is "
-"essential to select the correct model (either DYMO LabelWriter 450 DUO Label "
-"(en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the following "
-"processes outline configuration steps for the DYMO LabelWriter 450 DUO Label "
-"(en) model. Adjust the model selections as needed."
-msgstr ""
-"Printer DYMO LabelWriter 450 DUO adalah printer DYMO yang direkomendasikan "
-"untuk digunakan dengan Odoo dan sistem IoT. Perangkat ini menggabungkan dua "
-"printer: printer label dan printer pita. Saat mengonfigurasi proses berikut, "
-"penting untuk memilih model yang benar (baik DYMO LabelWriter 450 DUO Label "
-"(en) atau DYMO LabelWriter 450 DUO Tape (en)). Untuk konsistensi, proses "
-"berikut menguraikan langkah-langkah konfigurasi untuk model DYMO LabelWriter "
-"450 DUO Label (en). Sesuaikan pilihan model sesuai kebutuhan."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:362
-msgid ""
-"DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
-"iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
-"windows_iot>`."
-msgstr ""
-"Printer DYMO Series 5 tidak kompatibel dengan :doc:`IoT box <../iot_box>` "
-"dan memerlukan penyandingan dengan :doc:`Windows virtual IoT <../"
-"windows_iot>`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:368
-msgid "DYMO LabelWriter not printing"
-msgstr "DYMO LabelWriter tidak mencetak"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:370
-msgid "If the DYMO LabelWriter fails to print, install a new driver:"
-msgstr "Jika DYMO LabelWriter gagal mencetak, instal driver baru:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:372
-#: ../../export/content/applications/general/iot/devices/printer.rst:408
-msgid ""
-"Access the IoT system's homepage and click :menuselection:`Printer server` "
-"to open the OpenPrinting CUPS console."
-msgstr ""
-"Akses beranda sistem IoT dan klik :menuselection:`Printer server` untuk "
-"membuka konsol OpenPrinting CUPS."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:374
-msgid ""
-"Click :menuselection:`Printers` in the top menu, then click the printer in "
-"the list."
-msgstr ""
-"Klik :menuselection:`Printers` di menu atas, lalu klik printer dalam daftar."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:375
-msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
-msgstr "Pilih :guilabel:`Maintenance` di menu dropdown pertama."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:376
-msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
-msgstr "Pilih :guilabel:`Modify Printer` di menu dropdown kedua."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:378
-msgid ""
-"Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
-"dropdown\n"
-"menus highlighted."
-msgstr ""
-"Ubah make dan model DYMO LabelWriter. Menu dropdown Maintenance dan Modify "
-"disorot."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:382
-msgid ""
-"Select the specific network connection/printer on which the modification "
-"should be made and click :guilabel:`Continue`."
-msgstr ""
-"Pilih koneksi jaringan/printer spesifik yang akan dimodifikasi dan "
-"klik :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:384
-msgid ""
-"On the next page, click :guilabel:`Continue`, then select :guilabel:`DYMO` "
-"from the :guilabel:`Make` dropdown list."
-msgstr ""
-"Pada halaman berikutnya, klik :guilabel:`Continue`, lalu "
-"pilih :guilabel:`DYMO` dari daftar dropdown :guilabel:`Make`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:386
-msgid ""
-"Click on :guilabel:`Continue` and set the :guilabel:`Model` "
-"to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"Klik :guilabel:`Continue` dan atur :guilabel:`Model` ke :guilabel:`DYMO "
-"LabelWriter 450 DUO Label (en)` (atau model printer DYMO mana pun yang "
-"digunakan)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:388
-msgid ""
-"Click :guilabel:`Modify Printer` to set the new driver; a confirmation page "
-"appears."
-msgstr ""
-"Klik :guilabel:`Modify Printer` untuk mengatur driver baru; halaman "
-"konfirmasi muncul."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:389
-msgid ""
-"Click :menuselection:`Printers` in the top menu; all printers installed on "
-"the OpenPrinting CUPS server appear, including the newly "
-"updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
-"printer model is being used)."
-msgstr ""
-"Klik :menuselection:`Printers` di menu atas; semua printer yang diinstal "
-"pada server OpenPrinting CUPS muncul, termasuk :guilabel:`DYMO LabelWriter "
-"450 DUO Label` yang baru diperbarui (atau model printer DYMO mana pun yang "
-"digunakan)."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:392
-msgid ""
-"Click the newly updated printer, then click the :guilabel:`Maintenance` "
-"dropdown menu and select :guilabel:`Print Test Page` to print a test label. "
-"The test label is printed after a few seconds if the driver update was "
-"successful."
-msgstr ""
-"Klik printer yang baru diperbarui, lalu klik menu "
-"dropdown :guilabel:`Maintenance` dan pilih :guilabel:`Print Test Page` untuk "
-"mencetak label uji. Label uji dicetak setelah beberapa detik jika pembaruan "
-"driver berhasil."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:396
-msgid "To reduce this delay, add a new printer using the steps below."
-msgstr ""
-"Untuk mengurangi penundaan ini, tambahkan printer baru menggunakan langkah-"
-"langkah di bawah ini."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:399
-msgid "DYMO LabelWriter print delay"
-msgstr "Penundaan pencetakan DYMO LabelWriter"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:402
-msgid ""
-"If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
-"recognized (i.e., it has a :guilabel:`RAW` driver type), then :ref:`update "
-"the drivers on the device <printer/dymo/update_drivers>`."
-msgstr ""
-"Jika printer DYMO LabelWriter 450 DUO tidak mencetak sama sekali, atau tidak "
-"dikenali (yaitu, memiliki tipe driver :guilabel:`RAW`), maka :ref:`perbarui "
-"driver pada perangkat <printer/dymo/update_drivers>`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:406
-msgid ""
-"To resolve the delay issue after modifying the driver, reinstall the printer:"
-msgstr ""
-"Untuk mengatasi masalah penundaan setelah memodifikasi driver, instal ulang "
-"printer:"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:410
-msgid ""
-"Click :menuselection:`Administration` in the top menu, then "
-"click :guilabel:`Add a Printer`."
-msgstr ""
-"Klik :menuselection:`Administration` di menu atas, lalu klik :guilabel:`Add "
-"a Printer`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:411
-msgid ""
-"On the next page, in the :guilabel:`Local Printers` section, "
-"select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 DUO "
-"Label)` (or whichever DYMO printer model is being used) pre-installed "
-"printer. Click :guilabel:`Continue`."
-msgstr ""
-"Pada halaman berikutnya, di bagian :guilabel:`Local Printers`, pilih printer "
-"yang telah terpasang :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO "
-"LabelWriter 450 DUO Label)` (atau model printer DYMO mana pun yang sedang "
-"digunakan). Klik :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:415
-msgid ""
-"Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
-"Label\n"
-"highlighted."
-msgstr ""
-"Layar tambah printer pada OpenPrinting CUPS dengan DYMO LabelWriter 450 DUO "
-"Label\n"
-"disorot."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:419
-msgid ""
-"On the following screen, update the :guilabel:`Name` to something easily "
-"identifiable, as the original printer will remain in the list. Then, "
-"click :guilabel:`Continue`."
-msgstr ""
-"Pada layar berikutnya, perbarui :guilabel:`Name` menjadi sesuatu yang mudah "
-"diidentifikasi, karena printer asli akan tetap ada dalam daftar. Kemudian, "
-"klik :guilabel:`Continue`."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:422
-msgid ""
-"Rename printer page in the 'Add a Printer' flow, with the name field "
-"highlighted."
-msgstr ""
-"Halaman ganti nama printer dalam alur 'Add a Printer', dengan kolom nama "
-"disorot."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:425
-msgid ""
-"Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)` (or whichever DYMO printer model is being used), then "
-"click :guilabel:`Add Printer` to complete the installation."
-msgstr ""
-"Atur kolom :guilabel:`Model` ke :guilabel:`DYMO LabelWriter 450 DUO Label "
-"(en)` (atau model printer DYMO mana pun yang sedang digunakan), lalu "
-"klik :guilabel:`Add Printer` untuk menyelesaikan instalasi."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:429
-msgid ""
-"Choose model screen on the OpenPrinting CUPS console with model and add a "
-"printer\n"
-"highlighted."
-msgstr ""
-"Layar pilih model pada konsol OpenPrinting CUPS dengan model dan tambah "
-"printer\n"
-"disorot."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:433
-msgid ""
-"Click :menuselection:`Printers` in the top menu and click the newly "
-"installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever "
-"DYMO printer model is being used) from in the list."
-msgstr ""
-"Klik :menuselection:`Printers` di menu atas dan klik printer yang baru "
-"diinstal :guilabel:`DYMO LabelWriter 450 DUO Label` (atau model printer DYMO "
-"mana pun yang sedang digunakan) dari daftar."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:437
-msgid "Printer page with newly installed printer highlighted."
-msgstr "Halaman printer dengan printer yang baru diinstal disorot."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:440
-msgid ""
-"Click the :guilabel:`Maintenance` dropdown list and select :guilabel:`Print "
-"Test Page` to print a test label. The test label should print out "
-"immediately, or after one or two seconds."
-msgstr ""
-"Klik daftar dropdown :guilabel:`Maintenance` dan pilih :guilabel:`Print Test "
-"Page` untuk mencetak label uji. Label uji seharusnya tercetak segera, atau "
-"setelah satu atau dua detik."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:444
-msgid "The Zebra printer does not print anything"
-msgstr "Printer Zebra tidak mencetak apa pun"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:446
-msgid ""
-"Zebra printers are quite sensitive to the format of the printed Zebra "
-"Programming Language (ZPL) code. If nothing comes out of the printer or "
-"blank labels are printed, try changing the format of the report sent to the "
-"printer. To do so, activate the :ref:`developer mode <developer-mode>`, go "
-"to :menuselection:`Settings --> Technical --> User Interface --> Views`, and "
-"search for the corresponding template."
-msgstr ""
-"Printer Zebra cukup sensitif terhadap format kode Zebra Programming Language "
-"(ZPL) yang dicetak. Jika tidak ada yang keluar dari printer atau label "
-"kosong dicetak, coba ubah format laporan yang dikirim ke printer. Untuk "
-"melakukannya, aktifkan :ref:`mode pengembang <developer-mode>`, "
-"buka :menuselection:`Settings --> Technical --> User Interface --> Views`, "
-"dan cari template yang sesuai."
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:453
-msgid ""
-"`Zebra's instructions on printing ZPL files <https://"
-"supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-Text-"
-"Printer>`_"
-msgstr ""
-"`Instruksi Zebra tentang pencetakan file ZPL <https://"
-"supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-Text-"
-"Printer>`_"
-
-#: ../../export/content/applications/general/iot/devices/printer.rst:457
+#: ../../export/content/applications/general/iot/devices/printer.rst:286
 msgid "Barcode scanner issues"
 msgstr "Masalah pemindai barcode"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:460
+#: ../../export/content/applications/general/iot/devices/printer.rst:289
 msgid "The characters read by the barcode scanner do not match the barcode"
 msgstr "Karakter yang dibaca oleh pemindai barcode tidak sesuai dengan barcode"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:462
+#: ../../export/content/applications/general/iot/devices/printer.rst:291
 msgid ""
 "By default, most barcode scanners are configured in the US QWERTY format. If "
 "the barcode scanner uses a different layout, go to :menuselection:`IoT --> "
@@ -11935,8 +11494,8 @@ msgstr ""
 "buka :menuselection:`IoT --> Devices` dan klik kartu perangkat barcode. "
 "Kemudian, pilih bahasa yang benar di kolom :guilabel:`Keyboard Layout`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:467
-#: ../../export/content/applications/general/iot/devices/printer.rst:497
+#: ../../export/content/applications/general/iot/devices/printer.rst:296
+#: ../../export/content/applications/general/iot/devices/printer.rst:326
 msgid ""
 "The :guilabel:`Keyboard Layout` is language-specific, with available options "
 "varying based on the device and the language of the database "
@@ -11946,11 +11505,11 @@ msgstr ""
 "tersedia bervariasi berdasarkan perangkat dan bahasa database "
 "(misalnya, :guilabel:`English (UK)`, :guilabel:`English (US)`, dll.)."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:472
+#: ../../export/content/applications/general/iot/devices/printer.rst:301
 msgid "Nothing happens when a barcode is scanned"
 msgstr "Tidak terjadi apa-apa saat barcode dipindai"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:474
+#: ../../export/content/applications/general/iot/devices/printer.rst:303
 msgid ""
 "Make sure the correct device is selected in the :doc:`Point of Sale settings "
 "</applications/sales/point_of_sale/hardware_network/pos_iot>` (when "
@@ -11962,19 +11521,19 @@ msgstr ""
 "dan barcode dikonfigurasi untuk mengirim karakter `ENTER` (keycode 28) di "
 "akhir setiap barcode."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:479
+#: ../../export/content/applications/general/iot/devices/printer.rst:308
 msgid "The barcode scanner is detected as a keyboard"
 msgstr "Pemindai barcode terdeteksi sebagai keyboard"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:482
+#: ../../export/content/applications/general/iot/devices/printer.rst:311
 msgid ""
 "Some barcode scanners are identified as USB keyboards rather than barcode "
-"scanners and are not recognized by IoT systems."
+"scanners and are not recognized by IoT gateways."
 msgstr ""
-"Beberapa pemindai barcode diidentifikasi sebagai keyboard USB, bukan "
-"pemindai barcode, dan tidak dikenali oleh sistem IoT."
+"Beberapa pemindai barcode teridentifikasi sebagai keyboard USB alih-alih "
+"pemindai barcode sehingga tidak dikenali oleh gateway IoT."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:485
+#: ../../export/content/applications/general/iot/devices/printer.rst:314
 msgid ""
 "To change the device type manually, go to :menuselection:`IoT --> Devices` "
 "and click the barcode device's card. Then, enable :guilabel:`Is scanner`."
@@ -11983,11 +11542,11 @@ msgstr ""
 "Devices` dan klik kartu perangkat barcode. Kemudian, aktifkan :guilabel:`Is "
 "scanner`."
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:489
+#: ../../export/content/applications/general/iot/devices/printer.rst:318
 msgid "The barcode scanner processes barcode characters individually"
 msgstr "Pemindai barcode memproses karakter barcode satu per satu"
 
-#: ../../export/content/applications/general/iot/devices/printer.rst:491
+#: ../../export/content/applications/general/iot/devices/printer.rst:320
 msgid ""
 "When accessing the mobile version of Odoo from a mobile device or tablet "
 "paired with a barcode scanner via the IoT system, the scanner might "
@@ -17396,6 +16955,1014 @@ msgstr ":doc:`Hak akses </applications/general/users/access_rights>`"
 #: ../../export/content/applications/general/users/user_portals/updating_portal_info.rst:154
 msgid ":doc:`Portal access documentation <portal_access>`"
 msgstr ":doc:`Dokumentasi akses portal <portal_access>`"
+
+#~ msgid ""
+#~ "Printer installation can be done in a few easy steps. The printer can be "
+#~ "used to print receipts, labels, orders, or even reports from the "
+#~ "different Odoo apps. In addition, printer actions can be assigned as an "
+#~ "*action on a trigger* during the manufacturing process, or added onto a "
+#~ "quality control point or a quality check."
+#~ msgstr ""
+#~ "Instalasi printer dapat dilakukan dalam beberapa langkah mudah. Printer "
+#~ "dapat digunakan untuk mencetak tanda terima, label, pesanan, atau bahkan "
+#~ "laporan dari berbagai aplikasi Odoo. Selain itu, tindakan printer dapat "
+#~ "ditetapkan sebagai *tindakan pada pemicu* selama proses manufaktur, atau "
+#~ "ditambahkan ke titik kontrol kualitas atau pemeriksaan kualitas."
+
+#~ msgid ""
+#~ "The **only** way to connect a printer directly to an Odoo database is "
+#~ "through the use of an IoT system. Without an IoT system, printing can "
+#~ "still occur, but it is managed through the printer itself, which is not "
+#~ "the recommended process."
+#~ msgstr ""
+#~ "Satu-satunya cara untuk menghubungkan printer secara langsung ke database "
+#~ "Odoo adalah melalui penggunaan sistem IoT. Tanpa sistem IoT, pencetakan "
+#~ "masih dapat dilakukan, tetapi dikelola melalui printer itu sendiri, yang "
+#~ "bukan proses yang direkomendasikan."
+
+#~ msgid ""
+#~ "IoT systems support printers connected through USB or network connection. "
+#~ "`Supported printers <https://www.odoo.com/page/iot-hardware>`_ are "
+#~ "detected automatically, and appear in the :guilabel:`Devices` list of the "
+#~ "IoT app."
+#~ msgstr ""
+#~ "Sistem IoT mendukung printer yang terhubung melalui USB atau koneksi "
+#~ "jaringan. `Printer yang didukung <https://www.odoo.com/page/iot-"
+#~ "hardware>`_ terdeteksi secara otomatis, dan muncul dalam "
+#~ "daftar :guilabel:`Devices` di aplikasi IoT."
+
+#~ msgid ""
+#~ "Printers connecting to the IoT system via the network must be on the "
+#~ "**same network** as the IoT system."
+#~ msgstr ""
+#~ "Printer yang terhubung ke sistem IoT melalui jaringan harus berada di "
+#~ "**jaringan yang sama** dengan sistem IoT."
+
+#~ msgid ""
+#~ "Printers can take up to two minutes to appear in the IoT "
+#~ "app's :guilabel:`Devices` list."
+#~ msgstr ""
+#~ "Printer dapat memakan waktu hingga dua menit untuk muncul dalam "
+#~ "daftar :guilabel:`Devices` aplikasi IoT."
+
+#~ msgid ""
+#~ "To test the printer, open the IoT app, click the :ref:`IoT system's card "
+#~ "<iot/connect/IoT-form>`, select the printer device, then "
+#~ "click :guilabel:`Test`. A successful test prints a test page. If no page "
+#~ "is printed, ensure the printer is powered on and the connection is "
+#~ "correct."
+#~ msgstr ""
+#~ "Untuk menguji printer, buka aplikasi IoT, klik :ref:`kartu sistem IoT "
+#~ "<iot/connect/IoT-form>`, pilih perangkat printer, lalu "
+#~ "klik :guilabel:`Test`. Pengujian yang berhasil akan mencetak halaman uji. "
+#~ "Jika tidak ada halaman yang dicetak, pastikan printer sudah menyala dan "
+#~ "koneksinya benar."
+
+#~ msgid "Link a printer"
+#~ msgstr "Hubungkan printer"
+
+#~ msgid "Link work orders to a printer"
+#~ msgstr "Hubungkan perintah kerja ke printer"
+
+#~ msgid ""
+#~ "Work orders can be linked to printers, via a quality control point, to "
+#~ "print labels for manufactured products."
+#~ msgstr ""
+#~ "Perintah kerja dapat dihubungkan ke printer, melalui titik kontrol "
+#~ "kualitas, untuk mencetak label produk yang diproduksi."
+
+#~ msgid ""
+#~ "In the :doc:`Quality app </applications/inventory_and_mrp/quality>`, a "
+#~ "device can be set up on a quality control point. To do so, go to "
+#~ "the :menuselection:`Quality --> Quality Control --> Control Points`, and "
+#~ "open the desired control point."
+#~ msgstr ""
+#~ "Di :doc:`aplikasi Kualitas </applications/inventory_and_mrp/quality>`, "
+#~ "perangkat dapat diatur pada titik kontrol kualitas. Untuk melakukannya, "
+#~ "buka :menuselection:`Kualitas --> Kontrol Kualitas --> Titik Kontrol`, "
+#~ "dan buka titik kontrol yang diinginkan."
+
+#~ msgid ""
+#~ "A manufacturing operation and work order operation need to be attached to "
+#~ "a quality control point before the :guilabel:`Type` field allows for "
+#~ "the :guilabel:`Print Label` option to be selected."
+#~ msgstr ""
+#~ "Operasi manufaktur dan operasi perintah kerja perlu dilampirkan ke titik "
+#~ "kontrol kualitas sebelum kolom :guilabel:`Tipe` mengizinkan "
+#~ "opsi :guilabel:`Cetak Label` untuk dipilih."
+
+#~ msgid ""
+#~ "From here, edit the control point by selecting the :guilabel:`Type` "
+#~ "field, and selecting :guilabel:`Print Label` from the dropdown menu of "
+#~ "options. Doing so reveals the :guilabel:`Device` field, where the "
+#~ "attached device can be selected."
+#~ msgstr ""
+#~ "Dari sini, edit titik kontrol dengan memilih kolom :guilabel:`Tipe`, dan "
+#~ "pilih :guilabel:`Cetak Label` dari menu dropdown opsi. Melakukan hal ini "
+#~ "akan menampilkan kolom :guilabel:`Perangkat`, di mana perangkat yang "
+#~ "dilampirkan dapat dipilih."
+
+#~ msgid ""
+#~ "The printer can now be used with the selected quality control point. When "
+#~ "the quality control point is reached during the manufacturing process, "
+#~ "the database presents the option to print labels for a specific product."
+#~ msgstr ""
+#~ "Printer sekarang dapat digunakan dengan titik kontrol kualitas yang "
+#~ "dipilih. Ketika titik kontrol kualitas tercapai selama proses manufaktur, "
+#~ "database menampilkan opsi untuk mencetak label untuk produk tertentu."
+
+#~ msgid ""
+#~ "Quality control points can also be accessed by navigating "
+#~ "to :menuselection:`IoT --> Devices`, then selecting the device. Go to "
+#~ "the :guilabel:`Quality Control Points` tab to add them to the device."
+#~ msgstr ""
+#~ "Titik kontrol kualitas juga dapat diakses dengan "
+#~ "membuka :menuselection:`IoT --> Perangkat`, lalu pilih perangkat. Buka "
+#~ "tab :guilabel:`Titik Kontrol Kualitas` untuk menambahkannya ke perangkat."
+
+#~ msgid ""
+#~ "On a :doc:`quality check form </applications/inventory_and_mrp/quality/"
+#~ "quality_management/quality_checks>`, the :guilabel:`Type` of check can "
+#~ "also be set to :guilabel:`Print Label`."
+#~ msgstr ""
+#~ "Pada :doc:`formulir pemeriksaan kualitas </applications/inventory_and_mrp/"
+#~ "quality/quality_management/quality_checks>`, :guilabel:`Tipe` pemeriksaan "
+#~ "juga dapat diatur ke :guilabel:`Cetak Label`."
+
+#~ msgid "Link reports to a printer"
+#~ msgstr "Tautkan laporan ke printer"
+
+#~ msgid "It is possible to link report types to a specific printer. To do so:"
+#~ msgstr ""
+#~ "Dimungkinkan untuk menautkan jenis laporan ke printer tertentu. Untuk "
+#~ "melakukannya:"
+
+#~ msgid ""
+#~ "Go to :menuselection:`IoT --> Devices` and select the desired printer."
+#~ msgstr ""
+#~ "Buka :menuselection:`IoT --> Perangkat` dan pilih printer yang diinginkan."
+
+#~ msgid ""
+#~ "Go to the :guilabel:`Printer Reports` tab and click :guilabel:`Add a "
+#~ "line`."
+#~ msgstr ""
+#~ "Buka tab :guilabel:`Laporan Printer` dan klik :guilabel:`Tambahkan baris`."
+
+#~ msgid ""
+#~ "In the pop-up that opens, select the types of reports to be linked to the "
+#~ "printer and click :guilabel:`Select`."
+#~ msgstr ""
+#~ "Di pop-up yang terbuka, pilih jenis laporan yang akan ditautkan ke "
+#~ "printer dan klik :guilabel:`Pilih`."
+
+#~ msgid "The list of reports assigned to a printer in the IoT app."
+#~ msgstr "Daftar laporan yang ditetapkan ke printer di aplikasi IoT."
+
+#~ msgid ""
+#~ "Reports can also be configured by :ref:`enabling the developer mode "
+#~ "<developer-mode>` and going to :menuselection:`Settings --> Technical --> "
+#~ "Reports`. Select the desired report from the list and set "
+#~ "an :guilabel:`IoT Device`."
+#~ msgstr ""
+#~ "Laporan juga dapat dikonfigurasi dengan :ref:`mengaktifkan mode "
+#~ "pengembang <developer-mode>` dan membuka :menuselection:`Pengaturan --> "
+#~ "Teknis --> Laporan`. Pilih laporan yang diinginkan dari daftar dan "
+#~ "atur :guilabel:`Perangkat IoT`."
+
+#~ msgid ""
+#~ "The first time a linked report is selected to print, a :guilabel:`Select "
+#~ "Printers` pop-up window appears. Tick the checkbox next to the correct "
+#~ "printer for the report, and click :guilabel:`Print`. At that point, the "
+#~ "report is linked to the printer."
+#~ msgstr ""
+#~ "Pertama kali laporan tertaut dipilih untuk dicetak, jendela pop-"
+#~ "up :guilabel:`Pilih Printer` muncul. Centang kotak di samping printer "
+#~ "yang benar untuk laporan, dan klik :guilabel:`Cetak`. Pada saat itu, "
+#~ "laporan tertaut ke printer."
+
+#~ msgid "Clear device printer cache"
+#~ msgstr "Hapus cache printer perangkat"
+
+#~ msgid ""
+#~ "After a printer is linked to print a report, the setting is saved in a "
+#~ "browser's cache. This means a user can have different devices saved in "
+#~ "their cache for different reports, based on the device they use to access "
+#~ "Odoo. It also means different users can have a report automatically "
+#~ "printed from different printers, based on their preferences."
+#~ msgstr ""
+#~ "Setelah printer ditautkan untuk mencetak laporan, pengaturan disimpan "
+#~ "dalam cache browser. Ini berarti user dapat memiliki perangkat berbeda "
+#~ "yang disimpan dalam cache mereka untuk laporan berbeda, berdasarkan "
+#~ "perangkat yang mereka gunakan untuk mengakses Odoo. Ini juga berarti user "
+#~ "berbeda dapat memiliki laporan yang secara otomatis dicetak dari printer "
+#~ "berbeda, berdasarkan preferensi mereka."
+
+#~ msgid ""
+#~ "To unlink a report from a printer, navigate to :menuselection:`IoT --> "
+#~ "Configuration --> Reset Linked Printers`. This generates a list of "
+#~ "reports that are linked to a printer on the current device. Click "
+#~ "the :guilabel:`Unlink` button next to each report to remove the link."
+#~ msgstr ""
+#~ "Untuk melepas tautan laporan dari printer, buka :menuselection:`IoT --> "
+#~ "Konfigurasi --> Reset Printer Tertaut`. Ini menghasilkan daftar laporan "
+#~ "yang tertaut ke printer pada perangkat saat ini. Klik "
+#~ "tombol :guilabel:`Lepas Tautan` di samping setiap laporan untuk menghapus "
+#~ "tautan."
+
+#~ msgid ""
+#~ "This step **only** prevents the report from automatically printing to the "
+#~ "listed printer from the current browser. The report is still :ref:`linked "
+#~ "<iot/link-printer>` on the device, under the :guilabel:`Printer Reports` "
+#~ "tab."
+#~ msgstr ""
+#~ "Langkah ini **hanya** mencegah laporan dari pencetakan otomatis ke "
+#~ "printer yang terdaftar dari browser saat ini. Laporan masih :ref:`tertaut "
+#~ "<iot/link-printer>` pada perangkat, di bawah tab :guilabel:`Laporan "
+#~ "Printer`."
+
+#~ msgid ":ref:`POS Order Printing <pos/restaurant/orders-printing>`"
+#~ msgstr ":ref:`Pencetakan Pesanan POS <pos/restaurant/orders-printing>`"
+
+#~ msgid "Potential issues"
+#~ msgstr "Masalah potensial"
+
+#~ msgid "The printer is not detected"
+#~ msgstr "Printer tidak terdeteksi"
+
+#~ msgid ""
+#~ "If a printer does not appear in the devices list, go to the :ref:`IoT "
+#~ "box's <iot/iot-box/homepage>` or :ref:`Windows virtual IoT's <iot/windows-"
+#~ "iot/homepage>` homepage, click :guilabel:`Show` in "
+#~ "the :guilabel:`Devices` section, and make sure the printer is listed."
+#~ msgstr ""
+#~ "Jika printer tidak muncul dalam daftar perangkat, buka halaman "
+#~ "beranda :ref:`IoT box <iot/iot-box/homepage>` atau :ref:`Windows virtual "
+#~ "IoT <iot/windows-iot/homepage>`, klik :guilabel:`Show` di "
+#~ "bagian :guilabel:`Devices`, dan pastikan printer terdaftar."
+
+#~ msgid ""
+#~ "If the printer does not appear on the IoT system's homepage, "
+#~ "click :guilabel:`Printer Server`, then :guilabel:`Administration`, "
+#~ "and :guilabel:`Add Printer`. If the printer is not in the list, it is "
+#~ "likely not connected properly."
+#~ msgstr ""
+#~ "Jika printer tidak muncul di halaman beranda sistem IoT, "
+#~ "klik :guilabel:`Printer Server`, lalu :guilabel:`Administration`, "
+#~ "dan :guilabel:`Add Printer`. Jika printer tidak ada dalam daftar, "
+#~ "kemungkinan tidak terhubung dengan benar."
+
+#~ msgid "The printer outputs random text"
+#~ msgstr "Printer mengeluarkan teks acak"
+
+#~ msgid ""
+#~ "For most printers, the correct driver should be automatically detected "
+#~ "and selected. However, in some cases, the automatic detection mechanism "
+#~ "might not be enough, and if no driver is found, the printer might print "
+#~ "random characters."
+#~ msgstr ""
+#~ "Untuk sebagian besar printer, driver yang benar seharusnya terdeteksi dan "
+#~ "dipilih secara otomatis. Namun, dalam beberapa kasus, mekanisme deteksi "
+#~ "otomatis mungkin tidak cukup, dan jika tidak ada driver yang ditemukan, "
+#~ "printer mungkin mencetak karakter acak."
+
+#~ msgid ""
+#~ "The solution is to manually select the corresponding driver. On the IoT "
+#~ "system's homepage, click :guilabel:`Printer Server`, "
+#~ "then :guilabel:`Printers`, and select the printer in the list. In "
+#~ "the :guilabel:`Administration` dropdown menu, click :guilabel:`Modify "
+#~ "Printer`. Follow the steps and select the printer's *make* and *model*."
+#~ msgstr ""
+#~ "Solusinya adalah memilih driver yang sesuai secara manual. Di halaman "
+#~ "beranda sistem IoT, klik :guilabel:`Printer Server`, "
+#~ "lalu :guilabel:`Printers`, dan pilih printer dalam daftar. Dalam menu "
+#~ "dropdown :guilabel:`Administration`, klik :guilabel:`Modify Printer`. "
+#~ "Ikuti langkah-langkahnya dan pilih *make* dan *model* printer."
+
+#~ msgid "Edit the printer connected to the IoT system."
+#~ msgstr "Edit printer yang terhubung ke sistem IoT."
+
+#~ msgid ""
+#~ "Epson receipt printers and Zebra label printers do not need a driver to "
+#~ "work. Make sure that no driver is selected for those printers."
+#~ msgstr ""
+#~ "Printer receipt Epson dan printer label Zebra tidak memerlukan driver "
+#~ "untuk bekerja. Pastikan tidak ada driver yang dipilih untuk printer "
+#~ "tersebut."
+
+#~ msgid "Epson configuration special case"
+#~ msgstr "Kasus khusus konfigurasi Epson"
+
+#~ msgid ""
+#~ "Most Epson printers support printing receipts in Odoo Point of Sale using "
+#~ "the `GS v 0` command. However, the following Epson printer models do not "
+#~ "support this command:"
+#~ msgstr ""
+#~ "Sebagian besar printer Epson mendukung pencetakan struk di Odoo POS "
+#~ "menggunakan perintah `GS v 0`. Namun, model printer Epson berikut tidak "
+#~ "mendukung perintah ini:"
+
+#~ msgid "TM-U220"
+#~ msgstr "TM-U220"
+
+#~ msgid "TM-U230"
+#~ msgstr "TM-U230"
+
+#~ msgid "TM-P60"
+#~ msgstr "TM-P60"
+
+#~ msgid "TMP-P60II"
+#~ msgstr "TMP-P60II"
+
+#~ msgid ""
+#~ "To bypass this issue, you can configure the printer to use the `ESC *` "
+#~ "command."
+#~ msgstr ""
+#~ "Untuk mengatasi masalah ini, Anda dapat mengonfigurasi printer agar "
+#~ "menggunakan perintah `ESC *`."
+
+#~ msgid ""
+#~ "First, review Epson's website for compatibility for both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands."
+#~ msgstr ""
+#~ "Pertama, tinjau situs web Epson untuk kompatibilitas perintah `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ dan `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_."
+
+#~ msgid ""
+#~ "If the printer is incompatible with `GS v 0` but supports `ESC *`, "
+#~ "configure the IoT system to use the `ESC *` command as follows:"
+#~ msgstr ""
+#~ "Jika printer tidak kompatibel dengan `GS v 0` tetapi mendukung `ESC *`, "
+#~ "konfigurasikan sistem IoT untuk menggunakan perintah `ESC *` sebagai "
+#~ "berikut:"
+
+#~ msgid ""
+#~ "Access the :ref:`IoT box's <iot/iot-box/homepage>` or :ref:`Windows "
+#~ "virtual IoT's <iot/windows-iot/homepage>` homepage."
+#~ msgstr ""
+#~ "Akses beranda :ref:`IoT box <iot/iot-box/homepage>` atau :ref:`Windows "
+#~ "virtual IoT <iot/windows-iot/homepage>`."
+
+#~ msgid ""
+#~ "Click the :guilabel:`Printer server` button, then "
+#~ "click :guilabel:`Administration` on the CUPS page."
+#~ msgstr ""
+#~ "Klik tombol :guilabel:`Printer server`, lalu "
+#~ "klik :guilabel:`Administration` pada halaman CUPS."
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer` in the :guilabel:`Printers` section, select "
+#~ "the printer, and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Klik :guilabel:`Add Printer` di bagian :guilabel:`Printers`, pilih "
+#~ "printer, dan klik :guilabel:`Continue`."
+
+#~ msgid "If the printer's name is still uncertain, take the following steps:"
+#~ msgstr ""
+#~ "Jika nama printer masih tidak pasti, lakukan langkah-langkah berikut:"
+
+#~ msgid "Take note of the listed printers on the CUPS page."
+#~ msgstr "Catat printer yang terdaftar pada halaman CUPS."
+
+#~ msgid "Turn the printer off and refresh the page."
+#~ msgstr "Matikan printer dan muat ulang halaman."
+
+#~ msgid ""
+#~ "Compare the difference with the first list to see which printer "
+#~ "disappeared."
+#~ msgstr ""
+#~ "Bandingkan perbedaan dengan daftar pertama untuk melihat printer mana "
+#~ "yang hilang."
+
+#~ msgid "Turn the printer back on and refresh the page again."
+#~ msgstr "Nyalakan kembali printer dan muat ulang halaman lagi."
+
+#~ msgid "Double-check the list again to see if the printer re-appears."
+#~ msgstr "Periksa kembali daftar untuk melihat apakah printer muncul kembali."
+
+#~ msgid ""
+#~ "The printer that disappeared and reappears again on the listed printers "
+#~ "is the name of the printer in question. It can be :guilabel:`Unknown` "
+#~ "under :guilabel:`Local printers`."
+#~ msgstr ""
+#~ "Printer yang hilang dan muncul kembali pada daftar printer adalah nama "
+#~ "printer yang dimaksud. Bisa jadi muncul sebagai :guilabel:`Unknown` di "
+#~ "bawah :guilabel:`Local printers`."
+
+#~ msgid ""
+#~ "On the :guilabel:`Add Printer` page, specify the "
+#~ "printer's :guilabel:`Name` using the following convention: "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, where:"
+#~ msgstr ""
+#~ "Pada halaman :guilabel:`Add Printer`, tentukan :guilabel:`Name` printer "
+#~ "menggunakan konvensi berikut: "
+#~ "`<printer_name>__IMC_<param_1>_<param_2>_..._<param_n>__`, di mana:"
+
+#~ msgid ""
+#~ "`printer_name` is the printer's name. It can contain any character except "
+#~ "`_`, `/`, `#`, or ` ` (space character)."
+#~ msgstr ""
+#~ "`printer_name` adalah nama printer. Dapat berisi karakter apa pun kecuali "
+#~ "`_`, `/`, `#`, atau ` ` (karakter spasi)."
+
+#~ msgid ""
+#~ "`IMC`: This stands for *Image Mode Column* (the simplified name for `ESC "
+#~ "*`)."
+#~ msgstr ""
+#~ "`IMC`: Singkatan dari *Image Mode Column* (nama sederhana untuk `ESC *`)."
+
+#~ msgid "`param_1`: This stands for the specific parameter:"
+#~ msgstr "`param_1`: Singkatan dari parameter spesifik:"
+
+#~ msgid ""
+#~ "`SCALE<X>`: Scale of the picture (with the same aspect ratio). `X` should "
+#~ "be an integer describing the scale percentage that should be used. For "
+#~ "example, `100` is the original size, `50` is half the size, and `200` is "
+#~ "twice the size."
+#~ msgstr ""
+#~ "`SCALE<X>`: Skala gambar (dengan rasio aspek yang sama). `X` harus berupa "
+#~ "bilangan bulat yang menjelaskan persentase skala yang akan digunakan. "
+#~ "Misalnya, `100` adalah ukuran asli, `50` adalah setengah ukuran, dan "
+#~ "`200` adalah dua kali ukuran."
+
+#~ msgid ""
+#~ "`LDV`: *Low Density Vertical* (will be set to *High Density Vertical* if "
+#~ "not specified)."
+#~ msgstr ""
+#~ "`LDV`: *Low Density Vertical* (akan diatur ke *High Density Vertical* "
+#~ "jika tidak ditentukan)."
+
+#~ msgid ""
+#~ "`LDH`: *Low Density Horizontal* (will be set to *High Density Horizontal* "
+#~ "if not specified)."
+#~ msgstr ""
+#~ "`LDH`: *Low Density Horizontal* (akan diatur ke *High Density Horizontal* "
+#~ "jika tidak ditentukan)."
+
+#~ msgid ""
+#~ "*Density* parameters might need to be configured in a particular way, "
+#~ "depending on the printer model."
+#~ msgstr ""
+#~ "Parameter *Density* mungkin perlu dikonfigurasi dengan cara tertentu, "
+#~ "tergantung pada model printer."
+
+#~ msgid "The following are examples of proper and improper name formatting:"
+#~ msgstr "Berikut adalah contoh format nama yang benar dan tidak benar:"
+
+#~ msgid "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+#~ msgstr "`EPSON_TM_U220__IMC_LDV_LDH_SCALE80__`"
+
+#~ msgid ""
+#~ "Improper name formatting (this will not prevent printing, but the result "
+#~ "might not have the expected printed output):"
+#~ msgstr ""
+#~ "Format nama yang tidak tepat (ini tidak akan mencegah pencetakan, tetapi "
+#~ "hasilnya mungkin tidak sesuai dengan output cetakan yang diharapkan):"
+
+#~ msgid ""
+#~ "`EPSONTMm30II`: The name itself is correct, but it will not use `ESC *`."
+#~ msgstr ""
+#~ "`EPSONTMm30II`: Nama itu sendiri sudah benar, tetapi tidak akan "
+#~ "menggunakan `ESC *`."
+
+#~ msgid "`EPSONTMm30II__IMC`: This name is missing the end `__`."
+#~ msgstr "`EPSONTMm30II__IMC`: Nama ini tidak memiliki `__` di akhir."
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_XDV__`: The parameter `XDV` does not match any "
+#~ "existing parameters."
+#~ msgstr ""
+#~ "`EPSONTMm30II__IMC_XDV__`: Parameter `XDV` tidak cocok dengan parameter "
+#~ "yang ada."
+
+#~ msgid ""
+#~ "`EPSONTMm30II__IMC_SCALE__`: The parameter `SCALE` is missing the scale "
+#~ "value."
+#~ msgstr ""
+#~ "`EPSONTMm30II__IMC_SCALE__`: Parameter `SCALE` tidak memiliki nilai skala."
+
+#~ msgid ""
+#~ "Once the printer's name has been defined using the appropriate naming "
+#~ "convention, click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Setelah nama printer ditentukan menggunakan konvensi penamaan yang "
+#~ "sesuai, klik :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "Set the :guilabel:`Make` value to :guilabel:`Raw` and "
+#~ "the :guilabel:`Model` value to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "Atur nilai :guilabel:`Make` ke :guilabel:`Raw` dan "
+#~ "nilai :guilabel:`Model` ke :guilabel:`Raw Queue (en)`."
+
+#~ msgid ""
+#~ "Click :guilabel:`Add Printer`. If everything was done correctly, the page "
+#~ "should redirect to the :guilabel:`Banners` page."
+#~ msgstr ""
+#~ "Klik :guilabel:`Add Printer`. Jika semuanya dilakukan dengan benar, "
+#~ "halaman akan dialihkan ke halaman :guilabel:`Banners`."
+
+#~ msgid ""
+#~ "Wait a few minutes for the IoT system to detect the printer and sync to "
+#~ "Odoo's server."
+#~ msgstr ""
+#~ "Tunggu beberapa menit agar sistem IoT mendeteksi printer dan sinkronisasi "
+#~ "ke server Odoo."
+
+#~ msgid ""
+#~ ":ref:`Access the POS settings <pos/use/settings>` and select your POS, or "
+#~ "click the vertical ellipsis button (:guilabel:`⋮`) on a POS card and "
+#~ "click :guilabel:`Edit`. Scroll down to the :guilabel:`Connected Devices` "
+#~ "section, enable :guilabel:`IoT Box`, and select the printer in "
+#~ "the :guilabel:`Receipt Printer` field. Click :guilabel:`Save`."
+#~ msgstr ""
+#~ ":ref:`Akses pengaturan POS <pos/use/settings>` dan pilih POS Anda, atau "
+#~ "klik tombol elipsis vertikal (:guilabel:`⋮`) pada kartu POS dan "
+#~ "klik :guilabel:`Edit`. Gulir ke bawah ke bagian :guilabel:`Connected "
+#~ "Devices`, aktifkan :guilabel:`IoT Box`, dan pilih printer di "
+#~ "field :guilabel:`Receipt Printer`. Klik :guilabel:`Save`."
+
+#~ msgid ""
+#~ "If the printer was set up incorrectly (e.g., it continues to print random "
+#~ "text, or the printed receipt is too large or too small), it cannot be "
+#~ "modified via the printer's name in CUPS. Instead, configure a new printer "
+#~ "from scratch with modified parameters, following the steps above."
+#~ msgstr ""
+#~ "Jika printer dikonfigurasi dengan tidak benar (misalnya, terus mencetak "
+#~ "teks acak, atau struk yang dicetak terlalu besar atau terlalu kecil), "
+#~ "printer tidak dapat dimodifikasi melalui nama printer di CUPS. Sebagai "
+#~ "gantinya, konfigurasikan printer baru dari awal dengan parameter yang "
+#~ "dimodifikasi, mengikuti langkah-langkah di atas."
+
+#~ msgid ""
+#~ "The following is an example of the troubleshooting process for a TM-U220B "
+#~ "printer model using the `ESC *` command. The receipt pictured below is an "
+#~ "example of a receipt that is printing correctly due to proper formatting "
+#~ "(in theory):"
+#~ msgstr ""
+#~ "Berikut adalah contoh proses pemecahan masalah untuk model printer TM-"
+#~ "U220B menggunakan perintah `ESC *`. Struk yang digambarkan di bawah ini "
+#~ "adalah contoh struk yang mencetak dengan benar karena format yang tepat "
+#~ "(secara teori):"
+
+#~ msgid "Properly formatted receipt picture from a demo database."
+#~ msgstr "Gambar struk yang diformat dengan benar dari database demo."
+
+#~ msgid ""
+#~ "Printing this receipt immediately without proper formatting will not "
+#~ "work, as the TM-U220B printer model does not support the `GS v 0` "
+#~ "command. Instead, random characters will be printed:"
+#~ msgstr ""
+#~ "Mencetak struk ini segera tanpa format yang tepat tidak akan berfungsi, "
+#~ "karena model printer TM-U220B tidak mendukung perintah `GS v 0`. Sebagai "
+#~ "gantinya, karakter acak akan dicetak:"
+
+#~ msgid "Printer paper with seemingly random characters."
+#~ msgstr "Kertas printer dengan karakter yang tampak acak."
+
+#~ msgid ""
+#~ "To properly configure formatting for the Epson TM-U220B printer model, "
+#~ "follow these steps:"
+#~ msgstr ""
+#~ "Untuk mengkonfigurasi format dengan benar untuk model printer Epson TM-"
+#~ "U220B, ikuti langkah-langkah berikut:"
+
+#~ msgid ""
+#~ "After checking Epson's website for compatibility with both the `GS v 0 "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ and `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_ commands, the TM-U220B printer "
+#~ "is indeed incompatible with `GS v 0` but supports `ESC *`."
+#~ msgstr ""
+#~ "Setelah memeriksa situs web Epson untuk kompatibilitas dengan perintah "
+#~ "`GS v 0 <https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "gs_lv_0.html>`_ dan `ESC * <https://download4.epson.biz/sec_pubs/pos/"
+#~ "reference_en/escpos/esc_asterisk.html>`_, printer TM-U220B memang tidak "
+#~ "kompatibel dengan `GS v 0` tetapi mendukung `ESC *`."
+
+#~ msgid "Epson compatibility evaluation from Epson website."
+#~ msgstr "Evaluasi kompatibilitas Epson dari situs web Epson."
+
+#~ msgid ""
+#~ "When adding the printer, CUPS displays the list of available printers:"
+#~ msgstr ""
+#~ "Saat menambahkan printer, CUPS menampilkan daftar printer yang tersedia:"
+
+#~ msgid "Administration menu, add printer selection."
+#~ msgstr "Menu administrasi, pilihan tambah printer."
+
+#~ msgid ""
+#~ "In this case, the printer is connected via USB, so it is not part of "
+#~ "the :guilabel:`Discovered Network Printers`. Instead, it is likely part "
+#~ "of the :guilabel:`Unknown` selection under :guilabel:`Local Printers`. By "
+#~ "unplugging the printer's USB cable from the IoT system and refreshing the "
+#~ "page, the :guilabel:`Unknown` printer disappears. By plugging it back in, "
+#~ "the printer reappears."
+#~ msgstr ""
+#~ "Dalam kasus ini, printer terhubung melalui USB, sehingga tidak termasuk "
+#~ "dalam :guilabel:`Discovered Network Printers`. Sebaliknya, kemungkinan "
+#~ "termasuk dalam pilihan :guilabel:`Unknown` di bawah :guilabel:`Local "
+#~ "Printers`. Dengan mencabut kabel USB printer dari sistem IoT dan "
+#~ "menyegarkan halaman, printer :guilabel:`Unknown` menghilang. Dengan "
+#~ "mencolokkannya kembali, printer muncul kembali."
+
+#~ msgid ""
+#~ "For the naming convention, since the printer must print using the `ESC *` "
+#~ "command, it is imperative to add `__IMC`."
+#~ msgstr ""
+#~ "Untuk konvensi penamaan, karena printer harus mencetak menggunakan "
+#~ "perintah `ESC *`, sangat penting untuk menambahkan `__IMC`."
+
+#~ msgid "Epson TM-U220 specifications on manufacturer's website."
+#~ msgstr "Spesifikasi Epson TM-U220 pada situs web produsen."
+
+#~ msgid ""
+#~ "For this particular model (TM-U220) `m` should be equal to 0 or 1. While "
+#~ "referencing the :guilabel:`Description` table on `Epson's ESC * website "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, the `m` values could be 0, 1, 32, or 33. So, in "
+#~ "this case, the `m` value **cannot** be 32 or 33 (otherwise, random "
+#~ "characters will be printed)."
+#~ msgstr ""
+#~ "Untuk model tertentu ini (TM-U220) `m` harus sama dengan 0 atau 1. Saat "
+#~ "merujuk pada tabel :guilabel:`Description` di `situs web ESC * Epson "
+#~ "<https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/"
+#~ "esc_asterisk.html>`_, nilai `m` bisa 0, 1, 32, atau 33. Jadi, dalam kasus "
+#~ "ini, nilai `m` **tidak boleh** 32 atau 33 (jika tidak, karakter acak akan "
+#~ "dicetak)."
+
+#~ msgid ""
+#~ "The table includes the numeric values 32 and 33; they both occur if "
+#~ "the :guilabel:`Number of bits for vertical data` is set to 24, i.e. it "
+#~ "has a *High Vertical Density*. In the case of configuring the Epson TM-"
+#~ "U220, the *Low Vertical Density* will need to be forced, as this printer "
+#~ "model does not support *High Vertical Density* for this command `ESC *`."
+#~ msgstr ""
+#~ "Tabel tersebut mencakup nilai numerik 32 dan 33; keduanya terjadi "
+#~ "jika :guilabel:`Number of bits for vertical data` diatur ke 24, yaitu "
+#~ "memiliki *High Vertical Density*. Dalam kasus konfigurasi Epson TM-U220, "
+#~ "*Low Vertical Density* perlu dipaksakan, karena model printer ini tidak "
+#~ "mendukung *High Vertical Density* untuk perintah `ESC *` ini."
+
+#~ msgid ""
+#~ "To add a *Low Vertical Density*, add the `LDV` parameter to the naming "
+#~ "convention."
+#~ msgstr ""
+#~ "Untuk menambahkan *Low Vertical Density*, tambahkan parameter `LDV` ke "
+#~ "konvensi penamaan."
+
+#~ msgid ""
+#~ "Add a *Low Vertical Density* (the `LDV` parameter) to the naming "
+#~ "convention."
+#~ msgstr ""
+#~ "Tambahkan *Low Vertical Density* (parameter `LDV`) ke konvensi penamaan."
+
+#~ msgid ""
+#~ "Click :guilabel:`Continue` to proceed. Next, set the :guilabel:`Make` "
+#~ "value to :guilabel:`Raw` and the :guilabel:`Model` value "
+#~ "to :guilabel:`Raw Queue (en)`."
+#~ msgstr ""
+#~ "Klik :guilabel:`Continue` untuk melanjutkan. Selanjutnya, atur "
+#~ "nilai :guilabel:`Make` ke :guilabel:`Raw` dan nilai :guilabel:`Model` "
+#~ "ke :guilabel:`Raw Queue (en)`."
+
+#~ msgid "Epson TM-U220 specifications on manufacturers website."
+#~ msgstr "Spesifikasi Epson TM-U220 pada situs web produsen."
+
+#~ msgid ""
+#~ "However, when trying to print with the naming convention "
+#~ "`EpsonTMU220B__IMC_LDV__`, the receipt is printed, but it is too large "
+#~ "and outside the margin. To resolve this, add a new printer (and naming "
+#~ "convention) with the `SCALE<X>` parameter to adapt to the receipt's size."
+#~ msgstr ""
+#~ "Namun, saat mencoba mencetak dengan konvensi penamaan "
+#~ "`EpsonTMU220B__IMC_LDV__`, struk tercetak, tetapi terlalu besar dan di "
+#~ "luar margin. Untuk mengatasi ini, tambahkan printer baru (dan konvensi "
+#~ "penamaan) dengan parameter `SCALE<X>` untuk menyesuaikan dengan ukuran "
+#~ "struk."
+
+#~ msgid "Here are some examples:"
+#~ msgstr "Berikut adalah beberapa contoh:"
+
+#~ msgid "Printer Naming Convention"
+#~ msgstr "Konvensi Penamaan Printer"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_SCALE75__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH__`"
+
+#~ msgid "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+#~ msgstr "`EpsonTMU220B__IMC_LDV_LDH_SCALE35__`"
+
+#~ msgid "Receipt example format."
+#~ msgstr "Contoh format struk."
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV__."
+#~ msgstr ""
+#~ "Format struk menggunakan konvensi penamaan: EpsonTMU220B__IMC_LDV__."
+
+#~ msgid ""
+#~ "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_SCALE75__."
+#~ msgstr ""
+#~ "Format tanda terima menggunakan konvensi penamaan: "
+#~ "EpsonTMU220B__IMC_LDV_SCALE75__."
+
+#~ msgid "Receipt format using naming convention: EpsonTMU220B__IMC_LDV_LDH__."
+#~ msgstr ""
+#~ "Format tanda terima menggunakan konvensi penamaan: "
+#~ "EpsonTMU220B__IMC_LDV_LDH__."
+
+#~ msgid ""
+#~ "Receipt format using naming convention: "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+#~ msgstr ""
+#~ "Format tanda terima menggunakan konvensi penamaan: "
+#~ "EpsonTMU220B__IMC_LDV_LDH_SCALE35__."
+
+#~ msgid "DYMO LabelWriter print issue"
+#~ msgstr "Masalah cetak DYMO LabelWriter"
+
+#~ msgid ""
+#~ "The DYMO LabelWriter has a known issue in printing with IoT systems. The "
+#~ "OpenPrinting CUPS server installs the printer using :guilabel:`Local RAW "
+#~ "Printer` drivers. In order to print anything, the correct :guilabel:`Make "
+#~ "and Model` needs to be set to reference the correct driver when using the "
+#~ "device."
+#~ msgstr ""
+#~ "DYMO LabelWriter memiliki masalah yang diketahui dalam pencetakan dengan "
+#~ "sistem IoT. Server OpenPrinting CUPS menginstal printer menggunakan "
+#~ "driver :guilabel:`Local RAW Printer`. Untuk mencetak apa "
+#~ "pun, :guilabel:`Make and Model` yang benar perlu diatur untuk "
+#~ "mereferensikan driver yang tepat saat menggunakan perangkat."
+
+#~ msgid ""
+#~ "Additionally, a new printer needs to be added to reduce the print delay "
+#~ "that occurs after updating the driver."
+#~ msgstr ""
+#~ "Selain itu, printer baru perlu ditambahkan untuk mengurangi penundaan "
+#~ "cetak yang terjadi setelah memperbarui driver."
+
+#~ msgid ""
+#~ "The DYMO LabelWriter 450 DUO printer is the recommended DYMO printer for "
+#~ "use with Odoo and IoT systems. This device combines two printers: a label "
+#~ "printer and a tape printer. When configuring the following processes, it "
+#~ "is essential to select the correct model (either DYMO LabelWriter 450 DUO "
+#~ "Label (en) or DYMO LabelWriter 450 DUO Tape (en)). For consistency, the "
+#~ "following processes outline configuration steps for the DYMO LabelWriter "
+#~ "450 DUO Label (en) model. Adjust the model selections as needed."
+#~ msgstr ""
+#~ "Printer DYMO LabelWriter 450 DUO adalah printer DYMO yang "
+#~ "direkomendasikan untuk digunakan dengan Odoo dan sistem IoT. Perangkat "
+#~ "ini menggabungkan dua printer: printer label dan printer pita. Saat "
+#~ "mengonfigurasi proses berikut, penting untuk memilih model yang benar "
+#~ "(baik DYMO LabelWriter 450 DUO Label (en) atau DYMO LabelWriter 450 DUO "
+#~ "Tape (en)). Untuk konsistensi, proses berikut menguraikan langkah-langkah "
+#~ "konfigurasi untuk model DYMO LabelWriter 450 DUO Label (en). Sesuaikan "
+#~ "pilihan model sesuai kebutuhan."
+
+#~ msgid ""
+#~ "DYMO Series 5 printers are not compatible with the :doc:`IoT box <../"
+#~ "iot_box>` and require pairing with a :doc:`Windows virtual IoT <../"
+#~ "windows_iot>`."
+#~ msgstr ""
+#~ "Printer DYMO Series 5 tidak kompatibel dengan :doc:`IoT box <../iot_box>` "
+#~ "dan memerlukan penyandingan dengan :doc:`Windows virtual IoT <../"
+#~ "windows_iot>`."
+
+#~ msgid "DYMO LabelWriter not printing"
+#~ msgstr "DYMO LabelWriter tidak mencetak"
+
+#~ msgid "If the DYMO LabelWriter fails to print, install a new driver:"
+#~ msgstr "Jika DYMO LabelWriter gagal mencetak, instal driver baru:"
+
+#~ msgid ""
+#~ "Access the IoT system's homepage and click :menuselection:`Printer "
+#~ "server` to open the OpenPrinting CUPS console."
+#~ msgstr ""
+#~ "Akses beranda sistem IoT dan klik :menuselection:`Printer server` untuk "
+#~ "membuka konsol OpenPrinting CUPS."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu, then click the printer "
+#~ "in the list."
+#~ msgstr ""
+#~ "Klik :menuselection:`Printers` di menu atas, lalu klik printer dalam "
+#~ "daftar."
+
+#~ msgid "Select :guilabel:`Maintenance` in the first dropdown menu."
+#~ msgstr "Pilih :guilabel:`Maintenance` di menu dropdown pertama."
+
+#~ msgid "Select :guilabel:`Modify Printer` in the second dropdown menu."
+#~ msgstr "Pilih :guilabel:`Modify Printer` di menu dropdown kedua."
+
+#~ msgid ""
+#~ "Modify the make and model of the DYMO LabelWriter. Maintenance and Modify "
+#~ "dropdown\n"
+#~ "menus highlighted."
+#~ msgstr ""
+#~ "Ubah make dan model DYMO LabelWriter. Menu dropdown Maintenance dan "
+#~ "Modify disorot."
+
+#~ msgid ""
+#~ "Select the specific network connection/printer on which the modification "
+#~ "should be made and click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Pilih koneksi jaringan/printer spesifik yang akan dimodifikasi dan "
+#~ "klik :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "On the next page, click :guilabel:`Continue`, then "
+#~ "select :guilabel:`DYMO` from the :guilabel:`Make` dropdown list."
+#~ msgstr ""
+#~ "Pada halaman berikutnya, klik :guilabel:`Continue`, lalu "
+#~ "pilih :guilabel:`DYMO` dari daftar dropdown :guilabel:`Make`."
+
+#~ msgid ""
+#~ "Click on :guilabel:`Continue` and set the :guilabel:`Model` "
+#~ "to :guilabel:`DYMO LabelWriter 450 DUO Label (en)` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "Klik :guilabel:`Continue` dan atur :guilabel:`Model` ke :guilabel:`DYMO "
+#~ "LabelWriter 450 DUO Label (en)` (atau model printer DYMO mana pun yang "
+#~ "digunakan)."
+
+#~ msgid ""
+#~ "Click :guilabel:`Modify Printer` to set the new driver; a confirmation "
+#~ "page appears."
+#~ msgstr ""
+#~ "Klik :guilabel:`Modify Printer` untuk mengatur driver baru; halaman "
+#~ "konfirmasi muncul."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu; all printers installed "
+#~ "on the OpenPrinting CUPS server appear, including the newly "
+#~ "updated :guilabel:`DYMO LabelWriter 450 DUO Label` (or whichever DYMO "
+#~ "printer model is being used)."
+#~ msgstr ""
+#~ "Klik :menuselection:`Printers` di menu atas; semua printer yang diinstal "
+#~ "pada server OpenPrinting CUPS muncul, termasuk :guilabel:`DYMO "
+#~ "LabelWriter 450 DUO Label` yang baru diperbarui (atau model printer DYMO "
+#~ "mana pun yang digunakan)."
+
+#~ msgid ""
+#~ "Click the newly updated printer, then click the :guilabel:`Maintenance` "
+#~ "dropdown menu and select :guilabel:`Print Test Page` to print a test "
+#~ "label. The test label is printed after a few seconds if the driver update "
+#~ "was successful."
+#~ msgstr ""
+#~ "Klik printer yang baru diperbarui, lalu klik menu "
+#~ "dropdown :guilabel:`Maintenance` dan pilih :guilabel:`Print Test Page` "
+#~ "untuk mencetak label uji. Label uji dicetak setelah beberapa detik jika "
+#~ "pembaruan driver berhasil."
+
+#~ msgid "To reduce this delay, add a new printer using the steps below."
+#~ msgstr ""
+#~ "Untuk mengurangi penundaan ini, tambahkan printer baru menggunakan "
+#~ "langkah-langkah di bawah ini."
+
+#~ msgid "DYMO LabelWriter print delay"
+#~ msgstr "Penundaan pencetakan DYMO LabelWriter"
+
+#~ msgid ""
+#~ "If the DYMO LabelWriter 450 DUO printer is not printing at all, or is not "
+#~ "recognized (i.e., it has a :guilabel:`RAW` driver type), "
+#~ "then :ref:`update the drivers on the device <printer/dymo/"
+#~ "update_drivers>`."
+#~ msgstr ""
+#~ "Jika printer DYMO LabelWriter 450 DUO tidak mencetak sama sekali, atau "
+#~ "tidak dikenali (yaitu, memiliki tipe driver :guilabel:`RAW`), "
+#~ "maka :ref:`perbarui driver pada perangkat <printer/dymo/update_drivers>`."
+
+#~ msgid ""
+#~ "To resolve the delay issue after modifying the driver, reinstall the "
+#~ "printer:"
+#~ msgstr ""
+#~ "Untuk mengatasi masalah penundaan setelah memodifikasi driver, instal "
+#~ "ulang printer:"
+
+#~ msgid ""
+#~ "Click :menuselection:`Administration` in the top menu, then "
+#~ "click :guilabel:`Add a Printer`."
+#~ msgstr ""
+#~ "Klik :menuselection:`Administration` di menu atas, lalu "
+#~ "klik :guilabel:`Add a Printer`."
+
+#~ msgid ""
+#~ "On the next page, in the :guilabel:`Local Printers` section, "
+#~ "select :guilabel:`DYMO LabelWriter 450 DUO Label (DYMO LabelWriter 450 "
+#~ "DUO Label)` (or whichever DYMO printer model is being used) pre-installed "
+#~ "printer. Click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Pada halaman berikutnya, di bagian :guilabel:`Local Printers`, pilih "
+#~ "printer yang telah terpasang :guilabel:`DYMO LabelWriter 450 DUO Label "
+#~ "(DYMO LabelWriter 450 DUO Label)` (atau model printer DYMO mana pun yang "
+#~ "sedang digunakan). Klik :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "Add a printer screen on OpenPrinting CUPS with DYMO LabelWriter 450 DUO "
+#~ "Label\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "Layar tambah printer pada OpenPrinting CUPS dengan DYMO LabelWriter 450 "
+#~ "DUO Label\n"
+#~ "disorot."
+
+#~ msgid ""
+#~ "On the following screen, update the :guilabel:`Name` to something easily "
+#~ "identifiable, as the original printer will remain in the list. Then, "
+#~ "click :guilabel:`Continue`."
+#~ msgstr ""
+#~ "Pada layar berikutnya, perbarui :guilabel:`Name` menjadi sesuatu yang "
+#~ "mudah diidentifikasi, karena printer asli akan tetap ada dalam daftar. "
+#~ "Kemudian, klik :guilabel:`Continue`."
+
+#~ msgid ""
+#~ "Rename printer page in the 'Add a Printer' flow, with the name field "
+#~ "highlighted."
+#~ msgstr ""
+#~ "Halaman ganti nama printer dalam alur 'Add a Printer', dengan kolom nama "
+#~ "disorot."
+
+#~ msgid ""
+#~ "Set the :guilabel:`Model` field to :guilabel:`DYMO LabelWriter 450 DUO "
+#~ "Label (en)` (or whichever DYMO printer model is being used), then "
+#~ "click :guilabel:`Add Printer` to complete the installation."
+#~ msgstr ""
+#~ "Atur kolom :guilabel:`Model` ke :guilabel:`DYMO LabelWriter 450 DUO Label "
+#~ "(en)` (atau model printer DYMO mana pun yang sedang digunakan), lalu "
+#~ "klik :guilabel:`Add Printer` untuk menyelesaikan instalasi."
+
+#~ msgid ""
+#~ "Choose model screen on the OpenPrinting CUPS console with model and add a "
+#~ "printer\n"
+#~ "highlighted."
+#~ msgstr ""
+#~ "Layar pilih model pada konsol OpenPrinting CUPS dengan model dan tambah "
+#~ "printer\n"
+#~ "disorot."
+
+#~ msgid ""
+#~ "Click :menuselection:`Printers` in the top menu and click the newly "
+#~ "installed printer :guilabel:`DYMO LabelWriter 450 DUO Label` (or "
+#~ "whichever DYMO printer model is being used) from in the list."
+#~ msgstr ""
+#~ "Klik :menuselection:`Printers` di menu atas dan klik printer yang baru "
+#~ "diinstal :guilabel:`DYMO LabelWriter 450 DUO Label` (atau model printer "
+#~ "DYMO mana pun yang sedang digunakan) dari daftar."
+
+#~ msgid "Printer page with newly installed printer highlighted."
+#~ msgstr "Halaman printer dengan printer yang baru diinstal disorot."
+
+#~ msgid ""
+#~ "Click the :guilabel:`Maintenance` dropdown list and "
+#~ "select :guilabel:`Print Test Page` to print a test label. The test label "
+#~ "should print out immediately, or after one or two seconds."
+#~ msgstr ""
+#~ "Klik daftar dropdown :guilabel:`Maintenance` dan pilih :guilabel:`Print "
+#~ "Test Page` untuk mencetak label uji. Label uji seharusnya tercetak "
+#~ "segera, atau setelah satu atau dua detik."
+
+#~ msgid "The Zebra printer does not print anything"
+#~ msgstr "Printer Zebra tidak mencetak apa pun"
+
+#~ msgid ""
+#~ "Zebra printers are quite sensitive to the format of the printed Zebra "
+#~ "Programming Language (ZPL) code. If nothing comes out of the printer or "
+#~ "blank labels are printed, try changing the format of the report sent to "
+#~ "the printer. To do so, activate the :ref:`developer mode <developer-"
+#~ "mode>`, go to :menuselection:`Settings --> Technical --> User Interface --"
+#~ "> Views`, and search for the corresponding template."
+#~ msgstr ""
+#~ "Printer Zebra cukup sensitif terhadap format kode Zebra Programming "
+#~ "Language (ZPL) yang dicetak. Jika tidak ada yang keluar dari printer atau "
+#~ "label kosong dicetak, coba ubah format laporan yang dikirim ke printer. "
+#~ "Untuk melakukannya, aktifkan :ref:`mode pengembang <developer-mode>`, "
+#~ "buka :menuselection:`Settings --> Technical --> User Interface --> "
+#~ "Views`, dan cari template yang sesuai."
+
+#~ msgid ""
+#~ "`Zebra's instructions on printing ZPL files <https://"
+#~ "supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-"
+#~ "Text-Printer>`_"
+#~ msgstr ""
+#~ "`Instruksi Zebra tentang pencetakan file ZPL <https://"
+#~ "supportcommunity.zebra.com/s/article/Print-a-zpl-file-using-the-Generic-"
+#~ "Text-Printer>`_"
+
+#~ msgid ""
+#~ "Some barcode scanners are identified as USB keyboards rather than barcode "
+#~ "scanners and are not recognized by IoT systems."
+#~ msgstr ""
+#~ "Beberapa pemindai barcode diidentifikasi sebagai keyboard USB, bukan "
+#~ "pemindai barcode, dan tidak dikenali oleh sistem IoT."
 
 #~ msgid ""
 #~ "Odoo integrates with the Google Places API to allow the autocompletion of "
