@@ -373,6 +373,13 @@ Once an invoice is :ref:`created <accounting/invoice/creation>` and :ref:`confir
    The XML file is **NOT** sent automatically.
 
 .. tip::
+   Before submitting the Facturae XML to FACe, you can check it with
+   `Glosa-e <https://www.glosa-e.com/#herramienta>`_, an independent validator that runs in your
+   browser. Its report explains each issue it finds and shows which checks it could run. Passing
+   these checks does not guarantee that FACe will accept the invoice.
+
+
+.. tip::
    **FACe** XML files can be sent in batch through `the governmental portal
    <https://www.facturae.gob.es/formato/Paginas/descarga-aplicacion-escritorio.aspx>`_.
 
