@@ -1,4 +1,4 @@
-<div class="o_main_header d-flex align-items-center border-bottom {{ 'o_search_open' if pagename == 'search' else '' }}">
+<div class="o_main_header align-items-center border-bottom {{ 'o_search_open' if pagename == 'search' else '' }}">
     <div class="o_logo_wrapper flex-shrink-0">
         <a href="{{ pathto(master_doc) }}" class="o_logo">
             <img
@@ -28,7 +28,7 @@
             type="button"
             class="o_search_toggle o_icon_button btn d-md-none"
             title="{{ _('Search') }}"
-            aria-controls="searchbox"
+            aria-controls="o_search_wrapper"
             aria-expanded="{{ 'true' if pagename == 'search' else 'false' }}"
             aria-label="{{ _('Search') }}"
         >
@@ -46,7 +46,7 @@
         </button>
     </div>
 </div>
-<nav class="o_subheader d-flex border-bottom">
+<nav class="o_subheader border-bottom">
     <button
         type="button"
         class="o_side_nav_toggler d-lg-none border-0 border-end px-3"
@@ -57,7 +57,7 @@
     >
         <i class="o_icon" data-icon="menu" aria-hidden="true"></i>
     </button>
-    <ul class="o_sections nav flex-nowrap mx-auto overflow-x-auto">
+    <ul class="o_sections nav flex-nowrap overflow-x-auto">
         {%- for docname, title in [(master_doc, _('Overview'))] + sections %}
             {%- set is_active = docname == (current_section or master_doc) %}
             <li class="nav-item">

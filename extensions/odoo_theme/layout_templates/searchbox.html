@@ -1,6 +1,6 @@
-{# NOTE: the 'searchbox' id is used to hook the "Hide Search Matches" button #}
-<div id="searchbox" class="o_search_wrapper flex-grow-1 mx-auto" role="search">
-    <form class="o_search" action="{{ pathto('search') }}" method="get">
+<div id="o_search_wrapper" class="o_search_wrapper" role="search">
+    {# NOTE: the 'searchbox' id is used to hook the "Hide Search Matches" button, in the field #}
+    <form id="searchbox" class="o_search" action="{{ pathto('search') }}" method="get">
         <input type="text" name="q" id="q" class="form-control rounded-pill" placeholder="{{ _('What are you looking for?') }}">
         <input type="hidden" name="area" value="default">
         <input type="hidden" name="check_keywords" value="yes">

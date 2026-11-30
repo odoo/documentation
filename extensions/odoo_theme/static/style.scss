@@ -200,19 +200,22 @@ header.o_headers {
 
     .o_main_header {
         position: relative;
+        display: flex;
         gap: map-get($spacers, 3);
         padding: 0 map-get($spacers, 3);
         height: $o-header-height;
+
+        // The search field is in the middle, above the tabs, as long as the sides leave room for it.
+        @include media-breakpoint-up(md) {
+            display: grid;
+            grid-template-columns: minmax(max-content, 1fr) minmax(0, 25rem) minmax(max-content, 1fr);
+        }
 
         @include media-breakpoint-down(sm) {
             gap: map-get($spacers, 2);
         }
 
         .o_logo_wrapper {
-            @include media-breakpoint-up(lg) {
-                width: calc(#{$o-side-nav-width} - #{map-get($spacers, 3) * 2});
-            }
-
             > .o_logo {
                 display: inline-flex;
                 align-items: baseline;
@@ -237,9 +240,6 @@ header.o_headers {
         }
 
         .o_search_wrapper {
-            min-width: 0;
-            max-width: 25rem;
-
             // Below md, it is folded into a button of the header and opens over it.
             @include media-breakpoint-down(md) {
                 @include o-position-absolute(0, 0, 0, 0);
@@ -248,7 +248,6 @@ header.o_headers {
                 align-items: center;
                 gap: map-get($spacers, 2);
                 padding: 0 map-get($spacers, 2) 0 map-get($spacers, 3);
-                max-width: none;
                 background-color: var(--#{$prefix}body-bg);
 
                 .o_search {
@@ -315,11 +314,16 @@ header.o_headers {
         }
     }
 
+    // The tabs are in the middle, below the search field, as long as the toggler leaves room for
+    // them.
     .o_subheader {
+        display: grid;
+        grid-template-columns: 1fr minmax(0, max-content) 1fr;
         height: $o-subheader-height;
         background-color: var(--#{$prefix}tertiary-bg);
 
         .o_side_nav_toggler {
+            justify-self: start;
             background-color: transparent;
             color: var(--#{$prefix}emphasis-color);
             font-size: 20px;
@@ -334,6 +338,7 @@ header.o_headers {
             --#{$prefix}nav-link-color: var(--o-text-secondary);
             --#{$prefix}nav-link-hover-color: var(--#{$prefix}emphasis-color);
 
+            grid-column: 2;
             gap: 1.75rem;
             padding: 0 map-get($spacers, 3);
             white-space: nowrap;
