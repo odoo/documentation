@@ -669,7 +669,7 @@ main.container-fluid {
     padding-top: map-get($spacers, 5);
     padding-bottom: map-get($spacers, 5);
 
-    &.o_index, &.o_fullwidth_page, &.o_has_code_column {
+    &.o_index, &.o_has_code_column {
         @include o-content-column($wide: true);
     }
 }
@@ -857,26 +857,13 @@ main.container-fluid {
     }
 }
 
-// First level legal page and pages with toctrees
+// First level legal page and pages with toctrees, their groups side by side
 // (ex: https://www.odoo.com/documentation/master/developer.html)
 .o_fullwidth_page div.toctree-wrapper > ul {
-    flex-wrap: wrap;
-    display: flex;
+    @include o-content-grid;
 
     > li {
         margin-top: 0;
-
-        @include media-breakpoint-down(lg) {
-            width: 100%;
-        }
-
-        @include media-breakpoint-up(lg) {
-            width: 33%;
-
-            &:not(:nth-of-type(3n)){
-                padding-right: $o-padding-m;
-            }
-        }
     }
 }
 
@@ -934,9 +921,9 @@ main.container-fluid {
 .toctree-wrapper {
     --o-link-fontweight: #{$font-weight-normal};
 
-    // A navigation list: the entries are in the text color, and teal and underlined on hover.
+    // A navigation list: the entries are links, underlined on hover.
     a {
-        color: var(--o-toc-link-color, var(--o-text-secondary));
+        color: var(--o-toc-link-color, var(--#{$prefix}link-color));
         text-decoration: none;
 
         &:hover {
@@ -1554,8 +1541,21 @@ span:target + h4 {
 // Cards
 //------------------------------------------------------------------------------
 
+// Spaced like the cards of the homepage
+.o_cards {
+    $-gap: map-get($spacers, 3);
+
+    @include o-content-grid($-gap);
+    row-gap: $-gap;
+    margin-bottom: map-get($spacers, 4);
+}
+
 .o_toctree_card {
     text-decoration: none;
+
+    &.o_toctree_card_large {
+        grid-column: 1 / -1;
+    }
 
     .card {
         --#{$prefix}card-border-color: var(--#{$prefix}border-color);

@@ -79,6 +79,13 @@
     }
 }
 
+// Items in the text column: three per row when it has its full width, fewer when it is narrower.
+@mixin o-content-grid($gap: map-get($spacers, 4)) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc((#{$o-content-max-width} - #{$gap * 2}) / 3), 1fr));
+    column-gap: $gap;
+}
+
 // The content in the layout grid, also over the "On this page" column when wide.
 @mixin o-content-column($wide: false) {
     $-padding-x: map-get($spacers, 4);
