@@ -1120,6 +1120,7 @@ div[class^="highlight-"], .sphinx-tabs {
 
 div[class^="highlight-"] {
     position: relative;
+    isolation: isolate;
     margin-bottom: map-get($spacers, 4);
     border: $border-width solid var(--#{$prefix}border-color);
     border-radius: var(--o-box-radius);
@@ -1155,6 +1156,17 @@ div[class^="highlight-"] {
     // Pygments < 2.7 ends the line numbers with a space.
     .lineno {
         padding-right: map-get($spacers, 2);
+    }
+
+    // An emphasized line is tinted across the block, behind its number, and marked like the
+    // current entry of "On this page".
+    .hll::before {
+        content: '';
+        @include o-position-absolute($right: 0, $left: 0);
+        z-index: -1;
+        height: 1lh;
+        background-color: var(--o-surface-active);
+        box-shadow: inset 2px 0 0 var(--#{$prefix}link-color);
     }
 }
 

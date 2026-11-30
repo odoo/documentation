@@ -6,7 +6,7 @@ class OdooStyle(Style):
     """ Light style of the code blocks, after the colors of GitHub. """
 
     background_color = '#FFFFFF'
-    highlight_color = '#FFF8C5'
+    highlight_color = None  # The theme tints the emphasized lines across the block
 
     styles = {
         Token: '#1F2328',
@@ -40,7 +40,7 @@ class OdooDarkStyle(Style):
     """ Dark style of the code blocks, after the colors of GitHub. """
 
     background_color = '#0D1117'
-    highlight_color = '#433E2A'
+    highlight_color = None
 
     styles = {
         Token: '#E6EDF3',
