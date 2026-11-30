@@ -271,11 +271,15 @@ header.o_headers {
     @include media-breakpoint-up(lg) {
         position: sticky;
         top: $o-headers-height;
+        // The text of the first entry starts at the height of the page title.
+        padding-top: calc(#{map-get($spacers, 5)} - #{$o-menu-entry-padding-y});
         height: calc(100vh - #{$o-headers-height});
     }
 }
 
 .o_main_toc {
+    $-group-gap: 1.25rem;
+
     ul {
         margin: 0;
         padding: 0;
@@ -285,7 +289,7 @@ header.o_headers {
     a, .o_menu_group > span {
         display: block;
         border-radius: $border-radius-lg;
-        padding: 6px 12px;
+        padding: $o-menu-entry-padding-y $o-menu-entry-padding-x;
         color: var(--o-text-secondary);
         @include o-font-size($font-size-sm, 1.25rem);
         font-weight: $font-weight-normal;
@@ -305,7 +309,7 @@ header.o_headers {
     }
 
     .o_menu_group {
-        margin-top: 1.25rem;
+        margin-top: $-group-gap;
 
         > :first-child {
             color: var(--#{$prefix}emphasis-color);
@@ -315,21 +319,82 @@ header.o_headers {
                 pointer-events: none;
             }
         }
-    }
 
-    @for $level from 2 through 8 {
-        .toctree-l#{$level} > a {
-            padding-left: 12px + 8px * ($level - 1);
+        // The entries after a group are set apart from its children.
+        + li:where(:not(.o_menu_group)) {
+            margin-top: $-group-gap;
         }
     }
 
-    // Lists below the items of the groups are only expanded on the path of the current page.
+    // Each level is indented by the width of the chevrons, which sit in the indent of their entry.
+    $-chevron-width: 16px;
+
+    @for $level from 2 through 8 {
+        $-padding-left: $o-menu-entry-padding-x + $-chevron-width * ($level - 1);
+
+        .toctree-l#{$level} {
+            > a {
+                padding-left: $-padding-left;
+            }
+
+            > .o_menu_toggle {
+                left: $-padding-left - $-chevron-width * 1.5;
+            }
+
+            > a > .o_menu_chevron {
+                left: $-padding-left - $-chevron-width;
+            }
+        }
+    }
+
+    // Lists below the items of the groups are expanded on the path of the current page, or with
+    // their chevron (see menu.js).
     .toctree-l2 ul {
         display: none;
     }
 
-    li.current > ul, li.o_expanded > ul {
+    li.current:where(:not(.o_has_children)) > ul, li.o_expanded > ul {
         display: block;
+    }
+
+    .o_has_children {
+        position: relative;
+    }
+
+    // The chevron is as high as the first line of its entry, in a button for the entries with a
+    // page.
+    .o_menu_toggle, a > .o_menu_chevron {
+        @include o-position-absolute($top: 0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 2rem;
+        color: var(--#{$prefix}secondary-color);
+    }
+
+    a > .o_menu_chevron {
+        width: $-chevron-width;
+    }
+
+    // The button also covers the empty indent on the left of the chevron, for a larger target.
+    .o_menu_toggle {
+        border: 0;
+        padding: 0 0 0 $-chevron-width * .5;
+        width: $-chevron-width * 1.5;
+        background: none;
+
+        &:hover {
+            color: var(--#{$prefix}emphasis-color);
+        }
+    }
+
+    .o_menu_chevron {
+        font-size: 18px;
+        @include transition(transform .15s ease-in-out);
+    }
+
+    .o_has_children:where(:not(.o_expanded)) > * > .o_menu_chevron {
+        transform: rotate(-90deg);
     }
 }
 
@@ -364,10 +429,11 @@ aside.o_page_toc {
             display: none;
         }
 
+        // Aligned with the text of the menu entries below it
         .o_page_toc_nav {
             margin-bottom: map-get($spacers, 3);
             border-bottom: $border-width solid var(--#{$prefix}border-color);
-            padding-bottom: map-get($spacers, 3);
+            padding: $o-menu-entry-padding-y $o-menu-entry-padding-x map-get($spacers, 3);
 
             ul ul ul {
                 display: none;

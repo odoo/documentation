@@ -4,24 +4,43 @@
         const navigationMenu = document.getElementById('o_main_toctree');
         const sideNav = document.getElementById('o_menu');
 
-        // Entries without a page of their own expand and collapse their list when clicked.
-        // The groups and the entries on the path of the current page are always expanded.
-        const selector = 'li:not(.o_menu_group, .current) > a[href="#"] + ul';
-        navigationMenu.querySelectorAll(selector).forEach(list => {
+        // The entries with a list below them, apart from the groups, get a chevron that expands
+        // and collapses it. An entry without a page of its own toggles its list when clicked, an
+        // entry with a page gets a button before it. The path of the current page is expanded.
+        navigationMenu.querySelectorAll('li:not(.o_menu_group) > a + ul').forEach(list => {
+            const item = list.parentElement;
             const entry = list.previousElementSibling;
-            entry.setAttribute('role', 'button');
-            entry.setAttribute('aria-expanded', false);
-            entry.addEventListener('click', event => {
+            let toggle = entry;
+            if (entry.getAttribute('href') === '#') {
+                entry.setAttribute('role', 'button');
+            } else {
+                toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'o_menu_toggle';
+                toggle.setAttribute('aria-label', entry.textContent.trim());
+                entry.before(toggle);
+            }
+            toggle.insertAdjacentHTML(
+                'beforeend',
+                '<i class="o_menu_chevron o_icon" data-icon="expand_more" aria-hidden="true"></i>'
+            );
+            item.classList.add('o_has_children');
+            const setExpanded = isExpanded => {
+                item.classList.toggle('o_expanded', isExpanded);
+                toggle.setAttribute('aria-expanded', isExpanded);
+            };
+            setExpanded(item.classList.contains('current'));
+            toggle.addEventListener('click', event => {
                 event.preventDefault();
-                const isExpanded = entry.parentElement.classList.toggle('o_expanded');
-                entry.setAttribute('aria-expanded', isExpanded);
+                setExpanded(!item.classList.contains('o_expanded'));
             });
         });
 
         // Scroll the side navigation (not the page) to the entry of the current page.
         const currentEntry = navigationMenu.querySelector('a.current');
         if (currentEntry) {
-            sideNav.scrollTop = currentEntry.offsetTop - sideNav.clientHeight / 2;
+            const offset = currentEntry.getBoundingClientRect().top - sideNav.getBoundingClientRect().top;
+            sideNav.scrollTop += offset - sideNav.clientHeight / 2;
         }
     });
 
