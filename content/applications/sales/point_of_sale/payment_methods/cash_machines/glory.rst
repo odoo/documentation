@@ -7,7 +7,9 @@ automation of cash transactions.
 
 .. important::
    - Odoo supports the Glory CI-5, CI-10, and CI-10X models.
-   - The Glory machine must run firmware version ISP-K05H/B v18.40 or later. Any version starting with ISP-K35 is **not supported**.
+   - The Glory machine must run firmware version ISP-K05H/B v18.x. This is the only version certified to work correctly with Odoo.
+      - Any version starting with ISP-K35 is **not supported**.
+      - ISP-K05H 19.x is **not supported**.
 
 .. note::
    - The integration with the Glory cash machine only supports basic functions, such as cash
