@@ -1163,7 +1163,7 @@ informative.
 Avoid creating hyper-specific classes and variable names. When naming nested elements, opt for the
 "Grandchild" approach.
 
-.. rst-class:: bg-light
+.. rst-class:: bg-body-tertiary
 .. example::
 
    .. container:: alert alert-danger
