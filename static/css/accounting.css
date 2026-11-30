@@ -6,13 +6,20 @@ main.o_has_code_column {
     min-width: 0;
 }
 .doc-aside {
-    border: 1px solid #d5d5d5;
-    background-color: #f8f8f8;
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-tertiary-bg);
     padding: 0 !important;
     font-size: 14px;
 }
 .doc-aside p {
     padding: .5rem;
+}
+/* The outer cells of the tables are in line with the paragraphs */
+.doc-aside .table > :not(caption) > * > :first-child {
+    padding-left: .5rem;
+}
+.doc-aside .table > :not(caption) > * > :last-child {
+    padding-right: .5rem;
 }
 
 .intro-list {
@@ -71,7 +78,7 @@ main.o_has_code_column {
 }
 
 .accounts-table > .accounts-table-container > .container:first-child {
-    border-right: 1px solid #d5d5d5;
+    border-right: 1px solid var(--bs-border-color);
 }
 
 @media (max-width: 767px) {
@@ -81,7 +88,7 @@ main.o_has_code_column {
 
     .accounts-table > .accounts-table-container > .container:first-child {
         border-right: 0;
-        border-bottom: 1px solid #d5d5d5;
+        border-bottom: 1px solid var(--bs-border-color);
     }
 }
 
@@ -95,8 +102,8 @@ main.o_has_code_column {
 .accounts-table > div > div div > .account-total {
     order: 99;
     border: 1px solid transparent;
-    border-top: 1px solid #d5d5d5;
-    border-bottom: 1px solid #d5d5d5;
+    border-top: 1px solid var(--bs-border-color);
+    border-bottom: 1px solid var(--bs-border-color);
     /*text-transform: uppercase;*/
     /*padding: 0.3em 0;*/
     /*border-image: linear-gradient(to bottom, transparent, rgb(221, 225, 231), transparent, rgb(221, 225, 231), transparent) 5 0 10 / 3px 0 3px;*/
@@ -140,8 +147,11 @@ main.o_has_code_column {
 
     }
     .accounts-table .secondary, .doc-aside .highlighter-target .secondary {
-        background-color: #eee !important;
+        background-color: var(--bs-secondary-bg) !important;
         color: #7A436B !important;
+    }
+    [data-bs-theme="dark"] :is(.accounts-table, .doc-aside .highlighter-target) :is(.related, .secondary) {
+        color: var(--bs-primary-text-emphasis) !important;
     }
 }
 .journal-entries-cheat-sheet.container {
@@ -169,21 +179,21 @@ main.o_has_code_column {
         border-bottom: 1px solid transparent;
     }
     60% {
-        background-color: hsl(317deg 16% 90%);
-        border-bottom: 1px solid #000000;
+        background-color: var(--bs-primary-bg-subtle);
+        border-bottom: 1px solid var(--bs-emphasis-color);
     }
     80% {
         opacity: 1;
         padding-top: 5px;
         padding-bottom: 5px;
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid var(--bs-emphasis-color);
     }
     100% {
         opacity: 0;
         padding-top: 0;
         padding-bottom: 0;
         display: none;
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid var(--bs-emphasis-color);
     }
 }
 .reconcile1 .invoice1, .reconcile1 .invoice1 td {
