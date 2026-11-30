@@ -69,6 +69,15 @@
     <div id="wrap">
         {%- include "layout_templates/assets.html" %}
         <nav id="o_menu" class="o_side_nav offcanvas-lg offcanvas-start" tabindex="-1">
+            <div class="offcanvas-header justify-content-end p-0">
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#o_menu"
+                    aria-label="{{ _('Close') }}"
+                ></button>
+            </div>
             {%- if 'hide-page-toc' not in meta %}
                 <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc">
                     {%- include "layout_templates/page_toc.html" %}

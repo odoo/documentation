@@ -143,9 +143,15 @@ $-secondary-pressed: (
     --#{$prefix}btn-active-bg: var(--#{$prefix}secondary-bg);
     --#{$prefix}btn-border-radius: 50%;
 
+    display: inline-flex;
     color: var(--#{$prefix}emphasis-color);
     font-size: 20px;
-    line-height: 1;
+
+    // Down to 320px, the header holds the logo, the version and three of them.
+    @include media-breakpoint-down(sm) {
+        --#{$prefix}btn-padding-x: .25rem;
+        --#{$prefix}btn-padding-y: .25rem;
+    }
 }
 
 .o_color_mode_toggle .o_icon::before {
@@ -193,9 +199,14 @@ header.o_headers {
     background-color: var(--#{$prefix}body-bg);
 
     .o_main_header {
+        position: relative;
         gap: map-get($spacers, 3);
         padding: 0 map-get($spacers, 3);
         height: $o-header-height;
+
+        @include media-breakpoint-down(sm) {
+            gap: map-get($spacers, 2);
+        }
 
         .o_logo_wrapper {
             @include media-breakpoint-up(lg) {
@@ -216,6 +227,11 @@ header.o_headers {
 
                 span {
                     @include o-easter-egg($img:'img/ducky.svg');
+
+                    // Below 360px, the logo alone leaves room for the controls of the header.
+                    @media (max-width: 359.98px) {
+                        display: none;
+                    }
                 }
             }
         }
@@ -223,6 +239,22 @@ header.o_headers {
         .o_search_wrapper {
             min-width: 0;
             max-width: 25rem;
+
+            // Below md, it is folded into a button of the header and opens over it.
+            @include media-breakpoint-down(md) {
+                @include o-position-absolute(0, 0, 0, 0);
+                z-index: 1;
+                display: none;
+                align-items: center;
+                gap: map-get($spacers, 2);
+                padding: 0 map-get($spacers, 2) 0 map-get($spacers, 3);
+                max-width: none;
+                background-color: var(--#{$prefix}body-bg);
+
+                .o_search {
+                    flex-grow: 1;
+                }
+            }
 
             .o_search {
                 position: relative;
@@ -262,10 +294,20 @@ header.o_headers {
             }
         }
 
+        &.o_search_open .o_search_wrapper {
+            @include media-breakpoint-down(md) {
+                display: flex;
+            }
+        }
+
         .o_versions .btn {
             color: var(--#{$prefix}emphasis-color);
             @include o-font-size($font-size-sm);
             font-weight: $font-weight-normal;
+
+            @include media-breakpoint-down(sm) {
+                --#{$prefix}btn-padding-x: .25rem;
+            }
 
             .o_icon {
                 font-size: 18px;
@@ -295,6 +337,25 @@ header.o_headers {
             gap: 1.75rem;
             padding: 0 map-get($spacers, 3);
             white-space: nowrap;
+
+            // The edges under which the tabs scroll fade out, see layout.js.
+            &.o_scroll_start, &.o_scroll_end {
+                mask-image: linear-gradient(
+                    to right,
+                    transparent,
+                    #000 var(--o-fade-start, 0px),
+                    #000 calc(100% - var(--o-fade-end, 0px)),
+                    transparent
+                );
+            }
+
+            &.o_scroll_start {
+                --o-fade-start: 3rem;
+            }
+
+            &.o_scroll_end {
+                --o-fade-end: 3rem;
+            }
 
             .nav-link {
                 display: flex;

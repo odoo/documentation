@@ -58,6 +58,41 @@
             // Use the style of L2 toctrees on L1 toctrees.
             toctreeWrapper?.classList.add('o_toc_l1_to_l2');
         }
+
+        // Below md, the search field is folded into a button and opens over the header.
+        const mainHeader = document.querySelector('.o_main_header');
+        const searchToggle = mainHeader.querySelector('.o_search_toggle');
+        const setSearchOpen = isOpen => {
+            mainHeader.classList.toggle('o_search_open', isOpen);
+            searchToggle.setAttribute('aria-expanded', isOpen);
+            (isOpen ? mainHeader.querySelector('#q') : searchToggle).focus();
+        };
+        searchToggle.addEventListener('click', () => setSearchOpen(true));
+        mainHeader.querySelector('.o_search_close').addEventListener('click', () => setSearchOpen(false));
+        mainHeader.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mainHeader.classList.contains('o_search_open')) {
+                setSearchOpen(false);
+            }
+        });
+
+        // When the section tabs overflow, the current one is scrolled into view, and the edges
+        // under which the others scroll fade out. The tabs are measured in their final font.
+        const sections = document.querySelector('.o_sections');
+        const updateSectionsFade = () => {
+            const scrollEnd = sections.scrollWidth - sections.clientWidth;
+            sections.classList.toggle('o_scroll_start', sections.scrollLeft > 0);
+            sections.classList.toggle('o_scroll_end', sections.scrollLeft < scrollEnd - 1);
+        };
+        document.fonts.ready.then(() => {
+            const activeSection = sections.querySelector('.nav-link.active');
+            if (activeSection) {
+                const offset = activeSection.getBoundingClientRect().left - sections.getBoundingClientRect().left;
+                sections.scrollLeft += offset - (sections.clientWidth - activeSection.offsetWidth) / 2;
+            }
+            updateSectionsFade();
+        });
+        sections.addEventListener('scroll', updateSectionsFade, { passive: true });
+        window.addEventListener('resize', updateSectionsFade);
     });
 
 })();

@@ -1,4 +1,4 @@
-<div class="o_main_header d-flex align-items-center border-bottom">
+<div class="o_main_header d-flex align-items-center border-bottom {{ 'o_search_open' if pagename == 'search' else '' }}">
     <div class="o_logo_wrapper flex-shrink-0">
         <a href="{{ pathto(master_doc) }}" class="o_logo">
             <img
@@ -15,7 +15,7 @@
         </a>
     </div>
     {%- include "layout_templates/searchbox.html" %}
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex align-items-center gap-1 gap-sm-2 ms-auto">
         {%- include "layout_templates/version_switcher.html" %}
         <a
             href="https://www.odoo.com/trial"
@@ -23,6 +23,17 @@
         >
             {{- _('Try Odoo') }}<small><i class="o_icon" data-icon="call_made" aria-hidden="true"></i></small>
         </a>
+        {# Below md, the search field is folded into this button, see layout.js #}
+        <button
+            type="button"
+            class="o_search_toggle o_icon_button btn d-md-none"
+            title="{{ _('Search') }}"
+            aria-controls="searchbox"
+            aria-expanded="{{ 'true' if pagename == 'search' else 'false' }}"
+            aria-label="{{ _('Search') }}"
+        >
+            <i class="o_icon" data-icon="search" aria-hidden="true"></i>
+        </button>
         {%- include "layout_templates/language_switcher.html" %}
         <button
             type="button"
