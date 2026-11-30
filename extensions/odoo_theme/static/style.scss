@@ -388,7 +388,8 @@ header.o_headers {
         top: $o-headers-height;
         // The text of the first entry starts at the height of the page title.
         padding-top: calc(#{map-get($spacers, 5)} - #{$o-menu-entry-padding-y});
-        height: calc(100vh - #{$o-headers-height});
+        // Above the footer when it is in view, see layout.js
+        height: calc(100vh - #{$o-headers-height} - var(--o-footer-overlap, 0px));
     }
 }
 
@@ -525,7 +526,7 @@ aside.o_page_toc {
         flex-direction: column;
         padding: map-get($spacers, 5) map-get($spacers, 3) map-get($spacers, 5) 0;
         height: fit-content;
-        max-height: calc(100vh - #{$o-headers-height});
+        max-height: calc(100vh - #{$o-headers-height} - var(--o-footer-overlap, 0px));
 
         @include media-breakpoint-up(xl) {
             display: flex;
@@ -654,39 +655,17 @@ aside.o_page_toc {
 //------------------------------------------------------------------------------
 
 #wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 100%);
-
-    @include media-breakpoint-up(lg) {
-        grid-template-columns: $o-side-nav-width minmax(0, 1fr);
-    }
-
-    @include media-breakpoint-up(xl) {
-        grid-template-columns: $o-side-nav-width minmax(0, 1fr) $o-on-page-width;
-    }
+    @include o-layout-grid;
 }
 
 main.container-fluid {
-    $-padding-x: map-get($spacers, 4);
-
     position: relative;
-    padding: map-get($spacers, 5) $-padding-x;
-    max-width: calc(#{$o-content-max-width} + #{$-padding-x * 2});
-
-    @include media-breakpoint-up(lg) {
-        grid-column: 2 / -1;
-    }
-
-    @include media-breakpoint-up(xl) {
-        grid-column: 2;
-    }
+    @include o-content-column;
+    padding-top: map-get($spacers, 5);
+    padding-bottom: map-get($spacers, 5);
 
     &.o_index, &.o_fullwidth_page, &.o_has_code_column {
-        max-width: calc(#{$o-content-wide-max-width} + #{$-padding-x * 2});
-
-        @include media-breakpoint-up(lg) {
-            grid-column: 2 / -1;
-        }
+        @include o-content-column($wide: true);
     }
 }
 
@@ -1701,32 +1680,29 @@ text.heavy-text {
 // Footer
 //------------------------------------------------------------------------------
 
+// On the layout grid, in line with the content of the page above it
 footer {
     .o_get_help {
-        padding-top: $o-padding-l;
-        padding-bottom: $o-padding-l;
+        @include o-layout-grid;
+        padding: map-get($spacers, 5) 0;
         background: var(--#{$prefix}tertiary-bg);
+    }
 
-        @include media-breakpoint-up(lg) {
-            padding-left: calc(#{$o-side-nav-width} + #{$o-padding-l})
-        }
+    .o_get_help_content {
+        @include o-content-column;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: map-get($spacers, 4);
 
         h4 {
-            margin-bottom: $o-margin-s;
+            margin-bottom: .75rem;
             color: var(--#{$prefix}emphasis-color);
-            font-weight: $font-weight-bolder;
         }
+    }
 
-        .btn-outline-secondary {
-            --#{$prefix}btn-color: var(--#{$prefix}emphasis-color);
-            --#{$prefix}btn-border-color: var(--o-border-strong);
-            --#{$prefix}btn-hover-color: var(--#{$prefix}emphasis-color);
-            --#{$prefix}btn-hover-bg: var(--o-surface-active);
-            --#{$prefix}btn-hover-border-color: var(--o-border-strong);
-            --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
-            --#{$prefix}btn-active-bg: var(--o-surface-active);
-            --#{$prefix}btn-active-border-color: var(--o-border-strong);
-        }
-
+    &.o_wide .o_get_help_content {
+        @include o-content-column($wide: true);
     }
 }

@@ -56,3 +56,43 @@
     letter-spacing: normal;
     color: inherit;
 }
+
+// Layout
+// ------------------------------------------------------------------
+
+// The columns of the page: side navigation, content and "On this page".
+@mixin o-layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 100%);
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: $o-side-nav-width minmax(0, 1fr);
+    }
+
+    @include media-breakpoint-up(xl) {
+        grid-template-columns: $o-side-nav-width minmax(0, 1fr) $o-on-page-width;
+    }
+}
+
+// The content in the layout grid, also over the "On this page" column when wide.
+@mixin o-content-column($wide: false) {
+    $-padding-x: map-get($spacers, 4);
+    $-max-width: if($wide, $o-content-wide-max-width, $o-content-max-width);
+
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: $-padding-x;
+    padding-left: $-padding-x;
+    width: 100%;
+    max-width: calc(#{$-max-width} + #{$-padding-x * 2});
+
+    @include media-breakpoint-up(lg) {
+        grid-column: 2 / -1;
+    }
+
+    @if not $wide {
+        @include media-breakpoint-up(xl) {
+            grid-column: 2;
+        }
+    }
+}

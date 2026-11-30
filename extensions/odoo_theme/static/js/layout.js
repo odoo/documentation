@@ -93,6 +93,22 @@
         });
         sections.addEventListener('scroll', updateSectionsFade, { passive: true });
         window.addEventListener('resize', updateSectionsFade);
+
+        // The side navigation and "On this page" stick under the header, as tall as the window.
+        // When the footer comes into view, they end above it: it would push them under the header.
+        const footer = document.querySelector('footer');
+        const stickyColumns = document.querySelectorAll('.o_side_nav, aside.o_page_toc');
+        let footerOverlap = 0;
+        const updateFooterOverlap = () => {
+            const overlap = Math.max(0, Math.ceil(window.innerHeight - footer.getBoundingClientRect().top));
+            if (overlap !== footerOverlap) {
+                footerOverlap = overlap;
+                stickyColumns.forEach(column => column.style.setProperty('--o-footer-overlap', `${overlap}px`));
+            }
+        };
+        document.addEventListener('scroll', updateFooterOverlap, { passive: true });
+        window.addEventListener('resize', updateFooterOverlap);
+        updateFooterOverlap();
     });
 
 })();
