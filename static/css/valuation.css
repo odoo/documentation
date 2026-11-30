@@ -7,10 +7,17 @@ h3 { clear: both !important; }
 
 /* Boxes holding the examples */
 .alternatives, .accounting-entries, .journal-entries {
-    border: 1px solid #d5d5d5;
-    background-color: #f8f8f8;
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-tertiary-bg);
     padding: 0 !important;
     font-size: 14px;
+}
+/* The outer cells of their tables are off the edges of the boxes */
+:is(.alternatives, .accounting-entries, .journal-entries) .table > :not(caption) > * > :first-child {
+    padding-left: .5rem;
+}
+:is(.alternatives, .accounting-entries, .journal-entries) .table > :not(caption) > * > :last-child {
+    padding-right: .5rem;
 }
 
 /* Costing methods table - see valuation-cheat-sheet.js */

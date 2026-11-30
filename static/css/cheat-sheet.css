@@ -2,24 +2,27 @@
 
 /* Highlighting of the selected options and of the related cells */
 label:hover {
-    background-color: hsl(0, 0%, 94%);
+    background-color: var(--bs-secondary-bg);
     cursor: pointer;
 }
 .related {
-    background-color: hsl(317deg 16% 90%) !important;
-    border: 1px solid #000000 !important;
+    background-color: var(--bs-primary-bg-subtle) !important;
+    border: 1px solid var(--bs-emphasis-color) !important;
     transition: background-color .3s, border-color .3s, color .3s;
 }
 .secondary {
-    background-color: hsl(180deg 67% 94%) !important;
+    background-color: var(--bs-info-bg-subtle) !important;
     transition: .3s;
 }
 .highlight-op {
-    background-color: hsl(317deg 16% 90%) !important;
+    background-color: var(--bs-primary-bg-subtle) !important;
     transition: .3s;
 }
 
-/* Controls of the dynamic examples */
+/* Controls of the dynamic examples, in the selection color of the theme */
+input {
+    accent-color: var(--bs-link-color);
+}
 .chart-controls label,
 .entries-control label,
 .valuation-controls label,
@@ -69,8 +72,7 @@ label:hover {
 }
 @media (min-width: 992px) {
     .chart-of-accounts .highlight-op {
-        background-color: #030035;
-        border-bottom: 1px solid #000000 !important;
+        border-bottom: 1px solid var(--bs-emphasis-color) !important;
     }
 }
 
