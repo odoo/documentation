@@ -16,6 +16,7 @@
     --o-text-secondary: #{$gray-700};
     --o-border-strong: #{$gray-400};
     --o-surface-active: #{mix($link-color, $white, 10%)};
+    --o-focus-ring-color: #{rgba($link-color, .5)};
     --o-code-lineno-color: #{$gray-500};
 }
 
@@ -23,6 +24,7 @@
     --o-text-secondary: #B3B4B8;
     --o-border-strong: #56575E;
     --o-surface-active: #{mix($link-color-dark, $body-bg-dark, 15%)};
+    --o-focus-ring-color: #{rgba($link-color-dark, .5)};
     --o-code-lineno-color: #6E6F77;
 }
 
@@ -70,8 +72,12 @@ body {
     visibility: hidden !important;
 }
 
+// Every button has the focus ring of the theme, whatever its variant.
+.btn {
+    --#{$prefix}btn-focus-box-shadow: 0 0 0 #{$btn-focus-width} var(--o-focus-ring-color);
+}
+
 :where(.btn) {
-    --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($teal)};
     --#{$prefix}btn-active-border-color: transparent;
     --#{$prefix}btn-disabled-border-color: transparent;
 }
@@ -79,6 +85,54 @@ body {
 @include color-mode(dark) {
     .btn-primary {
         @include button-variant($o-primary-dark, $o-primary-dark);
+    }
+}
+
+// The secondary buttons of Odoo: gray, a darker gray on hover, and the selection teal when pressed.
+$-secondary-pressed: (
+    active-background: var(--o-surface-active),
+    active-border: var(--#{$prefix}link-color),
+    active-color: var(--#{$prefix}emphasis-color),
+);
+
+.btn-secondary {
+    @include button-variant(
+        $gray-300, $gray-300, $gray-900,
+        $hover-background: $gray-400, $hover-border: $gray-400, $hover-color: $black,
+        $disabled-background: $gray-300, $disabled-border: $gray-300, $disabled-color: $gray-900,
+        $-secondary-pressed...
+    );
+}
+
+.btn-outline-secondary {
+    @include button-variant(
+        transparent, $gray-300, $gray-900,
+        $hover-background: $gray-200, $hover-border: $gray-300, $hover-color: $black,
+        $disabled-background: transparent, $disabled-border: $gray-300, $disabled-color: $gray-900,
+        $-secondary-pressed...
+    );
+}
+
+@include color-mode(dark) {
+    .btn-secondary {
+        @include button-variant(
+            $body-bg-dark, $border-color-dark, $body-color-dark,
+            $hover-background: $border-color-dark, $hover-border: $border-color-dark,
+            $hover-color: $body-color-dark,
+            $disabled-background: $border-color-dark, $disabled-border: $border-color-dark,
+            $disabled-color: $body-color-dark,
+            $-secondary-pressed...
+        );
+    }
+
+    .btn-outline-secondary {
+        @include button-variant(
+            transparent, $border-color-dark, $body-color-dark,
+            $hover-background: $border-color-dark, $hover-border: $border-color-dark, $hover-color: $white,
+            $disabled-background: transparent, $disabled-border: $border-color-dark,
+            $disabled-color: $body-color-dark,
+            $-secondary-pressed...
+        );
     }
 }
 
@@ -638,6 +692,7 @@ main.container-fluid {
                 --#{$prefix}btn-hover-border-color: var(--o-text-secondary);
                 --#{$prefix}btn-active-color: var(--#{$prefix}body-bg);
                 --#{$prefix}btn-active-bg: var(--o-text-secondary);
+                --#{$prefix}btn-active-border-color: var(--o-text-secondary);
             }
 
             .btn-light {
@@ -649,6 +704,7 @@ main.container-fluid {
                 --#{$prefix}btn-hover-border-color: var(--o-border-strong);
                 --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
                 --#{$prefix}btn-active-bg: var(--o-border-strong);
+                --#{$prefix}btn-active-border-color: var(--o-border-strong);
             }
         }
 
@@ -1608,6 +1664,7 @@ footer {
             --#{$prefix}btn-hover-border-color: var(--o-border-strong);
             --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
             --#{$prefix}btn-active-bg: var(--o-surface-active);
+            --#{$prefix}btn-active-border-color: var(--o-border-strong);
         }
 
     }
