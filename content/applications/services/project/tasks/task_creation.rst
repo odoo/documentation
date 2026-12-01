@@ -2,8 +2,8 @@
 Task creation
 =============
 
-Tasks in Odoo Project can be created manually or automatically, including from emails or website
-forms.
+Tasks in Odoo Project can be created manually or automatically, including from emails, website
+forms or sales orders.
 
 Manual task creation
 ====================
@@ -11,12 +11,12 @@ Manual task creation
 Open the Project app and choose the desired project. Create a new task by doing one of the
 following:
 
- - Clicking the :icon:`fa-plus` (:guilabel:`plus`) button in the upper left corner. This creates
+ - Clicking :guilabel:`New` in the upper left corner. This creates
    a new task in the first stage of your Kanban view.
  - Pressing the :icon:`fa-plus` (:guilabel:`plus`) button next to the Kanban stage name. This
    creates a new task in this Kanban stage.
 
-Fill in the :guilabel:`Task Title` and add one or more :guilabel:`Assignees`, then click
+Fill in the :guilabel:`Task Title`, add one or more :guilabel:`Assignees`, then click
 :guilabel:`Add`.
 
 .. _task_creation/task-configuration:
@@ -91,7 +91,7 @@ Fill in the :guilabel:`Create tasks by sending an email to` field as follows:
 .. image:: task_creation/email-configuration.png
    :alt: View of the email alias chosen on the dashboard view in Odoo Project
 
-Once configured, the email alias can be seen under the name of your project on the Kanban dashboard.
+Once configured, the email alias appears under your project's name on the Kanban dashboard.
 
 When an email is sent to the alias, the email is automatically converted into a project task. The
 following rules apply:
@@ -102,6 +102,8 @@ following rules apply:
 - The whole content of the email is additionally displayed in the **chatter**.
 - All the recipients of the email (To/Cc/Bcc) that are Odoo users are automatically added as
   **followers** of the task.
+
+.. _task_creation/website_form:
 
 Creating tasks from a website form
 ==================================
@@ -114,7 +116,7 @@ website to trigger the creation of tasks in a project.
 #. In the website editor, edit the following fields:
 
    - :guilabel:`Action`: select :guilabel:`Create a Task`.
-   - :guilabel:`Project`: choose the project that you want the new tasks to be created in.
+   - :guilabel:`Project`: choose the project where you want the new tasks to be created.
 
 #. :ref:`Customize the form <website/dynamic_content/form>`.
 
@@ -123,3 +125,18 @@ by the form's corresponding fields.
 
 .. seealso::
    :doc:`Dynamic website content <../../../websites/website/web_design/building_blocks/dynamic_content>`
+
+.. _task_creation/sales_order:
+
+Creating tasks from a sales order
+=================================
+
+If the Sales app is installed, the automatic creation of a new task for any sales order can be configured by
+following these steps:
+
+#. Go to :menuselection:`Sales --> Products --> Products`.
+#. Select a service product.
+#. In the :guilabel:`Create on Order` field, select :guilabel:`Task`.
+#. In the :guilabel:`Project` field, select the project in which you want the task to be created by default.
+
+When a sales order is confirmed, a new task is created within the specified project.
