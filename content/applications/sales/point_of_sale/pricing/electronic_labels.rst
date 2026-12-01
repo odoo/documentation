@@ -37,7 +37,8 @@ Pricer setup
       The names for these variables must be **identical** in your Pricer database.
 
 #. Create a template named `NORMAL`. This template is used to display information on your digital
-   tags.
+   tags. Also create a template named `PROMO`, used for products with a :guilabel:`Pricer Sales
+   Pricelist`.
 
 Once your account, stores, variables, and template are configured on Pricer, you can proceed with
 the setup of your Odoo database.
@@ -91,8 +92,9 @@ Pricer tags
 For a label to display specific product information, the label needs to be associated with the
 product. To do so:
 
-#. Open the product form by going to :menuselection:`Point of Sale --> Products --> Products` and
-   clicking :guilabel:`New` or selecting an existing product.
+#. Open the product variant form by going to :menuselection:`Point of Sale --> Products -->
+   Product Variants` and clicking :guilabel:`New` or selecting an existing product variant. This
+   menu requires the :guilabel:`Variants` setting.
 
    .. note::
       If you are creating a new product, configure and save it before associating any Pricer tags.
@@ -128,7 +130,7 @@ modifications to:
    - Currency
    - Associated Pricer store or Pricer tags
 
-To force the update, activate the :ref:`developer mode <developer-mode>`. Then:
+To force the update:
 
 #. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Stores`.
 #. Select the desired store(s).
@@ -138,8 +140,8 @@ To force the update, activate the :ref:`developer mode <developer-mode>`. Then:
    - Currency
    - Associated Pricer store or Pricer tags
 
-Alternatively, click :guilabel:`Update all tags` to force the update of every tag, regardless of
-whether changes were made.
+Alternatively, activate the :ref:`developer mode <developer-mode>` and click :guilabel:`Update all
+tags` to force the update of every tag, regardless of whether changes were made.
 
 .. image:: electronic_labels/update-all.png
    :alt: Update all Pricer tags

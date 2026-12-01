@@ -32,6 +32,10 @@ page from the following table to set them up.
      - :doc:`Brazilian - Accounting<../../../finance/fiscal_localizations/brazil>`
      - `l10n_br`
      - The base module to manage the accounting chart and localization for Brazil.
+   * - KHQR
+     - Cambodia - Accounting
+     - `l10n_kh`
+     - The base module to manage the accounting chart and localization for Cambodia.
    * - FPS
      - :doc:`Hong Kong - Accounting<../../../finance/fiscal_localizations/hong_kong>`
      - `l10n_hk`
@@ -70,10 +74,13 @@ Create the payment method
 #. Go to :menuselection:`Configuration --> Payment Methods` and create a payment method.
 #. Set a bank-type journal.
 #. Select :guilabel:`Bank App (QR Code)` under the :guilabel:`Integration` section.
-#. Select the :guilabel:`QR Code Format` from the dropdown menu.
+#. Select the :guilabel:`QR Code Format` from the dropdown menu. If only one format is available,
+   this field is hidden and set automatically.
 
    - Select :guilabel:`SEPA Credit Transfer QR` if you are part of the Single Euro Payments Area
      (SEPA).
+   - Select :guilabel:`Swiss QR bill` for Switzerland.
+   - Select :guilabel:`QRIS` for Indonesia.
    - Select :guilabel:`EMV Merchant-Presented QR-code` for other QR code types.
 
 .. image:: qr_code_payment/qr-payment-methods-setting.png

@@ -15,16 +15,16 @@ payments, or :guilabel:`Bank` to use it for card payments.
    :alt: Creating a new payment method for a POS.
 
 .. note::
-   Selecting a :guilabel:`bank` journal automatically adds the :guilabel:`Use a Payment Terminal`
-   field in which you can add your :doc:`payment terminal's information
-   <payment_methods/terminals>`.
+   With a :guilabel:`bank` journal, setting the :guilabel:`Integration` field to
+   :guilabel:`Terminal` adds the :guilabel:`Integrate with` field in which you can add your
+   :doc:`payment terminal's information <payment_methods/terminals>`.
 
 .. seealso::
    :doc:`payment_methods/terminals`.
 
 Once the payment method is created, you can select it in your POS settings. To do so, go to the
-:ref:`POS' settings <configuration/settings>`, click :guilabel:`Edit`, and add the payment method
-under the :guilabel:`Payments` section.
+:ref:`POS' settings <configuration/settings>` and add the payment method under the
+:guilabel:`Payment` section.
 
 .. toctree::
    :titlesonly:

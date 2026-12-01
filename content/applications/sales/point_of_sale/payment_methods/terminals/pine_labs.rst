@@ -7,7 +7,7 @@ customer transactions through several `physical terminals
 <https://www.pinelabs.com/contact-sales?tab=new&form=instorepayments>`_.
 
 .. important::
-   - The Odoo Pine Labs module is only available for Indian companies.
+   - The Odoo Pine Labs module is only available for companies whose currency is INR.
    - Pine Labs terminals accept credit/debit cards (Visa, MasterCard, and RuPay) and UPI QR codes
      by swiping, scanning, or tapping.
 
@@ -30,13 +30,9 @@ following credentials:
 Odoo configuration
 ==================
 
-To enable Pine Labs in Odoo, first :ref:`install the POS Pine Labs module <general/install>` to
-make it visible in the list of payment terminals. Then, follow these steps to connect the Pine Labs
-terminal with Odoo Point of Sale:
+To enable Pine Labs in Odoo, first :ref:`install the POS Pine Labs module <general/install>`.
+Then, follow these steps to connect the Pine Labs terminal with Odoo Point of Sale:
 
-#. Go to :menuselection:`Point of Sale --> Configuration --> Settings`, scroll down to the
-   :guilabel:`Payment Terminals` section, enable the relevant :ref:`payment terminal
-   <pos/terminals/configuration>`, and click :guilabel:`Save`.
 #. Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods` and :doc:`create a
    payment method <../../payment_methods>`.
 #. Set the :guilabel:`Journal` field to :guilabel:`Bank`.

@@ -6,8 +6,9 @@ Working with **serial numbers** and **lots** allows tracking your products' move
 are tracked, the system identifies their location based on their last movement.
 
 To enable traceability, go to :menuselection:`Point of Sale --> Products --> Products`. Then,
-select a product and check the :guilabel:`Tracking By Unique Serial Number` or the
-:guilabel:`Tracking By Lots` box in the :guilabel:`Inventory` tab.
+select a product, tick :guilabel:`Track Inventory` in the :guilabel:`General Information` tab, and
+select :guilabel:`By Unique Serial Number` or :guilabel:`By Lots`. This option requires the
+:guilabel:`Lots & Serial Numbers` setting in the Inventory app.
 
 .. image:: serial_numbers/product-form-traceability.png
    :align: center

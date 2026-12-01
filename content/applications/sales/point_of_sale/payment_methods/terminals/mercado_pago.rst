@@ -82,7 +82,8 @@ Payment method
 #. :doc:`Create the related payment method <../../payment_methods>` by going to
    :menuselection:`Point of Sale --> Configuration --> Payment Methods`.
 #. Set the journal type as :guilabel:`Bank`
-#. Select :guilabel:`Mercado Pago` in the :guilabel:`Use a Payment Terminal` field.
+#. Set the :guilabel:`Integration` field to :guilabel:`Terminal` and select :guilabel:`Mercado
+   Pago` in the :guilabel:`Integrate with` field.
 #. Fill in the mandatory fields with the :ref:`previously generated credentials
    <pos-mercado-pago-credentials>`:
 
@@ -90,7 +91,8 @@ Payment method
    - Fill in the :guilabel:`Production secret key` field using the webhook secret key.
    - Fill in the :guilabel:`Terminal S/N` field using the terminal serial number. You can find it at
      the back of your terminal.
-   - Click the :guilabel:`Force PDV` button to activate the Point of Sale mode.
+   - Activate the :ref:`developer mode <developer-mode>` and click the :guilabel:`Force PDV`
+     button to activate the Point of Sale mode.
 
 .. image:: mercado_pago/payment-method.png
    :alt: Form to create a new payment method.

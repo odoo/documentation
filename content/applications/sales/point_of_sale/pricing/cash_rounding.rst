@@ -17,17 +17,14 @@ Configuration
 =============
 
 Go to :menuselection:`Point of Sale --> Configuration --> Settings`
-and enable *Cash Rounding*, then click on *Save*.
+and enable *Cash Rounding* in the *Payment* section.
 
 .. image:: cash_rounding/cash_rounding01.png
     :align: center
 
-Go to :menuselection:`Point of Sale --> Configuration --> Point of
-Sale`, open the point of sale you want to configure, and enable the
-*Cash Rounding* option.
-
 To define the **Rounding Method**, open the drop-down list and click
-on *Create and Edit...*.
+on *Create and Edit...*. Tick *Only on cash methods* to apply the
+rounding to cash payments only.
 
 Define here your *Rounding Precision*, *Profit Account*, and
 *Loss Account*, then save both the Rounding Method and your Point

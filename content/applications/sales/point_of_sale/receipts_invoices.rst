@@ -5,11 +5,11 @@ Receipts and invoices
 Receipts
 ========
 
-Set up receipts by going to :menuselection:`Point of Sale --> Configuration --> Point of Sale`,
+Set up receipts by going to :menuselection:`Point of Sale --> Configuration --> Settings`,
 selecting a POS, and scrolling down to the :guilabel:`Bills & Receipts` section.
 
-To **customize** the **header** and **footer**, activate :guilabel:`Header & Footer` and fill in
-both fields with the information to be printed on the receipts.
+To **customize** the **header** and **footer**, activate :guilabel:`Custom Header & Footer` and
+fill in both fields with the information to be printed on the receipts.
 
 To **print receipts** automatically once the payment is registered, enable the :guilabel:`Automatic
 Receipt Printing` setting.
@@ -106,5 +106,5 @@ Odoo backend.
 
 To use this feature, you have to enable QR codes on receipts by going to :menuselection:`Point of
 Sale --> Configuration --> Settings`. Then, select the POS in the :guilabel:`Point of Sale` field,
-scroll down to the :guilabel:`Bills & Receipts` section and enable :guilabel:`Use QR code on
-ticket`.
+scroll down to the :guilabel:`Bills & Receipts` section and enable :guilabel:`Self-service
+invoicing`.

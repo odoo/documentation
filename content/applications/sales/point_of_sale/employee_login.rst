@@ -27,7 +27,9 @@ settings <configuration/settings>`. Then,
 
 .. note::
    - Leaving the :guilabel:`Basic rights` field empty allows all employees to log in.
-   - Leaving the :guilabel:`Advanced rights` field empty grants extended rights to Odoo users only.
+   - Employees linked to users with the Point of Sale :guilabel:`Administrator` access right are
+     automatically granted advanced rights. Leaving the :guilabel:`Advanced rights` field empty
+     grants extended rights to these employees only.
 
 .. tip::
    Click the :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) button on the top right corner of
@@ -60,19 +62,20 @@ settings <configuration/settings>`. Then,
       - Manually select another :doc:`pricelist <pricing/pricelists>`.
       - Enter promotional codes.
       - :doc:`Manually apply discounts <pricing/discounts>`.
-      - Manually :ref:`change a product's price <pos/sell>`.
+      - Manually :ref:`change a product's price <pos/sell>`, unless the :guilabel:`Price Control`
+        setting is enabled.
       - Switch between :doc:`fiscal positions <pricing/fiscal_position>`.
 
    .. tab:: Advanced rights
 
       In addition to the basic rights, employees with advanced rights can also:
 
-      - Access the Odoo backend interface.
       - Create products.
       - :ref:`Close the current POS session <pos/session-close>`.
 
       .. note::
-         An employee with advanced POS rights who is not a database user cannot access the backend.
+         The :guilabel:`Backend` menu is only available when the logged-in employee is linked to the
+         same Odoo user as the one running the POS session.
 
 .. _pos/employee_login/use:
 
@@ -109,15 +112,15 @@ the employee's profile in the **Employees** module:
 #. Navigate to the **Employees** module.
 #. Open the form view of the specific employee.
 #. Go to the :guilabel:`Settings` tab.
-#. The :guilabel:`Attendance/Point of Sale/Manufacturing` category offers two options:
+#. The :guilabel:`Attendance/Point of Sale` category offers two options:
 
    - Manually enter any badge ID in the :guilabel:`Badge ID` field.
    - Click :guilabel:`Generate` to create a unique badge ID automatically.
 #. Click :guilabel:`Print Badge` to generate a barcode representation of the assigned badge ID.
 
 To switch users within an open POS session using a badge, you must first lock the session. To do so,
-click the :icon:`fa-lg fa-lock` icon (:guilabel:`lock`) to return to the login screen. Then, the new
-employee can scan their badge to log in.
+click the :icon:`fa-lg fa-unlock` icon (:guilabel:`lock`) to return to the login screen. Then, the
+new employee can scan their badge to log in.
 
 .. _pos/employee_login/pin:
 
@@ -131,7 +134,7 @@ session. To set up a PIN code for an employee:
 #. Open the form view of the relevant employee.
 #. Go to the :guilabel:`Settings` tab.
 #. Enter a desired numerical code in the :guilabel:`PIN Code` field of the
-   :guilabel:`Attendance/Point of Sale/Manufacturing` category.
+   :guilabel:`Attendance/Point of Sale` category.
 
 .. note::
    The PIN code must consist of a sequence of digits only.

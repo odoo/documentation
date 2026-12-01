@@ -187,6 +187,8 @@ When using scales in commercial transactions, the database integrated with a sca
 configured to meet specific European requirements. This includes supporting at least three decimal
 places for accuracy and using proper rounding for units of measure, such as `kg` instead of generic
 `units`.
+These checks require the **LNE electronic scale certification for PoS**
+(`l10n_eu_iot_scale_cert`) module to be :ref:`installed <general/install>`.
 
 If the database is not compliant, a red :icon:`fa-balance-scale` (:guilabel:`scale`) icon displays
 as a warning. Click this icon to view the reasons for non-compliance and then select

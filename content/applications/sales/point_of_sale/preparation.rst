@@ -63,7 +63,8 @@ The display card shows:
 - The :guilabel:`Average time` employees usually take to complete an order.
 
 .. tip::
-   Click the :guilabel:`Kitchen Display` app icon on your Odoo Dashboard for quicker access.
+   If a POS :guilabel:`Is a Bar/Restaurant`, click the :guilabel:`Kitchen Display` app icon on your
+   Odoo Dashboard for quicker access.
 
 Using the preparation display
 -----------------------------
@@ -106,4 +107,6 @@ designed for customers, provides an overview of orders that are:
 - :guilabel:`Almost there`, indicating they are taken care of.
 
 .. note::
-   The order number can be found at the top of the customer's receipt.
+   - The order number can be found at the top of the customer's receipt.
+   - The :guilabel:`Order Status Screen` button requires the :doc:`self-ordering <self_order>`
+     module, installed automatically when a POS :guilabel:`Is a Bar/Restaurant`.

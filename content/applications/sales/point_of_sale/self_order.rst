@@ -33,8 +33,9 @@ You can choose between :guilabel:`QR menu`, :guilabel:`QR menu + Ordering`, and 
         from Odoo <https://www.odoo.com/app/point-of-sale-restaurant-qr-code>`_.
 
       .. note::
-         In **restaurants**, printing or downloading QR codes generates as many QR codes as the
-         number of available tables. In **shops**, it generates only one generic QR code.
+         In **restaurants** using :guilabel:`QR menu + Ordering` with :guilabel:`Table` service,
+         printing or downloading QR codes generates as many QR codes as the number of available
+         tables. Otherwise, it generates a generic sheet with the same QR code.
 
       To customize QR codes, scan the relevant QR code to acquire its URL, then use a QR code
       generator (e.g., `QR code monkey <https://www.qrcode-monkey.com>`_ or `QR code generator
@@ -87,7 +88,11 @@ To further configure the self-ordering options, use the settings in the :guilabe
       :guilabel:`Table` or :guilabel:`Pickup zone`. Then, in the :guilabel:`Pay after` field, define
       when customers pay. Depending on the self-ordering type, service location, and POS type,
       customers can pay after their :guilabel:`Meal` or after :guilabel:`Each order` and choose from
-      different payment options.
+      different payment options. Paying after :guilabel:`Each order` requires Odoo Enterprise and
+      automatically enables the :doc:`Preparation Display <preparation>`.
+
+      For restaurants with the :guilabel:`Eat in / Take out` setting enabled, enable
+      :guilabel:`Allow takeout order` to let self-ordering customers set their order for takeout.
 
       .. tabs::
 
@@ -102,9 +107,9 @@ To further configure the self-ordering options, use the settings in the :guilabe
 
             - **Shops**: Customers can only be served at the :guilabel:`Pickup zone` and pay after
               :guilabel:`Each order`.
-            - Customers can pay :doc:`online </applications/finance/payment_providers>` or using any
-              configured :doc:`payment method <payment_methods>`. If the :guilabel:`Online Payment`
-              field is left empty, customers pay at the cashier.
+            - Customers pay :doc:`online </applications/finance/payment_providers>` using the
+              payment method selected in the :guilabel:`Online Payment` field. If the
+              :guilabel:`Online Payment` field is left empty, customers pay at the cashier.
 
          .. group-tab:: Kiosk
 
@@ -181,7 +186,7 @@ displaying printed QR codes or installing a self-service kiosk.
 
       - Scanning a downloaded or printed QR code; or
       - Clicking the :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) icon on the POS card,
-        then :guilabel:`Mobile Menu`.
+        then :guilabel:`Mobile Menu` (:guilabel:`QR menu + Ordering` only).
 
       On the customers' end,
 

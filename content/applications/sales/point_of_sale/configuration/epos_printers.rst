@@ -13,7 +13,8 @@ To use an ePos printer in Point of Sale:
 
 #. :ref:`Access the POS settings <configuration/settings>`.
 #. Activate the :guilabel:`ePos Printer` feature.
-#. Fill in the field with your ePos IP address.
+#. Fill in the field with your ePos IP address. Alternatively, enter the printer's serial number
+   if the :guilabel:`Automatic Certificate Update` option is enabled in the printer's settings.
 
 .. image:: epos_printers/setting.png
    :alt: setting to enable the ePos printer feature

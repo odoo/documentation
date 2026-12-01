@@ -9,19 +9,15 @@ into a POS session.
 Configuration
 =============
 
-To use a barcode scanner, you must enable the feature in the Inventory app. Go to
-:menuselection:`Inventory --> Configuration --> Settings`, in the :guilabel:`Barcode` section, tick
-:guilabel:`Barcode Scanner` and save.
-
-.. image:: barcode/barcode-inventory.png
-   :align: center
-   :alt: barcode setting in the Inventory application
+To use a barcode scanner, go to the :ref:`POS settings <configuration/settings>` and, in the
+:guilabel:`Barcodes` setting of the :guilabel:`Inventory` section, select the :guilabel:`Barcode
+Nomenclature` to use.
 
 .. seealso::
    - :doc:`Set up a barcode scanner </applications/inventory_and_mrp/barcode/setup/hardware>`
    - :doc:`Activate barcode scanners </applications/inventory_and_mrp/barcode/setup/software>`
 
-Once enabled in **Inventory**, you can use the barcode feature in **Point of Sale** with products
+Once configured, you can use the barcode feature in **Point of Sale** with products
 that have a barcode number assigned.
 
 Assign barcodes
@@ -38,8 +34,8 @@ To your employees
 -----------------
 
 To add an identification number to an employee, go to the **Employees** app and open an **employee
-form**. Choose an identification number for your employee and fill in the :guilabel:`PIN Code`
-field in the :guilabel:`HR Settings` tab.
+form**. Choose an identification number for your employee and fill in the :guilabel:`Badge ID`
+field in the :guilabel:`Settings` tab.
 
 Use barcodes
 ============

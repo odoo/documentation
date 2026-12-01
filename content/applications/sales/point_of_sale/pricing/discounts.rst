@@ -21,7 +21,8 @@ products inside an order.
 Apply a discount on a product
 -----------------------------
 
-From your PoS session interface, use the *Disc* button.
+From your PoS session interface, use the *%* button of the numpad. This button requires the *Line
+Discounts* setting in the *Pricing* section of the :ref:`POS settings <configuration/settings>`.
 
 .. image:: discounts/discounts_01.png
    :align: center
@@ -34,15 +35,15 @@ Apply a global discount
 -----------------------
 
 To apply a discount on the whole order, go to :menuselection:`Point of
-Sale --> Configuration --> Point of Sale` and select your PoS.
+Sale --> Configuration --> Settings` and select your PoS.
 
-Once on your PoS form, select *Global Discounts*, under the *Pricing* category.
+Then, enable *Global Discounts*, under the *Pricing* section.
 
 .. image:: discounts/discounts_02.png
    :align: center
    :alt: View of the feature to enable for global discount
 
-Now, you have a new *Discount* button appearing on your PoS interface.
+Now, you have a new *Discount* button appearing in the *Actions* menu of your PoS interface.
 
 .. image:: discounts/discounts_03.png
    :align: center
@@ -63,8 +64,8 @@ Apply time-limited discounts
 
 To activate time-limited discounts, you must activate the *Pricelists*
 feature. To do so, go to :menuselection:`Point of Sale -->
-Configuration --> Point of Sale` and open your PoS. Then, enable the
-pricelist feature.
+Configuration --> Settings` and select your PoS. Then, enable the
+*Flexible Pricelists* feature.
 
 .. image:: discounts/discounts_05.png
    :align: center
@@ -91,7 +92,7 @@ that pricelist on specific products or on the whole range.
 Using a pricelist with the PoS interface
 ----------------------------------------
 
-On the PoS interface, a new button appears. Use it to select a
+On the PoS interface, click *Actions* and use the *Pricelist* button to select a
 pricelist.
 
 .. image:: discounts/discounts_07.png

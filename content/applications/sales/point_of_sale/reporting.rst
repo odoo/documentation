@@ -11,3 +11,6 @@ and :guilabel:`Orders`.
 
 These statistics are available in a graph or pivot view that you can filter or group depending on
 your needs.
+
+The :guilabel:`Reporting` menu also gives access to the :guilabel:`Sales Details` and
+:guilabel:`Session Report` reports.

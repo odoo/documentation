@@ -5,6 +5,9 @@ Razorpay
 Connecting a Razorpay payment terminal allows you to offer a fluid payment flow to your customers
 and ease the work of your cashiers.
 
+.. important::
+   Razorpay payment terminals are only available for companies whose currency is INR.
+
 .. seealso::
    :doc:`Use Razorpay as apayment provider. <../../../../finance/payment_providers/razorpay>`
 
@@ -35,7 +38,8 @@ Configure the payment method
    :menuselection:`Point of Sale --> Configuration --> Payment Methods`.
 
    #. Set the :guilabel:`Journal` type as :guilabel:`Bank`.
-   #. Select :guilabel:`Razorpay` in the :guilabel:`Use a Payment Terminal` field.
+   #. Set the :guilabel:`Integration` field to :guilabel:`Terminal` and select
+      :guilabel:`Razorpay` in the :guilabel:`Integrate with` field.
    #. Enter your username in the :guilabel:`Razorpay Username` field and your device's serial number
       in the :guilabel:`Razorpay Device Serial No` field.
    #. Fill in the :guilabel:`Razorpay API Key` field with the :ref:`Razorpay API key

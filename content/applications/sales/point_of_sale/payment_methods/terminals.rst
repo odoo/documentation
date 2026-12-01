@@ -16,7 +16,8 @@ To activate a payment terminal and allow processing payments with it, follow the
 
 #. Go to :menuselection:`Point of Sale --> Configuration --> Settings` and scroll down to the
    :guilabel:`Payment Terminals` section.
-#. Enable the relevant terminal.
+#. Enable the relevant terminal. Pine Labs and Tyro are not listed there; :ref:`install
+   <general/install>` the **POS Pine Labs** or **POS Tyro** module instead.
 #. Click :guilabel:`Save`.
 #. Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods` and :doc:`create the
    corresponding payment method <../payment_methods>`.
@@ -26,6 +27,7 @@ To activate a payment terminal and allow processing payments with it, follow the
    - :doc:`Adyen <terminals/adyen>`
    - :doc:`Ingenico <terminals/ingenico>`
    - :doc:`Mercado Pago <terminals/mercado_pago>`
+   - PayTM
    - :doc:`Pine Labs <terminals/pine_labs>`
    - :doc:`Razorpay <terminals/razorpay>`
    - :doc:`SIX <terminals/six>`

@@ -25,11 +25,17 @@ Supported providers:
 - `NoonFood <https://www.noon.com>`_
 - `Postmates <https://www.postmates.com>`_
 - `Rafeeq <https://www.gorafeeq.com/en>`_
+- `Rappi <https://www.rappi.com>`_
 - `SkipTheDishes <https://www.skipthedishes.com/>`_
 - `Swiggy <https://www.swiggy.com>`_
 - `Talabat <https://www.talabat.com>`_
 - `UberEats <https://www.ubereats.com>`_
+- `Wolt <https://wolt.com>`_
 - `Zomato <https://www.zomato.com>`_
+
+.. note::
+   Each provider is only available in specific countries. Synchronizing the menu fails if the
+   company's country is not supported by a selected provider.
 
 Configuration
 =============
@@ -96,6 +102,8 @@ Point of Sale
    - The :guilabel:`Pricelist` and :guilabel:`Fiscal Position` fields are automatically selected
      after saving.
    - A successful store creation triggers a notification.
+   - The :guilabel:`POS ID` field of the :guilabel:`Urban Piper Location` section is filled in
+     automatically and is used as the location's identifier on the UrbanPiper Atlas platform.
    - The store creation process may take 2–3 minutes to reflect changes on the UrbanPiper Atlas
      platform.
    - The store is automatically named after your point of sale name.

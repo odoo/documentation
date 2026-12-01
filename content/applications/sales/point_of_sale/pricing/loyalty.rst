@@ -9,9 +9,9 @@ Configuration
 =============
 
 To activate the *Loyalty Program* feature, go to
-:menuselection:`Point of Sale --> Configuration --> Point of sale` and
-select your PoS interface. Under the Pricing features, select *Loyalty
-Program*
+:menuselection:`Point of Sale --> Configuration --> Settings`. Under the
+*Pricing* section, select *Promotions, Coupons, Gift Card & Loyalty
+Program*.
 
 .. image:: loyalty/loyalty01.png
     :align: center
@@ -31,14 +31,13 @@ Use the loyalty program in your PoS interface
 
 When a customer is set, you will now see the points they will get for
 the transaction and they will accumulate until they are spent. They are
-spent using the button *Rewards* when they have enough points
+spent using the button *Reward* (in the *Actions* menu) when they have enough points
 according to the rules defined in the loyalty program.
 
 .. image:: loyalty/loyalty03.png
     :align: center
 
-You can see the price is instantly updated to reflect the pricelist. You
-can finalize the order in your usual way.
+You can finalize the order in your usual way.
 
 .. note::
     If you select a customer with a default pricelist, it will be

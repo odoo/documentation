@@ -27,9 +27,9 @@ Settings --> Payment Terminals` and enabling :guilabel:`Stripe`.
 Then, create the payment method:
 
 - Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods`, click
-  :guilabel:`Create`, and complete the :guilabel:`Method` field with your payment method's name;
-- Set the :guilabel:`Journal` field as :guilabel:`Bank` and the :guilabel:`Use a Payment Terminal`
-  field as :guilabel:`Stripe`;
+  :guilabel:`New`, and complete the :guilabel:`Method` field with your payment method's name;
+- Set the :guilabel:`Journal` field as :guilabel:`Bank`, the :guilabel:`Integration` field as
+  :guilabel:`Terminal`, and the :guilabel:`Integrate with` field as :guilabel:`Stripe`;
 - Enter your payment terminal serial number in the :guilabel:`Stripe Serial Number` field;
 - Click :guilabel:`Don't forget to complete Stripe connect before using this payment method.`
 
@@ -86,7 +86,7 @@ Link the payment method to a POS
 --------------------------------
 
 To add a **payment method** to your point of sale, go to :menuselection:`Point of Sale -->
-Configuration --> Settings`. Select the POS, scroll down to the :guilabel:`Payments` section, and
+Configuration --> Settings`. Select the POS, scroll down to the :guilabel:`Payment` section, and
 add your payment method for **Stripe** in the :guilabel:`Payment Methods` field.
 
 Troubleshooting

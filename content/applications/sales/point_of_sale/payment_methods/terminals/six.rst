@@ -29,8 +29,7 @@ Prerequisites
 Configure the payment method
 ----------------------------
 
-#. Enable the payment terminal :ref:`in the application settings <configuration/settings>` and
-   :doc:`create a payment method for SIX terminals <../../payment_methods>`.
+#. :doc:`Create a payment method for SIX terminals <../../payment_methods>`.
 #. Set the journal type as :guilabel:`Bank`.
 #. Fill in the :guilabel:`Outstanding Account` field.
 #. Select :guilabel:`Terminal` in the :guilabel:`Integration` field.

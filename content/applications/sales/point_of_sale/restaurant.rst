@@ -110,7 +110,7 @@ follow the next steps:
 #. Click the :icon:`fa-paint-brush` (:guilabel:`Change Floor Background`) icon to select a
    background color, or click :icon:`fa-camera` :guilabel:`File` to upload an image.
 #. Optionally, click the :icon:`fa-pencil-square-o` (:guilabel:`Rename`) icon to rename the
-   :guilabel:`Floor plan`, the :icon:`fa-files-o` (:guilabel:`Clone`) icon to create a copy, or
+   :guilabel:`Floor plan`, the :icon:`fa-copy` (:guilabel:`Clone`) icon to create a copy, or
    the :icon:`fa-trash` (:guilabel:`Delete`) icon to delete it.
 #. Click :icon:`fa-plus-circle` :guilabel:`Table` to add a new table. To edit a table, select it
    and click one of the following icons:
@@ -182,7 +182,7 @@ follow these steps:
 #. On the printer setup form, select the :guilabel:`Printer Type`:
 
    - If the printer is connected to an :doc:`IoT system </applications/general/iot>`, select
-     :guilabel:`Use a printer connected to the IoT`, and choose the relevant :doc:`device
+     :guilabel:`Use a printer connected to the IoT Box`, and choose the relevant :doc:`device
      </applications/general/iot/devices/printer>`. This process requires the IoT app and an IoT
      system.
    - If using an :doc:`Epson printer that does not require an IoT system connection
@@ -207,7 +207,7 @@ The printer is then connected to the point of sale and can print kitchen orders 
    To access all preparation printers from the :ref:`POS settings <configuration/settings>`, scroll
    down to the :guilabel:`Preparation` section, and click :icon:`oi-arrow-right`
    :guilabel:`Printers`. Alternatively, go to :menuselection:`Point of Sale --> Orders -->
-   Preparations Printers`.
+   Preparation Printers`.
 
 .. seealso::
    - :doc:`Connect an IoT system to a POS <configuration/pos_iot>`
@@ -281,14 +281,16 @@ Receipt printing
 ----------------
 
 To allow receipt printing, go to :menuselection:`Point of Sale --> Configuration --> Settings`, and
-enable :guilabel:`Early Receipt Printing` under the :guilabel:`Restaurant Mode` section.
+enable :guilabel:`Early Receipt Printing` under the :guilabel:`Restaurant Mode` section to print
+bills before payment.
 
-After a successful :ref:`order payment <pos/restaurant/bills/payment>`, click :icon:`fa-print`
-:guilabel:`Print Full Receipt` to generate and print a bill.
+Before the :ref:`order payment <pos/restaurant/bills/payment>`, click :icon:`fa-print`
+:guilabel:`Bill` to generate and print a bill.
 
 .. important::
-   If a printer is :doc:`configured and linked <configuration/epos_printers>` to a point of sale,
-   the receipt is automatically printed upon payment confirmation.
+   If a printer is :doc:`configured and linked <configuration/epos_printers>` to a point of sale and
+   the :guilabel:`Automatic Receipt Printing` setting is enabled in the :guilabel:`Bills & Receipts`
+   section, the receipt is automatically printed upon payment confirmation.
 
 .. seealso::
    :doc:`/applications/sales/point_of_sale/receipts_invoices`
@@ -305,8 +307,9 @@ To allow tipping in a POS, go to the :ref:`POS settings <configuration/settings>
 the :guilabel:`Payment` section, enable :guilabel:`Tips`,  and click :guilabel:`Save`.
 
 .. important::
-   - The :guilabel:`Add tip after payment` setting only works for a POS in the United States
-     of America with an :doc:`Adyen <payment_methods/terminals/adyen>` or a :doc:`Stripe
+   - The :guilabel:`Add tip after payment` setting is only available if the POS :guilabel:`Is a
+     Bar/Restaurant`, and only works for a POS in the United States of America with an
+     :doc:`Adyen <payment_methods/terminals/adyen>` or a :doc:`Stripe
      <payment_methods/terminals/stripe>` :ref:`payment terminal <pos/terminals/configuration>`.
    - The :guilabel:`Add tip through payment terminal (Adyen)` setting only works with an
      :ref:`Adyen <adyen/tips>` terminal.
@@ -339,8 +342,9 @@ Tip after payment (US only)
 ---------------------------
 
 To allow tipping after payment for a POS in the United States of America, ensure the :guilabel:`Add
-tip after payment` setting is enabled in the :ref:`POS settings <configuration/settings>`. To
-process tips after payment, follow these steps:
+tip after payment` setting is enabled in the :ref:`POS settings <configuration/settings>` (only
+available if the POS :guilabel:`Is a Bar/Restaurant`). To process tips after payment, follow these
+steps:
 
 #. On the :guilabel:`Payment` screen, select a :guilabel:`Card` payment method linked to a
    :doc:`Stripe <payment_methods/terminals/stripe>` or :doc:`Adyen

@@ -9,8 +9,8 @@ sales order and pay for it directly from your point of sale.
 Select a sales order
 ====================
 
-From the **Point of Sale** application, open a new session. Then, click on
-:guilabel:`Quotations/Orders` to get the complete list of quotations and sales orders created on the
+From the **Point of Sale** application, open a new session. Then, click :guilabel:`Actions` and
+:guilabel:`Quotation/Order` to get the complete list of quotations and sales orders created on the
 sales application.
 
 .. image:: sales_order/pos-interface.png
@@ -20,7 +20,7 @@ sales application.
 .. note::
    To ease finding the right sales order, you can filter that list on the **customer** or on the
    **order reference**. You can also set the customer before clicking on
-   :guilabel:`Quotations/Orders` to reduce the list to one particular customer.
+   :guilabel:`Quotation/Order` to reduce the list to one particular customer.
 
 Apply a down payment or settle the order
 ========================================
@@ -33,9 +33,9 @@ From the list of sales order, select one to make a payment.
 
 You can either:
 
-- Settle the order **partially**: after clicking on :guilabel:`Apply a down payment`, enter the
-  percentage of down payment you want the customer to pay. Then, click on :guilabel:`ok` and proceed
-  with the order.
+- Settle the order **partially**: after clicking on :guilabel:`Apply a down payment (percentage)`
+  or :guilabel:`Apply a down payment (fixed amount)`, enter the percentage or amount of down payment
+  you want the customer to pay. Then, click on :guilabel:`ok` and proceed with the order.
 - Settle the order **completely**: click on :guilabel:`Settle the order` to pay for the total of the
   sales order.
 

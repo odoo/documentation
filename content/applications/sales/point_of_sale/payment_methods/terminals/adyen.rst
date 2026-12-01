@@ -74,16 +74,18 @@ Configure the payment method
 
 Enable the payment terminal :ref:`in the application settings <configuration/settings>` and
 :doc:`create the related payment method <../../payment_methods>`. Set the journal type as
-:guilabel:`Bank` and select :guilabel:`Adyen` in the :guilabel:`Use a Payment Terminal` field.
+:guilabel:`Bank`, set the :guilabel:`Integration` field to :guilabel:`Terminal`, and select
+:guilabel:`Adyen` in the :guilabel:`Integrate with` field.
 
-Finally, fill in the mandatory fields with your :ref:`Adyen API key <adyen/api>`, :ref:`Adyen
-Terminal Identifier <adyen/identifier>`, and :guilabel:`Adyen Merchant Account`.
+Finally, fill in the mandatory fields with your :ref:`Adyen API key <adyen/api>` and :ref:`Adyen
+Terminal Identifier <adyen/identifier>`. If the **POS Restaurant Adyen** module is installed, the
+:guilabel:`Adyen Merchant Account` field is also mandatory.
 
 .. image:: adyen/payment-method.png
 
 Once the payment method is created, you can select it in your POS settings. To do so, go to the
-:ref:`POS' settings <configuration/settings>`, click :guilabel:`Edit`, and add the payment method
-under the :guilabel:`Payments` section.
+:ref:`POS' settings <configuration/settings>` and add the payment method under the
+:guilabel:`Payment` section.
 
 .. _adyen/tips:
 

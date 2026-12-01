@@ -22,7 +22,8 @@ configure.
    :guilabel:`Administration` set as :guilabel:`Settings`.
 
 You can also configure some settings from the dashboard by clicking the vertical ellipsis button
-(:guilabel:`⋮`) on a POS card. Doing so opens a popup window, from which you can:
+(:guilabel:`⋮`) on a POS card and selecting :guilabel:`Edit`. Doing so opens a popup window, from
+which you can:
 
 - :doc:`Enable multiple employees to log in. <employee_login>`
 - :doc:`Connect and set up an IoT sytem. <configuration/pos_iot>`

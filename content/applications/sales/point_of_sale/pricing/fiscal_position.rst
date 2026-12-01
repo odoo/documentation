@@ -37,9 +37,9 @@ Use fiscal positions
 ====================
 
 Open a :ref:`POS session <pos/session-start>` to use one of the allowed fiscal positions. Then,
-click the :guilabel:`Tax` button next to the **book-shaped** icon and select a fiscal position from
-the list. Doing so applies the defined rules automatically to all the products subject to the chosen
-fiscal position's regulations.
+click :guilabel:`Actions`, then the :guilabel:`Tax` button next to the **book-shaped** icon, and
+select a fiscal position from the list. Doing so applies the defined rules automatically to all the
+products subject to the chosen fiscal position's regulations.
 
 .. image:: fiscal_position/set-tax.png
    :align: center
