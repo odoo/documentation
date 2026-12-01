@@ -794,6 +794,13 @@ main {
     }
 }
 
+// Pages whose groups take two per row (ex: https://www.odoo.com/documentation/master/applications.html)
+.o_two_columns div.toctree-wrapper > ul {
+    @include media-breakpoint-up(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 // Pages with a column for code on the right
 // (ex: https://www.odoo.com/documentation/master/applications/finance/accounting/getting_started/memento.html)
 
