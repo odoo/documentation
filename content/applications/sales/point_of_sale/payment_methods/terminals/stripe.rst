@@ -6,9 +6,7 @@ Stripe
 
 `Stripe <https://stripe.com/>`_ offers payment solutions for both online and in-person transactions.
 For point-of-sale setups, Stripe can be used with a choice of `proprietary and third-party terminals
-<https://stripe.com/terminal/devices>`_. Additionally, it integrates with `Tap to Pay
-<https://stripe.com/en-be/terminal/tap-to-pay>`_ to accept contactless payments directly on
-compatible Android and iOS devices.
+<https://stripe.com/terminal/devices>`_.
 
 .. important::
    Stripe payment terminals do not require an :doc:`IoT connection </applications/general/iot>`.
