@@ -14,6 +14,7 @@ def setup(app):
 
     app.connect('html-page-context', set_missing_meta)
     app.connect('html-page-context', add_sections)
+    app.connect('html-page-context', add_page_nav)
 
     app.add_js_file('js/utils.js')  # Keep in first position
     app.add_js_file('js/layout.js')
@@ -59,12 +60,50 @@ def add_sections(app, pagename, templatename, context, doctree):
     """
     env = app.env
     sections = env.toctree_includes.get(app.config.root_doc, [])
-    ancestors = toctree.TocTree(env).get_toctree_ancestors(pagename)
-    current_section = ancestors[-1] if ancestors and ancestors[-1] in sections else None
+    current_section = _get_section(app, pagename)
     context['sections'] = [(section, env.titles[section].astext()) for section in sections]
     context['current_section'] = current_section
     context['section_toctree'] = lambda: _render_section_toctree(
         app, pagename, current_section, collapse=bool(context.get('collapse_menu'))
+    )
+
+
+def add_page_nav(app, pagename, templatename, context, doctree):
+    """ Add the links to the previous and next pages to the context.
+
+    The pages follow the order of the side navigation, without the titles of groups it doesn't
+    link to, and the links stop at the edges of the section of the page.
+    """
+    context['page_nav'] = {}
+    current_section = context['current_section']
+    if not current_section:
+        return
+    relations = app.builder.relations  # {docname: [parent, previous, next]}
+    for key, index in (('prev', 1), ('next', 2)):
+        docname = relations.get(pagename, [None] * 3)[index]
+        while docname and _is_menu_group(app.env, docname):
+            docname = relations[docname][index]
+        if docname and _get_section(app, docname) == current_section:
+            context['page_nav'][key] = {
+                'link': app.builder.get_relative_uri(pagename, docname),
+                'title': app.builder.render_partial(app.env.titles[docname])['title'],
+            }
+
+
+def _get_section(app, docname):
+    """ Return the section of a page, the entry of the root toctree it descends from, if any. """
+    sections = app.env.toctree_includes.get(app.config.root_doc, [])
+    ancestors = toctree.TocTree(app.env).get_toctree_ancestors(docname)
+    return ancestors[-1] if ancestors and ancestors[-1] in sections else None
+
+
+def _is_menu_group(env, docname):
+    """ Tell whether the side navigation shows the page as the title of its children's group,
+    without a link to it (see `_clear_reference_if_empty_page`). """
+    return (
+        docname in env.toctree_includes
+        and 'show-content' not in env.metadata[docname]
+        and any(not node['hidden'] for node in env.get_doctree(docname).traverse(addnodes.toctree))
     )
 
 

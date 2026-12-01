@@ -1547,6 +1547,27 @@ text.heavy-text {
 }
 
 //------------------------------------------------------------------------------
+// Previous and next pages
+//------------------------------------------------------------------------------
+
+.o_page_nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .o_page_nav_prev {
+        justify-self: start;
+    }
+
+    .o_page_nav_next {
+        grid-column: 2;
+        justify-self: end;
+    }
+
+    .o_page_nav_label {
+        @include o-font-size($small-font-size);
+    }
+}
+
+//------------------------------------------------------------------------------
 // Footer
 //------------------------------------------------------------------------------
 
