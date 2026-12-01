@@ -164,3 +164,9 @@ platform after testing is complete.
 .. important::
    FedEx shipments and requests cannot be made from a staging database. You must use a production
    database to create shipments.
+
+Support
+=======
+
+If you encounter issues while setting up or working with the FedEx connector, contact `Odoo support
+<https://www.odoo.com/help>`_. Odoo will contact FedEx if necessary.
