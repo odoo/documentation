@@ -1694,6 +1694,51 @@ text.heavy-text {
 }
 
 //------------------------------------------------------------------------------
+// Previous and next pages
+//------------------------------------------------------------------------------
+
+.o_page_nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: map-get($spacers, 4);
+    margin-top: map-get($spacers, 4);
+    border-top: $border-width solid var(--#{$prefix}border-color);
+    padding-top: map-get($spacers, 3);
+
+    a {
+        display: flex;
+        flex-direction: column;
+        gap: map-get($spacers, 1);
+        font-weight: $font-weight-medium;
+        text-decoration: none;
+
+        &:hover .o_page_nav_title {
+            text-decoration: underline;
+        }
+    }
+
+    .o_page_nav_prev {
+        justify-self: start;
+    }
+
+    .o_page_nav_next {
+        grid-column: 2;
+        justify-self: end;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .o_page_nav_label {
+        display: flex;
+        align-items: center;
+        gap: map-get($spacers, 1);
+        color: var(--#{$prefix}secondary-color);
+        @include o-font-size($small-font-size);
+        font-weight: $font-weight-normal;
+    }
+}
+
+//------------------------------------------------------------------------------
 // Footer
 //------------------------------------------------------------------------------
 
