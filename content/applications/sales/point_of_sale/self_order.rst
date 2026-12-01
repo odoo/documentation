@@ -111,8 +111,8 @@ To further configure the self-ordering options, use the settings in the :guilabe
             - Customers can be served at their :guilabel:`Table` or at the :guilabel:`Pickup zone`,
               but they must pay after :guilabel:`Each order`.
             - Payment via a terminal is only possible with :doc:`Adyen
-              <payment_methods/terminals/adyen>` or :doc:`Stripe <payment_methods/terminals/stripe>`
-              terminals.
+              <payment_methods/terminals/adyen>`, :doc:`Stripe <payment_methods/terminals/stripe>`,
+              or :doc:`Razorpay <payment_methods/terminals/razorpay>` terminals.
             - To pay :doc:`online </applications/finance/payment_providers>`, customers must scan
               the displayed QR code.
             - :guilabel:`Cash` payments are not supported.

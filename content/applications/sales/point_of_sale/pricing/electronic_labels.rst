@@ -130,7 +130,7 @@ modifications to:
 
 To force the update, activate the :ref:`developer mode <developer-mode>`. Then:
 
-#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Store`.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Stores`.
 #. Select the desired store(s).
 #. Click :guilabel:`Update tags` to update all tags affected by changes to:
 
