@@ -5,8 +5,11 @@ from docutils.parsers.rst import roles
 from pygments.formatters import HtmlFormatter
 from sphinx import addnodes
 from sphinx.environment.adapters import toctree
+from sphinx.util import docname_join, logging
 
 from . import pygments_override, translator
+
+logger = logging.getLogger(__name__)
 
 # Below this, a page with sub-pages only introduces them. Counting words instead would fail in
 # Chinese and Japanese, which don't separate them.
@@ -18,6 +21,7 @@ def setup(app):
 
     app.connect('html-page-context', set_missing_meta)
     app.connect('html-page-context', add_sections)
+    app.connect('html-page-context', add_page_nav)
     app.connect('html-page-context', set_has_copy_button)
 
     app.add_js_file('js/utils.js')  # Keep in first position
@@ -64,13 +68,32 @@ def add_sections(app, pagename, templatename, context, doctree):
     """
     env = app.env
     sections = env.toctree_includes.get(app.config.root_doc, [])
-    ancestors = toctree.TocTree(env).get_toctree_ancestors(pagename)
-    current_section = ancestors[-1] if ancestors and ancestors[-1] in sections else None
+    current_section = _get_section(app, pagename)
     context['sections'] = [(section, env.titles[section].astext()) for section in sections]
     context['current_section'] = current_section
     context['section_toctree'] = lambda: _render_section_toctree(
         app, pagename, current_section, collapse=bool(context.get('collapse_menu'))
     )
+
+
+def add_page_nav(app, pagename, templatename, context, doctree):
+    """ Add the links to the previous and next pages to the context.
+
+    The pages follow the order of the side navigation, without the titles of groups it doesn't
+    link to, and the links stop at the edges of the section of the page. The `prev` and `next`
+    metadata of a page replace them with the pages its writer recommends instead.
+    """
+    context['page_nav'] = {}
+    for key, index in (('prev', 1), ('next', 2)):
+        docname = (
+            _get_chosen_page(app, pagename, key, context['meta'].get(key))
+            or _get_adjacent_page(app, pagename, context['current_section'], index)
+        )
+        if docname:
+            context['page_nav'][key] = {
+                'link': app.builder.get_relative_uri(pagename, docname),
+                'title': app.builder.render_partial(app.env.titles[docname])['title'],
+            }
 
 
 def set_has_copy_button(app, pagename, templatename, context, doctree):
@@ -91,6 +114,45 @@ def _count_paragraphs(node):
     if isinstance(node, (nodes.paragraph, nodes.literal_block)):
         return 1
     return sum(_count_paragraphs(child) for child in node if isinstance(child, nodes.Element))
+
+
+def _get_section(app, docname):
+    """ Return the section of a page, the entry of the root toctree it descends from, if any. """
+    sections = app.env.toctree_includes.get(app.config.root_doc, [])
+    ancestors = toctree.TocTree(app.env).get_toctree_ancestors(docname)
+    return ancestors[-1] if ancestors and ancestors[-1] in sections else None
+
+
+def _is_menu_group(env, docname):
+    """ Tell whether the side navigation shows the page as the title of its children's group,
+    without a link to it (see `_clear_reference_if_empty_page`). """
+    return (
+        docname in env.toctree_includes
+        and 'show-content' not in env.metadata[docname]
+        and any(not node['hidden'] for node in env.get_doctree(docname).traverse(addnodes.toctree))
+    )
+
+
+def _get_chosen_page(app, pagename, key, target):
+    """ Return the page of the `prev` or `next` metadata, a path written as in the `doc` role. """
+    if not target:
+        return None
+    docname = docname_join(pagename, target.strip())
+    if docname not in app.env.all_docs:
+        logger.warning("unknown document in the '%s' metadata: %r", key, target, location=pagename)
+        return None
+    return docname
+
+
+def _get_adjacent_page(app, pagename, section, index):
+    """ Return the page before (index 1) or after (index 2) a page in the side navigation. """
+    if not section:
+        return None
+    relations = app.builder.relations  # {docname: [parent, previous, next]}
+    docname = relations.get(pagename, [None] * 3)[index]
+    while docname and _is_menu_group(app.env, docname):
+        docname = relations[docname][index]
+    return docname if docname and _get_section(app, docname) == section else None
 
 
 def _render_section_toctree(app, pagename, section, collapse):
