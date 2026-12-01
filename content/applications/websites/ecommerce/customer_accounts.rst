@@ -132,5 +132,9 @@ websites, allowing each customer to use a single account. To do so, go to :menus
 Customer Accounts` option.
 
 .. note::
-   When operating both :ref:`B2B and B2C online shops <ecommerce/b2b_b2c/multiple-websites>`, it is
-   recommended to use separate websites for each business model.
+   - When operating both :ref:`B2B and B2C online shops <ecommerce/b2b_b2c/multiple-websites>`, it
+     is recommended to use separate websites for each business model.
+   - You can also restrict a customer’s login to a specific website. To do so, open the relevant
+     contact form, navigate to the :guilabel:`Sales & Purchase` tab, scroll down to the
+     :ref:`Misc section <contacts/sales_purchase_tab/misc-section>`, and select the relevant
+     :guilabel:`Website`.
