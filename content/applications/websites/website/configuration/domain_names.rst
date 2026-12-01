@@ -367,8 +367,13 @@ protocol.
 
 Odoo generates a separate SSL certificate for each domain :ref:`mapped to a database
 <domain-name/db-map>` using `Let's Encrypt's certificate authority and ACME protocol
-<https://letsencrypt.org/how-it-works/>`_. Any CAA records configured for the domain must `allow
-Let's Encrypt <https://letsencrypt.org/docs/caa/>`_, otherwise certificate generation may fail.
+<https://letsencrypt.org/how-it-works/>`_. To ensure certification generation succeeds:
+
+- Any CAA records configured for the domain must `allow
+  Let's Encrypt <https://letsencrypt.org/docs/caa/>`_.
+- Reverse proxies must `allow HTTP-01 ACME challenges
+  <https://letsencrypt.org/it/docs/challenge-types/#http-01-challenge>`_. In the case of Cloudflare
+  its default settings allow them.
 
 .. note::
    - Certificate generation may take up to 24 hours.
