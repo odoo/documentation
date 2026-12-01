@@ -56,12 +56,8 @@ If no point of sale exists in the database, a set of POS cards is displayed on t
 preconfigured settings tailored to that type. These settings can be adjusted later as needed.
 
 To create additional POS or to create one from scratch, go to :menuselection:`Point of Sale -->
-Configuration --> Point of Sales`, click :guilabel:`New`, and type a name. Additionally, click
-:guilabel:`Configurations > Settings` to fully configure the point of sale.
-
-.. tip::
-   Alternatively, go to :menuselection:`Point of Sale --> Configuration --> Settings` and click
-   :guilabel:`+ New Shop` in the header.
+Configuration --> Settings`, click :guilabel:`+ New Shop` in the header, and type a name. Then, use
+the settings page to fully configure the point of sale.
 
 .. important::
    - To optimize the POS app tab's performance, disable the `Memory Saver
@@ -162,7 +158,11 @@ To sell products in the :ref:`POS register <pos/use/open-register>`, follow thes
 Once payment is successful, the :doc:`receipt <use/receipts>` can be printed or sent to the
 customer.
 
-To move on to the next order, click :guilabel:`New Order` on the payment confirmation screen.
+To move on to the next order, click :guilabel:`Continue` on the payment confirmation screen.
+
+.. tip::
+   To correct the payment of an order that was just validated, click :guilabel:`Back` on the payment
+   confirmation screen. This option is only available if the receipt has not been printed yet.
 
 .. note::
    To allow only :ref:`POS Managers <pos/use/access-rights>` to modify product prices in the POS
@@ -295,9 +295,9 @@ Order-based refunds
 
 To process a refund based on an order, follow these steps:
 
-#. Click the :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) icon in the POS register.
-#. Select :guilabel:`Refund`. The orders overview opens, displaying all :guilabel:`Paid` orders.
-#. Select the product(s) to refund, and then enter the quantity to refund if needed.
+#. Click :guilabel:`Orders` in the POS interface header and select :guilabel:`Paid` from the
+   :guilabel:`Active` dropdown menu.
+#. Select the order, then the product(s) to refund, and enter the quantity to refund if needed.
 #. Click :guilabel:`Refund` to open the payment screen.
 #. Choose how to handle the refund:
 
@@ -310,8 +310,6 @@ To process a refund based on an order, follow these steps:
      :guilabel:`Validate` the refund.
 
 .. tip::
-   - Alternatively, access the list of paid orders by clicking :guilabel:`Orders` in the POS
-     interface header and selecting :guilabel:`Paid` from the :guilabel:`Active` dropdown menu.
    - Refunds can also be initiated and processed from the backend. To do so, go to
      :menuselection:`Point of Sale --> Orders --> Orders`, select an order, then click
      :guilabel:`Return Products`. Note that this method can only be used to refund the entire order.
@@ -446,11 +444,15 @@ The :guilabel:`Closing Register` popover displays:
 Click the :icon:`fa-money` (:guilabel:`money`) icon to specify the number of coins and bills, then
 click :guilabel:`Confirm`.
 
-Click :guilabel:`Close Register` to close the register and post accounting entries.
+The counted amounts are pre-filled with the expected amounts; adjust them if needed.
 
-.. tip::
-   Click the :icon:`fa-clone` (:guilabel:`clone`) icon to automatically fill in the field with the
-   expected cash amount.
+Click :guilabel:`Close Register` to close the register.
+
+.. note::
+   By default, accounting entries are posted daily at 04:00, even if the register is still open. To
+   change this, go to the :ref:`POS settings <pos/use/settings>`, scroll down to the
+   :guilabel:`Accounting` section, and set :guilabel:`Closing entries` to another hour or to
+   :guilabel:`At closing` to post the entries when the register is closed.
 
 .. note::
    - After specifying the number of coins and bills, the computed amount is set in the

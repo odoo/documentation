@@ -62,11 +62,12 @@ Receipt printing, sending, and reprinting
 =========================================
 
 To print the receipt from the :ref:`POS register <pos/use/open-register>`, click :icon:`fa-print`
-:guilabel:`Print Full Receipt` on the payment confirmation screen after the payment is completed.
+:guilabel:`Print` on the payment confirmation screen after the payment is completed, then select the
+type of receipt to print.
 
 To send the receipt from the :ref:`POS register <pos/use/open-register>` via email or text
-message/WhatsApp after the payment process, enter the customer's email address and/or phone number
-in the dedicated field, then click the relevant icon.
+message/WhatsApp after the payment process, click :guilabel:`Send Receipt`, enter the customer's
+email address and/or phone number in the popup, then click the relevant icon.
 
 To reprint a receipt, follow these steps:
 

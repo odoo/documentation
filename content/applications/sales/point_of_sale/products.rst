@@ -117,19 +117,9 @@ display <pos/products/images>`, and :ref:`units of measure <pos/products/units>`
 Product variants
 ----------------
 
-.. important::
-   To enable and use product variants, install one of the following apps, depending on your business
-   needs:
-
-   - :doc:`Inventory app </applications/inventory_and_mrp/inventory>`
-   - :doc:`Sales app </applications/sales>`
-   - :doc:`eCommerce app </applications/websites/ecommerce>`
-   - :doc:`Purchase app </applications/inventory_and_mrp/purchase>`
-   - :doc:`Rental app </applications/sales/rental>`
-
-Once the required app is installed, open the corresponding app and navigate to
-:menuselection:`Configuration --> Settings`. Then enable :guilabel:`Variants` (or :guilabel:`Product
-Variants`), and :guilabel:`Save`.
+To enable product variants, go to :menuselection:`Point of Sale --> Configuration --> Settings`,
+scroll down to the :guilabel:`Product & PoS categories` section, enable :guilabel:`Variants`, and
+:guilabel:`Save`.
 
 Then, navigate to :menuselection:`Point of Sale --> Products --> Products`, select a product, and
 configure :ref:`attributes <products/variants/attributes>` and their :ref:`values
@@ -140,9 +130,8 @@ the :guilabel:`Attributes & Variants` tab.
    - When configuring an attribute value, use the :guilabel:`UrbanPiper Locations` field to select
      the POS where the attribute value should be synchronized for :doc:`online food delivery
      <restaurant/urban_piper>`.
-   - Navigate to :menuselection:`Point of Sale --> Configuration --> Attributes` to manage all
-     configured attributes, or to :menuselection:`Point of Sale --> Products --> Product Variants`
-     to view all variants.
+gi   - Navigate to :menuselection:`Point of Sale --> Configuration --> Attributes` to manage all
+     configured attributes.
 
 .. admonition:: Practical application
 

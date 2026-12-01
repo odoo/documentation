@@ -304,7 +304,7 @@ To process an order from the POS register, follow these steps:
      In`, :guilabel:`Takeout`, or :guilabel:`Delivery`.
    - If the order is a direct sale not linked to any table, its name can be modified by clicking the
      :icon:`fa-ellipsis-v` (:guilabel:`Actions`) menu and selecting :icon:`fa-pencil-square-o`
-     :guilabel:`Edit Order Name`.
+     :guilabel:`Set Order Name`.
 
 .. seealso::
    - :doc:`UrbanPiper order management for food delivery <restaurant/urban_piper>`
@@ -369,8 +369,8 @@ to the *Main* course.
 
 .. tip::
    By default, courses appear in the cart in the order they were created. To rearrange the course
-   order to reflect your service flow, activate the :ref:`developer mode
-   <developer-mode/activation>`, go to :menuselection:`Point of Sale --> Configuration --> Courses`,
+   order to reflect your service flow, go to
+   :menuselection:`Point of Sale --> Configuration --> Courses`,
    then use the :icon:`oi-draggable` :guilabel:`(draggable)` icon to move courses to the desired
    position.
 
@@ -505,7 +505,7 @@ Receipt printing
 ----------------
 
 To allow receipt printing for ongoing orders, go to :menuselection:`Point of Sale --> Configuration
---> Settings`, and enable :guilabel:`Early Receipt Printing` under the :guilabel:`Point of Sale`
+--> Settings`, and enable :guilabel:`Early Receipt Printing` under the :guilabel:`Bills & Receipts`
 section. Then, from the :ref:`POS register <pos/restaurant/orders>`, click the :icon:`fa-ellipsis-v`
 (:guilabel:`Actions`) icon and select :icon:`fa-print` :guilabel:`Bill` to print the pro forma
 receipt.
@@ -579,9 +579,10 @@ after payment, follow these steps:
 #. On the :guilabel:`Payment` screen, select a :guilabel:`Card` payment method linked to a
    :doc:`Stripe <payment_methods/terminals/stripe>` or :doc:`Adyen
    <payment_methods/terminals/adyen>` terminal.
-#. Click :guilabel:`Close Tab` and select the relevant option in the :guilabel:`Add a tip` screen:
+#. Click :guilabel:`Validate` and select the relevant option in the :guilabel:`Add a tip` screen:
 
-   - :guilabel:`15%`, :guilabel:`20%`, or :guilabel:`25%`: Tip rates based on order total.
+   - Predefined tip rates based on the order total (15%, 20%, and 25% by default, configurable in
+     the :guilabel:`Tip 1`, :guilabel:`Tip 2`, and :guilabel:`Tip 3` fields of the POS settings).
    - :guilabel:`No Tip`.
    - :guilabel:`Tip Amount`: Enter the relevant amount in the field.
 #. Click :guilabel:`Settle` to validate.

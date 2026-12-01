@@ -18,28 +18,13 @@ access directly from the browser and without requiring an :doc:`SSL certificate 
 Activation
 ==========
 
-|LNA| is enabled by default and automatically used for compatible devices, such as
-:ref:`ePOS printers <pos/epos-printers/supported-printers>`, when the :guilabel:`Use Local
-Network Access` checkbox is enabled on the :ref:`printer form <pos/epos-printers/configuration>`.
+|LNA| is activated per device. To use it for a compatible device, such as an :ref:`ePOS printer
+<pos/epos-printers/supported-printers>`, enable the :guilabel:`Use Local Network Access` checkbox on
+the :ref:`printer form <pos/epos-printers/configuration>`.
 
 .. important::
    The ePOS printer must have a **static IP address**; otherwise, it may become unreachable. The
    static IP should be configured through the router.
-
-Activation
-==========
-
-To activate |LNA| and ensure POS uses it over a secure connection, create a new system parameter
-as follows:
-
-#. :ref:`Enable the developer mode <developer-mode>`.
-#. Go to :menuselection:`Settings --> Technical --> System Parameters`.
-#. Click :guilabel:`New` and fill in the fields:
-
-   - :guilabel:`Key`: `point_of_sale.use_lna`
-   - :guilabel:`Value`: `True`
-
-#. Click :guilabel:`Save`.
 
 .. _pos/lna/browser-permission:
 
@@ -83,5 +68,5 @@ Point of sale LNA status
 
 To view the point of sale's |LNA| status, :ref:`open <pos/use/open-register>` or access the
 register, click the :icon:`fa-bars` (:guilabel:`hamburger menu`) icon in the top-right corner, then
-click the :guilabel:`Local Network Access` button at the bottom of the menu. The current |LNA|
+click the :guilabel:`LNA` button at the top of the menu. The current |LNA|
 status details are then displayed in the :guilabel:`LNA Permission status` popup.

@@ -15,9 +15,9 @@ Configuration
 To allow customers to pay using their customer account, :doc:`create a payment method
 <../payment_methods>` and configure it as follows:
 
-#. Enable :guilabel:`Identify Customer` to force the :ref:`selection of a customer
-   <pos/use/customers>` to allow using this payment method.
-#. Keep the :guilabel:`Journal` field blank to use the customer's receivable account.
+#. Select :guilabel:`Customer Account` as the payment method type. No journal is needed: the
+   amount is recorded on the customer's receivable account, and a :ref:`customer must be selected
+   <pos/use/customers>` to validate the payment.
 #. Select the points of sale where this payment method is available in the :guilabel:`Point of Sale`
    field.
 
@@ -99,8 +99,8 @@ To settle a customer's due amount, :ref:`register the payment from the invoice
 
 #. Click :guilabel:`Customer` and search for the desired customer in the list.
 #. Click the :icon:`fa-bars` (:guilabel:`hamburger menu`) icon next to the customer's name.
-#. Select :guilabel:`Settle orders` or :guilabel:`Settle invoices`.
-#. Select the orders or invoices to settle.
+#. Select :guilabel:`Settle invoices`.
+#. Select the invoices to settle.
 #. Click :guilabel:`Payment` and select the relevant payment method.
 #. Click :guilabel:`Validate`.
 #. Click :guilabel:`Yes` on the popup window to confirm the deposit of the payment received from the

@@ -142,8 +142,8 @@ Patterns also define how numerical values —such as weight, price, or percentag
 the barcode. These are indicated by `{NNN}`, where the `N`'s define the position of the digits.
 
 To view or edit these rules, go to the :ref:`POS settings <pos/use/settings>`, scroll to the
-:guilabel:`Inventory` section, and click the :icon:`oi-arrow-right` (:guilabel:`Internal Link`) icon
-next to :guilabel:`Barcode Nomenclature`.
+:guilabel:`Product & PoS categories` section, and open the nomenclature selected in the
+:guilabel:`Barcode Nomenclature` field of the :guilabel:`Barcodes` setting.
 
 For discount tags, use the :guilabel:`Discount Barcodes` rule. The default pattern is
 :guilabel:`22{NN}`, meaning the barcode must start with `22`, followed by two digits representing

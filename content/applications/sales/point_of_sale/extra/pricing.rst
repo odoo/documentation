@@ -13,13 +13,13 @@ Discounts
 =========
 
 Discounts allow users to reduce the price of item lines in POS orders. The discount can be applied
-as a percentage of a product's sale price or the total order amount.
+to a product's sale price or to the total order amount.
 
 To activate discounts, navigate to the :ref:`POS settings <pos/use/settings>`, scroll down to the
 :guilabel:`Pricing` section, and enable:
 
    - :guilabel:`Global Discounts` to allow users to set a discount on the entire order. Modify the
-     default discount percentage in the :guilabel:`Discount %` field if needed.
+     default discount in the :guilabel:`Discount Value` field if needed.
    - :guilabel:`Line Discounts` to allow users to set discounts on specific products in the cart.
 
 .. seealso::
@@ -30,7 +30,8 @@ Global discounts
 
 To apply a discount on the whole order from the :ref:`POS register <pos/use/open-register>`, click
 the :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) icon, then :icon:`fa-tag`
-:guilabel:`Discount`. Set the discount percentage and click :guilabel:`Confirm`.
+:guilabel:`Discount`. Choose a fixed amount or a percentage, set the discount value, and click
+:guilabel:`Confirm`. The last discount type used is remembered.
 
 Line discounts
 --------------
@@ -290,7 +291,7 @@ Configuration
 -------------
 
 #. Go to :menuselection:`Point of Sale --> Configuration --> Settings`.
-#. In the :guilabel:`Payment` section, enable :guilabel:`Cash Rounding`.
+#. In the :guilabel:`Payment` section, enable :guilabel:`Total Rounding`.
 #. Enable :guilabel:`Apply only on cash methods` to deactivate rounding for :doc:`card payments
    <../payment_methods>`.
 #. In the :guilabel:`Rounding Method` field, select an existing method or click :guilabel:`Create`

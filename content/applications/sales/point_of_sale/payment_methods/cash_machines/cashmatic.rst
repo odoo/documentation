@@ -100,9 +100,10 @@ To connect the Cashmatic machine to Odoo, follow these steps:
    module.
 #. Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods` and click
    :guilabel:`New`.
-#. Set the :guilabel:`Journal` field to :guilabel:`Cash`.
+#. Select :guilabel:`Cash` as the payment method type, then select a cash :guilabel:`Journal`.
 #. Select the relevant POS in the :guilabel:`Point of Sale` field.
-#. Set the :guilabel:`Integration` field to :guilabel:`Cash Machine (Cashmatic)`.
+#. Set the :guilabel:`Integration` field to :guilabel:`Cash Machine` and the :guilabel:`Integrate
+   with` field to :guilabel:`Cashmatic`.
 #. In the :guilabel:`Cashmatic Settings` tab, enter the Cashmatic machine's :ref:`IP address
    <pos/cashmatic/ip-address>` in the :guilabel:`Cashmatic IP` field.
 #. Enter the provided Cashmatic credentials in the :guilabel:`Cashmatic Username` and

@@ -31,8 +31,9 @@ multiple sales orders from the same customer <pos/invoices/generate-global>`.
      <cheat_sheet/journals>` configured in the :ref:`POS settings <pos/use/settings>`. To modify the
      default journals for orders and invoices, go to :menuselection:`Point of Sale --> Configuration
      --> Settings`, scroll down to the :guilabel:`Accounting` section, and select the appropriate
-     journals in the :guilabel:`Orders` and :guilabel:`Invoices` fields under :guilabel:`Default
-     Journals`.
+     journals under :guilabel:`Default Journals`: the :guilabel:`Orders` journal is used for
+     invoices, and the optional :guilabel:`Closing` journal for session closing entries (the
+     :guilabel:`Orders` journal is used if it is left empty).
    - Specific journals can also be defined for each :doc:`payment method <../payment_methods>`.
 
 From the frontend

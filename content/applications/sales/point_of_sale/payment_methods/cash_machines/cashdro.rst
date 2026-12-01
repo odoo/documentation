@@ -57,9 +57,10 @@ To connect the Cashdro machine to Odoo, follow the next steps:
    module.
 #. Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods` and click
    :guilabel:`New`.
-#. Set the :guilabel:`Journal` field to :guilabel:`Cash`.
+#. Select :guilabel:`Cash` as the payment method type, then select a cash :guilabel:`Journal`.
 #. Select the relevant POS in the :guilabel:`Point of Sale` field.
-#. Set the :guilabel:`Integration` field to :guilabel:`Cash Machine (Cashdro)`.
+#. Set the :guilabel:`Integration` field to :guilabel:`Cash Machine` and the :guilabel:`Integrate
+   with` field to :guilabel:`Cashdro`.
 #. In the :guilabel:`Cashdro Settings` tab, enter the Cashdro machine's IP address in the
    :guilabel:`Cashdro IP` field.
 #. Enter your Cashdro user credentials in the :guilabel:`Cashdro Username` and :guilabel:`Cashdro

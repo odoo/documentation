@@ -117,11 +117,16 @@ To further configure the self-ordering options, use the settings in the :guilabe
               but they must pay after :guilabel:`Each order`.
             - Payment via a terminal is only possible with :doc:`Adyen
               <../payment_methods/terminals/adyen>`, :doc:`Stripe
-              <../payment_methods/terminals/stripe>`, or :doc:`Viva.com
-              <../payment_methods/terminals/viva_com>` terminals.
+              <../payment_methods/terminals/stripe>`, :doc:`Viva.com
+              <../payment_methods/terminals/viva_com>`, :doc:`Pine Labs
+              <../payment_methods/terminals/pine_labs>`, :doc:`QFPay
+              <../payment_methods/terminals/qfpay>`, :doc:`Razorpay
+              <../payment_methods/terminals/razorpay>`, or Bancontact Pay terminals.
             - To pay :doc:`online </applications/finance/payment_providers>`, customers must scan
               the displayed QR code.
-            - :guilabel:`Cash` payments are not supported.
+            - If a :guilabel:`Cash` payment method is available, customers can choose to pay in
+              cash at the counter, or through a :doc:`cash machine
+              <../payment_methods/cash_machines>` if one is configured.
 
       .. note::
          Regardless of the self-ordering configuration, only one :guilabel:`Online Payment` method

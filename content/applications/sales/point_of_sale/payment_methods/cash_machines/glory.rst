@@ -127,7 +127,8 @@ Payment method
    - Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods`. Create a new
      :guilabel:`Cash` payment method or update an existing payment method.
    - Select the associated POS in the :guilabel:`Point of Sale` field.
-   - Select :guilabel:`Cash Machine (Glory)` in the :guilabel:`Integration` field.
+   - Select :guilabel:`Cash Machine` in the :guilabel:`Integration` field and :guilabel:`Glory` in
+     the :guilabel:`Integrate with` field.
    - Fill in the :guilabel:`Cash Machine IP` field with the IP address of the cash machine.
    - If the cash machine was configured to use :guilabel:`User check` in the previous section, fill
      in the :guilabel:`Cash Machine Username` and :guilabel:`Cash Machine Password`.
