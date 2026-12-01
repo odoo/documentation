@@ -145,6 +145,8 @@ Fiscal information
 
 To assign a :guilabel:`Fiscal Position` to this contact, select it from the drop-down menu.
 
+.. _contacts/sales_purchase_tab/misc-section:
+
 Misc section
 ~~~~~~~~~~~~
 
