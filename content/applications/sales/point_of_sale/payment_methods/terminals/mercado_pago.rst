@@ -107,11 +107,6 @@ There are three credentials to generate and collect from the `Mercado Pago Devel
 Odoo POS configuration
 ======================
 
-.. important::
-   For the Mercado Pago terminal to work correctly with Odoo, make sure to :ref:`enable Mercado Pago
-   as a payment provider <payment_providers/mercado_pago/odoo-configuration>` and add the associated
-   account credentials.
-
 #. Go to :menuselection:`Point of Sale --> Configuration --> Settings`, scroll down to the
    :guilabel:`Payment Terminals` section, enable :guilabel:`Mercado Pago`, and click
    :guilabel:`Save`.
@@ -123,7 +118,8 @@ Odoo POS configuration
    - Paste the access token in the :guilabel:`Production user token` field.
    - Paste the webhook secret key in the :guilabel:`Production secret key` field.
    - Type the terminal serial number in the :guilabel:`Terminal S/N` field.
-#. Save the payment method.
+#. Save the payment method. Odoo checks the access token and terminal serial number with Mercado
+   Pago and displays an error if the token is rejected or the terminal is not registered.
 
 .. note::
    Actions on the terminal should trigger a notification on the Odoo POS interface. If not, ensure

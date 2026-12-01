@@ -73,7 +73,8 @@ To connect the viva.com terminal with Odoo Point of Sale, follow these steps:
    - :guilabel:`Terminal ID`
 
 #. Save the form and copy the generated webhook URL from the :guilabel:`Viva Com Webhook
-   Endpoint` field.
+   Endpoint` field. When saving, Odoo retrieves the webhook verification key from viva.com; if the
+   credentials are rejected, the payment method cannot be saved.
 #. Go to the :ref:`viva.com <viva/configuration>` account and paste the webhook URL into the
    `corresponding field
    <https://developer.viva.com/webhooks-for-payments/transaction-payment-created/>`_.

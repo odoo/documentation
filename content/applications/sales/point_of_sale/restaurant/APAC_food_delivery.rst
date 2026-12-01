@@ -8,7 +8,7 @@ synchronizing orders, updating menus, and managing store details directly from t
 Supported providers:
 
 - :ref:`GoFood <pos/apac/gofood>`
-- GrabFood
+- :ref:`GrabFood <pos/apac/grabfood>`
 
 .. important::
    A valid account with each delivery provider is required before proceeding.
@@ -104,6 +104,8 @@ Portal, allowing Odoo to receive orders and data from GoFood correctly.
 #. Under the :guilabel:`Credentials` tab, enter the :guilabel:`App ID`,
    :guilabel:`Secret Key`, :guilabel:`Partner ID`, and :guilabel:`Relay Secret Key` retrieved from
    the :ref:`GoBiz Developer Portal <pos/apac/gofood/configuration/portal>`.
+#. Under the :guilabel:`Configuration` tab, select the :guilabel:`Default Payment Method` and
+   :guilabel:`Default Price List`. Both fields are required.
 
 .. note::
    To test the integration before formal setup, change the :guilabel:`State` to :guilabel:`Test`.
@@ -130,10 +132,12 @@ linking it directly to a point of sale.
    :ref:`pos/apac/general_configuration/service_hours`).
 #. Under the :guilabel:`Accounting` tab, choose the :guilabel:`Payment Method` and select the
    appropriate :guilabel:`Pricelist`.
+#. Under the :guilabel:`Presets` tab, select the :guilabel:`Delivery Preset`, :guilabel:`Pickup
+   Preset`, and :guilabel:`Dine-in Preset` applied to incoming orders.
 #. Under the :guilabel:`General` tab, select the :guilabel:`Available Product Categories`
    applicable to the GoFood platform. Only products from these categories that are
    :ref:`available for platform orders <pos/apac/general_configuration/products>` are published
-   to GoFood.
+   to GoFood. If no category is selected, all categories are available.
 
 .. important::
    Ensure the currency of the selected pricelist matches the company’s country and fiscal
@@ -211,3 +215,27 @@ list view,
    - :guilabel:`Restaurant Closed`
    - :guilabel:`Items Out of Stock`
    - :guilabel:`Others`
+
+.. _pos/apac/grabfood:
+
+GrabFood
+========
+
+To integrate with GrabFood, :ref:`activate <general/install>` the :guilabel:`Platform Order
+Provider: GrabFood` module (technical name: `pos_platform_order_grabfood`). Then:
+
+#. Navigate to :menuselection:`Point of Sale --> Configuration --> Providers`.
+#. Select :guilabel:`GrabFood` and change the :guilabel:`State` to :guilabel:`Enabled`.
+#. Under the :guilabel:`Credentials` tab, enter the :guilabel:`Client ID` and :guilabel:`Client
+   Secret` in the :guilabel:`Credentials from GrabFood` section, then click :guilabel:`Test
+   Connection`.
+#. Under the :guilabel:`Configuration` tab, select the :guilabel:`Default Payment Method` and
+   :guilabel:`Default Price List`.
+
+Then, :ref:`configure the stores <pos/apac/gofood/configuration/entity>` and :ref:`synchronize the
+menu <pos/apac/gofood/configuration/menusync>` as for GoFood, selecting :guilabel:`GrabFood` as the
+:guilabel:`Provider`.
+
+.. note::
+   In :ref:`developer mode <developer-mode>`, the :guilabel:`Oauth` tab provides the credentials
+   and webhook URLs to share with GrabFood.

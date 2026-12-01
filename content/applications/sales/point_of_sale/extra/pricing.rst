@@ -74,7 +74,7 @@ Codes
 -----
 
 To apply a discount code or a coupon, click the :icon:`fa-ellipsis-v` (:guilabel:`vertical
-ellipsis`) icon, select :icon:`fa-barcode` :guilabel:`Enter Code`, enter or scan the code, and click
+ellipsis`) icon, select :icon:`fa-percent` :guilabel:`Enter Code`, enter or scan the code, and click
 :guilabel:`Apply`.
 
 .. note::

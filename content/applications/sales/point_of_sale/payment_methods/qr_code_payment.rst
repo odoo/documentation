@@ -42,7 +42,8 @@ code and pay, follow these steps:
 
    - :guilabel:`Quick Pay (QR Code)`: Set the :guilabel:`Integrate with` field to :ref:`Bancontact
      Pay <belgium/pos/bancontact-pay>`.
-   - :guilabel:`Bank App (QR Code)`: Set the :guilabel:`QR Code Format` field to the desired option.
+   - :guilabel:`Bank App (QR Code)`: Set the :guilabel:`QR Code Format` field to the desired option
+     (if only one format is available, the field is hidden and set automatically).
 
      - Select :guilabel:`SEPA Credit Transfer QR` if your company is part of the Single Euro Payments
        Area (SEPA).

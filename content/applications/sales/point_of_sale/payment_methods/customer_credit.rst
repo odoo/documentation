@@ -42,8 +42,8 @@ To deposit money to the customer account from the POS interface:
 #. Click :guilabel:`Customer` and locate the desired customer in the list.
 #. Click the :icon:`fa-bars` (:guilabel:`hamburger menu`) icon, then select :guilabel:`Deposit
    money`.
-#. Choose the payment method.
-#. When redirected to the payment screen, enter the amount to deposit using the keypad.
+#. On the payment screen, the first available payment method (e.g., :guilabel:`Cash`) is already
+   added; select another method if needed and enter the amount to deposit using the keypad.
 #. :guilabel:`Validate` the transaction.
 #. Click :guilabel:`Yes` on the popup window to confirm.
 
@@ -71,8 +71,8 @@ is paid off. To keep track of a customer’s debt, consult their customer statem
 their customer profile from the POS register.
 
 To access the :guilabel:`Customer Statement` report, go to :menuselection:`Point of Sale --> Orders
---> Customers`, select a customer to open their form, and click the :guilabel:`Customer Statements`
-smart button.
+--> Customers`, select the customer in the list, and click :icon:`fa-cog`
+:guilabel:`Actions` > :guilabel:`Open Customer Statements`.
 
 To view the total amount due or deposited by a customer from the POS register, access the customer
 list by clicking :guilabel:`Customer` and search for the desired customer; the amount due or
@@ -99,9 +99,10 @@ To settle a customer's due amount, :ref:`register the payment from the invoice
 
 #. Click :guilabel:`Customer` and search for the desired customer in the list.
 #. Click the :icon:`fa-bars` (:guilabel:`hamburger menu`) icon next to the customer's name.
-#. Select :guilabel:`Settle invoices`.
-#. Select the invoices to settle.
-#. Click :guilabel:`Payment` and select the relevant payment method.
-#. Click :guilabel:`Validate`.
-#. Click :guilabel:`Yes` on the popup window to confirm the deposit of the payment received from the
-   customer.
+#. Select :guilabel:`Settle invoices`. This option only appears when the customer has an amount
+   due.
+#. Select the invoices to settle and click :guilabel:`Select`.
+#. On the payment screen, select the relevant payment method. The customer account payment method
+   is not available.
+#. Click :guilabel:`Validate`. If no payment method was selected, the button displays the name of
+   the default payment method (e.g., :guilabel:`Cash`) and uses it to register the payment.

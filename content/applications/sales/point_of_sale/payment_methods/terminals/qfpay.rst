@@ -8,7 +8,7 @@ QFPay is a payment service that offers payment solutions through the `HaoJin App
 .. important::
    - QFPay payment terminals do not require an :doc:`IoT Box </applications/general/iot>` to
      operate.
-   - QFPay terminals are exclusively for Hong Kong.
+   - QFPay terminals are exclusively for Hong Kong, and the company currency must be HKD.
 
 .. _pos/qfpay/configuration:
 
@@ -33,8 +33,8 @@ To configure a QFPay payment terminal, follow these steps:
    - The **Asynchronous Notifications** are automated messages confirming successful payments or
      refunds by QFPay.
    - Write the server address as follows: `https://yourdomain.odoo.com/qfpay/notify`.
-   - If the terminal's IP address changes, update it in the :ref:`Odoo POS settings
-     <pos/use/settings>` and request a new self-signed certificate from QFPay.
+   - If the terminal's IP address changes, update it in the :ref:`QFPay payment method
+     <pos/qfpay/odoo-configuration>` and request a new self-signed certificate from QFPay.
    - If a QFPay account already exists, contact `technical.support@qfpay.com` with the merchant
      information and server address.
 
@@ -62,6 +62,9 @@ To connect the QFPay terminal with Odoo Point of Sale, follow these steps:
 #. Paste the copied information from :ref:`QFPay <pos/qfpay/configuration>` into the corresponding
    fields:
 
-   - :guilabel:`Terminal IP`
-   - :guilabel:`POS Key`
-   - :guilabel:`Notification Key`
+   - :guilabel:`QFPay Terminal IP Address`
+   - :guilabel:`QFPay POS Key`
+   - :guilabel:`QFPay Notification Key`
+
+#. Select the payment type processed by this payment method in the :guilabel:`QFPay Payment Type`
+   field (e.g., :guilabel:`Visa/Mastercard`).

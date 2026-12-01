@@ -107,9 +107,9 @@ To further configure the self-ordering options, use the settings in the :guilabe
 
             - **Shops**: Customers can only be served at the :guilabel:`Pickup zone` and pay after
               :guilabel:`Each order`.
-            - Customers can pay :doc:`online </applications/finance/payment_providers>` or using any
-              configured :doc:`payment method <../payment_methods>`. If the :guilabel:`Online
-              Payment` field is left empty, customers pay at the cashier.
+            - Customers can pay :doc:`online </applications/finance/payment_providers>` with the
+              method selected in the :guilabel:`Online Payment` field. If this field is left
+              empty, customers pay at the cashier.
 
          .. group-tab:: Kiosk
 

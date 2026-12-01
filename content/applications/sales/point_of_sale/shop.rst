@@ -62,6 +62,9 @@ Configuration
 :ref:`Go to the POS settings <pos/use/settings>`, scroll down to the :guilabel:`Inventory` section,
 and enable :guilabel:`Allow Ship Later`.
 
+.. note::
+   The :guilabel:`Inventory` section is only available if the **Inventory** app is installed.
+
 Once activated, you can:
 
 - Choose the location from where the products are shipped by selecting a :guilabel:`Warehouse`.
@@ -113,7 +116,7 @@ You can also assign barcodes automatically  using the :doc:`barcode lookup featu
 .. note::
    Employees can :ref:`log into the POS by scanning a badge <pos/employee-login/user-login>`. To
    configure this feature, open the **Employees** app, select an employee, then, in the
-   :guilabel:`HR Settings` tab, fill in the :guilabel:`PIN Code` or :guilabel:`Badge ID`.
+   :guilabel:`Settings` tab, fill in the :guilabel:`PIN Code` or :guilabel:`Badge ID`.
 
 .. _pos/shop/discount-tags:
 

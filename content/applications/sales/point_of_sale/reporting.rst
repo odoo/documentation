@@ -35,9 +35,11 @@ the register <pos/use/open-register>`) and who handled specific orders. To acces
    - The :guilabel:`Point of Sale` where that order was made.
    - The :guilabel:`Receipt Number`.
    - The :guilabel:`Customer`.
-   - The :guilabel:`Employee` that placed this order.
+   - The :guilabel:`Employee` that placed this order (:guilabel:`Cashier` if :doc:`Log in with
+     Employees <extra/employee_login>` is enabled).
    - The :guilabel:`Total` paid amount.
    - The order :guilabel:`Status`.
+   - The :guilabel:`Invoice Status`.
 
 To get an overview of all orders for a specific POS, regardless of the session, click the
 :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) button on the POS card and select

@@ -85,7 +85,7 @@ Product configuration
 
 .. important::
    - Ensure the :guilabel:`Point of Sale` checkbox is activated on the product form to be able to
-     enable the :guilabel:`To Weigh With Scale` option and make the product available in Point of
+     enable the :guilabel:`To Weigh` option and make the product available in Point of
      Sale.
    - To comply with :ref:`European regulations <pos/scale/eu-regulations>`, the unit of measure for
      weighable products must be set to `kg`.

@@ -254,7 +254,7 @@ To manage table bookings from the POS interface, click :guilabel:`Booking`, then
   time, party size, :ref:`resources <appointments/resources>`), customer details (customer, phone
   number), add the booking to the user's calendar, and any extra notes, then click :guilabel:`Save`.
 - Click an existing booking to :guilabel:`Edit` or :guilabel:`Delete` it, or to update its stage
-  (e.g., :guilabel:`Booked`, :guilabel:`Check In`, or :guilabel:`No Show`).
+  (e.g., :guilabel:`Booked`, :guilabel:`Checked-In`, or :guilabel:`No Show`).
 - Alternatively, update a booking stage from the kanban view by clicking the :icon:`oi-view-kanban`
   icon (:menuselection:`Kanban View`) and dragging the booking card to the relevant stage.
 
@@ -543,10 +543,11 @@ To allow tipping in a POS, go to the :ref:`POS settings <pos/use/settings>`, scr
      <pos/terminals/configuration>`.
 
 .. note::
-   Saving the :guilabel:`Tips` setting automatically fills the :guilabel:`Tip product` field with
+   Saving the :guilabel:`Tips` setting automatically fills the :guilabel:`Tip Product` field with
    the preconfigured :guilabel:`[TIPS] Tips` product, which is only used for tips. When selecting
-   another product in the :guilabel:`Tip product` field, the chosen product is no longer available
-   on the :ref:`POS register <pos/restaurant/orders>`.
+   another product in the :guilabel:`Tip Product` field (visible in :ref:`developer mode
+   <developer-mode>`), the chosen product is no longer available on the :ref:`POS register
+   <pos/restaurant/orders>`.
 
 .. _pos/restaurant/tips/add-tips:
 

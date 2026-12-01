@@ -57,9 +57,10 @@ following details:
   </applications/inventory_and_mrp/inventory/warehouses_storage/reporting/forecast>`, and
   :guilabel:`On hand` stock, including :doc:`warehouse
   </applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/warehouses>`
-  information,
+  information (requires the **Inventory** app),
 - :doc:`replenishment periods
-  </applications/inventory_and_mrp/inventory/warehouses_storage/replenishment>`,
+  </applications/inventory_and_mrp/inventory/warehouses_storage/replenishment>` (requires the
+  **Inventory** app),
 - :doc:`optional products <../sales/sales_quotations/optional_products>`,
 - financial information, such as :doc:`prices <extra/pricing>`, :ref:`taxes <pos/pricing/taxes>`,
   costs, and :doc:`margins <../sales/sales_quotations/margin>`.
@@ -130,7 +131,7 @@ the :guilabel:`Attributes & Variants` tab.
    - When configuring an attribute value, use the :guilabel:`UrbanPiper Locations` field to select
      the POS where the attribute value should be synchronized for :doc:`online food delivery
      <restaurant/urban_piper>`.
-gi   - Navigate to :menuselection:`Point of Sale --> Configuration --> Attributes` to manage all
+   - Navigate to :menuselection:`Point of Sale --> Configuration --> Attributes` to manage all
      configured attributes.
 
 .. admonition:: Practical application
@@ -203,10 +204,12 @@ To create a tag, go to :menuselection:`Point of Sale --> Configuration --> Produ
 :guilabel:`New`, then customize the tag fields as follows:
 
 - Enter a :guilabel:`Tag` label.
-- Optionally, upload an image to be displayed beside the tag label in self-ordering mode.
 - Enable :guilabel:`Visible to customers` to make the tag visible in self-ordering mode. Tags are
   always visible in the POS register.
-- Optionally, choose a :guilabel:`Color`. In the POS register, the tag appears in the selected
+- Optionally, upload an image to be displayed beside the tag label in self-ordering mode. This
+  option is only available when :guilabel:`Visible to customers` is enabled.
+- Optionally, choose a :guilabel:`Color`. This option is only available when :guilabel:`Visible to
+  customers` is enabled. In the POS register, the tag appears in the selected
   color. In self-ordering mode, if no tag image is uploaded, a color dot in the selected color
   appears beside the tag label.
 - In the :guilabel:`Point of Sale` section, enter a tag :guilabel:`Description` to provide
@@ -406,7 +409,7 @@ To create the combo choices that will be added to the :ref:`product combo
 #. Set the maximum selectable items for the combo choice using the :guilabel:`Maximum items` field.
 #. Choose between the following options:
 
-   - Set the number of items included in the combo choice using the :guilabel:`Includes items`
+   - Set the number of items included in the combo choice using the :guilabel:`Includes free`
      field.
    - Enable the :guilabel:`Is Upsell` option if the combo choice is optional and offered as an
      additional paid upgrade.
@@ -476,7 +479,7 @@ Stock management
 ================
 
 To track stock for POS products, the :ref:`product type <inventory/type/good-or-services>` must be
-set to :guilabel:`Goods` or :guilabel:`Combo`. Enable the :ref:`Track Inventory option
+set to :guilabel:`Goods`. Enable the :ref:`Track Inventory option
 <inventory/product_management/tracking-inventory>` to track products by quantity. Products can also
 be tracked :ref:`by lot or by serial number <pos/products/sn>`.
 

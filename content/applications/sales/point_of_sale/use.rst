@@ -162,7 +162,9 @@ To move on to the next order, click :guilabel:`Continue` on the payment confirma
 
 .. tip::
    To correct the payment of an order that was just validated, click :guilabel:`Back` on the payment
-   confirmation screen. This option is only available if the receipt has not been printed yet.
+   confirmation screen. This option is only available if the receipt has not been printed yet and
+   :guilabel:`Automatic Receipt Printing` is disabled. If :doc:`Log in with Employees
+   <extra/employee_login>` is enabled, only managers can use it.
 
 .. note::
    To allow only :ref:`POS Managers <pos/use/access-rights>` to modify product prices in the POS
@@ -282,8 +284,9 @@ In both cases, the amount can be refunded or a :ref:`gift card <pos/pricing/gift
 issued for the refunded amount.
 
 .. note::
-   Once the return is validated, a corresponding credit note is generated, referencing the original
-   :doc:`receipt <use/receipts>` or :doc:`invoice <use/pos_invoices>`.
+   Once the return is validated, a refund order is created. A credit note is only generated if the
+   refund is :doc:`invoiced <use/pos_invoices>`; the :guilabel:`Invoice` option is enabled
+   automatically when the original order was invoiced.
 
 .. seealso::
    :doc:`/applications/finance/accounting/customer_invoices/credit_notes`
@@ -394,7 +397,8 @@ To add or edit a customer note from the POS register, follow these steps:
      (:guilabel:`vertical ellipsis`) icon, then click :guilabel:`Customer Note`.
    - A specific item: Select the item in the cart, click the :icon:`fa-ellipsis-v`
      (:guilabel:`vertical ellipsis`) icon, then click :guilabel:`Customer Note`.
-#. Add or modify the note's content in the popover or select a previously configured note model.
+#. Add or modify the note's content in the popover. For notes on the entire order, a previously
+   configured note model can also be selected.
 #. Click :guilabel:`Apply`.
 
 .. note::

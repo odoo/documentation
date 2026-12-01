@@ -88,11 +88,15 @@ Pricer tags
 For a label to display specific product information, the label needs to be associated with the
 product. To do so:
 
-#. Open the product form by going to :menuselection:`Point of Sale --> Products --> Products` and
-   clicking :guilabel:`New` or selecting an existing product.
+#. Open the product variant form: go to :menuselection:`Point of Sale --> Products --> Products`,
+   select a product, click the :guilabel:`Variants` smart button, and select a variant.
 
    .. note::
-      If you are creating a new product, configure and save it before associating any Pricer tags.
+      - The :guilabel:`Pricer` section is only available on the product variant form, which
+        requires enabling the :doc:`Variants
+        </applications/sales/sales/products_prices/products/variants>` setting. The
+        :guilabel:`Variants` smart button is only displayed for products with several variants.
+      - If you are creating a new product, configure and save it before associating any Pricer tags.
 
 #. Go to the :guilabel:`Sales` tab, scroll to the :guilabel:`Pricer` section, and select the
    corresponding :guilabel:`Pricer Store`.
@@ -106,6 +110,10 @@ product. To do so:
 
    .. note::
       Pricer tag IDs are composed of a letter followed by 16 digits.
+
+Alternatively, go to :menuselection:`Point of Sale --> Configuration --> Pricer Tags`, click
+:guilabel:`New`, and fill in the :guilabel:`Barcode`, :guilabel:`Associated Product`, and
+:guilabel:`Associated Pricer Store` fields.
 
 .. tip::
    - We recommended using a barcode scanner to speed up the encoding process.

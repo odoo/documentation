@@ -16,7 +16,8 @@ To activate a payment terminal and allow payments to be processed through it, fo
 
 #. Go to the :ref:`POS settings <pos/use/settings>`.
 #. Scroll down to the :guilabel:`Payment Terminals` section.
-#. Activate the relevant payment terminal.
+#. Activate the relevant payment terminal. Providers without a checkbox in this section (e.g.,
+   Mollie, SumUp, or Worldline API) are activated from their card on the payment method form.
 #. Click :guilabel:`Save`.
 #. Click :icon:`fa-arrow-right` :guilabel:`Payment method` below the selected terminal to
    :doc:`configure the related payment method <../payment_methods>`.
