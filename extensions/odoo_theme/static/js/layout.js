@@ -16,7 +16,7 @@
             // Add a modal to each image that does not explicitly block it and has no target.
             if (!image.classList.contains('o-no-modal') && image.parentElement.tagName !== 'A') {
                 const modalContainer = document.createElement('div');
-                modalContainer.innerHTML = `<div class="modal fade" id="modal-${imageModalId}">
+                modalContainer.innerHTML = `<div id="modal-${imageModalId}" class="modal fade" tabindex="-1">
                        <div class="modal-dialog modal-dialog-centered">
                          <div class="modal-content">
                            <div class="modal-header">
