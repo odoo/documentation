@@ -1248,6 +1248,26 @@ Optional attributes can be added to the root element `list` to customize the vie
    :type: bool
    :default: `False`
 
+.. attribute:: on_create
+   :noindex:
+
+   The reference of the custom action to call when clicking on :guilabel:`New`, instead of opening
+   a form view. The action receives the context of the list view, and the list view is reloaded
+   when the action is closed.
+
+   It takes precedence over the in-place creation of records of editable list views.
+
+   .. example::
+      .. code-block:: xml
+
+         <list on_create="module.action_xmlid">
+             ...
+         </list>
+
+   :requirement: Optional
+   :type: str
+   :default: `''`
+
 .. include:: view_architectures/root_attribute_default_group_by.rst
 
 .. include:: view_architectures/root_attribute_default_order.rst
