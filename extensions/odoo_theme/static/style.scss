@@ -1036,7 +1036,30 @@ article.doc-body {
         }
 
         img:not(.o-no-modal) {
-            cursor: pointer;
+            cursor: zoom-in;
+        }
+
+        // An image that opens in a modal, on a see-through mat unlike the grays of the screenshots,
+        // see layout.js
+        .o_image {
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: $o-margin-s;
+            border-radius: var(--#{$prefix}border-radius);
+            padding: map-get($spacers, 2);
+            width: fit-content;
+            max-width: 100%;
+            background-color: rgba(var(--#{$prefix}secondary-bg-rgb), .75);
+
+            &.align-center {
+                display: block;
+                margin-inline: auto;
+            }
+
+            > img {
+                display: block;
+                margin-bottom: 0;
+            }
         }
 
         iframe {

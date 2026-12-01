@@ -32,6 +32,17 @@
                 image.parentNode.append(modalContainer);
                 image.setAttribute('data-bs-toggle', 'modal');
                 image.setAttribute('data-bs-target', `#modal-${imageModalId}`);
+
+                // Put the framed images on a mat, which tells the screenshots from the live content.
+                if (image.classList.contains('img-thumbnail') && image.parentElement.tagName !== 'P') {
+                    const mat = document.createElement('span');
+                    mat.classList.add('o_image');
+                    if (image.classList.contains('align-center')) {
+                        mat.classList.add('align-center');
+                    }
+                    image.before(mat);
+                    mat.append(image);
+                }
                 imageModalId++;
             }
         });
