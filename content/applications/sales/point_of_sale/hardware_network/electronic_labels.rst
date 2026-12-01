@@ -125,9 +125,9 @@ modifications to:
    - Currency
    - Associated Pricer store or Pricer tags
 
-To force the update, activate the :ref:`developer mode <developer-mode>`. Then:
+To force the update:
 
-#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Store`.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Stores`.
 #. Select the desired store(s).
 #. Click :guilabel:`Update tags` to update all tags affected by changes to:
 
@@ -135,18 +135,12 @@ To force the update, activate the :ref:`developer mode <developer-mode>`. Then:
    - Currency
    - Associated Pricer store or Pricer tags
 
-Alternatively, click :guilabel:`Update all tags` to force the update of every tag, regardless of
-whether changes were made.
-
-.. image:: electronic_labels/update-all.png
-   :alt: Update all Pricer tags
-
 If Pricer has processed and accepted the request, the status field shows :guilabel:`Update
 successfully sent to Pricer`. If there is any issue, the system displays an error message.
 
-.. warning::
-   If a request sent to Pricer fails, Odoo still considers that the product has been updated. In
-   that case, we recommend forcing the update of all tags.
+.. note::
+   Products are only marked as updated once Pricer accepts the request. If a request fails, the
+   affected products are sent again during the next update.
 
 Discount labels
 ---------------

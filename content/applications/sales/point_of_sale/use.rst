@@ -446,7 +446,7 @@ Click :guilabel:`Close Register` to close the register and post accounting entri
    - After specifying the number of coins and bills, the computed amount is set in the
      :guilabel:`Cash Count` field, and the :guilabel:`Closing details` are specified in the
      :guilabel:`Closing note` section.
-   - Closing the register of a :doc:`restaurant <restaurant>` POS when orders are still in draft
+   - Closing the register when orders are still in draft
      and not scheduled for later is not allowed and opens a popover with options to
      :guilabel:`Review Orders` or :guilabel:`Cancel Orders`.
    - It is strongly advised to close the POS register at the end of each day.
