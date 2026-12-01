@@ -141,6 +141,8 @@ Purchase section
 Specify :guilabel:`Payment Terms`, :guilabel:`1099 Box` information, and a preferred
 :guilabel:`Payment Method` here. A :guilabel:`Receipt Reminder` can be set here, as well.
 
+.. _contacts/sales_purchase_tab/misc-section:
+
 Misc section
 ~~~~~~~~~~~~
 
