@@ -1390,6 +1390,14 @@ metadata markups that specify a behavior for the entire page. They must be place
 +-----------------+--------------------------------------------------------------------------------+
 | `hide-page-toc` | Hide the "On this page" sidebar.                                               |
 +-----------------+--------------------------------------------------------------------------------+
+| `prev`          | | Point the *Previous* link at the bottom of the page to another page than the |
+|                 |   one before it in the navigation. Give its path as for the                    |
+|                 |   :ref:`doc markup <contributing/rst/doc-hyperlinks>`.                         |
+|                 | | For example, `:prev: /applications/essentials/product_catalog`.              |
++-----------------+--------------------------------------------------------------------------------+
+| `next`          | Point the *Next* link at the bottom of the page to another page than the one   |
+|                 | after it in the navigation, as for `prev`.                                     |
++-----------------+--------------------------------------------------------------------------------+
 | `nosearch`      | Exclude the document from search results.                                      |
 +-----------------+--------------------------------------------------------------------------------+
 | `orphan`        | Suppress the need to include the document in a                                 |
