@@ -186,7 +186,7 @@ production, and the dates and times that are currently scheduled for work orders
 work centers can be changed by clicking to access the individual work order.
 
 .. seealso::
-   :ref:`manufacturing/work_order_dependencies/planning-views`
+   :ref:`manufacturing/work_order_planning/planning-views`
 
 Work center performance
 =======================
