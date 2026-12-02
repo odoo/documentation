@@ -21,6 +21,7 @@ global :ref:`ISO 20022 <accounting/sepa_payments/iso20022>` standard), consult y
 
 .. seealso::
    :doc:`../payments`
+   :doc:`sepa_payments`
 
 .. _accounting/batch/configuration:
 
