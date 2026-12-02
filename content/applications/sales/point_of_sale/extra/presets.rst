@@ -82,7 +82,9 @@ On the relevant :guilabel:`Presets` form, apply or edit the following options:
   to enable :guilabel:`Available in self` and display the preset in the :doc:`self-order interface
   <self_order>`, then customize the fields as follows:
 
-  - Select a service zone in the :guilabel:`Service at` field.
+  - Select a service zone in the :guilabel:`Service at` field: :guilabel:`Pickup zone`,
+    :guilabel:`Table`, or :guilabel:`Delivery`. Selecting :guilabel:`Delivery` displays additional
+    fields to :ref:`configure delivery orders <pos/presets/delivery>`.
   - Select or :doc:`configure an email template </applications/general/companies/email_template>` in
     the :guilabel:`Email Confirmation` field.
 
@@ -108,6 +110,47 @@ On the relevant :guilabel:`Presets` form, apply or edit the following options:
 .. tip::
    On the preset form, click the :icon:`fa-shopping-cart` :guilabel:`Order(s)` smart button to
    access the list of all orders created with the selected preset.
+
+.. _pos/presets/delivery:
+
+Delivery presets
+----------------
+
+Delivery presets allow customers to order for delivery through the :doc:`self-ordering interface
+<self_order>`. Odoo can automatically add a delivery fee to these orders, offer free delivery above
+a specific order amount, and restrict delivery to addresses within a maximum distance.
+
+.. note::
+   If a :doc:`restaurant POS <../../point_of_sale/restaurant>` exists in the database, a
+   preconfigured :guilabel:`Delivery` preset is available.
+
+To configure a delivery preset, open the relevant :ref:`preset form <pos/presets/preset-form>` and
+set the :guilabel:`Identification` field to :guilabel:`Address` so customers must enter their
+delivery address. Then, in the :guilabel:`Self Ordering` tab, enable :guilabel:`Available in self`,
+select :guilabel:`Delivery` in the :guilabel:`Service at` field, and configure the following fields:
+
+- :guilabel:`Sender address`: Enter the address deliveries leave from. By default, this field is
+  filled in with the company's address. The maximum delivery distance is calculated from this
+  address.
+- :guilabel:`Fixed Price`: Enter the delivery fee amount added to each delivery order.
+- :guilabel:`Free if order amount is above`: Enter the order amount from which delivery is free.
+  The delivery fee is not included when calculating the order amount. Leave the field empty to
+  always charge the delivery fee.
+- :guilabel:`Max radius`: Enter the maximum delivery distance and select the unit
+  (:guilabel:`km` or :guilabel:`mi`). Customers whose address is farther away cannot place a
+  delivery order.
+- :guilabel:`Delivery Product`: Select the product used to add the delivery fee to orders. This
+  product determines the :ref:`income account and taxes <accounting/get_started/products>` applied
+  to the fee. When creating a new preset, the :guilabel:`Delivery Fee (Self-order)` product is
+  selected by default. If no product is selected, no delivery fee is added to orders.
+
+.. important::
+   - The :guilabel:`Max radius` is only applied if :doc:`Google address autocomplete
+     </applications/general/integrations/address_autocomplete>` is configured with a Google
+     Places API key. Otherwise, delivery orders are accepted for any address.
+   - The :guilabel:`Sender address` and customer addresses are located using the
+     :doc:`Geolocation </applications/general/integrations/geolocation>` feature. If an address
+     cannot be located, check that it is complete and includes a street number.
 
 .. _extra/presets/apply-presets:
 
@@ -210,6 +253,12 @@ Presets are available in both the :ref:`POS register <pos/restaurant/orders>` an
         process.
       - If the :guilabel:`Service Fee` option is enabled, a service fee is automatically added to
         the order, and customers cannot modify it.
+      - If :guilabel:`Delivery` is selected in the :guilabel:`Service at` field, a :ref:`delivery
+        fee <pos/presets/delivery>` is automatically added to the order, and customers cannot
+        modify it. The fee is removed if the order amount reaches the free delivery amount or if
+        customers select another preset. If the customer's address is outside the maximum
+        delivery distance, a message informs them that delivery is not available and suggests
+        the other available presets.
 
 .. seealso::
   - :doc:`preparation`

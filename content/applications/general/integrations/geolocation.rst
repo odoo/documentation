@@ -22,6 +22,8 @@ locations. It can be used to:
 - Display the pickup location when using the :ref:`pickup on-site delivery method
   <ecommerce/shipping/instore-pickup>`;
 - :ref:`Assign partners <contacts/partner-assignment>` in the **Contacts** app;
+- Check the maximum delivery distance of :ref:`delivery presets <pos/presets/delivery>` in the
+  **Point of Sale** app;
 - Validate addresses with the :ref:`Avalara address validation
   <accounting/avalara/address-validation>` feature.
 
