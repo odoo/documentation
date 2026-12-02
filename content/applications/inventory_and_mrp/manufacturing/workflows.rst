@@ -8,6 +8,7 @@ Workflows
    :titlesonly:
 
    workflows/use_mps
+   workflows/work_order_planning
    workflows/continuous_production
    workflows/work_center_time_off
    workflows/scrap_manufacturing
