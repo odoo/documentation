@@ -269,8 +269,8 @@ On the batch transfer form, fill the following fields out accordingly:
 Prepare delivery route
 ~~~~~~~~~~~~~~~~~~~~~~
 
-To help the driver prepare, click the :guilabel:`Map` button at the top of the batch or wave form to
-view delivery destinations on a map. Selecting an individual delivery order pinpoints its location.
+To help the driver prepare, click the :guilabel:`Map` button at the top of the batch form to view
+delivery destinations on a map. Selecting an individual delivery order pinpoints its location.
 
 .. note::
    The :guilabel:`Map` button is only visible for transfers with the :guilabel:`In progress` status.
