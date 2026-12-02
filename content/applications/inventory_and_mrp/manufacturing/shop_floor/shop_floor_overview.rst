@@ -64,8 +64,9 @@ the top of the module:
   assigned to the active employee.
 - Each work center has a dedicated view that displays information cards for the work orders assigned
   to it. Learn more about these views in the :ref:`manufacturing/shop_floor/work-centers`
-  documentation. Select a work center to see the work orders assigned to it. The view for each work
-  center organizes work orders, based on the scheduled dates of their corresponding |MOs|.
+  documentation. Select a work center or scan its barcode to see the work orders assigned to it. The
+  view for each work center organizes work orders based on the scheduled dates of their
+  corresponding |MOs|.
 
 .. tip::
    To isolate an |MO| or work order, so that no other orders appear, search the reference number of
