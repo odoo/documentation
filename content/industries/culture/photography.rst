@@ -119,7 +119,7 @@ Configure an online payment provider when clients should pay through their invoi
 payment status in the **Invoicing** app.
 
 :doc:`Create and manage client invoices
-<../../applications/finance/accounting/customer_invoices/overview>`
+<../../applications/finance/accounting/customer_invoices>`
 
 .. _industries/photography/go-further:
 .. _industries/photography/additional-apps:

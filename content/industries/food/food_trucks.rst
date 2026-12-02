@@ -89,7 +89,7 @@ Include the terms and conditions in the invoice layout and send the invoice from
 booked services separate from attendee purchases already paid through Point of Sale.
 
 :doc:`Create and manage organizer invoices
-<../../applications/finance/accounting/customer_invoices/overview>`
+<../../applications/finance/accounting/customer_invoices>`
 
 .. _industries/food_trucks/go-further:
 .. _industries/food_trucks/additional-apps:

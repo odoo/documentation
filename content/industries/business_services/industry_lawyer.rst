@@ -258,7 +258,7 @@ Record internal costs, such as client meals or office supplies, in the **Expense
 those costs from expenses configured for reinvoicing to a client.
 
 :doc:`Create and manage client invoices
-<../../applications/finance/accounting/customer_invoices/overview>`
+<../../applications/finance/accounting/customer_invoices>`
 
 .. _industries/industry_lawyer/go-further:
 .. _industries/industry_lawyer/additional-apps:
