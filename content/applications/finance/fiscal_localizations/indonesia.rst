@@ -192,11 +192,5 @@ out the :guilabel:`Account Number` and :guilabel:`Bank` under the :guilabel:`Jou
 Issue invoices with QRIS QR codes
 ---------------------------------
 
-When creating a new invoice, open the :guilabel:`Other Info` tab and set the :guilabel:`Payment
-QR-code` option to :guilabel:`QRIS`.
-
-.. image:: indonesia/invoice-qris.png
-   :alt: Select QRIS QR-code option
-
-Ensure that the :guilabel:`Recipient Bank` is the one you configured, as Odoo uses this field to
-generate the QRIS QR code.
+When creating a new invoice, ensure that the :guilabel:`Recipient Bank` is the one you configured,
+as Odoo uses this field to generate the QRIS QR code.

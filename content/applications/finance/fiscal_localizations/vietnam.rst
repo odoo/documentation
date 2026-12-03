@@ -495,14 +495,6 @@ Once all the information has been reviewed, enable the :guilabel:`Trust bank acc
 .. seealso::
    :doc:`../accounting/bank`
 
-.. _localizations/vietnam/qrcode-invoices:
-
-Generating QR codes on invoices
--------------------------------
-
-When creating a new invoice, open the :guilabel:`Other Info` tab and ensure the :guilabel:`Recipient
-Bank` is configured, as it's required to configure QR codes.
-
 .. _localizations/vietnam/qrcode-pos:
 
 Generate QR codes on POS Interface
