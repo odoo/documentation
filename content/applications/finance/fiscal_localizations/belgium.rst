@@ -167,6 +167,14 @@ the :guilabel:`Vehicle Information` section for bicycles.
 Reports
 =======
 
+.. note::
+   - :doc:`Install <../../general/apps_modules>` the :guilabel:`Belgian Standard Audit File for Tax`
+     (l10n_be_saft) module to enable **SAF-T** reporting. Then, go to :menuselection:`Accounting -->
+     Reporting --> General Ledger`, click the :icon:`fa-cog` :guilabel:`(cog)` button,
+     and select :guilabel:`SAF-T` to export the XML file.
+   - Odoo does not submit SAF-T reports automatically. You must download and send the file
+     to the Belgian authorities upon request.
+
 Here is the list of Belgian-specific reports available:
 
 - Balance sheet;
@@ -174,6 +182,7 @@ Here is the list of Belgian-specific reports available:
 - Tax report;
 - Partner VAT Listing;
 - EC Sales List;
+- SAF-T;
 - Intrastat.
 
 You can access Belgian-specific versions of reports by clicking on the **book** icon when on a
