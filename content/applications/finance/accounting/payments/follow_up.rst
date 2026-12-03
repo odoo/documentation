@@ -16,41 +16,52 @@ email, WhatsApp message, SMS, or post.
 Configuration
 =============
 
-To configure :guilabel:`Follow-up actions`, go to :menuselection:`Accounting --> Configuration
---> Follow-up Levels`. In the :guilabel:`Follow-up Levels` list view, several follow-up levels and
-actions are configured by default.
+To enable **follow-up** actions, go to :menuselection:`Accounting --> Configuration
+--> Settings`. In the :guilabel:`Customer Invoices` section, enable :guilabel:`Automatic Invoice
+Reminders`, and :guilabel:`Save`.
 
-To modify a follow-up level, click on the record. From the form view, edit the
-:guilabel:`Description` or adjust the number of days before a reminder is sent. In the
-:guilabel:`Notification` tab, select :guilabel:`Actions` such as :guilabel:`Send Email`,
-:doc:`Send WhatsApp message </applications/productivity/whatsapp>`, :ref:`Send SMS Message
-<pricing/pricing_and_faq>`, and :ref:`Send a Letter <customer_invoices/snailmail>`.
+Once saved, a :guilabel:`Manage your automatic reminders` option appears to configure the settings
+of automatic invoice reminders. In the reminders settings, click an existing reminder to modify it
+or :guilabel:`New` to create new ones:
+
+- :guilabel:`Remind`: enter the amount of days :guilabel:`before due date` or :guilabel:`after due
+  date` when the reminder should be sent;
+
+.. tabs::
+
+   .. tab:: Notification
+
+      Select how the reminder should be sent. Multiple reminder actions can be selected
+      simultaneously.
+
+      - :guilabel:`Email`: tick to send the reminder by email. Ticking this field allows the
+        selection of an :guilabel:`Email Template`.
+      - :guilabel:`WhatsApp`: tick to send the reminder via WhatsApp. Ticking this field allows the
+        selection of a :guilabel:`WhatsApp Template`.
+      - :guilabel:`SMS`: tick to send the reminder by SMS. Ticking this field allows the selection
+        of a :guilabel:`Sms Template`.
+      - :guilabel:`Letter`: tick to send the reminder by email. Ticking this field allows the
+        selection of an :guilabel:`Email Template`.
+
+   .. tab:: Activity
+
+      Combine an :doc:`activity <../../../essentials/activities>` with a reminder by enabling
+      :guilabel:`Schedule Activity`.
+
+      - :guilabel:`Responsible`: determines the person in charge of the follow-up action.
+      - :guilabel:`Activity Type`: the type of activity (e.g.; calling, sending an email, etc.).
+      - :guilabel:`Summary`: summary of the activity reason and goal.
+      - :guilabel:`Activity Notes`: enter any additional note if necessary.
 
 .. note::
-   Sending letters and WhatsApp or SMS messages in Odoo requires :doc:`In-App Purchase (IAP)
-   </applications/essentials/in_app_purchase>` credit or tokens.
+   - Sending letters and WhatsApp or SMS messages in Odoo requires :doc:`In-App Purchase (IAP)
+     </applications/essentials/in_app_purchase>` credit or tokens. WhatsApp or SMS messages requires
+     a valid phone number on the :doc:`contact's form <../../../essentials/contacts>`.
 
-To use a pre-filled template when sending an email or letter, select a :guilabel:`Content Template`.
-To modify it, click the :icon:`oi-arrow-right` :guilabel:`(internal link arrow)` icon next to the
-:guilabel:`Content Template` field. If enabled, WhatsApp and SMS messages use a
-specific :guilabel:`WhatsApp Template` or :guilabel:`Sms Template` field that can be modified by
-clicking the :icon:`oi-arrow-right` :guilabel:`(internal link arrow)` icon.
-
-Other options can be enabled in the :guilabel:`Options` section within the specific follow-up level:
-
-- Automate the reminder with the :guilabel:`Automatic` option.
-- :guilabel:`Attach Invoices` that are overdue in the reminder.
-- :guilabel:`Add followers` on the related customer to receive notifications about any email reply
-  made on the reminder's email.
-
-In the :guilabel:`Activity` tab, enable the option to automatically schedule :doc:`activities
-</applications/essentials/activities>` when the follow-up level is triggered. Select the
-:guilabel:`Responsible` user and the :guilabel:`Activity Type`, and enter a :guilabel:`Summary`.
-
-To add a new :guilabel:`Follow-up Level`, click :guilabel:`New` and fill in the fields.
-
-.. tip::
-   Set a negative number of days to send a reminder before the invoice due date.
+.. seealso::
+   - :doc:`Email <../../../general/companies/email_template>`, :ref:`WhatsApp
+     <productivity/whatsapp/templates>`, and :doc:`SMS
+     <../../../marketing/sms_marketing/create_sms>` templates.
 
 .. _accounting/follow_up/invoice-follow-ups:
 
@@ -96,12 +107,14 @@ Enable the :guilabel:`Attach Invoices` option, and change the :guilabel:`Content
 :guilabel:`Send & Print` to send the :ref:`follow-up report
 <accounting/follow_up/follow-up-report>`.
 
-.. seealso::
-   :doc:`/applications/essentials/in_app_purchase`
-
 .. note::
    - The contact information on the invoice or the contact form is used to send the reminder.
    - The chatter keeps a full record of all follow-up actions.
+   - If an invoice is missing from a payment reminder, make sure the invoice's status is
+     :guilabel:`Sent`. Payment reminders cannot be sent for unsent invoices.
+
+.. seealso::
+   :doc:`/applications/essentials/in_app_purchase`
 
 .. _accounting/follow_up/follow-ups-for-all-customers:
 
