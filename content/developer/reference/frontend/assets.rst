@@ -201,6 +201,17 @@ can be done using the `remove` directive by specifying a pair
       ('remove', 'web/static/src/js/boot.js'),
   ],
 
+The target can also be a bundle name (any target without a `/`). In that case,
+all the files of that bundle, with its own includes and directives applied, are
+removed from the current bundle. An error is raised if none of these files are
+in the current bundle.
+
+.. code-block:: python
+
+  'my_addon.assets_lazy': [
+      ('remove', 'my_addon.assets_minimal'),
+  ],
+
 `replace`
 ~~~~~~~~~
 
@@ -341,7 +352,7 @@ manifest counterparts.
     - **before**: `target`, `path`
     - **after**: `target`, `path`
     - **include**: `path` (interpreted as a **bundle name**)
-    - **remove**: `path` (interpreted as a **target asset** to remove)
+    - **remove**: `path` (interpreted as a **target asset** or a **bundle name** to remove)
     - **replace**: `target`, `path`
 
 `path`
