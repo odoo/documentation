@@ -47,14 +47,8 @@ out the :guilabel:`Account Number` and :guilabel:`Bank` under the :guilabel:`Jou
 Issue invoices with PayNow QR codes
 -----------------------------------
 
-When creating a new invoice, open the :guilabel:`Other Info` tab and set the :guilabel:`Payment
-QR-code` option to *EMV Merchant-Presented QR-code*.
-
-.. image:: singapore/sg-qr-code-invoice-setting.png
-   :alt: Select EMV Merchant-Presented QR-code option
-
-Ensure that the :guilabel:`Recipient Bank` is the one you configured, as Odoo uses this field to
-generate the PayNow QR code.
+When creating a new invoice, ensure that the :guilabel:`Recipient Bank` is the one you configured,
+as Odoo uses this field to generate the PayNow QR code.
 
 .. _singapore/employment-hero:
 
