@@ -146,51 +146,50 @@ Odoo requires **Python 3.12** or later to run.
       Use a package manager (`Homebrew <https://brew.sh/>`_, `MacPorts <https://www.macports.org>`_)
       to download and install Python 3 if needed.
 
-.. note::
-   If Python 3 is already installed, make sure that the version is 3.10 or above, as previous
-   versions are not compatible with Odoo.
+If Python 3 is already installed, make sure that the version is 3.10 or above, as previous
+versions are not compatible with Odoo.
 
-   .. tabs::
+.. tabs::
 
-      .. group-tab:: Linux
+   .. group-tab:: Linux
 
-         .. code-block:: console
+      .. code-block:: console
 
-            $ python3 --version
+         $ python3 --version
 
-      .. group-tab:: Windows
+   .. group-tab:: Windows
 
-         .. code-block:: doscon
+      .. code-block:: doscon
 
-            C:\> python --version
+         C:\> python --version
 
-      .. group-tab:: Mac OS
+   .. group-tab:: Mac OS
 
-         .. code-block:: console
+      .. code-block:: console
 
-            $ python3 --version
+         $ python3 --version
 
-   Verify that `pip <https://pip.pypa.io>`_ is also installed for this version.
+Verify that `pip <https://pip.pypa.io>`_ is also installed for this version.
 
-   .. tabs::
+.. tabs::
 
-      .. group-tab:: Linux
+   .. group-tab:: Linux
 
-         .. code-block:: console
+      .. code-block:: console
 
-            $ pip3 --version
+         $ pip3 --version
 
-      .. group-tab:: Windows
+   .. group-tab:: Windows
 
-         .. code-block:: doscon
+      .. code-block:: doscon
 
-            C:\> pip --version
+         C:\> pip --version
 
-      .. group-tab:: Mac OS
+   .. group-tab:: Mac OS
 
-         .. code-block:: console
+      .. code-block:: console
 
-            $ pip3 --version
+         $ pip3 --version
 
 PostgreSQL
 ~~~~~~~~~~
@@ -270,126 +269,128 @@ PostgreSQL user.
          Because the PostgreSQL user has the same name as the Unix login, it is possible to connect
          to the database without a password.
 
-.. note::
-   If you want to use **Odoo's AI features**, the `pg-vector` PostgreSQL extension is required.
+pg-vector
+~~~~~~~~~
 
-   Note that `pg-vector` is available only for PostgreSQL version 15 and up.
+If you want to use **Odoo's AI features**, the `pg-vector` PostgreSQL extension is required.
 
-   .. tabs::
+Note that `pg-vector` is available only for PostgreSQL version 15 and up.
 
-      .. group-tab:: Linux
+.. tabs::
 
-         #. Navigate to your temporary folder
+   .. group-tab:: Linux
 
-            .. code-block:: console
+      #. Navigate to your temporary folder
 
-               $ cd /tmp
+         .. code-block:: console
 
-         #. Clone the `pg-vector` `GitHub repository <https://github.com/pgvector/pgvector>`_:
+            $ cd /tmp
 
-            .. code-block:: console
+      #. Clone the `pg-vector` `GitHub repository <https://github.com/pgvector/pgvector>`_:
 
-               $ git clone https://github.com/pgvector/pgvector.git
+         .. code-block:: console
 
-         #. Navigate into the directory:
+            $ git clone https://github.com/pgvector/pgvector.git
 
-            .. code-block:: console
+      #. Navigate into the directory:
 
-               $ cd pgvector
+         .. code-block:: console
 
-         #. Compile the extension:
+            $ cd pgvector
 
-            .. code-block:: console
+      #. Compile the extension:
 
-               $ make
+         .. code-block:: console
 
-         #. Install the extension:
+            $ make
 
-            .. code-block:: console
+      #. Install the extension:
 
-               $ sudo make install
+         .. code-block:: console
 
-         If you run into any issues during installation, make sure to check the official
-         `installation notes <https://github.com/pgvector/pgvector#installation-notes---linux-and-mac>`__.
+            $ sudo make install
 
-      .. group-tab:: Mac OS
+      If you run into any issues during installation, make sure to check the official
+      `installation notes <https://github.com/pgvector/pgvector#installation-notes---linux-and-mac>`__.
 
-         #. Navigate to your temporary folder
+   .. group-tab:: Mac OS
 
-            .. code-block:: console
+      #. Navigate to your temporary folder
 
-               $ cd /tmp
+         .. code-block:: console
 
-         #. Clone the `pg-vector` `GitHub repository <https://github.com/pgvector/pgvector>`_:
+            $ cd /tmp
 
-            .. code-block:: console
+      #. Clone the `pg-vector` `GitHub repository <https://github.com/pgvector/pgvector>`_:
 
-               $ git clone https://github.com/pgvector/pgvector.git
+         .. code-block:: console
 
-         #. Navigate into the directory:
+            $ git clone https://github.com/pgvector/pgvector.git
 
-            .. code-block:: console
+      #. Navigate into the directory:
 
-               $ cd pgvector
+         .. code-block:: console
 
-         #. Compile the extension:
+            $ cd pgvector
 
-            .. code-block:: console
+      #. Compile the extension:
 
-               $ make
+         .. code-block:: console
 
-         #. Install the extension:
+            $ make
 
-            .. code-block:: console
+      #. Install the extension:
 
-               $ sudo make install
+         .. code-block:: console
 
-         If you run into any issues during installation, make sure to check the official
-         `installation notes <https://github.com/pgvector/pgvector#installation-notes---linux-and-mac>`__.
+            $ sudo make install
 
-      .. group-tab:: Windows
+      If you run into any issues during installation, make sure to check the official
+      `installation notes <https://github.com/pgvector/pgvector#installation-notes---linux-and-mac>`__.
 
-         #. Navigate to your temporary folder
+   .. group-tab:: Windows
 
-            .. code-block:: console
+      #. Navigate to your temporary folder
 
-               $ cd %TEMP%
+         .. code-block:: console
 
-         #. Clone the `pg-vector` `GitHub repository <https://github.com/pgvector/pgvector>`_:
+            $ cd %TEMP%
 
-            .. code-block:: console
+      #. Clone the `pg-vector` `GitHub repository <https://github.com/pgvector/pgvector>`_:
 
-               $ git clone https://github.com/pgvector/pgvector.git
+         .. code-block:: console
 
-         #. Navigate into the directory:
+            $ git clone https://github.com/pgvector/pgvector.git
 
-            .. code-block:: console
+      #. Navigate into the directory:
 
-               $ cd pgvector
+         .. code-block:: console
 
-         #. Ensure C++ support in Visual Studio is installed and run `x64 Native Tools
-            Command Prompt for VS [version]` as administrator.
+            $ cd pgvector
 
-         #. Set your `PGROOT` environment variable:
+      #. Ensure C++ support in Visual Studio is installed and run `x64 Native Tools
+         Command Prompt for VS [version]` as administrator.
 
-            .. code-block:: console
+      #. Set your `PGROOT` environment variable:
 
-               $ set "PGROOT=C:\Program Files\PostgreSQL\[Your PostgreSQL Version]"
+         .. code-block:: console
 
-         #. Compile the extension:
+            $ set "PGROOT=C:\Program Files\PostgreSQL\[Your PostgreSQL Version]"
 
-            .. code-block:: console
+      #. Compile the extension:
 
-               $ nmake /F Makefile.win
+         .. code-block:: console
 
-         #. Install the extension:
+            $ nmake /F Makefile.win
 
-            .. code-block:: console
+      #. Install the extension:
 
-               $ nmake /F Makefile.win install
+         .. code-block:: console
 
-         If you run into any issues during installation, make sure to check the official
-         `installation notes <https://github.com/pgvector/pgvector#installation-notes---windows>`__.
+            $ nmake /F Makefile.win install
+
+      If you run into any issues during installation, make sure to check the official
+      `installation notes <https://github.com/pgvector/pgvector#installation-notes---windows>`__.
 
 .. _install/dependencies:
 
@@ -509,42 +510,41 @@ Dependencies
 
          #. Use the package manager to install non-Python dependencies.
 
-.. note::
-   For languages using a **right-to-left interface** (such as Arabic or Hebrew), the `rtlcss`
-   package is required.
+For languages using a **right-to-left interface** (such as Arabic or Hebrew), the `rtlcss`
+package is required.
 
-   .. tabs::
+.. tabs::
 
-      .. group-tab:: Linux
+   .. group-tab:: Linux
 
-         #. Download and install **nodejs** and **npm** with a package manager.
-         #. Install `rtlcss`:
+      #. Download and install **nodejs** and **npm** with a package manager.
+      #. Install `rtlcss`:
 
-            .. code-block:: console
+         .. code-block:: console
 
-               $ sudo npm install -g rtlcss
+            $ sudo npm install -g rtlcss
 
-      .. group-tab:: Windows
+   .. group-tab:: Windows
 
-         #. Download and install `nodejs <https://nodejs.org/en/download>`_.
-         #. Install `rtlcss`:
+      #. Download and install `nodejs <https://nodejs.org/en/download>`_.
+      #. Install `rtlcss`:
 
-            .. code-block:: doscon
+         .. code-block:: doscon
 
-               C:\> npm install -g rtlcss
+            C:\> npm install -g rtlcss
 
-         #. Edit the system environment's variable `PATH` to add the folder where `rtlcss.cmd` is
-            located (typically: :file:`C:\\Users\\<user>\\AppData\\Roaming\\npm\\`).
+      #. Edit the system environment's variable `PATH` to add the folder where `rtlcss.cmd` is
+         located (typically: :file:`C:\\Users\\<user>\\AppData\\Roaming\\npm\\`).
 
-      .. group-tab:: Mac OS
+   .. group-tab:: Mac OS
 
-         #. Download and install **nodejs** with a package manager (`Homebrew <https://brew.sh/>`_,
-            `MacPorts <https://www.macports.org>`_).
-         #. Install `rtlcss`:
+      #. Download and install **nodejs** with a package manager (`Homebrew <https://brew.sh/>`_,
+         `MacPorts <https://www.macports.org>`_).
+      #. Install `rtlcss`:
 
-            .. code-block:: console
+         .. code-block:: console
 
-               $ sudo npm install -g rtlcss
+            $ sudo npm install -g rtlcss
 
 .. warning::
    `wkhtmltopdf` is not installed through **pip** and must be installed manually in `version 0.12.6
