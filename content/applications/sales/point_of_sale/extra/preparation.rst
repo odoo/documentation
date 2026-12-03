@@ -145,7 +145,7 @@ Order cards represent individual orders and display the following information:
 - Number of guests.
 - :doc:`Presets <presets>`, if configured.
 - The selected time and date, if :ref:`orders are managed by time for the preset
-  <pos/presets/preset-form>`.
+  <pos/presets/create-presets>`.
 - Stages, i.e., the status such as `To prepare`, `Ready`, etc., highlighted in the defined color
   (only shown when :guilabel:`All` orders are displayed).
 - Waiting time, with visual indicators, if the elapsed time exceeds the predefined alert time.
