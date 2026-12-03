@@ -1323,6 +1323,8 @@ Optional attributes can be added to the root element `list` to customize the vie
    :type: bool
    :default: `False`
 
+.. include:: view_architectures/root_attribute_banner_id.rst
+
 .. include:: view_architectures/root_attribute_sample.rst
 
 .. include:: view_architectures/root_attribute_dialog_size.rst
@@ -2691,6 +2693,8 @@ Optional attributes can be added to the root element `kanban` to customize the v
    :type: int (view id)
    :default: `''`
 
+.. include:: view_architectures/root_attribute_banner_id.rst
+
 .. include:: view_architectures/root_attribute_sample.rst
 
 .. include:: view_architectures/root_attribute_dialog_size.rst
@@ -3280,6 +3284,207 @@ The rendering context contains:
    :requirement: Optional
    :type: str
 
+.. _reference/view_architectures/banner:
+
+Banner
+======
+
+Banner views define a block displayed above the renderer of another view, typically key figures
+that the user can click to filter the records, or shortcuts to actions. They are standalone view
+records that are referenced from the :ref:`list <reference/view_architectures/list>`, :ref:`kanban <reference/view_architectures/kanban>`,
+:ref:`graph <reference/view_architectures/graph>`, :ref:`pivot <reference/view_architectures/pivot>`,
+:ref:`calendar <reference/view_architectures/calendar>` and :ref:`grid <reference/view_architectures/grid>`
+views with a ``banner_id`` attribute on their root element.
+
+The root element of banner views is ``banner``. Its content is written in :ref:`JavaScript QWeb
+<reference/qweb/javascript>`.
+
+.. code-block:: xml
+
+   <record id="my_model_banner" model="ir.ui.view">
+       <field name="name">my.model.banner</field>
+       <field name="model">my.model</field>
+       <field name="arch" type="xml">
+           <banner data_method="get_banner_data">
+               <button type="button" filters="late" class="btn btn-light">
+                   <span t-out="data.late"/> late
+               </button>
+           </banner>
+       </field>
+   </record>
+
+   <record id="my_model_view_list" model="ir.ui.view">
+       <field name="name">my.model.list</field>
+       <field name="model">my.model</field>
+       <field name="arch" type="xml">
+           <list banner_id="%(my_module.my_model_banner)d">
+               <field name="name"/>
+           </list>
+       </field>
+   </record>
+
+.. code-block:: python
+
+   @api.model
+   def get_banner_data(self, domain=None):
+       return {'late': self.search_count((domain or []) + [('date', '<', fields.Date.today())])}
+
+The server inlines the banner in the arch of the view that references it, and checks its
+``data_method`` and attributes when the view is validated. The groups of the elements are applied
+as in any other view.
+
+.. _reference/view_architectures/banner/root:
+
+Root attributes
+---------------
+
+Optional attributes can be added to the root element ``banner`` to customize the view.
+
+.. attribute:: data_method
+   :noindex:
+
+   Name of a public method of the model, decorated with :func:`~odoo.api.model`, that returns the
+   values displayed by the banner. The web client calls it without record, with the current search
+   domain as first argument. The returned values are available as ``data`` in the arch. The last
+   result is cached: it is displayed immediately when the banner is opened again, then replaced if
+   the server returns other values.
+
+   The values of ``params`` (see below) are given to the method as keyword arguments, next to the
+   context.
+
+   :requirement: Optional
+   :type: str
+
+.. attribute:: params
+   :noindex:
+
+   A dictionary expression evaluated at each fetch, with the model of the view as ``model``. Its
+   values are the keyword arguments of ``data_method``, so that a banner can be constant or depend
+   on what the view displays (the period of a grid, for instance) without the model knowing about
+   banners. The widgets of the banner can change them with ``env.banner.load``, which fetches
+   the values again and takes precedence.
+
+   .. example::
+      .. code-block:: xml
+
+         <banner data_method="get_timesheet_banner_data"
+                 params="{'period_start': model.navigationInfo and model.navigationInfo.periodStart}">
+
+   :requirement: Optional
+   :type: Python expression
+
+.. attribute:: refresh
+   :noindex:
+
+   Whether the values are fetched again when the model of the view loads. This includes the changes
+   of the search, the navigation inside the view (pager, period of a calendar or a grid...) and the
+   actions executed on the records. A banner whose values do not depend on the view can set it to
+   `False`: they are then fetched once, and again only when a button or a widget of the banner asks
+   for it (``env.banner.load``, a ``<button>`` once executed).
+
+   :requirement: Optional
+   :type: bool
+   :default: `True`
+
+.. attribute:: string
+   :noindex:
+
+   The title of the bar that opens and folds the banner on small screens.
+
+   :requirement: Optional
+   :type: str
+   :default: `Insights`
+
+.. _reference/view_architectures/banner/scope:
+
+Available variables
+-------------------
+
+The arch and its ``invisible`` attributes can use:
+
+- ``data``: the values returned by ``data_method``.
+- ``model``: the model of the view (``model.root`` for list and kanban views,
+  ``model.navigationInfo`` for the grid view, ``model.meta`` for the calendar view...). It is
+  `undefined` for views that have no model.
+- ``params``: the keyword arguments of ``data_method``.
+- ``state``: values local to the banner, flipped by the ``toggle`` attribute and kept when the
+  values are fetched again.
+- ``hasFilter('a')``: whether the search view has this filter.
+- ``isSmall``: whether the screen is small.
+- ``debug``: whether the debug mode is active.
+- ``formatMonetary(value, currencyId)``, ``formatCurrency``, ``formatFloat``, ``formatFloatTime``
+  and ``formatInteger``.
+
+.. _reference/view_architectures/banner/components:
+
+Components
+----------
+
+Besides HTML and QWeb directives (``t-if``, ``t-foreach``, ``t-out``...), banner views accept the
+following attributes and elements.
+
+``filters``
+    Toggles the search filters named in the attribute (comma-separated, invisible filters
+    included) when the element is clicked, and gets the class ``active`` while they are all
+    active. Clicking it again turns them off. ``t-att-filters`` gives the names with an expression,
+    to use in a ``t-foreach``. Two more attributes change the behavior:
+
+    - ``clear``: empties the search first. Clicking the element again restores the default filters
+      of the action instead of only turning its own filters off.
+    - ``exclusive="field"``: deactivates first the active filters whose domain has a condition on
+      this field.
+
+``do_action``
+    An expression evaluated when the element is clicked, giving the action to open (xml id, id or
+    action description). The banner is fetched again when the action is closed.
+
+``toggle``
+    Flips the value ``state.<key>`` when the element is clicked.
+
+``<button>`` and ``<a>``
+    With ``type="object"`` or ``type="action"``, they work as :ref:`buttons
+    <reference/view_architectures/form/button>` of other views, executed on an empty recordset.
+    The banner is fetched again once they are done.
+
+``<widget name="..." props="...">``
+    Renders a widget of the ``view_widgets`` registry, without record (its ``record`` prop must be
+    optional). ``props`` is an expression giving it more props, computed from ``data`` for instance.
+    The widget can use ``env.banner``:
+
+    - ``params``: the keyword arguments of ``data_method``.
+    - ``load(params)``: fetches the values again, with the given keyword arguments added to the
+      ones of the arch.
+    - ``setData(values)``: updates some of the values locally, without fetching them again.
+
+.. _reference/view_architectures/banner/small_screens:
+
+Small screens
+-------------
+
+On small screens, banners are folded by default behind a bar (see ``string``), so that the records
+remain the first thing displayed. When opened, the banner is limited to 60% of the height of the
+screen and scrolls inside.
+
+.. _reference/view_architectures/banner/models:
+
+Models
+------
+
+The banner follows the model of the view through its ``onRootLoaded`` hook. Every model calls
+``hooks.onRootLoaded`` when its data are loaded, and the banner chains on it to fetch the values
+again unless ``refresh`` is `False`. The model is also available as ``env.model`` for the
+components under the controller of the view.
+
+A custom model that extends ``Model`` has to call the hook at the end of its ``load`` method for
+banners to follow it:
+
+.. code-block:: javascript
+
+   async load(params) {
+       // fetch the data
+       await this.hooks.onRootLoaded(this);
+   }
+
 .. ALL VIEWS BELOW HAVE NOT YET BEEN CONVERTED TO THE NEW REFERENCE DOCUMENTATION FORMAT
 
 .. _reference/view_architectures/qweb:
@@ -3358,6 +3563,8 @@ attributes:
 
 ``string`` (optional)
   string displayed in the breadcrumbs when redirecting to list view.
+
+.. include:: view_architectures/root_attribute_banner_id.rst
 
 .. include:: view_architectures/root_attribute_sample.rst
 
@@ -3469,6 +3676,8 @@ following attributes:
   if true, the field will not appear either in the active measures nor
   in the selectable measures (useful for fields that do not make sense aggregated,
   such as fields in different units, e.g. € and $).
+
+.. include:: view_architectures/root_attribute_banner_id.rst
 
 .. include:: view_architectures/root_attribute_sample.rst
 
@@ -3731,6 +3940,8 @@ Their root element is ``<calendar>``. Available attributes on the root node are:
    :default: `True`
 
 .. include:: view_architectures/root_attribute_string.rst
+
+.. include:: view_architectures/root_attribute_banner_id.rst
 
 .. include:: view_architectures/root_attribute_dialog_size.rst
 
@@ -4086,6 +4297,10 @@ view architecture is:
         set to true to hide total line (default false)
       ``hide_column_total``
         set to true to hide total column (default false)
+
+    * optional ``banner_id`` attribute
+
+      .. include:: view_architectures/root_attribute_banner_id.rst
 
     * optional ``dialog_size`` attribute
 
