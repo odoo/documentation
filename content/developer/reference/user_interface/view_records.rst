@@ -45,6 +45,8 @@ View types
   Define reusable card templates for use in kanban and other views.
 :ref:`Help <reference/view_architectures/help>`
   Define the helper displayed when a view has no record to show.
+:ref:`Banner <reference/view_architectures/banner>`
+  Define the block of key figures displayed above the renderer of a view.
 :ref:`Qweb <reference/view_architectures/qweb>`
   Templating of reporting, website...
 :ref:`Graph <reference/view_architectures/graph>`
