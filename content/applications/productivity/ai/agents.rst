@@ -1,3 +1,6 @@
+:show-content:
+:hide-toc:
+
 .. meta::
    :description: AI agents in Odoo are virtual assistants that understand natural-language requests
                  and perform tasks. Learn how agents use instructions, skills, tools, and knowledge
@@ -193,3 +196,8 @@ users complete a task.
 
 Slide the :guilabel:`Restrict answers to Sources` toggle to active to limit the agent to **only**
 respond based on the provided resources.
+
+.. toctree::
+   :titlesonly:
+
+   agents/build_agent
