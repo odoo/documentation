@@ -138,7 +138,7 @@ $-secondary-pressed: (
 
     display: inline-flex;
     color: var(--#{$prefix}emphasis-color);
-    font-size: 20px;
+    font-size: $o-icon-size;
 
     // Down to 320px, the header holds the logo, the version and three of them.
     @include media-breakpoint-down(sm) {
@@ -171,7 +171,7 @@ $-secondary-pressed: (
     }
 
     .o_icon {
-        font-size: 18px;
+        font-size: $o-icon-size-sm;
         font-weight: $font-weight-medium;
     }
 }
@@ -239,7 +239,7 @@ header.o_headers {
 
                 .btn {
                     right: .5rem;
-                    font-size: 20px;
+                    font-size: $o-icon-size;
                 }
             }
 
@@ -256,7 +256,7 @@ header.o_headers {
                         @include o-icon;
                         content: 'close';
                         transform: translateY(-50%);
-                        font-size: 20px;
+                        font-size: $o-icon-size;
                     }
                 }
             }
@@ -276,7 +276,7 @@ header.o_headers {
             }
 
             .o_icon {
-                font-size: 18px;
+                font-size: $o-icon-size-sm;
             }
         }
     }
@@ -289,7 +289,7 @@ header.o_headers {
 
         .o_side_nav_toggler {
             justify-self: start;
-            font-size: 20px;
+            font-size: $o-icon-size;
         }
 
         .o_sections {
@@ -472,7 +472,7 @@ header.o_headers {
     }
 
     .o_menu_chevron {
-        font-size: 18px;
+        font-size: $o-icon-size-sm;
         @include transition(transform .15s ease-in-out);
     }
 
@@ -577,7 +577,7 @@ aside.o_page_toc {
             }
 
             .o_icon {
-                font-size: 18px;
+                font-size: $o-icon-size-sm;
             }
         }
     }
@@ -672,7 +672,7 @@ main.container-fluid {
             }
 
             .o_icon {
-                font-size: 20px;
+                font-size: $o-icon-size;
             }
         }
     }
@@ -711,7 +711,7 @@ main.container-fluid {
 
     > .o_icon {
         margin-bottom: .75rem;
-        font-size: 24px;
+        font-size: $o-icon-size-lg;
     }
 
     h3 {
@@ -723,7 +723,7 @@ main.container-fluid {
     }
 
     .o_card_link .o_icon {
-        font-size: 18px;
+        font-size: $o-icon-size-sm;
     }
 }
 
@@ -992,7 +992,7 @@ article.doc-body {
                 transition: all, .1s;
                 margin: 0 0 0 .3rem;
                 color: var(--#{$prefix}secondary-color);
-                font-size: 18px;
+                font-size: $o-icon-size-sm;
                 vertical-align: -3px;
             }
         }
@@ -1102,7 +1102,7 @@ div[class^="highlight-"] {
     height: 32px;
     background: none;
     color: var(--#{$prefix}secondary-color);
-    font-size: 18px;
+    font-size: $o-icon-size-sm;
 
     &:hover {
         background-color: var(--#{$prefix}secondary-bg);
@@ -1329,14 +1329,14 @@ span:target + h4 {
     --#{$prefix}alert-color: var(--#{$prefix}body-color);
 
     display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
+    grid-template-columns: $o-icon-size minmax(0, 1fr);
     column-gap: .75rem;
 
     &::before {
         @include o-icon;
         content: var(--o-alert-icon);
         color: var(--o-alert-icon-color);
-        font-size: 20px;
+        font-size: $o-icon-size;
         // One line of the alert's text, to center the icon on the title
         line-height: 1lh;
     }
