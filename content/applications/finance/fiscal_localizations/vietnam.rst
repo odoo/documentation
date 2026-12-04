@@ -316,6 +316,76 @@ in the :guilabel:`E-Invoice` tab of the invoice is updated to :guilabel:`Sent`. 
 :guilabel:`SInvoice Symbol`, :guilabel:`Issue Date`, :guilabel:`Secret Code` and :guilabel:`SInvoice
 Number` fields are also updated. The same information is available on SInvoice.
 
+Add extra fields
+~~~~~~~~~~~~~~~~
+
+.. note::
+   Adding fields requires the :doc:`Studio </applications/studio>` app.
+
+Odoo supports the most common SInvoice fields by default, but additional SInvoice data can be
+included when sending e-invoices via SInvoice by :ref:`adding extra fields <studio/fields/add>` to
+the invoice using Studio.
+
+The table below shows:
+
+- extra SInvoice fields that can be added in the:
+
+  - :guilabel:`Main invoice` section are added to the :ref:`form view <studio/views/general/form>`
+    of the invoice.
+  - :guilabel:`Invoice lines` section are added to the :ref:`list view
+    <studio/views/multiple-records/list>` of the invoice line.
+
+- data types, which *must* match the :ref:`field type <studio/fields/field-types>` when adding
+  the field using Studio
+- exact field labels that *must* be entered when adding the field using Studio
+
+.. important::
+   Odoo uses a new field's label to automatically generate the technical name of the field. To
+   ensure the field's technical name is formatted correctly, it is crucial to use the exact text
+   from the :guilabel:`Studio field label` column below.
+
++-------------------+-------------------------------+-----------+-----------------------------------------+
+|                   | SInvoice technical name       | Data type | Studio field label                      |
++===================+===============================+===========+=========================================+
+| **Main invoice**  | paymentMethodName             | Text      | `SInvoice Payment Method Name`          |
++-------------------+-------------------------------+-----------+-----------------------------------------+
+| **Invoice lines** | batchNo                       | Text      | `SInvoice Batch No`                     |
+|                   +-------------------------------+-----------+-----------------------------------------+
+|                   | expDate                       | Date      | `SInvoice Exp Date`                     |
++-------------------+-------------------------------+-----------+-----------------------------------------+
+
+.. note::
+   Odoo currently sends ``TM/CK`` (cash and bank transfer) as the default SInvoice payment method.
+   For other payment methods SInvoice supports: ``TM`` (cash), ``CK`` (bank transfer), ``DTCN``
+   (international card), and ``KHAC`` (other), a field must be added using Studio.
+
+To add a new field to the invoice form view or invoice line list view, as relevant, follow these
+steps:
+
+#. Activate :ref:`developer mode <developer-mode>`.
+#. Navigate to :menuselection:`Accounting --> Customers --> Invoices` (or :menuselection:`Invoicing
+   --> Customers --> Invoices` for Invoicing users).
+#. Open an existing invoice, or click :guilabel:`New`.
+#. Open Studio by clicking the :icon:`oi-studio` (:guilabel:`Toggle Studio`) icon.
+#. To add a field to the invoice line list view, click anywhere in the :guilabel:`Invoice Lines`
+   list view and click :guilabel:`Edit List view`.
+#. Click and drag a :guilabel:`Text` or :guilabel:`Date` field from the left panel to the
+   desired location in the view on the right.
+#. In the left panel, enter the :guilabel:`Label` of the new column as it should appear in the
+   :guilabel:`Invoice Lines` tab, then click outside the field label to automatically update the
+   technical name.
+
+   .. note::
+      Make sure the technical name matches the `x_studio_sinvoice_tax_point_date` format. If it is
+      incorrect, :ref:`update it accordingly <studio/fields/properties-technical-name-change>`.
+
+#. Click :guilabel:`Close` to save all changes.
+
+
+.. tip::
+   After a new field has been created as explained above, it can be :ref:`added to other views
+   <studio/fields/add-existing>` such as the invoice list view.
+
 Replacement or adjustment invoices
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -497,8 +567,8 @@ Once all the information has been reviewed, enable the :guilabel:`Trust bank acc
 
 .. _localizations/vietnam/qrcode-pos:
 
-Generate QR codes on POS Interface
-----------------------------------
+Generating QR codes on POS Interface
+------------------------------------
 
 To configure the QR payment option, go to :menuselection:`Point of Sale > Configuration > Payment
 Methods` and click :guilabel:`New` to create a method called `QR Code`, and fill in the following
@@ -515,8 +585,8 @@ fields:
 
 .. _localizations/vietnam/qrcode-ecommerce:
 
-Generate QR codes on eCommerce
-------------------------------
+Generating QR codes on eCommerce
+--------------------------------
 
 To generate QR codes, follow these steps:
 
