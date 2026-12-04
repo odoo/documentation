@@ -105,3 +105,12 @@ parties will bear the charges through the :guilabel:`Charge Bearer` field.
 
 .. seealso::
    :doc:`../accounting/bank/bank_synchronization`
+
+Vendor bill digitization using OCR
+==================================
+
+When scanning a Swiss QR-bill using :ref:`AI-powered document digitization
+<accounting/bill-digitization/digitization>`, Odoo automatically creates any new vendor using
+details from the QR code and :doc:`partner autocomplete
+</applications/sales/crm/optimize/partner_autocomplete>`. Note that partner autocomplete requires
+:doc:`IAP credits </applications/essentials/in_app_purchase>`.
