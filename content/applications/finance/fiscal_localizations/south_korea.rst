@@ -2,7 +2,7 @@
 South Korea
 ===========
 
-.. _localizations/south_korea/modules:
+.. _l10n_kr/modules:
 
 Modules
 =======
@@ -28,15 +28,30 @@ localization:
        South Korea.
    * - :guilabel:`Republic of Korea - Sales`
      - `l10n_kr_sale`
-     - This module adds the :ref:`proof of issuance <localizations/south_korea/proof_of_issuance>`
-       to sales orders. It is installed automatically when the :guilabel:`Sales` app is installed.
+     - This module adds the :ref:`proof of issuance <l10n_kr/proof_of_issuance>` to sales orders. It
+       is installed automatically when the :guilabel:`Sales` app is installed.
 
 .. note::
    In some cases, such as when upgrading to a version with additional modules, it is possible that
    modules may not be installed automatically. Any missing modules can be manually :doc:`installed
    <../../general/apps_modules>`.
 
-.. _localizations/south_korea/loc-overview:
+Additionally, the following module can be manually :ref:`installed <general/install>` for
+:ref:`e-issuance through Barobill <l10n_kr/e-issuance>`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Name
+     - Technical name
+     - Description
+   * - :guilabel:`Republic of Korea - E-invoicing (Barobill)`
+     - `l10n_kr_edi_barobill`
+     - Issues e-tax invoices, e-tax-exempt invoices, and cash receipts to the National Tax Service
+       (NTS) through Barobill.
+
+.. _l10n_kr/loc-overview:
 
 Localization overview
 =====================
@@ -48,15 +63,17 @@ chart of accounts tailored to South Korea's standards.
 The South Korean localization package provides the following key features to ensure compliance
 with local fiscal and accounting regulations:
 
-- :ref:`Chart of accounts <localizations/south_korea/chart_of_accounts>`: a predefined structure
-  based on the Korean Generally Accepted Accounting Principles (K-GAAP)
-- :ref:`Reporting <localizations/south_korea/reporting>`
-- :ref:`Taxes <localizations/south_korea/taxes>`: pre-configured VAT rates, including standard,
-  zero-rated, and exempt options, as well as taxes for simplified taxpayers
-- :ref:`Fiscal positions <localizations/south_korea/fiscal_positions>`: automated tax mapping for
-  domestic and foreign customers and vendors
+- :ref:`Chart of accounts <l10n_kr/chart_of_accounts>`: a predefined structure based on the Korean
+  Generally Accepted Accounting Principles (K-GAAP)
+- :ref:`Reporting <l10n_kr/reporting>`
+- :ref:`Taxes <l10n_kr/taxes>`: pre-configured VAT rates, including standard, zero-rated, and exempt
+  options, as well as taxes for simplified taxpayers
+- :ref:`Fiscal positions <l10n_kr/fiscal_positions>`: automated tax mapping for domestic and foreign
+  customers and vendors
+- :ref:`E-issuance <l10n_kr/e-issuance>`: e-tax invoices, e-tax-exempt invoices, and cash receipts
+  issued to the NTS through Barobill
 
-.. _localizations/south_korea/chart_of_accounts:
+.. _l10n_kr/chart_of_accounts:
 
 Chart of accounts
 -----------------
@@ -68,14 +85,14 @@ Fixed asset accounts are pre-configured with their depreciation and expense acco
 :doc:`depreciation models <../accounting/vendor_bills/assets>` are also available: no depreciation,
 and 5, 20, or 40 years of straight-line depreciation.
 
-.. _localizations/south_korea/reporting:
+.. _l10n_kr/reporting:
 
 Reporting
 ---------
 
 The localization includes dedicated :ref:`Balance Sheet <accounting/reporting/balance-sheet>` and
 :ref:`Profit and Loss <accounting/reporting/profit-and-loss>` reports that follow K-GAAP, based on
-the :ref:`chart of accounts <localizations/south_korea/chart_of_accounts>`.
+the :ref:`chart of accounts <l10n_kr/chart_of_accounts>`.
 
 To access these reports, go to :menuselection:`Accounting --> Reporting` and select
 :guilabel:`Balance Sheet` or :guilabel:`Profit and Loss`.
@@ -83,7 +100,7 @@ To access these reports, go to :menuselection:`Accounting --> Reporting` and sel
 .. note::
    By default, the South Korean :guilabel:`(KR)` versions of these two reports are selected.
 
-.. _localizations/south_korea/taxes:
+.. _l10n_kr/taxes:
 
 Taxes
 -----
@@ -91,13 +108,12 @@ Taxes
 The localization includes pre-configured :doc:`taxes <../accounting/taxes>`. To view them, go to
 :menuselection:`Accounting --> Configuration --> Taxes`.
 
-The taxes are designed to feed the :ref:`VAT reports
-<localizations/south_korea/accounting/tax_report>`. Each tax is assigned to a tax grid, so that
-amounts are automatically classified and totaled. The box in which an amount is reported also
-depends on the :ref:`proof of issuance <localizations/south_korea/proof_of_issuance>` of the invoice
-or bill.
+The taxes are designed to feed the :ref:`VAT reports <l10n_kr/accounting/tax_report>`. Each tax is
+assigned to a tax grid, so that amounts are automatically classified and totaled. The box in which
+an amount is reported also depends on the :ref:`proof of issuance <l10n_kr/proof_of_issuance>` of
+the invoice or bill.
 
-.. _localizations/south_korea/taxes/sales:
+.. _l10n_kr/taxes/sales:
 
 Sales taxes
 ~~~~~~~~~~~
@@ -115,7 +131,7 @@ Sales taxes
    * - :guilabel:`Exempt`
      - VAT-exempt sales
 
-.. _localizations/south_korea/taxes/purchases:
+.. _l10n_kr/taxes/purchases:
 
 Purchase taxes
 ~~~~~~~~~~~~~~
@@ -152,7 +168,7 @@ Purchase taxes
      - Purchases of recycled waste or used goods from non-business persons. The deductible input
        VAT is extracted from the price at the rate of 3/103.
 
-.. _localizations/south_korea/taxes/purchases/deemed_input:
+.. _l10n_kr/taxes/deemed_input:
 
 Deemed input tax at another rate
 ********************************
@@ -168,7 +184,7 @@ tax at another statutory rate, follow these steps:
 #. Keep the tax grids unchanged, so that the amounts are reported with the other deemed input
    purchases.
 
-.. _localizations/south_korea/taxes/simplified:
+.. _l10n_kr/taxes/simplified:
 
 Taxes for simplified taxpayers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -219,9 +235,9 @@ VAT is added to the cost of the expense or asset.
    - For purchases with non-deductible input VAT, continue using :guilabel:`10% ND` or
      :guilabel:`10% FA ND`.
    - Simplified taxpayers must also use the :ref:`VAT Return (Simplified Taxpayer)
-     <localizations/south_korea/accounting/tax_report>`.
+     <l10n_kr/accounting/tax_report>`.
 
-.. _localizations/south_korea/fiscal_positions:
+.. _l10n_kr/fiscal_positions:
 
 Fiscal positions
 ----------------
@@ -252,7 +268,7 @@ The following :doc:`fiscal positions <../accounting/taxes/fiscal_positions>` are
      - No
      - VAT-exempt domestic transactions. Taxes are set to :guilabel:`Exempt`.
 
-.. _localizations/south_korea/contacts:
+.. _l10n_kr/contacts:
 
 Contacts
 ========
@@ -277,28 +293,36 @@ for the contact, and access its form. Then, configure the following fields:
 
 - :guilabel:`BRN`: Business registration number, the 10-digit number issued by the National Tax
   Service to identify a business for tax purposes, for example, `123-45-67890`.
+- :guilabel:`Representative Name`: The name of the representative of the business. This field is
+  displayed for companies once the :ref:`e-issuance module <l10n_kr/modules>` is installed. It is
+  required to issue e-tax invoices.
+
+.. tip::
+   For :ref:`e-issuance <l10n_kr/e-issuance>`, the same fields must also be filled in for the
+   company itself. Open the Settings app, in the :guilabel:`Companies` section, click
+   :guilabel:`Update Info`, and fill in its :guilabel:`Representative Name`, :guilabel:`BRN`,
+   address, :guilabel:`Email`, and :guilabel:`Phone`.
 
 In the :guilabel:`Invoicing` tab, under the :guilabel:`Customer Invoices` section, select the
-contact's default :ref:`Proof of Issuance <localizations/south_korea/proof_of_issuance>`. It
-automatically applies to their sales orders, invoices, and bills.
+contact's default :ref:`Proof of Issuance <l10n_kr/proof_of_issuance>`. It automatically applies to
+their sales orders, invoices, and bills.
 
-.. _localizations/south_korea/accounting:
+.. _l10n_kr/accounting:
 
 Accounting
 ==========
 
-.. _localizations/south_korea/proof_of_issuance:
+.. _l10n_kr/proof_of_issuance:
 
 Proof of issuance
 -----------------
 
 A **proof of issuance** is the government-verified document that supports a
 transaction, such as a tax invoice or a cash receipt. It determines in which box of the :ref:`VAT
-report <localizations/south_korea/accounting/tax_report>` the transaction is reported.
+report <l10n_kr/accounting/tax_report>` the transaction is reported.
 
 The :guilabel:`Proof of Issuance` field is displayed on invoices and bills, and is filled in by
-default from the :ref:`contact <localizations/south_korea/contacts>`. The following options are
-available:
+default from the :ref:`contact <l10n_kr/contacts>`. The following options are available:
 
 - :guilabel:`Tax Invoice`
 - :guilabel:`Tax-exempt Invoice`
@@ -313,11 +337,16 @@ the approval number given by HomeTax or the payment provider. It has 24 digits f
 and 9 digits for cash receipts.
 
 .. note::
-   Invoices or bills without proof of issuance cannot be reported in the correct VAT box. In this
-   case, the :ref:`VAT report <localizations/south_korea/accounting/tax_report>` displays a warning
-   banner. Click the link within the warning to display the list of unassigned documents.
+   When the documents are :ref:`issued through Barobill <l10n_kr/e-issuance>`, the
+   :guilabel:`e-Document Number` of customer invoices and credit notes is displayed in the
+   :guilabel:`E-issuance` tab instead, and is filled in automatically.
 
-.. _localizations/south_korea/accounting/tax_report:
+.. note::
+   Invoices or bills without proof of issuance cannot be reported in the correct VAT box. In this
+   case, the :ref:`VAT report <l10n_kr/accounting/tax_report>` displays a warning banner. Click the
+   link within the warning to display the list of unassigned documents.
+
+.. _l10n_kr/accounting/tax_report:
 
 Tax report
 ----------
@@ -347,7 +376,518 @@ To use the simplified taxpayer return instead of the general one, follow these s
 #. Enable the :guilabel:`Active` toggle for :guilabel:`VAT Return (Simplified Taxpayer)` and disable
    the one for :guilabel:`VAT Return`.
 
-.. _localizations/south_korea/payment_providers:
+.. _l10n_kr/e-issuance:
+
+E-issuance through Barobill
+---------------------------
+
+Businesses in South Korea must issue electronic tax invoices and cash receipts, and transmit them to
+the National Tax Service (NTS). They are issued from customer invoices through `Barobill
+<https://www.barobill.co.kr>`_, an NTS-certified e-invoicing service provider.
+
+The document issued for an invoice depends on its :ref:`proof of issuance
+<l10n_kr/proof_of_issuance>`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Proof of issuance
+     - Document issued through Barobill
+   * - :guilabel:`Tax Invoice`
+     - :ref:`E-tax invoice <l10n_kr/e-issuance/tax-invoices>`, for 10% and 0% sales
+   * - :guilabel:`Tax-exempt Invoice`
+     - :ref:`E-tax-exempt invoice <l10n_kr/e-issuance/tax-invoices>`, for VAT-exempt sales
+   * - :guilabel:`Cash Receipt`
+     - :ref:`Cash receipt <l10n_kr/e-issuance/cash-receipts>`
+   * - :guilabel:`Credit Card`, :guilabel:`Other`
+     - None. Card slips are issued by the card payment provider.
+
+.. _l10n_kr/e-issuance/barobill-setup:
+
+Barobill setup
+~~~~~~~~~~~~~~
+
+The connection to Barobill requires three pieces of information:
+
+- **Business registration number**: the company's :guilabel:`BRN`
+- **Barobill ID**: the login ID of a user registered under the company on Barobill
+- **Certificate key**: the key of a Barobill **partner** to which the company is linked
+
+On Barobill, a **member** is a business that issues documents, and a **partner** is an account that
+connects software to Barobill. A member can only be used through a partner it is linked to.
+Therefore, the company must be registered as a member first, then as a partner, to obtain a
+certificate key.
+
+.. _l10n_kr/e-issuance/barobill-member:
+
+Register as a member
+********************
+
+#. Go to the `Barobill website <https://www.barobill.co.kr>`_ and click the sign-up button.
+#. Follow the steps to register the company as a member with its business registration number.
+
+The account created during sign-up is the administrator account of the company on Barobill. Its
+login ID can be used as the :guilabel:`Barobill ID` in the :guilabel:`Korean e-Issuance` section of
+the Accounting settings in Odoo.
+
+.. tip::
+   Any Barobill ID registered under the company works. To use a dedicated account for Odoo, add a
+   user from the contact management page of the Barobill website.
+
+.. _l10n_kr/e-issuance/barobill-partner:
+
+Register as a partner and get the certificate key
+*************************************************
+
+#. Go to the `Barobill developer center <https://dev.barobill.co.kr>`_ and create a developer center
+   account.
+#. Click the button to register a new partner, and register the company as a partner.
+
+   .. image:: south_korea/barobill-new-partner.png
+      :alt: Registering a new partner in the Barobill developer center.
+
+#. Select the partner, and in the left menu of the console, open the certificate key and partnership
+   information page.
+#. Copy the production certificate key. The test certificate key is used for :ref:`testing
+   <l10n_kr/e-issuance/staging>`.
+
+   .. image:: south_korea/barobill-certificate-key.png
+      :alt: The certificate keys of a partner in the Barobill developer center.
+
+.. important::
+   If the company is already linked to another Barobill partner, for example, an accounting firm or
+   another software provider, the certificate key of that partner can be used instead. In this case,
+   make sure the company's member account is registered under that partner. Otherwise, Barobill
+   rejects the documents. A partner can add a member from the member management menu of its console.
+
+.. _l10n_kr/e-issuance/barobill-prerequisites:
+
+Prerequisites on Barobill
+*************************
+
+Before issuing documents, complete the following steps on the Barobill website while logged in with
+the company's member account:
+
+- **Joint certificate**: Register the company's joint certificate from the joint certificate
+  registration page. It is used to sign e-tax invoices and e-tax-exempt invoices and is not needed
+  for cash receipts.
+- **Balance**: Barobill charges a fee for each document. Make sure the company has enough prepaid
+  balance from the payment page unless the partner pays the fees.
+- **NTS transmission settings**: Choose when Barobill transmits e-tax invoices to the NTS.
+
+.. _l10n_kr/e-issuance/nts-transmission:
+
+NTS transmission settings
+*************************
+
+An e-tax invoice is legally issued when Barobill issues it and emails it to the customer. Barobill
+then transmits it to the NTS, which accepts or rejects it. Both options below meet the legal
+deadline for transmission, which is the day after issuance.
+
+To choose when e-tax invoices are transmitted, go to the NTS transmission settings of the tax
+invoice menu on the Barobill website, and select one of the following options:
+
+- :guilabel:`Next-day transmission`: Barobill transmits the invoice at 14:00 on the next business
+  day. This is the default. Until the invoice is transmitted, it can be :ref:`canceled
+  <l10n_kr/e-issuance/cancel-tax-invoice>` if it was issued by mistake.
+- :guilabel:`Immediate transmission`: Barobill transmits the invoice right after it is issued. The
+  invoice can never be canceled, even before the NTS replies. Any correction requires an
+  :ref:`amended e-tax invoice <l10n_kr/e-issuance/amendments>`.
+
+.. image:: south_korea/barobill-nts-transmission.png
+   :alt: The NTS transmission settings on the Barobill website.
+
+.. tip::
+   - With next-day transmission, an :ref:`amended e-tax invoice <l10n_kr/e-issuance/amendments>` can
+     only be issued after the NTS has accepted the original one, at the earliest on the next
+     business day. Choose immediate transmission if amendments are often issued soon after the
+     original invoice.
+   - E-tax invoices and e-tax-exempt invoices have separate settings. Check both.
+
+The same page also has a late issuance setting. If late issuance is blocked, Barobill rejects any
+e-tax invoice issued after the 10th of the month following the invoice date, even after the
+:ref:`late issuance warning <l10n_kr/e-issuance/issue-tax-invoice>` has been accepted.
+
+Cash receipts have no transmission setting: Barobill transmits them at midnight on the day after
+issuance, including weekends.
+
+.. _l10n_kr/e-issuance/odoo-configuration:
+
+Configuration in Odoo
+~~~~~~~~~~~~~~~~~~~~~
+
+#. :ref:`Install <general/install>` the :guilabel:`Republic of Korea - E-invoicing (Barobill)`
+   module (`l10n_kr_edi_barobill`).
+#. Go to :menuselection:`Accounting --> Configuration --> Settings`, and scroll down to the
+   :guilabel:`Korean e-Issuance` section.
+#. In the :guilabel:`Barobill Integration` setting, fill in the following fields:
+
+   - :guilabel:`Barobill ID`: The login ID of a user registered under the company on Barobill.
+   - :guilabel:`Certificate Key`: The :ref:`certificate key <l10n_kr/e-issuance/barobill-partner>`
+     of the partner.
+
+#. Click :guilabel:`Save`.
+
+The Barobill credentials are set per company. In a multi-company database, configure each company
+separately.
+
+.. _l10n_kr/e-issuance/staging:
+
+Test environment
+****************
+
+To test the integration without sending documents to the NTS, enable :guilabel:`Staging Mode` in the
+:guilabel:`Korean e-Issuance` section of the Accounting settings in Odoo and use the test
+certificate key. Documents are then sent to Barobill's test environment, which never transmits them
+to the NTS.
+
+.. important::
+   - Barobill's test and production environments are separate. The member account and the joint
+     certificate must also be registered on the `Barobill test website
+     <https://test.barobill.co.kr>`_.
+   - When a database is duplicated, for example, to create a test database, :guilabel:`Staging Mode`
+     is enabled automatically, and the :guilabel:`Barobill ID` and :guilabel:`Certificate Key` are
+     cleared.
+
+.. _l10n_kr/e-issuance/required-information:
+
+Required information
+********************
+
+Before issuing documents, make sure the following information is filled in:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Record
+     - E-tax invoices and e-tax-exempt invoices
+     - Cash receipts
+   * - Company
+     - :guilabel:`BRN`, :guilabel:`Representative Name`, address, and :guilabel:`Email`
+     - :guilabel:`BRN`, :guilabel:`Representative Name`, address, and :guilabel:`Phone`
+   * - Customer
+     - :guilabel:`BRN`, :guilabel:`Representative Name`, and address
+     - :guilabel:`BRN`, or a South Korean mobile phone number. See
+       :ref:`l10n_kr/e-issuance/cash-receipt-identity`.
+   * - Invoice
+     - At least one product line, and at most 99 lines. All lines must have a tax.
+     - At least one product line. The invoice must be fully paid.
+
+The :ref:`company currency <multi-currency/config-main-currency>` must be KRW, with no decimals.
+
+.. tip::
+   Barobill emails the documents to the customer. Make sure the :guilabel:`Email` of the invoice
+   contact is filled in.
+
+.. _l10n_kr/e-issuance/status:
+
+E-issuance status
+~~~~~~~~~~~~~~~~~
+
+Once a document is issued, its status is displayed in the :guilabel:`E-issuance` tab of the invoice,
+and in the :guilabel:`e-Issuance Status` column of the list of invoices. The following statuses are
+available:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 45 35
+
+   * - Status
+     - Meaning
+     - Available actions
+   * - :guilabel:`Issued`
+     - Issued on Barobill, not yet transmitted to the NTS
+     - :ref:`Cancel <l10n_kr/e-issuance/cancel-tax-invoice>` an e-tax invoice or e-tax-exempt
+       invoice.
+   * - :guilabel:`Sent to NTS`
+     - Waiting to be transmitted, or being transmitted, to the NTS. The NTS can still reject it.
+     - Wait for the NTS result.
+   * - :guilabel:`NTS Success`
+     - Accepted by the NTS
+     - Correct it with an :ref:`amended e-tax invoice <l10n_kr/e-issuance/amendments>`, or
+       :ref:`cancel the cash receipt <l10n_kr/e-issuance/cancel-cash-receipt>`.
+   * - :guilabel:`NTS Error`
+     - Rejected by the NTS. The reason is logged in the chatter.
+     - Reset the invoice to draft, correct it, confirm it, and issue it again.
+   * - :guilabel:`Canceled`
+     - Canceled on Barobill before transmission to the NTS
+     - Reset the invoice to draft, correct it, confirm it, and issue it again.
+
+While a document is :guilabel:`Issued`, :guilabel:`Sent to NTS`, or :guilabel:`NTS Success`, the
+invoice cannot be reset to draft.
+
+When the document reaches the NTS, the :guilabel:`NTS Submission Date` is displayed in the
+:guilabel:`E-issuance` tab. The :guilabel:`e-Document Number` (the NTS approval number) is filled in
+as soon as Barobill provides it.
+
+.. important::
+   An e-tax invoice rejected by the NTS is considered never issued. Correct and issue it again as
+   soon as possible.
+
+Odoo automatically updates the statuses from Barobill every hour.
+
+To update the status immediately, click :guilabel:`Refresh e-Issuance Status` on the invoice. To
+update several invoices at once, select them in the list of customer invoices, click :icon:`fa-cog`
+:guilabel:`Actions`, and select :guilabel:`Refresh e-Issuance Status`.
+
+.. tip::
+   In the list of invoices, use the :guilabel:`e-Issuance Status` group-by option to follow the
+   documents that are not accepted yet. The :guilabel:`NTS Submission Date` column can be added from
+   the :icon:`tune` :guilabel:`(additional options)` icon.
+
+.. _l10n_kr/e-issuance/tax-invoices:
+
+E-tax invoices and e-tax-exempt invoices
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An e-tax invoice is issued for taxable sales (10% and 0%), and an e-tax-exempt invoice for
+VAT-exempt sales. Both follow the same process.
+
+.. _l10n_kr/e-issuance/issue-tax-invoice:
+
+Issue e-tax invoices
+********************
+
+#. :ref:`Create an invoice <accounting/invoice/creation>`, and set its :guilabel:`Proof of Issuance`
+   to :guilabel:`Tax Invoice` or :guilabel:`Tax-exempt Invoice`.
+#. Click :guilabel:`Confirm`, then :guilabel:`Send`.
+#. In the :guilabel:`Send` window, make sure :guilabel:`Issue tax invoice` or :guilabel:`Issue
+   tax-exempt invoice` is selected, and click :guilabel:`Send`.
+
+.. note::
+   When the :guilabel:`Proof of Issuance` of an invoice is empty, the :guilabel:`Issue tax invoice`
+   option is proposed by default in the :guilabel:`Send` window, and the :guilabel:`Proof of
+   Issuance` field is set to :guilabel:`Tax Invoice` once the invoice is issued.
+
+The invoice is checked before it is sent to Barobill. If any information is missing or incorrect, an
+error message lists what to correct, and nothing is sent. Once the invoice is issued, its status
+changes to :guilabel:`Issued` or :guilabel:`Sent to NTS`, depending on the :ref:`NTS transmission
+settings <l10n_kr/e-issuance/nts-transmission>`.
+
+Keep the following rules in mind:
+
+- **One tax type per invoice**: An e-tax invoice is either taxable (10%), zero-rated (0%), or
+  exempt. Lines with different tax types cannot be issued together; create separate invoices
+  instead. Exempt lines must be issued as a :guilabel:`Tax-exempt Invoice`.
+- **Receipt or claim**: If the invoice is fully paid when it is issued, the e-tax invoice is marked
+  as a receipt. Otherwise, it is marked as a claim. To issue it as a receipt, register the payment
+  before sending the invoice.
+- **Late issuance**: An e-tax invoice must be issued by the 10th of the month following the invoice
+  date. After this date, a warning is displayed in the :guilabel:`Send` window, as late issuance
+  incurs additional tax for both the supplier and the customer. The invoice can still be issued,
+  unless late issuance is blocked in the :ref:`Barobill settings
+  <l10n_kr/e-issuance/nts-transmission>`.
+- **Foreign currency**: Barobill only accepts amounts in KRW. Amounts in :doc:`foreign currency
+  <../accounting/get_started/multi_currency>` are converted at the rate of the invoice. Before
+  confirming the invoice, make sure the rate matches the Korean standard exchange rate of the supply
+  date, or the rate actually used if the amount was converted before the supply.
+
+.. _l10n_kr/e-issuance/supply-date:
+
+Supply date
+***********
+
+Each invoice line has a :guilabel:`Supply Date` field, which is sent to Barobill as the supply date
+of the line. It is optional and mainly used for consolidated tax invoices.
+
+A **consolidated tax invoice** groups all the supplies made to a customer during a month, or during
+a shorter period within a month. It is dated on the last day of the month or period, and must be
+issued by the 10th of the following month. In this case, the :guilabel:`Supply Date` of each line
+shows when that supply actually took place.
+
+To display the column, click the :icon:`tune` :guilabel:`(additional options)` icon in the invoice
+lines, and enable :guilabel:`Supply Date`.
+
+.. important::
+   The :guilabel:`Supply Date` of every line must be in the same month as the invoice date.
+
+.. _l10n_kr/e-issuance/cancel-tax-invoice:
+
+Cancel e-tax invoices
+*********************
+
+An e-tax invoice or e-tax-exempt invoice issued by mistake can be canceled as long as it has not
+been transmitted to the NTS (i.e., while its status is :guilabel:`Issued`). This is only possible
+with next-day :ref:`NTS transmission <l10n_kr/e-issuance/nts-transmission>`.
+
+To cancel it, open the invoice, and click :guilabel:`Request Cancel`. The status changes to
+:guilabel:`Canceled`. The invoice can then be reset to draft, corrected, and issued again.
+
+.. tip::
+   When possible, cancel the invoice rather than issue an amended e-tax invoice: the amendment can
+   only be issued once the NTS has accepted the original invoice.
+
+.. _l10n_kr/e-issuance/amendments:
+
+Amended e-tax invoices
+**********************
+
+Once an e-tax invoice is transmitted to the NTS, it can only be corrected with an amended e-tax
+invoice, issued from a credit note or a debit note.
+
+To issue an amended e-tax invoice from a credit note, follow these steps:
+
+#. Open the original invoice, and click :guilabel:`Credit Note`.
+#. Select the :guilabel:`Tax Invoice Amendment Reason`. The :guilabel:`Reversal date` is set
+   according to the reason.
+#. Depending on the reason, click :guilabel:`Reverse` or :guilabel:`Reverse and Create Invoice`.
+#. Confirm the credit note or the new invoice, then click :guilabel:`Send`, and make sure
+   :guilabel:`Issue tax invoice` is selected.
+
+The following table explains the official NTS amendment reasons and when to use them. The
+*Documents* column shows which button to click and which documents it creates, and the *Reversal
+date* column shows the date to use for the credit note:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 35 25 20
+
+   * - Amendment reason
+     - When to use
+     - Documents
+     - Reversal date
+   * - :guilabel:`Error in details`
+     - A mandatory item, such as the customer, an amount, or the tax rate, was wrong.
+     - :guilabel:`Reverse and Create Invoice`: full credit note and corrected invoice
+     - Original invoice date
+   * - :guilabel:`Change in supply value`
+     - The price decreased after issuance, for example, due to a discount.
+     - :guilabel:`Reverse`: credit note for the decrease
+     - Date of the change
+   * - :guilabel:`Returned goods`
+     - Some or all of the goods were returned.
+     - :guilabel:`Reverse`: credit note for the returned goods
+     - Date of the return
+   * - :guilabel:`Contract cancelled`
+     - The contract was canceled, and the goods or services were not supplied.
+     - :guilabel:`Reverse`: full credit note
+     - Date of the cancellation
+   * - :guilabel:`Local L/C opened afterwards`
+     - A local letter of credit or a purchase confirmation was issued after the supply, within 25
+       days after the end of the tax period.
+     - :guilabel:`Reverse and Create Invoice`: full credit note and new invoice with 0% taxes
+     - Original invoice date
+   * - :guilabel:`Duplicate issuance`
+     - The invoice was issued twice by mistake, or issued for a supply that did not require a tax
+       invoice, such as an exempt supply.
+     - :guilabel:`Reverse`: full credit note
+     - Original invoice date
+
+.. important::
+   - For the :guilabel:`Error in details` and :guilabel:`Local L/C opened afterwards` reasons, the
+     credit note and the new invoice are issued together. Send the new invoice: the credit note is
+     issued automatically with it, and cannot be sent on its own.
+   - The :guilabel:`Contract cancelled`, :guilabel:`Duplicate issuance`, and :guilabel:`Error in
+     details` reasons require a credit note for the full amount of the original invoice.
+
+.. warning::
+   A credit note that is not linked to its original invoice, for example, one created manually from
+   the list of credit notes, cannot be issued through Barobill.
+
+When the price increases after issuance, create a :doc:`debit note
+<../accounting/customer_invoices/credit_notes>` from the original invoice instead. Its
+:guilabel:`Tax Invoice Amendment Reason` is set to :guilabel:`Change in supply value`, the only
+reason allowed for debit notes.
+
+.. _l10n_kr/e-issuance/cash-receipts:
+
+Cash receipts
+~~~~~~~~~~~~~
+
+A cash receipt is issued for an invoice paid in cash or by bank transfer, once it is fully paid.
+
+.. _l10n_kr/e-issuance/issue-cash-receipt:
+
+Issue cash receipts
+*******************
+
+#. :ref:`Create an invoice <accounting/invoice/creation>`, and set its :guilabel:`Proof of Issuance`
+   to :guilabel:`Cash Receipt`.
+#. Click :guilabel:`Confirm`, then :doc:`register the payment <../accounting/payments>` for the full
+   amount.
+#. Click :guilabel:`Send`. In the :guilabel:`Send` window, make sure :guilabel:`Issue cash receipt`
+   is selected, and click :guilabel:`Send`.
+
+The transaction date of the cash receipt is the date of the latest payment of the invoice.
+
+.. important::
+   Barobill only accepts cash receipts for payments made today or yesterday. Issue the cash receipt
+   as soon as the payment is received. For older payments, issue the cash receipt outside Odoo, for
+   example, on HomeTax, and fill in the :guilabel:`e-Document Number` of the invoice manually.
+
+.. _l10n_kr/e-issuance/cash-receipt-identity:
+
+Customer identification
+***********************
+
+The cash receipt is issued to the customer based on the information of their contact:
+
+- If the customer has a :guilabel:`BRN`, the cash receipt is issued as a proof of expenditure to
+  that business registration number.
+- If the customer only has a :guilabel:`Phone`, the cash receipt is issued as an income deduction to
+  that number, which must be a South Korean mobile phone number, for example, `010-1234-5678`.
+- If the contact has neither a :guilabel:`BRN` nor a :guilabel:`Phone`, the cash receipt is
+  :ref:`self-issued <l10n_kr/e-issuance/self-issuance>`.
+
+.. _l10n_kr/e-issuance/self-issuance:
+
+Self-issued cash receipts
+*************************
+
+Businesses in some industries must issue a cash receipt for any cash payment of 100,000 KRW or more,
+including VAT, even when the customer does not ask for one. When the customer does not provide their
+information, the cash receipt is self-issued with the number `010-000-1234`. The customer can then
+claim it on HomeTax.
+
+When the customer has neither a :guilabel:`BRN` nor a :guilabel:`Phone`, the cash receipt is
+self-issued with this number, and a warning is displayed in the :guilabel:`Send` window. To issue
+the cash receipt to the customer instead, fill in their phone number before sending the invoice.
+
+.. _l10n_kr/e-issuance/cancel-cash-receipt:
+
+Cancel cash receipts
+********************
+
+To cancel all or part of a cash receipt, follow these steps:
+
+#. Open the original invoice, and click :guilabel:`Credit Note`.
+#. Click :guilabel:`Reverse`. To cancel part of the cash receipt, adjust the lines of the credit
+   note.
+#. Confirm the credit note, then click :guilabel:`Send`, and make sure :guilabel:`Issue cash
+   receipt` is selected.
+
+Barobill issues a cancellation receipt for the amount of the credit note. The original cash receipt
+remains valid for the rest of the amount.
+
+.. important::
+   A debit note cannot be issued as a cash receipt. To charge an additional amount, create a new
+   invoice instead.
+
+.. _l10n_kr/e-issuance/print:
+
+Print e-tax invoices and cash receipts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Documents issued through Barobill can be printed in their official format.
+
+- **From an invoice**: Click the :icon:`fa-ellipsis-v` :guilabel:`(vertical ellipsis)` icon, then
+  select :menuselection:`Print --> e-Tax Invoice` or :menuselection:`Print --> Cash Receipt`.
+- **From the list of invoices**: Select the invoices, click :icon:`fa-print` :guilabel:`Print`, and
+  select :guilabel:`e-Tax Invoice` or :guilabel:`Cash Receipt`. To select only one type of document,
+  use the :guilabel:`e-Tax Invoices` or :guilabel:`Cash Receipts` filter.
+
+The Barobill print page opens in a new tab. The :guilabel:`e-Tax Invoice` option also prints
+e-tax-exempt invoices.
+
+.. note::
+   - Only documents with the :guilabel:`Issued`, :guilabel:`Sent to NTS`, or :guilabel:`NTS Success`
+     status can be printed.
+   - The print page is opened with the company's :guilabel:`Barobill ID`. Do not share its link with
+     customers, who receive the documents by email from Barobill.
+
+.. _l10n_kr/payment_providers:
 
 Payment providers
 -----------------
@@ -355,16 +895,15 @@ Payment providers
 The :doc:`Toss Payments <../payment_providers/tosspayments>` payment provider is available for
 South Korea. It allows businesses to accept a wide variety of local payment methods online.
 
-.. _localizations/south_korea/sales:
+.. _l10n_kr/sales:
 
 Sales
 =====
 
-With the Sales app installed, the :ref:`Proof of Issuance
-<localizations/south_korea/proof_of_issuance>` field is also displayed in the :guilabel:`Other Info`
-tab of sales orders. It is filled in by default from the :ref:`contact
-<localizations/south_korea/contacts>`, and copied to the invoices created from the order.
+With the Sales app installed, the :ref:`Proof of Issuance <l10n_kr/proof_of_issuance>` field is also
+displayed in the :guilabel:`Other Info` tab of sales orders. It is filled in by default from the
+:ref:`contact <l10n_kr/contacts>`, and copied to the invoices created from the order.
 
 When several sales orders are invoiced at once, orders with different proofs of issuance are
 invoiced separately, as they are reported in different boxes of the :ref:`VAT report
-<localizations/south_korea/accounting/tax_report>`.
+<l10n_kr/accounting/tax_report>`.
