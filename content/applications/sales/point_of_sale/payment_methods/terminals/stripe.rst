@@ -27,6 +27,8 @@ To use a Stripe-supported terminal with Odoo, you need to:
 - Connect a :ref:`new <payment_providers/stripe/create_account>` or :ref:`existing
   <payment_providers/stripe/manual_input>` Stripe account to your Odoo database using the API keys.
 - :ref:`Pair your physical device to your Stripe account. <pos/stripe/stripe_terminal>`
+- :ref:`Connect the terminal to the payment method and test the connection.
+  <pos/stripe/connect_terminal>`
 
 .. _pos/stripe/method:
 
@@ -36,14 +38,13 @@ Configure the payment method
 To configure Stripe for Odoo, :ref:`enable Stripe and create a new payment method
 <pos/terminals/configuration>` integrated with a terminal.
 
-Next, on the Stripe payment method form, enter the payment terminal's serial number in the
-:guilabel:`Stripe Serial Number` field, then click :icon:`oi-arrow-right` :guilabel:`Don't forget to
+Next, on the Stripe payment method form, click :icon:`oi-arrow-right` :guilabel:`Don't forget to
 complete Stripe connect before using this payment method` to access the :ref:`Stripe configuration
 form <payment_providers/stripe/create_account>`.
 
 .. note::
-   - The payment terminal serial number can be found on the back of the physical device or on the
-     `Stripe dashboard`_.
+   - The :guilabel:`Stripe Serial Number` field can be left empty at this stage, as it is
+     automatically filled in when :ref:`connecting the terminal <pos/stripe/connect_terminal>`.
    - If you already use Stripe for online payments, create the payment method and skip directly
      to :ref:`Pair the payment terminal to your Stripe account <pos/stripe/stripe_terminal>`,
      as Stripe is already configured as a payment provider.
@@ -83,4 +84,29 @@ see the full list, or select any transaction to view its details.
    - If using Wi-Fi, the network must be secured.
 
 .. seealso::
-   `Stripe documentation on how to connect a terminal <https://docs.stripe.com/terminal/payments/connect-reader?terminal-sdk-platform=server-driven&reader-type=internet>`_
+   `Stripe documentation on how to connect a terminal
+   <https://docs.stripe.com/terminal/payments/connect-reader?terminal-sdk-platform=server-driven&reader-type=internet>`_
+
+.. _pos/stripe/connect_terminal:
+
+Connect the terminal to the payment method
+------------------------------------------
+
+Once the Stripe account is connected and the terminal is paired, go back to the Stripe payment
+method form and follow these steps:
+
+#. Click :guilabel:`Connect Terminal` to detect the terminals paired with the Stripe account:
+
+   - If a single terminal is detected and no serial number is set, the serial number is filled
+     in the :guilabel:`Stripe Serial Number` field automatically.
+   - Otherwise, select the terminal to use in the :guilabel:`Discovered Stripe terminals` dialog
+     and click :guilabel:`Confirm`.
+
+#. Click :guilabel:`Test` to check that Odoo can reach the terminal. A notification shows the
+   terminal's status.
+
+.. note::
+   - The :guilabel:`Test` button only appears once the :guilabel:`Stripe Serial Number` field is
+     set.
+   - The serial number can also be entered manually. Find it on the back of the physical
+     device or on the `Stripe dashboard`_.
