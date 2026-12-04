@@ -163,9 +163,10 @@ Payments` section, activate the :guilabel:`QR Codes` feature.
 QRIS bank account configuration
 -------------------------------
 
-Go to :menuselection:`Contacts --> Configuration --> Bank Accounts` and select the bank account for
-which you want to activate QRIS. Set the :guilabel:`QRIS API Key` and :guilabel:`QRIS Merchant ID`
-based on the information provided by QRIS.
+Open the company's contact, go to the :guilabel:`Accounting` tab, and click the bank account in the
+:guilabel:`Bank accounts` field. Select the bank account for which you want to activate QRIS. Set
+the :guilabel:`QRIS API Key` and :guilabel:`QRIS Merchant ID` based on the information provided by
+QRIS.
 
 .. important::
    The account holder's country must be set to `Indonesia` on its contact form.
@@ -182,10 +183,8 @@ Bank journal configuration
 --------------------------
 
 Go to :menuselection:`Accounting --> Configuration --> Journals`, open the bank journal, then fill
-out the :guilabel:`Account Number` and :guilabel:`Bank` under the :guilabel:`Journal Entries` tab.
-
-.. image:: indonesia/journal-bank-config.png
-    :alt: Bank journal configuration
+out the :guilabel:`Bank Account Number` and :guilabel:`BIC/SWIFT` under the :guilabel:`Journal
+Entries` tab.
 
 .. _localizations/indonesia/qris-invoices:
 
