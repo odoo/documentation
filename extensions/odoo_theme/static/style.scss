@@ -44,14 +44,7 @@ body {
 
         &.external:not(.image-reference):after {
             //see https://www.odoo.com/documentation/master/contributing/documentation/rst_cheat_sheet.html#external-hyperlinks
-            @include o-icon;
-            content: 'arrow_outward';
-            margin-left: $o-icon-margin;
-            // The glyph leaves a quarter of its box empty on the right, like a space before the
-            // punctuation that follows the link.
-            margin-right: -.2em;
-            vertical-align: -.1875em;
-            font-size: 1.125em;
+            @include o-external-link-arrow;
         }
 
         @include media-breakpoint-down(lg) {
@@ -678,6 +671,10 @@ main.container-fluid {
     &.o_index, &.o_has_code_column {
         @include o-content-column($wide: true);
     }
+
+    &.o_no_side_nav {
+        grid-column: 1 / -1;
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -689,14 +686,11 @@ main.container-fluid {
 
 .o_index {
     section {
-        margin-top: 3.5rem;
+        margin-top: map-get($spacers, 5);
     }
 
-    h2:where(:not(.h3)) {
-        margin-bottom: map-get($spacers, 3);
-    }
-
-    .o_overview_apps_title {
+    // The title of a section, above its description
+    hgroup {
         h2 {
             margin-bottom: map-get($spacers, 1);
         }
@@ -719,9 +713,10 @@ main.container-fluid {
             grid-template-columns: 1fr 1fr;
         }
 
+        // The text lines up with the one of the cards below.
         .o_overview_hero_intro {
             align-self: center;
-            padding: map-get($spacers, 4);
+            padding: map-get($spacers, 4) calc(#{$o-card-padding} + #{$border-width} - #{$-padding});
 
             h2 {
                 margin-bottom: map-get($spacers, 2);
@@ -786,14 +781,23 @@ main.container-fluid {
         }
     }
 
-    .o_overview_all_apps {
-        margin-bottom: map-get($spacers, 3);
-        color: var(--#{$prefix}secondary-color);
-        font-weight: $font-weight-normal;
-        text-decoration: none;
+    // A band of links at the end of the page, in the small text of its links
+    .o_overview_resources {
+        @include o-font-size($font-size-sm, 1.25rem);
 
-        &:hover {
-            text-decoration: underline;
+        a {
+            color: var(--#{$prefix}secondary-color);
+            font-weight: $font-weight-normal;
+            text-decoration: none;
+
+            &:hover .o_overview_resource_title {
+                text-decoration: underline;
+            }
+        }
+
+        .o_overview_resource_title::after {
+            @include o-external-link-arrow;
+            color: var(--#{$prefix}secondary-color);
         }
     }
 }
@@ -801,7 +805,7 @@ main.container-fluid {
 .o_card {
     border: $border-width solid var(--#{$prefix}border-color);
     border-radius: $border-radius-xl;
-    padding: 1.25rem;
+    padding: $o-card-padding;
     @include o-font-size($font-size-sm);
     font-weight: $font-weight-normal;
     text-decoration: none;
@@ -1795,5 +1799,9 @@ footer {
 
     &.o_wide .o_get_help_content {
         @include o-content-column($wide: true);
+    }
+
+    &.o_no_side_nav .o_get_help_content {
+        grid-column: 1 / -1;
     }
 }

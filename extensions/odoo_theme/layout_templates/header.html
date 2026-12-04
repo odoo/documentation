@@ -47,16 +47,18 @@
     </div>
 </div>
 <nav class="o_subheader border-bottom">
-    <button
-        type="button"
-        class="o_side_nav_toggler d-lg-none border-0 border-end px-3"
-        data-bs-toggle="offcanvas"
-        data-bs-target="#o_menu"
-        aria-controls="o_menu"
-        aria-label="{{ _('Toggle navigation') }}"
-    >
-        <i class="o_icon" data-icon="menu" aria-hidden="true"></i>
-    </button>
+    {%- if pagename != master_doc %}  {# The homepage has no side navigation #}
+        <button
+            type="button"
+            class="o_side_nav_toggler d-lg-none border-0 border-end px-3"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#o_menu"
+            aria-controls="o_menu"
+            aria-label="{{ _('Toggle navigation') }}"
+        >
+            <i class="o_icon" data-icon="menu" aria-hidden="true"></i>
+        </button>
+    {%- endif %}
     <ul class="o_sections nav flex-nowrap overflow-x-auto">
         {%- for docname, title in [(master_doc, _('Overview'))] + sections %}
             {%- set is_active = docname == (current_section or master_doc) %}

@@ -3,6 +3,9 @@
     document.addEventListener('DOMContentLoaded', () => {
         const navigationMenu = document.getElementById('o_main_toctree');
         const sideNav = document.getElementById('o_menu');
+        if (!sideNav) {  // The homepage has no side navigation
+            return;
+        }
 
         // The entries with a list below them, apart from the groups, get a chevron that expands
         // and collapses it. An entry without a page of its own toggles its list when clicked, an

@@ -16,6 +16,11 @@
         _("Hosting options, upgrades, support, and administration of your database."),
         _("Manage your database"),
     ),
+    'industries': (
+        'storefront',
+        _("Guides to the Odoo industry packages and the apps they use."),
+        _("Browse industries"),
+    ),
     'developer': (
         'code',
         _("Tutorials, how-to guides, and the reference for the Odoo framework."),
@@ -27,26 +32,30 @@
         _("Start contributing"),
     ),
 } %}
-{%- set apps = [
+{%- set resources = [
     (
-        'applications/finance/accounting',
-        _("Accounting"),
-        _("Invoicing, payments, taxes, and financial reports."),
+        'https://www.odoo.com/page/release-notes',
+        'description',
+        _("Release notes"),
+        _("What's new in each Odoo version."),
     ),
     (
-        'applications/inventory_and_mrp/inventory',
-        _("Inventory"),
-        _("Stock, warehouses, routes, and shipping."),
+        'https://www.odoo.com/slides',
+        'play_circle',
+        _("Odoo Tutorials"),
+        _("Free video courses for every app."),
     ),
     (
-        'applications/inventory_and_mrp/manufacturing',
-        _("Manufacturing"),
-        _("Bills of materials, work orders, and planning."),
+        'https://www.odoo.com/forum/help-1',
+        'chat_bubble',
+        _("Forum"),
+        _("Answers from the community."),
     ),
     (
-        'applications/sales/point_of_sale',
-        _("Point of Sale"),
-        _("Shops and restaurants, online or offline."),
+        'https://www.odoo.com/help',
+        'support',
+        _("Support"),
+        _("Contact Odoo's support team."),
     ),
 ] %}
 <div id="o_content">
@@ -79,6 +88,10 @@
         </ul>
     </section>
     <section>
+        <hgroup>
+            <h2>{{ _("Explore by section") }}</h2>
+            <p>{{ _("Guides for users, administrators, developers, and contributors.") }}</p>
+        </hgroup>
         <div class="row row-cols-1 row-cols-md-2 g-3">
             {%- for docname, title in sections if docname in section_cards %}
                 {%- set icon, description, link_label = section_cards[docname] %}
@@ -96,26 +109,27 @@
             {%- endfor %}
         </div>
     </section>
-    <section>
-        <div class="d-flex align-items-end justify-content-between gap-3">
-            <div class="o_overview_apps_title">
-                <h2>{{ _("Popular apps") }}</h2>
-                <p>{{ _("The most visited user guides.") }}</p>
-            </div>
-            <a
-                href="{{ pathto('applications') }}"
-                class="o_overview_all_apps"
-            >{{ _("View all apps") }}</a>
-        </div>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
-            {%- for docname, title, description in apps %}
-                <div class="col">
-                    <a href="{{ pathto(docname) }}" class="o_card d-block h-100">
-                        <h3>{{ title }}</h3>
-                        <p>{{ description }}</p>
-                    </a>
+    <section class="o_overview_resources border-top pt-5">
+        <div class="row g-3">
+            <hgroup class="col-lg-3">
+                <h2 class="h5">{{ _("Resources") }}</h2>
+                <p class="mb-0">{{ _("More ways to learn and get help.") }}</p>
+            </hgroup>
+            <div class="col-lg-9">
+                <div class="row row-cols-1 row-cols-sm-2 g-3">
+                    {%- for url, icon, title, description in resources %}
+                        <div class="col">
+                            <a href="{{ url }}" class="d-block">
+                                <span class="d-flex align-items-center gap-1 mb-1">
+                                    <i class="o_icon" data-icon="{{ icon }}" aria-hidden="true"></i>
+                                    <span class="o_overview_resource_title text-body-emphasis fw-bold">{{ title }}</span>
+                                </span>
+                                {{- description }}
+                            </a>
+                        </div>
+                    {%- endfor %}
                 </div>
-            {%- endfor %}
+            </div>
         </div>
     </section>
     {# If changelog exists import it here}
