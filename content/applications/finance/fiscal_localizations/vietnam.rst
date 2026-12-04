@@ -245,8 +245,8 @@ enable :guilabel:`QR Codes` in the :guilabel:`Customer Payments` section.
 Bank account
 ~~~~~~~~~~~~
 
-To activate QR banking for a bank account, go to :menuselection:`Contacts --> Configuration -->
-Bank Accounts` and select the bank account. Fill in the :guilabel:`Bank Identifier Code`,
+Open the company's contact, go to the :guilabel:`Accounting` tab, and click the bank account in the
+:guilabel:`Bank accounts` field. Select the bank account, fill in the :guilabel:`BIC/SWIFT` field,
 :guilabel:`Proxy Type` (based on the information used to identify the :guilabel:`Merchant Account`,
 such as the card number and bank account numbers), and :guilabel:`Proxy Value` fields.
 

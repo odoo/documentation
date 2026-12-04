@@ -132,9 +132,10 @@ Payments` section, activate the :guilabel:`QR Codes` feature.
 PromptPay QR bank account configuration
 ---------------------------------------
 
-Go to :menuselection:`Contacts --> Configuration --> Bank Accounts` and select the bank account for
-which you want to activate PromptPay QR. Set the :guilabel:`Proxy Type` and fill in the
-:guilabel:`Proxy Value` field depending on the chosen type.
+Open the company's contact, go to the :guilabel:`Accounting` tab, and click the bank account in the
+:guilabel:`Bank accounts` field. Select the bank account for which you want to activate PromptPay
+QR. Set the :guilabel:`Proxy Type` and fill in the :guilabel:`Proxy Value` field depending on the
+chosen type.
 
 .. important::
    - The account holder's city is mandatory.
@@ -150,10 +151,8 @@ Bank journal configuration
 --------------------------
 
 Go to :menuselection:`Accounting --> Configuration --> Journals`, open the bank journal, then fill
-in the :guilabel:`Account Number` and :guilabel:`Bank` under the :guilabel:`Journal Entries` tab.
-
-.. image:: thailand/qr-bank-journal.png
-   :alt: Bank Account's journal configuration
+in the :guilabel:`Bank Account Number` and :guilabel:`BIC/SWIFT` under the
+:guilabel:`Journal Entries` tab.
 
 Issue invoices with PromptPay QR code
 -------------------------------------

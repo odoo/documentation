@@ -427,6 +427,24 @@ layouts from the drop-down menu:
    - For blank layouts, high-security check paper is required, such as `blank checks from
      checkdepot.net <https://checkdepot.net/collections/blank-check-paper>`_.
 
+.. _l10n_us/add-bank:
+
+Bank accounts
+=============
+
+To pay vendors electronically, using :ref:`NACHA files <l10n_us/nacha>`, :ref:`direct deposit
+<l10n_us/direct-deposit>`, or :ref:`ISO 20022 <l10n_us/iso20022>`, each recipient's contact must
+have a :guilabel:`Trusted` bank account. :ref:`Create the bank account on the contact
+<accounting/batch/bank-account-configuration>` and fill in the following U.S.-specific fields:
+
+- :guilabel:`Routing Number`: The 9-digit ABA routing number identifying the bank.
+- :guilabel:`Bank Account Type`: Select :guilabel:`Checking` or :guilabel:`Savings`.
+
+.. note::
+   - These fields only appear when the bank account's :guilabel:`Country`, in the :guilabel:`Bank
+     Information` tab, is set to United States. The country defaults to the contact's country.
+   - Trusted bank accounts appear in green in the :guilabel:`Accounting` tab.
+
 .. _l10n_us/ach-electronic-transfers:
 
 ACH - electronic transfers
@@ -559,6 +577,8 @@ a new |NACHA| |ACH| file.
 
 .. |API| replace:: :abbr:`API (Application Programming Interface)`
 
+.. _l10n_us/direct-deposit:
+
 Pay by direct deposit
 =====================
 
@@ -628,44 +648,12 @@ detailed below:
       :alt: Click the Connect to Wise button to ensure the connection is established between the
             Odoo database and the Wise account.
 
-#. Create the company and vendor bank accounts:
-
-   a. Go to the :guilabel:`Contacts` app and select the company/vendor's contact card.
-   #. Switch to the :guilabel:`Accounting` tab and click on the :guilabel:`Bank accounts` field,
-      then click :guilabel:`Create`.
-
-      .. image:: united_states/create-bank-account.png
-         :alt: Click the Bank accounts field, then click Create to enter the bank account details.
-
-   #. Click  on the :guilabel:`Bank` field, then select the bank from the list, or click
-      :guilabel:`Search more` if it's not visible. If the bank isn't listed, click :guilabel:`Create
-      new` to fill out the bank details, then click :guilabel:`Save`.
-
-      .. image:: united_states/bank-information.png
-         :alt: Click the Bank accounts field, then select or create the bank.
-
-   #. Finally, enter the company bank account information (linked in Wise) or vendor bank account
-      information, and click :guilabel:`Save`.
-
-      i. The :guilabel:`Bank accounts` field in the :guilabel:`Accounting` tab should now display
-         the newly added bank account.
-
-         .. image:: united_states/bank-account-information.png
-            :alt: Enter the company/vendor bank account information, then click Save.
-
-   #. Repeat these steps for the **vendor** bank account.
-
-      .. important::
-         To avoid errors when initiating payments to the vendor, ensure the following:
-
-         - Verify the destination bank account with the vendor, then mark it as :ref:`Trusted
-           <accounting/batch/bank-accounts>`.
-         - Select the correct :guilabel:`Bank Account Type` (checking or savings).
-         - Select the preferred :guilabel:`Direct Deposit Transfer Type` for the vendor/destination
-           account. Pricing can be verified directly in Wise.
-         - See `Wise US pricing <https://wise.com/us/pricing/business>`__ to calculate price by
-           feature & transaction amount; for pricing in other countries, select the country at the
-           top of the page.
+#. :ref:`Add the bank accounts <l10n_us/add-bank>` of the company (the account linked in Wise)
+   and of each vendor. On each vendor's bank account, also select the :guilabel:`Direct Deposit
+   Transfer Type`: :guilabel:`ACH` or :guilabel:`Wire (Fedwire)`. The transfer type determines the
+   transfer speed, fees, and availability through Wise. See `Wise US pricing
+   <https://wise.com/us/pricing/business>`__ to compare prices; for other countries, select the
+   country at the top of the page.
 
 .. note::
    Wise offers a `Sandbox environment <https://sandbox.transferwise.tech/login>`_ for testing
@@ -712,6 +700,8 @@ To cancel a batch payment, follow these steps:
 #. Select the batch payment to cancel, then click :guilabel:`View Batch`. Odoo will redirect to the
    batch in Wise. Sign into the Wise account if needed.
 #. Click :guilabel:`Cancel batch` in Wise.
+
+.. _l10n_us/iso20022:
 
 ISO 20022
 =========
@@ -779,39 +769,8 @@ includes complete :guilabel:`Address` information in the top-half of the contact
 .. image:: united_states/us-l10n-company-contact.png
    :alt: The contact record for a company with address information completed.
 
-Next, click into the :guilabel:`Accounting` tab, and ensure at least one trusted bank account
-populates the :guilabel:`Banks` field. If no bank is listed, add a :ref:`new bank account
-<l10n_us/add-bank>`.
-
-.. _l10n_us/add-bank:
-
-Add a bank account
-******************
-
-To add a bank account on a contact record, open the **Contacts** app and click on the contact
-record, and click into the :guilabel:`Accounting` tab. Click into the blank field next to
-:guilabel:`Banks`, click :guilabel:`Create...`, and a :guilabel:`Create Banks` pop-up window loads.
-Fill out the following fields on the form, then click :guilabel:`Save`:
-
-- :guilabel:`Account Number`: Enter the bank account number.
-- :guilabel:`ABA/Routing Number`: Enter the ABA or routing number for the account.
-- :guilabel:`Account Holder`: Using the drop-down menu, select the owner of the bank account. The
-  contact name (person or company) populates this field by default.
-- :guilabel:`Bank`: Using the drop-down menu, select the bank for the account. If the bank does not
-  appear in the list, add a new bank by clicking :guilabel:`Search more...` then click
-  :guilabel:`New`, and fill out the :guilabel:`Create Bank` form.
-- :guilabel:`Send Money`: Ensure this slider is set to :guilabel:`Trusted`. The slider and text
-  appears green if the bank account is trusted. If this is **not** set to trusted, an error appears
-  when attempting to make a payment to the contact.
-
-.. image:: united_states/us-l10n-add-bank.png
-   :alt: Bank information on the Create Banks form.
-
-.. note::
-   Trusted bank accounts appear in green in the :guilabel:`Accounting` tab.
-
-   .. image:: united_states/us-l10n-trusted.png
-      :alt: A trusted bank account on a contact form.
+Next, in the :guilabel:`Accounting` tab, ensure the :guilabel:`Bank accounts` field contains at
+least one :ref:`trusted bank account <l10n_us/add-bank>`.
 
 Bank journal settings
 ~~~~~~~~~~~~~~~~~~~~~

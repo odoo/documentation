@@ -413,12 +413,11 @@ Bank journal
 ************
 
 Go to :menuselection:`Accounting --> Configuration --> Journals` and select the :guilabel:`Bank`
-journal. Enter the :guilabel:`Account Number`, click :guilabel:`Create and edit...`, and fill in the
-following fields:
+journal. Enter the :guilabel:`Bank Account Number`, click :guilabel:`Create and edit...`, and fill
+in the following fields:
 
-- :guilabel:`Bank`
 - :guilabel:`BSB`
-- :guilabel:`Account Holder`
+- :guilabel:`BIC/SWIFT`
 
 Then, toggle on the :guilabel:`Send Money` switch and click :guilabel:`Save & Close`.
 
@@ -442,13 +441,14 @@ Customers' and vendors' bank accounts
 *************************************
 
 Go to :menuselection:`Accounting --> Customers --> Customers` or :menuselection:`Accounting -->
-Vendors --> Vendors` and select a customer or vendor. Open the :guilabel:`Accounting` tab, and,
-under the :guilabel:`Bank Accounts` section, click :guilabel:`Add a line` to fill in their:
+Vendors --> Vendors` and select a customer or vendor. Open the :guilabel:`Accounting` tab, click
+:guilabel:`Bank accounts`, and select an existing account or click :guilabel:`Create...` to fill in
+their:
 
 - :guilabel:`Account Number`
-- :guilabel:`Bank`
 - :guilabel:`BSB`
-- :guilabel:`Account Holder`
+- :guilabel:`BIC/SWIFT`
+- :guilabel:`Holder Name`
 
 Then, toggle on the :guilabel:`Send Money` switch and click :guilabel:`Save & Close`.
 
