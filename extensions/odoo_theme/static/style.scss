@@ -685,21 +685,6 @@ main.container-fluid {
 // https://www.odoo.com/documentation/master/index.html
 
 .o_index {
-    section {
-        margin-top: map-get($spacers, 5);
-    }
-
-    // The title of a section, above its description
-    hgroup {
-        h2 {
-            margin-bottom: map-get($spacers, 1);
-        }
-
-        p {
-            color: var(--#{$prefix}secondary-color);
-        }
-    }
-
     // The radius of the hero follows the one of its links, at the distance of its padding.
     .o_overview_hero {
         $-padding: map-get($spacers, 2) + map-get($spacers, 1);
@@ -707,7 +692,6 @@ main.container-fluid {
         margin-top: 1.75rem;
         border-radius: calc(#{$border-radius-xl} + #{$-padding});
         padding: $-padding;
-        background-color: var(--#{$prefix}tertiary-bg);
 
         @include media-breakpoint-up(lg) {
             grid-template-columns: 1fr 1fr;
@@ -715,16 +699,10 @@ main.container-fluid {
 
         // The text lines up with the one of the cards below.
         .o_overview_hero_intro {
-            align-self: center;
-            padding: map-get($spacers, 4) calc(#{$o-card-padding} + #{$border-width} - #{$-padding});
-
-            h2 {
-                margin-bottom: map-get($spacers, 2);
-            }
+            padding-inline: calc(#{$o-card-padding} + #{$border-width} - #{$-padding});
 
             // On the gray of the hero, the darker gray keeps the contrast of the text.
             p {
-                margin-bottom: map-get($spacers, 4);
                 max-width: 25rem;
                 color: var(--o-text-secondary);
             }
@@ -754,29 +732,18 @@ main.container-fluid {
             }
         }
 
-        .o_overview_hero_links {
-            border: $border-width solid var(--#{$prefix}border-color);
-            border-radius: $border-radius-xl;
-            padding: map-get($spacers, 1);
-            background-color: var(--#{$prefix}body-bg);
+        .o_overview_hero_links a {
+            gap: .75rem;
+            border-radius: calc(#{$border-radius-xl} - #{map-get($spacers, 1)});
+            padding-block: 10px;
+            @include o-font-size($font-size-sm, 1.25rem);
 
-            a {
-                gap: .75rem;
-                border-radius: calc(#{$border-radius-xl} - #{map-get($spacers, 1)});
-                padding: 10px map-get($spacers, 3);
-                color: var(--#{$prefix}emphasis-color);
-                @include o-font-size($font-size-sm, 1.25rem);
-                font-weight: $font-weight-normal;
-                text-decoration: none;
+            &:hover {
+                background-color: var(--#{$prefix}tertiary-bg);
+            }
 
-                &:hover {
-                    background-color: var(--#{$prefix}tertiary-bg);
-                }
-
-                .o_icon {
-                    color: var(--#{$prefix}secondary-color);
-                    font-size: 20px;
-                }
+            .o_icon {
+                font-size: 20px;
             }
         }
     }
@@ -785,14 +752,8 @@ main.container-fluid {
     .o_overview_resources {
         @include o-font-size($font-size-sm, 1.25rem);
 
-        a {
-            color: var(--#{$prefix}secondary-color);
-            font-weight: $font-weight-normal;
-            text-decoration: none;
-
-            &:hover .o_overview_resource_title {
-                text-decoration: underline;
-            }
+        a:hover .o_overview_resource_title {
+            text-decoration: underline;
         }
 
         .o_overview_resource_title::after {
@@ -803,53 +764,33 @@ main.container-fluid {
 }
 
 .o_card {
-    border: $border-width solid var(--#{$prefix}border-color);
-    border-radius: $border-radius-xl;
     padding: $o-card-padding;
     @include o-font-size($font-size-sm);
-    font-weight: $font-weight-normal;
-    text-decoration: none;
     transition: border-color .15s, background-color .15s;
 
     // On the gray of the hover, the darker gray keeps the contrast of the text.
     &:hover {
-        --o-card-text-color: var(--o-text-secondary);
+        --#{$prefix}border-color: var(--o-border-strong);
+        --#{$prefix}secondary-color: var(--o-text-secondary);
 
-        border-color: var(--o-border-strong);
         background-color: var(--#{$prefix}tertiary-bg);
     }
 
     > .o_icon {
         margin-bottom: .75rem;
-        color: var(--#{$prefix}emphasis-color);
         font-size: 24px;
     }
 
     h3 {
-        margin-bottom: map-get($spacers, 1);
         @include o-font-size(1rem);
     }
 
     p {
         margin-bottom: .75rem;
-        color: var(--o-card-text-color, var(--#{$prefix}secondary-color));
-
-        &:last-child {
-            margin-bottom: 0;
-        }
     }
 
-    .o_card_link {
-        display: inline-flex;
-        align-items: center;
-        gap: map-get($spacers, 1);
-        color: var(--#{$prefix}emphasis-color);
-        font-weight: $font-weight-bold;
-
-        .o_icon {
-            font-size: 18px;
-            font-weight: $font-weight-medium;
-        }
+    .o_card_link .o_icon {
+        font-size: 18px;
     }
 }
 

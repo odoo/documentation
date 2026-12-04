@@ -60,10 +60,10 @@
 ] %}
 <div id="o_content">
     <h1>{{ _("Odoo Documentation") }}</h1>
-    <section class="o_overview_hero d-grid gap-3">
-        <div class="o_overview_hero_intro">
-            <h2 class="h3">{{ _("Get started with Odoo") }}</h2>
-            <p>{{ _("Learn the basics shared by every app: records, views, search, activities, and reporting.") }}</p>
+    <section class="o_overview_hero d-grid gap-3 bg-body-tertiary">
+        <div class="o_overview_hero_intro align-self-center py-4">
+            <h2 class="h3 mb-2">{{ _("Get started with Odoo") }}</h2>
+            <p class="mb-4">{{ _("Learn the basics shared by every app: records, views, search, activities, and reporting.") }}</p>
             <div class="d-flex flex-wrap gap-2">
                 <a
                     href="{{ pathto('applications/essentials/stages') }}"
@@ -75,51 +75,60 @@
                 >{{ _("Developer docs") }}</a>
             </div>
         </div>
-        <ul class="o_overview_hero_links list-unstyled m-0">
+        <ul class="o_overview_hero_links list-unstyled m-0 border rounded-4 p-1 bg-body">
             {%- for docname, icon, label in essentials %}
                 <li>
-                    <a href="{{ pathto(docname) }}" class="d-flex align-items-center">
-                        <i class="o_icon" data-icon="{{ icon }}" aria-hidden="true"></i>
+                    <a
+                        href="{{ pathto(docname) }}"
+                        class="d-flex align-items-center px-3 text-body-emphasis text-decoration-none fw-normal"
+                    >
+                        <i class="o_icon text-body-secondary" data-icon="{{ icon }}" aria-hidden="true"></i>
                         {{- label }}
-                        <i class="o_icon ms-auto" data-icon="arrow_forward" aria-hidden="true"></i>
+                        <i class="o_icon ms-auto text-body-secondary" data-icon="arrow_forward" aria-hidden="true"></i>
                     </a>
                 </li>
             {%- endfor %}
         </ul>
     </section>
-    <section>
+    <section class="mt-5">
         <hgroup>
-            <h2>{{ _("Explore by section") }}</h2>
-            <p>{{ _("Guides for users, administrators, developers, and contributors.") }}</p>
+            <h2 class="mb-1">{{ _("Explore by section") }}</h2>
+            <p class="text-body-secondary">{{ _("Guides for users, administrators, developers, and contributors.") }}</p>
         </hgroup>
         <div class="row row-cols-1 row-cols-md-2 g-3">
             {%- for docname, title in sections if docname in section_cards %}
                 {%- set icon, description, link_label = section_cards[docname] %}
                 <div class="col">
-                    <a href="{{ pathto(docname) }}" class="o_card d-block h-100">
-                        <i class="o_icon" data-icon="{{ icon }}" aria-hidden="true"></i>
-                        <h3>{{ title|e }}</h3>
-                        <p>{{ description }}</p>
-                        <span class="o_card_link">
+                    <a
+                        href="{{ pathto(docname) }}"
+                        class="o_card d-block border rounded-4 h-100 text-decoration-none fw-normal"
+                    >
+                        <i class="o_icon text-body-emphasis" data-icon="{{ icon }}" aria-hidden="true"></i>
+                        <h3 class="mb-1">{{ title|e }}</h3>
+                        <p class="text-body-secondary">{{ description }}</p>
+                        <span class="o_card_link d-inline-flex align-items-center gap-1 text-body-emphasis fw-bold">
                             {{- link_label }}
-                            <i class="o_icon" data-icon="arrow_forward" aria-hidden="true"></i>
+                            <i class="o_icon fw-medium" data-icon="arrow_forward" aria-hidden="true"></i>
                         </span>
                     </a>
                 </div>
             {%- endfor %}
         </div>
     </section>
-    <section class="o_overview_resources border-top pt-5">
+    <section class="o_overview_resources mt-5 border-top pt-5">
         <div class="row g-3">
             <hgroup class="col-lg-3">
-                <h2 class="h5">{{ _("Resources") }}</h2>
-                <p class="mb-0">{{ _("More ways to learn and get help.") }}</p>
+                <h2 class="h5 mb-1">{{ _("Resources") }}</h2>
+                <p class="mb-0 text-body-secondary">{{ _("More ways to learn and get help.") }}</p>
             </hgroup>
             <div class="col-lg-9">
                 <div class="row row-cols-1 row-cols-sm-2 g-3">
                     {%- for url, icon, title, description in resources %}
                         <div class="col">
-                            <a href="{{ url }}" class="d-block">
+                            <a
+                                href="{{ url }}"
+                                class="d-block text-body-secondary text-decoration-none fw-normal"
+                            >
                                 <span class="d-flex align-items-center gap-1 mb-1">
                                     <i class="o_icon" data-icon="{{ icon }}" aria-hidden="true"></i>
                                     <span class="o_overview_resource_title text-body-emphasis fw-bold">{{ title }}</span>
