@@ -2,28 +2,52 @@
 Mexico
 ======
 
-.. |PAC| replace:: :abbr:`PAC (Proveedor Autorizado de Certificación / Authorized Certification
-   Provider)`
-.. |RFC| replace:: :abbr:`RFC (Registro Federal de Contribuyentes)`
 .. |CFDI| replace:: :abbr:`CFDI (Comprobante Fiscal Digital por Internet)`
+.. |CURP| replace:: :abbr:`CURP (Clave Única de Registro de Población)`
+.. |FONACOT| replace:: :abbr:`FONACOT (Instituto del Fondo Nacional para el Consumo de los
+   Trabajadores)`
 .. |IMSS| replace:: :abbr:`IMSS (Instituto Mexicano del Seguro Social)`
+.. |INFONAVIT| replace:: :abbr:`INFONAVIT (Instituto del Fondo Nacional de la Vivienda para los
+   Trabajadores)`
+.. |ISR| replace:: :abbr:`ISR (Impuesto Sobre la Renta)`
+.. |NSS| replace:: :abbr:`NSS (Número de Seguridad Social)`
+.. |PAC| replace:: :abbr:`PAC (Proveedor Autorizado de Certificación)`
+.. |RFC| replace:: :abbr:`RFC (Registro Federal de Contribuyentes)`
+.. |SAT| replace:: :abbr:`SAT (Servicio de Administración Tributaria)`
+.. |SBC| replace:: :abbr:`SBC (Salario Base de Cotización)`
+.. |UMA| replace:: :abbr:`UMA (Unidad de Medida y Actualización)`
 
-The Mexico payroll localization covers salary computations for employees, including employee and
-employer payroll taxes.
+Mexican employers must calculate and withhold the income tax (|ISR|), pay social security
+contributions to the |IMSS|, apply housing (|INFONAVIT|) and consumer credit (|FONACOT|) deductions,
+and issue a payroll |CFDI| for every payment made to an employee.
 
-Before configuring the Mexico localization, review the general :doc:`payroll documentation
-<../../payroll>`, which covers basic configurations and settings applicable to all localizations.
+The Mexico payroll localization computes these amounts on each payslip, records the corresponding
+journal entries, and signs the payroll |CFDI| 4.0 with the `payroll complement version 1.2
+<https://www.sat.gob.mx/portal/public/tramites/complemento-de-nomina>`_ through a |PAC|.
+
+Before configuring the Mexico payroll localization, review the general :doc:`payroll documentation
+<../../payroll>`, which covers the configurations and settings that apply to all localizations.
+
+.. seealso::
+   - :doc:`Mexico fiscal localization <../../../finance/fiscal_localizations/mexico>`
+   - `Mexico payroll YouTube playlist <https://www.youtube.com/playlist?list=PLGrc-TttKolQ>`_
+
+.. _payroll/mexico/configuration:
+
+Configuration
+=============
 
 .. _payroll/mexico_apps:
 
-Apps & modules
-==============
+Modules
+-------
 
-:ref:`Install <general/install>` the following modules to get all the features of the Mexico payroll
+:ref:`Install <general/install>` the following modules to use all the features of the Mexico payroll
 localization:
 
 .. list-table::
    :header-rows: 1
+   :widths: 20 25 25 30
 
    * - Name
      - Technical name
@@ -31,528 +55,625 @@ localization:
      - Description
    * - :guilabel:`Mexico - Payroll`
      - `l10n_mx_hr_payroll`
-     - - hr_payroll
-       - hr_work_entry_holidays
-       - hr_payroll_holidays
-     - Adds the required fields to manage employee payroll and time off data.
-   * - :guilabel:`Mexico - Payroll CFDI`
-     - `l10n_mx_hr_payroll_account_edi`
-     - - l10n_mx_hr_payroll_account
-       - l10n_mx_edi
-     - Adds the ability to sign |CFDI| payroll documents with the government.
+     - - `hr_payroll`
+       - `hr_holidays`
+     - Adds the Mexican employee fields, salary structures, salary rules, rule parameters, and work
+       entry types.
    * - :guilabel:`Mexico - Payroll with Accounting`
      - `l10n_mx_hr_payroll_account`
-     - - hr_payroll_account
-       - l10n_mx
-       - l10n_mx_hr_payroll
-       - l10n_mx_edi
-     - Adds the required rules and parameters to manage local payroll calculations.
+     - - `hr_payroll_account`
+       - `l10n_mx`
+       - `l10n_mx_hr_payroll`
+       - `l10n_mx_edi`
+     - Links the salary rules to the Mexican chart of accounts and signs payroll |CFDI| documents
+       with the |SAT|.
    * - :guilabel:`Documents - Mexican Payroll`
      - `documents_l10n_mx_hr_payroll_account_edi`
-     - - hr_payroll_account
-       - l10n_mx
-       - l10n_mx_hr_payroll
-       - l10n_mx_edi
-     - Adds CFDI XML and PDF files as an attachment on payslip emails.
+     - - `documents_hr_payroll`
+       - `l10n_mx_hr_payroll_account`
+     - Attaches the |CFDI| XML and PDF files to the payslip emails sent to employees.
 
-.. tip::
-   Installing the :guilabel:`Mexico - Payroll CFDI` module automatically installs both the
-   :guilabel:`Mexico - Payroll` and :guilabel:`Mexico - Payroll with Accounting` modules.
+.. note::
+   The :guilabel:`Mexico - Payroll with Accounting` module is installed automatically when both the
+   :guilabel:`Mexico - Payroll` and :guilabel:`Payroll Accounting` modules are installed.
 
-.. seealso::
-   :doc:`Configure the Mexico fiscal localization <../../../finance/fiscal_localizations/mexico>`
+.. important::
+   The following requirements must be met before signing payroll |CFDI| documents:
 
-Company configurations
-======================
+   - Being registered with the |SAT| with a valid |RFC|.
+   - Having a `Certificado de Sello Digital / Digital Seal Certificate
+     <https://www.gob.mx/sat/acciones-y-programas/certificado-de-sello-digital>`_ (CSD).
+   - Choosing a |PAC|. The following |PAC|\s are currently supported: `Solución Factible
+     <https://solucionfactible.com/contenido/productos/timbrado/general#dos>`_, `Quadrum
+     <https://cfdiquadrum.com.mx/odoo/>`_, and `SW Sapien - Smarter Web
+     <https://integracionodoo.sw.com.mx>`_.
 
-First, the company must be configured. Navigate to :menuselection:`Settings app --> Users &
-Companies --> Companies`. From the list, select the desired company, and configure the following
-fields:
+   Refer to the :doc:`Mexico fiscal localization <../../../finance/fiscal_localizations/mexico>`
+   documentation to configure them.
 
-- :guilabel:`Company Name`: Enter the business name in this field.
-- :guilabel:`Address`: Complete the full address, including the :guilabel:`City`, :guilabel:`State`,
-  :guilabel:`Zip Code`, and :guilabel:`Country`.
+.. _payroll/mexico/company:
 
-  .. important::
-     The state selected in the company's address is associated as the *work address* by default for
-     the employee, and the one used to calculate payroll taxes.
+Company
+-------
 
-- :guilabel:`RFC`: Enter the company's :abbr:`RFC (Registro Federal de Contribuyentes, or Federal
-  Taxpayer Registry)` number.
-- :guilabel:`Company ID` : This field is not used in the Mexico localization, and should remain
-  blank.
-- :guilabel:`Currency`: By default, :abbr:`MXN (Mexican pesos)` is selected. If not, select
-  :guilabel:`MXN` from the drop-down menu.
-- :guilabel:`Phone`: Enter the company phone number.
-- :guilabel:`Email`: Enter the email used for general contact information.
+The payroll |CFDI| uses the same company information as invoices. Go to :menuselection:`Settings
+--> Users & Companies --> Companies`, open the company, and configure the following fields:
 
-.. warning::
-   Ensure the information is accurate, as it is used when calculating various taxes.
+- :guilabel:`Company Name`: Enter the business name exactly as registered with the |SAT|, without
+  the legal entity abbreviation (e.g., `SA de CV`).
+- :guilabel:`Address`: Enter the full address of the company, including the :guilabel:`Country`,
+  :guilabel:`State`, and :guilabel:`ZIP` code. The ZIP code is reported as the place of issue of
+  the payroll |CFDI|.
+- :guilabel:`Tax ID`: Enter the company's |RFC|.
+
+The fiscal regime of the company is configured in the Accounting app. Refer to the :doc:`Mexico
+fiscal localization <../../../finance/fiscal_localizations/mexico>` documentation for more
+information.
+
+.. _payroll/mexico/settings:
+
+Payroll settings
+----------------
+
+Go to :menuselection:`Payroll --> Configuration --> Settings` and configure the following settings.
+
+CFDI
+~~~~
+
+In the :guilabel:`CFDI` section, configure the following fields:
+
+- :guilabel:`CURP`: Enter the company's |CURP|. This field only appears when the company's fiscal
+  regime corresponds to an individual (persona física), such as the simplified trust regime
+  (RESICO).
+- :guilabel:`Employer IMSS ID`: Enter the employer registration number (registro patronal) assigned
+  by the |IMSS|.
+- :guilabel:`Risk Type`: Select the work risk class assigned to the company by the |IMSS|. If no
+  risk class applies, select :guilabel:`Does Not Apply`.
+
+Income tax
+~~~~~~~~~~
+
+In the :guilabel:`Mexican Localization` section, the :guilabel:`ISR (Income Tax)` setting defines
+how the |ISR| is computed on each payslip. Select one of the following options in the :guilabel:`ISR
+Calculation Method` field:
+
+- :guilabel:`Period Table`: The |ISR| is computed on the taxable income of the payslip, using the
+  tax table that matches the pay period (e.g., the weekly table for weekly payslips).
+- :guilabel:`Monthly Table with Period Factor`: The taxable income of the payslip is converted to
+  its monthly equivalent, the |ISR| is computed with the monthly tax table, and the result is
+  converted back to the pay period. When this option is selected, the :guilabel:`ISR Days per
+  Month` field appears; enter the number of days in a month used to convert the amounts (`30.4` by
+  default).
+
+.. important::
+   Choosing the calculation method is the company's responsibility. Consult a qualified tax or
+   payroll advisor to determine which method applies.
+
+.. TODO image: mexico/payroll-settings.png
+   The CFDI and income tax settings of the Mexico payroll localization.
+
+.. _payroll/mexico/employees:
 
 Employees
-=========
+---------
 
-Every employee being paid must have their employee profiles configured for the Mexico payroll
-localization. Additional fields are present after configuring the database for Mexico.
+Each employee must be configured with the information required to compute their payroll and sign
+their payroll |CFDI|. To do so, open the :menuselection:`Employees` app, select the employee, and
+configure the fields described in the following sections, in addition to the :doc:`general employee
+configuration <../../employees/new_employee>`.
 
-To update an employee form, open the :menuselection:`Employees` app and click on the desired
-employee record. On the employee form, configure the required fields in the related tabs.
+.. _payroll/mexico/personal-tab:
 
-Work tab
---------
+General information
+~~~~~~~~~~~~~~~~~~~
 
-Enter the :guilabel:`Work Address` for the employee in the :guilabel:`Location` section of the
-:guilabel:`Work` tab.
-
-.. important::
-   The state selected in this address determines which salary rules Odoo applies when calculating
-   taxes.
+At the top of the employee form, enter the employee's :guilabel:`Job Title`, :guilabel:`Work
+Email`, and :guilabel:`Work Phone`. The job title is reported in the payroll |CFDI|, and the work
+email is used to send the payslips to the employee.
 
 Personal tab
-------------
+~~~~~~~~~~~~
 
-Ensure the employee has a minimum of one :ref:`trusted bank account <employees/private-contact>`
-listed in the :guilabel:`Bank Accounts` field in the :guilabel:`Private Contact` section.
+In the :guilabel:`Personal` tab, configure the following fields:
 
-These accounts are used to pay the employee. Payroll **cannot** be processed for employees without a
-*trusted* :ref:`bank account <employees/private-contact>`. If no trusted bank account is set, a
-warning appears on the **Payroll** dashboard and an error occurs when attempting to run payroll.
-
-Ensure the :guilabel:`Legal Name` and :guilabel:`Gender` fields are populated and configured in the
-:guilabel:`Personal Information` section.
-
-Ensure the following fields are properly populated in the :guilabel:`Citizenship` section:
-
-- :guilabel:`Nationality (Country)`: The employee's country of citizenship.
-- :guilabel:`SSN No (Social Security Number)`: A personal 11-digit :abbr:`NSS (Número de Seguridad
-  Social)` number.
-- :guilabel:`RFC (Registro Federal de Contribuyentes)`: A personal 13-digit alphanumeric tax
-  identification number.
-- :guilabel:`CURP (Clave Única de Registro de Población)`: A personal 18-character alphanumeric
-  code.
+- :guilabel:`Legal Name`: Enter the employee's name exactly as registered with the |SAT|.
+- :guilabel:`Private Address`: Enter the employee's full address, including the
+  :guilabel:`Country`, :guilabel:`State`, and :guilabel:`ZIP` code. The ZIP code is required to
+  sign the payroll |CFDI|.
+- :guilabel:`Bank Accounts`: Add a :ref:`trusted bank account <employees/add-bank>`. Payslips
+  cannot be paid, and the payroll |CFDI| cannot be signed, without a trusted bank account.
+- :guilabel:`Nationality (Country)`: Select the employee's country of citizenship.
+- :guilabel:`MX: Social Security Number`: Enter the employee's 11-digit |NSS|.
+- :guilabel:`RFC`: Enter the employee's 13-character tax identification number.
+- :guilabel:`CURP`: Enter the employee's 18-character population registry code.
 
 .. image:: mexico/personal.png
-   :alt: Where all personal information is located on the employee profile.
+   :alt: The personal information of an employee configured for the Mexico payroll localization.
+
+.. _payroll/mexico/payroll-tab:
 
 Payroll tab
------------
+~~~~~~~~~~~
 
-Contract overview section
-~~~~~~~~~~~~~~~~~~~~~~~~~
+The :guilabel:`Payroll` tab holds the information that drives the payroll computation. Configure
+the following fields in the :guilabel:`Contract Overview` section:
 
-This section holds information that drives salary calculations. Ensure the following fields are
-configured:
+- :guilabel:`Employee Type`: Select the type of employment contract, as defined in the |SAT|
+  catalog (e.g., :guilabel:`Indefinite Term Employment Contract`). This value is reported in the
+  payroll |CFDI|.
+- :guilabel:`Contract`: Enter the start date of the contract and, if applicable, its end date. If
+  the end date is left blank, the contract runs indefinitely. The start date of the employee's
+  first contract is reported as the start date of the employment relationship in the payroll
+  |CFDI|.
+- :guilabel:`Wage Type` and :guilabel:`Wage`: Select how the employee is paid, then enter the wage
+  and its pay frequency.
+- :guilabel:`Pay Category`: Select :guilabel:`Mexico: Employee`. This defines the default salary
+  structure, working schedule, and work entry type of the employee.
+- :guilabel:`Minimum Wage Zone`: Select :guilabel:`General Zone` or :guilabel:`Northern Border
+  Zone`, depending on where the employee works. Odoo uses the minimum wage of the selected zone to
+  identify employees who earn the minimum wage, who are exempt from |ISR| and whose |IMSS|
+  contributions are paid by the employer.
+- :guilabel:`Regime Type`: Select the employee's contracting regime (régimen de contratación), as
+  defined in the |SAT| catalog. This value is reported in the payroll |CFDI|.
+- :guilabel:`Reference`: Enter the employee number, which is required to sign the payroll |CFDI|.
+- :guilabel:`Seventh Day`: For employees paid weekly or every 14 days, tick this checkbox to show
+  the paid weekly rest day as a separate line on the payslip and in the payroll |CFDI|.
 
-- :guilabel:`Contract`: The time period the contract is valid for. If the second field is left
-  blank, the contract runs indefinitely.
-- :guilabel:`Wage Type`: Select how the employee is paid.
+In the :guilabel:`Schedule` section, configure the following fields:
 
-  - Select :guilabel:`Fixed Wage` for salaried employees who receive the same amount each pay
-    period.
-  - Select :guilabel:`Hourly Wage` for employees paid based on hours worked.
+- :guilabel:`Shift Type`: Select the type of working day, as defined in the |SAT| catalog (e.g.,
+  :guilabel:`Daytime`). This value is reported in the payroll |CFDI|.
+- :guilabel:`Working Hours`: Select the employee's :ref:`working schedule <employees/schedule>`.
+- :guilabel:`Attendance Based`: Leave this checkbox unticked to create the employee's :doc:`work
+  entries <../work_entries>` from the :guilabel:`Working Hours`. Tick it to create them from the
+  employee's attendance records instead.
 
-  .. tip::
-     Set a default :guilabel:`Wage Type` in the salary :ref:`Structure Type
-     <payroll/salaries/structure-types>` to configure employees in bulk. If needed, the default can
-     be overridden on individual employee records.
-
-- :guilabel:`Wage`: Enter the amount and frequency the employee is paid.
-- :guilabel:`Contract Type`: Determines how the employee is paid and classified, such as
-  :guilabel:`Indefinite Term Employment Contract`, :guilabel:`Hourly Wage Employment`,
-  :guilabel:`Seasonal Employment Contract`.
-
-  .. important::
-     The :guilabel:`Contract Type` field is visible on payslips.
-
-- :guilabel:`Pay Category`: Select :guilabel:`Mexico: Employee.` for this field. This defines when
-  the employee is paid, their default working schedule, and the work entry type it applies to.
-- :guilabel:`Regime Type`: Select the correct regime type (Régimen de Contratación) for the
-  employee. The selected regime type determines the employee's benefits, taxes, and social security
-  contributions.
-
-Schedule section
-~~~~~~~~~~~~~~~~
-
-- :guilabel:`Work Entry Source`: Select :guilabel:`Working Schedule`, which creates :doc:`work
-  entries <../work_entries>`  based on the employee's assigned :ref:`working schedule
-  <employees/schedule>` (e.g., 40 hours per week).
-
-  .. note::
-     The Mexico payroll localization is currently not able to create work entries from the
-     **Attendances** or **Planning** apps.
-
-- :guilabel:`Extra Hours`: Tick the checkbox to allow the **Attendances** app to add any extra work
-  entries logged by the employee.
-- :guilabel:`Working Hours`: Using the drop-down menu, select the default work schedule. This is
-  particularly important for employees available to receive overtime pay (typically hourly
-  employees, not salaried).
+.. _payroll/mexico/options:
 
 Options section
-~~~~~~~~~~~~~~~
+***************
 
-Enter the :guilabel:`Holiday Bonus Rate` percentage given annually ot the employee in the
-corresponding field. The percentage is calculated from the employee's base salary.
+- :guilabel:`Holiday Bonus Rate`: Enter the holiday bonus (prima vacacional) percentage paid on the
+  vacation days the employee is entitled to. The Federal Labor Law sets a minimum of 25%.
+- :guilabel:`Christmas bonus`: Enter the number of days of salary paid as the annual Christmas bonus
+  (aguinaldo). The default value is 15 days, which is the legal minimum.
+- :guilabel:`Savings Fund`: If the employee contributes to a savings fund, enter the amount
+  contributed each month. The employer contribution matches the employee contribution.
 
-If the employee is contributing to a :guilabel:`Savings Fund`, enter the monthly amount to be
-contributed. The employer typically matches this amount, and the money is placed in a savings
-account that is accessible once a year to the employee.
+.. note::
+   The :guilabel:`Holiday Bonus Rate` and :guilabel:`Christmas bonus` values are also used to
+   compute the integration factor of the employee's |SBC|.
+
+.. _payroll/mexico/vouchers:
 
 Vouchers section
-~~~~~~~~~~~~~~~~
+****************
 
-Some companies may offer extra benefits in the form of vouchers, which are paid to employees for
-food and transportation costs. If the company provides these benefits, configure the following
-fields:
+If the company grants vouchers, configure the following fields:
 
-- :guilabel:`Payment Period`: Using the drop-down menu, select how often the vouchers are paid out.
-  The default options are either :guilabel:`Last Day of the Month`, if employees are paid at the end
-  of the month, or :guilabel:`In the period`, if the vouchers are broken up and evenly distributed
-  according to the payment schedule, such as weekly or bi-weekly.
-- :guilabel:`Meal Vouchers`: Enter the monthly amount paid to the employee towards food expenses.
-- :guilabel:`Transport Vouchers`: Enter the monthly amount paid to the employee towards
-  transportation, such as bus fare or parking fees.
-- :guilabel:`Gasoline Vouchers`: Enter the monthly amount paid to the employee for their vehicle's
-  gas.
+- :guilabel:`Payment Period`: Select :guilabel:`Last Day of the Month` to pay the vouchers on the
+  last payslip of the month, or :guilabel:`In the period` to distribute them across every payslip of
+  the month.
+- :guilabel:`Meal Vouchers`: Enter the monthly amount of meal vouchers.
+- :guilabel:`Transport Vouchers`: Enter the monthly amount of transport vouchers.
+- :guilabel:`Gasoline Vouchers`: Enter the monthly amount of gasoline vouchers.
 
-.. note::
-   The monetary amount for the vouchers is the *monthly amount* given to employees. If the
-   :guilabel:`Payment Period` is set to :guilabel:`In the period`, Odoo calculates the voucher
-   amount for each pay period.
-
-   For example, if an employee is paid weekly, and their :guilabel:`Meal Voucher` is set to $100,
-   the employee receives $25 in every weekly paycheck.
+.. example::
+   An employee paid weekly receives $100 in :guilabel:`Meal Vouchers` per month, with the
+   :guilabel:`Payment Period` set to :guilabel:`In the period`. Odoo distributes the amount across
+   the payslips of the month, according to the days of each pay period.
 
 .. image:: mexico/payroll-tab.png
-   :alt: The payroll tab of an employee form, filled out for Mexico.
+   :alt: The Payroll tab of an employee configured for the Mexico payroll localization.
+
+.. _payroll/mexico/infonavit-fonacot:
 
 Infonavit / Fonacot tab
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
-Infonavit section
-~~~~~~~~~~~~~~~~~
+Use this tab to deduct the employee's |INFONAVIT| housing credits and |FONACOT| consumer credits
+from their payslips.
 
-:abbr:`INFONAVIT (Instituto del Fondo Nacional de la Vivienda para los Trabajadores)` is a
-government institution that assists employees with affordable mortgage credits, which can be used to
-buy, build, or remodel a home, or pay off an existing mortgage.
+INFONAVIT credits
+*****************
 
-Add an Infonavit credit
-***********************
+To add an |INFONAVIT| credit, proceed as follows:
 
-To create an :abbr:`INFONAVIT (Instituto del Fondo Nacional de la Vivienda para los Trabajadores)`
-credit, click :guilabel:`Add a line`, and a :guilabel:`Create an Infonavit Credit` pop-up window
-loads.
+#. In the :guilabel:`Infonavit` section, click :guilabel:`Add a line`.
+#. Select the :guilabel:`Type` of discount indicated in the notice issued by the |INFONAVIT|:
+   :guilabel:`Fixed Monetary Fee`, :guilabel:`Percentage`, or :guilabel:`Discount Factor`. Then,
+   enter the value in the corresponding field.
+#. Enter the :guilabel:`Monthly Insurance` amount and, if applicable, the :guilabel:`Extra Fixed
+   Monthly Contribution`.
+#. Click :guilabel:`Save & Close`.
 
-By default, the :guilabel:`Status` field is populated with :guilabel:`In Progress`. This indicates
-the credit is active.
-
-Next, select the :guilabel:`Type` of credit, either a :guilabel:`Fixed Monetary Fee`, a
-:guilabel:`Percentage`, or a :guilabel:`Discount Factor`. After this field is configured, a
-corresponding field appears on the form.
-
-Enter the :guilabel:`Monthly Insurance` to be paid directly to the debt. If any additional funds are
-contributed by the employee, enter the additional amount in the :guilabel:`Extra Fixed Monthly
-Contribution` field.
-
-The last field corresponds to the :guilabel:`Type` selected. Enter the :guilabel:`Fixed Monetary
-Fee`, :guilabel:`Percentage`, or  :guilabel:`Discount Factor` in the field.
-
-Once all fields are configured, click the :guilabel:`Save & Close` button, and the credit is added
-to the :abbr:`INFONAVIT (Instituto del Fondo Nacional de la Vivienda para los Trabajadores)`
-section.
+The :guilabel:`Status` of a new credit is :guilabel:`In Progress`, which means it is deducted from
+every payslip.
 
 .. image:: mexico/infonavit.png
-   :alt: The INFONAVIT section filled out for an employee.
+   :alt: The Infonavit section of an employee with a credit in progress.
+
+FONACOT credits
+***************
+
+To add a |FONACOT| credit, click :guilabel:`Add a line` in the :guilabel:`Fonacot` section, then
+enter the monthly amount to deduct in the :guilabel:`Import` field and, if applicable, the
+:guilabel:`Extra Monthly Contribution`.
 
 .. important::
-   Once :abbr:`INFONAVIT (Instituto del Fondo Nacional de la Vivienda para los Trabajadores)`
-   credits are fully paid, the payroll officer **must** change the :guilabel:`Status` of each
-   completed line item to :guilabel:`Closed`.
+   When a credit is fully paid, or the |INFONAVIT| or |FONACOT| notifies its suspension, set the
+   :guilabel:`Status` of the corresponding line to :guilabel:`Closed`. Otherwise, the amount
+   continues to be deducted from every payslip.
 
-   If the payroll officer does **not** change the status, money will continue to be contributed to
-   the employee's account in all subsequent paychecks.
+.. _payroll/mexico/payslip-adjustments-tab:
 
-Fonacot section
-~~~~~~~~~~~~~~~
+Payslip adjustments tab
+~~~~~~~~~~~~~~~~~~~~~~~
 
-:abbr:`FONACOT (Fondo Nacional para el Consumo de los Trabajadores)` is a Mexican government program
-that provides employees with low-cost loans for various needs, such as home improvements, education,
-or emergencies.
+Use the :guilabel:`Payslip Adjustments` tab to add amounts that vary from one period to another,
+such as commissions, bonuses, |ISR| adjustments, expense reimbursements, and child support. Refer to
+the :doc:`salary adjustments <../salary_attachments>` documentation to create them.
 
-The :abbr:`FONACOT (Fondo Nacional para el Consumo de los Trabajadores)` section is where employee
-repayments are configured.
+.. TODO image: mexico/payslip-adjustments.png
+   The Payslip Adjustments tab of an employee with a bonus and commissions.
 
-Add a Fonacot credit
-********************
+.. _payroll/mexico/settings-tab:
 
-To add a line to the :abbr:`FONACOT (Fondo Nacional para el Consumo de los Trabajadores)` section,
-click :guilabel:`Add a line`, and a blank line loads. The :guilabel:`Status` is set to :guilabel:`In
-Progress`, by default.
+Settings tab
+~~~~~~~~~~~~
 
-Enter the monthly payment amount in the :guilabel:`Import` field. If the employee wishes to make any
-additional payments each month, enter the value in the :guilabel:`Extra Monthly Contribution` field.
+In the :guilabel:`Settings` tab, open the employee's related contact and make sure its fiscal
+information is correct, including the :guilabel:`State`, which is required to sign the payroll
+|CFDI|.
 
-.. important::
-   Once :abbr:`FONACOT (Fondo Nacional para el Consumo de los Trabajadores)` loans are paid off, the
-   payroll officer **must** change the :guilabel:`Status` of each completed line item to
-   :guilabel:`Closed`.
+.. _payroll/mexico_rules:
 
-   If the payroll officer does **not** change the status, money will continue to be taken out of the
-   employee's account in all subsequent paychecks.
+Salary structures, rules, and parameters
+----------------------------------------
 
-Payroll configuration
-=====================
+The Mexico payroll localization installs the :guilabel:`Mexico: Employee` structure type, which
+contains two salary structures:
 
-Several sections within the **Payroll** app installs a *salary structure*, *structure type*,
-*rules*, and *rule parameters* specific to Mexico.
+- :guilabel:`Mexico: Regular Pay`: Used for the regular payslips of the employees.
+- :guilabel:`Mexico: Christmas Bonus`: Used to pay the annual :ref:`Christmas bonus
+  <payroll/mexico/christmas-bonus>`.
 
-Prior to running payroll, the :abbr:`CFDI (Comprobante Fiscal Digital por Internet)` must also be
-configured.
-
-CFDI configuration
-------------------
-
-The :abbr:`CFDI (Comprobante Fiscal Digital por Internet)` is a **required** electronic tax receipt
-that acts as a digital invoice. The :abbr:`CFDI (Comprobante Fiscal Digital por Internet)` **must**
-be certified by a :abbr:`PAC (Authorized Certification Provider)` *before* being submitted to the
-Mexican Tax Administration (:abbr:`SAT (Servicio de Administración Tributaria)`).
-
-This document serves as proof of income, expenses, and payroll, and requires both a :abbr:`UUID
-(Universally Unique Identifier)` and a digital signature, to comply with Mexican tax laws.
-
-First, navigate to :menuselection:`Payroll app --> Configuration --> Settings`, and scroll to the
-:guilabel:`CFDI` section.
-
-Enter the :guilabel:`Employer IMSS ID` in the corresponding field, and select the appropriate
-:guilabel:`Risk Type` using the drop-down menu. If no risk is associated with the company, select
-:guilabel:`Does Not Apply`.
-
-.. note::
-   Mexico assigns different :guilabel:`Risk Types` based on several factors, including information
-   cross-referenced from previously submitted employee and employer. Consult the company's payroll
-   officer to determine the correct risk type.
-
-Salary structures & structure types
------------------------------------
-
-When the **l10n_mx_hr_payroll** module is :ref:`installed <payroll/mexico_apps>`, a new
-:guilabel:`Salary Structure` gets installed, :guilabel:`Mexico: Employee`. This structure includes
-two :guilabel:`Structure Types`, a :guilabel:`Mexico: Regular Pay`, and a :guilabel:`Mexico:
-Christmas Bonus`.
-
-The :guilabel:`Salary Structure` contains all the individual :ref:`salary rules
-<payroll/mexico_rules>` for each :guilabel:`Structure Type`, which informs the **Payroll** app how
-to calculate employee payslips.
+Each structure contains the salary rules that compute the payslip, such as the |ISR|, the employment
+subsidy, the |IMSS| contributions, the vouchers, and the savings fund. To review them, go to
+:menuselection:`Payroll --> Configuration --> Structures`.
 
 .. image:: mexico/structure-types.png
    :alt: The Mexico salary structures in the salary structures list.
 
-.. _payroll/mexico_rules:
+.. _payroll/mexico/cfdi-concepts:
 
-Salary rules
-------------
+CFDI concepts
+~~~~~~~~~~~~~
 
-To view the salary rules that inform the salary structure what to do, navigate to
-:menuselection:`Payroll app --> Configuration --> Structures` and expand the :guilabel:`Mexico:
-Employee` group to reveal the two available structure types. Click :guilabel:`Mexico: Regular Pay`
-to view the detailed regular pay salary rules.
+Each salary rule that appears in the payroll |CFDI| is linked to a *CFDI concept* in its
+:guilabel:`CFDI Concept` field. The concept defines how the amount of the rule is reported to the
+|SAT|: as a perception, a deduction, or another payment, with the corresponding |SAT| code.
 
-.. image:: mexico/mx-rules-top-half.png
-   :alt: The top portion of the US salary rules.
+Odoo provides the concepts of the |SAT| catalogs and updates them when the |SAT| changes its
+catalogs. Companies can also create their own concepts. Review the concepts linked to the salary
+rules and adapt them to the company's needs before signing the first payroll |CFDI|.
 
-Each rule defines how pay is calculated, taking into account factors such as bonuses, allowances,
-vouchers, and taxes.
+To create a concept, proceed as follows:
 
-Rule parameters
----------------
+#. Go to :menuselection:`Payroll --> Configuration --> Concepts` and click :guilabel:`New`.
+#. Enter the name of the concept. This name appears in the payroll |CFDI|, instead of the name of
+   the salary rule, and is limited to 100 characters.
+#. Select the :guilabel:`Type` of concept: perception, deduction, or other payment.
+#. In the :guilabel:`SAT Code` field, enter the code of the corresponding |SAT| catalog (e.g., `002`
+   for the Christmas bonus).
+#. In the :guilabel:`Payroll Code` field, enter the company's internal code for the concept. This
+   code is reported in the payroll |CFDI| and must contain between 3 and 15 characters.
+#. For perceptions, tick the :guilabel:`Taxable` checkbox if the amount is subject to |ISR|. Leave
+   it unticked if the amount is exempt.
+#. Save the concept, then select it in the :guilabel:`CFDI Concept` field of the corresponding
+   salary rule.
 
-Some calculations require specific rates associated with them, such as bonuses and holidays. *Rule
-Parameters* are capable of listing a value, either a percentage or a fixed amount, to reference in
-the salary rules.
-
-Most rules pull information stored in the parameters module to get the rate of the rule (a
-percentage) and the cap (a dollar amount).
-
-To view rule parameters, navigate to :menuselection:`Payroll app --> Configuration --> Rule
-Parameters`. Here, all rule parameters are displayed with their linked :guilabel:`Salary Rules`,
-which can be accessed. Review the parameters associated with a rule by looking for the
-:guilabel:`Name` of the rule, and make any edits as needed.
-
-In Mexico, all companies are **required** to configure the following rule parameters:
-
-- :guilabel:`Mexico: Risk Bonus Rate` (Prima de Riesgo del IMSS): The :guilabel:`Risk Bonus Rate` is
-  referred to as the *Occupational Risk Premium (Prima de Riesgo de Trabajo)*. This is the amount
-  the company must contribution to the :abbr:`IMSS (Instituto Mexicano del Seguro Social)`, aka the
-  *Mexican Social Security Institute*. This amount is based on the company's *accident rate*, which
-  is calculated using multiple factors, including the number of accidents the company has reported,
-  and the general level of risk the type of company works with. The rate is determined by the
-  :abbr:`IMSS (Instituto Mexicano del Seguro Social)` for each company, therefore this rate **must**
-  be updated when configuring the Mexico payroll localization.
-- :guilabel:`Mexico: Christmas Bonus` (Días de Aguinaldo): In Mexico, an annual Christmas bonus is
-  given to all employees. The bonus must be for a minimum of 15 days of pay. Companies that provide
-  a higher bonus **must** modify this value. In Odoo, all employees of a company receive the same
-  amout of paid days for their Christmas bonus.
-- :guilabel:`Mexico: Holiday Table` (Tabla de vacaciones): This rule outlines the number of vacation
-  days an employee is allocated, based on their years of service. This **must** be modified, if
-  needed, to reflect the company's paid vacation policy.
+.. note::
+   A perception that is partially exempt from |ISR| is reported with two concepts that share the
+   same :guilabel:`SAT Code`: one for the exempt portion, with the :guilabel:`Taxable` checkbox
+   unticked, and one for the taxable portion, with the checkbox ticked. Each concept is linked to
+   its own salary rule.
 
 .. example::
-   The :guilabel:`Mexico: Risk Bonus Rate` of a company is different from the one added by default
-   in Odoo. To update this, navigate to :menuselection:`Payroll app --> Configuration --> Rule
-   Parameters`, then, filter the results by :guilabel:`Mexico: Risk Bonus Rate`, and edit the
-   :guilabel:`Parameter Value`.
+   The Christmas bonus is reported with the SAT code `002`. The :guilabel:`Christmas Bonus
+   Exemption` rule is linked to an exempt concept, and the :guilabel:`Christmas Bonus (Taxable)`
+   rule is linked to a taxable concept with the same SAT code.
+
+The salary rules use *rule parameters* to store values that change over time, such as the |UMA|,
+the minimum wages, and the |ISR| tables. Odoo updates these values when they change by law. To
+review them, go to :menuselection:`Payroll --> Configuration --> Rule Parameters`.
+
+Review and, if needed, update the following rule parameters for each company:
+
+- :guilabel:`Mexico: Risk Bonus Rate`: The work risk premium (prima de riesgo de trabajo) that the
+  |IMSS| assigns to the company every year, based on its accident rate.
+- :guilabel:`Mexico: Holiday Table`: The number of vacation days granted for each year of service.
+  The default values follow the minimum set by the Federal Labor Law. Update them if the company
+  grants more vacation days.
+
+.. example::
+   To update the :guilabel:`Mexico: Risk Bonus Rate`, go to :menuselection:`Payroll -->
+   Configuration --> Rule Parameters`, open the :guilabel:`Mexico: Risk Bonus Rate` parameter, and
+   add a line with the new :guilabel:`Parameter Value` and the date from which it applies.
 
 .. important::
-   Odoo adds updated rule parameters for the current calendar year. It is **not** recommended to
-   edit rule parameters (other than the four that must be reviewed and updated, listed above)
-   **unless a national or state parameter has changed**, and is different from the rule parameters
-   created by Odoo. Check with all local and national regulations *before* making any changes to
-   rule parameters.
+   Do not edit the other rule parameters unless a national regulation changes and the change is
+   not yet included in Odoo. Any change is made under the company's responsibility; consult a
+   qualified tax or payroll advisor beforehand.
 
 .. _payroll/run_mexico:
 
-Run Mexico payroll
+Payroll processing
 ==================
 
-Before running payroll, the payroll officer must validate employee :doc:`work entries
-<../work_entries>` to confirm pay accuracy and catch errors. This includes checking that all time
-off is approved and any overtime is appropriate.
+To process the payroll of a pay period, proceed as follows:
 
-Work entries sync based on the employee's :doc:`contract <../contracts>` configuration. Odoo pulls
-from the assigned working schedule, attendance records, planning schedule, and approved time off.
+#. :ref:`Review the work entries <payroll/mexico/work-entries>`.
+#. :ref:`Create the payslips <payroll/mexico/payslips>`.
+#. :ref:`Review the payslips <payroll/mexico/review>`.
+#. :ref:`Validate the payslips and post the journal entries <payroll/journal-mx>`.
+#. :ref:`Pay the employees <payroll/register-mx>`.
+#. :ref:`Sign the payroll CFDI <payroll/mexico/cfdi>`.
+#. :ref:`Close the payroll <payroll/mexico/close>`.
 
-Any :ref:`discrepencies or conflicts <payroll/conflicts>` must be resolved, then the work entries
-can be :ref:`regenerated <payroll/regenerate-work-entries>`.
+.. _payroll/mexico/work-entries:
 
-Once everything is correct, draft payslips can be :ref:`created individually
-<payroll/payslips/process>` or in :doc:`groups <../pay_runs>`, referred to in the **Payroll** app as
-*Pay Runs*.
+Review the work entries
+-----------------------
+
+The work entries determine the worked days, the absences, and the paid leaves of each payslip.
+Before creating the payslips, go to :menuselection:`Payroll --> Work Entries` and review the work
+entries of the pay period:
+
+- Make sure all time off requests are approved.
+- Resolve any :ref:`conflicts <payroll/conflicts>`.
+- If changes were made, :ref:`regenerate the work entries <payroll/regenerate-work-entries>`.
+
+The Mexico payroll localization uses specific work entry types to compute the payslips, such as
+unjustified absences, |IMSS| disabilities, and vacations. Unpaid work entry types reduce the worked
+days and the |IMSS| contribution days of the payslip.
 
 .. image:: mexico/mexico-work-entries.png
-   :alt: The work entries for a pay run, with some time off entered in the work entries.
+   :alt: The work entries of a pay period, including time off.
 
-.. note::
-   To cut down on the payroll officer's time, it is typical to process payslips in batches, either
-   by wage type (fixed salary vs hourly), pay schedule (weekly, bi-weekly, monthly, etc.),
-   department (direct cost vs. administration), or any other grouping that best suits the company.
+.. _payroll/mexico/payslips:
 
-The process of running payroll includes different actions that need to be executed to ensure that
-the amount withheld for funds and government institutions is correct, the amount that the employee
-receives as their net salary is correct, and the computation of hours worked reflects the employee's
-actual hours worked, among others.
+Create the payslips
+-------------------
 
-When running a payroll batch, check that the period, company, and employees included are correct
-*before* starting to analyze or validate the data.
+Create the payslips of the period either :ref:`individually <payroll/payslips/new-payslip>` or for a
+group of employees with a :doc:`pay run <../pay_runs>`.
 
-Once the payslips are drafted, review them for accuracy. Check the :guilabel:`Worked Days` and
-:guilabel:`Salary Inputs` tabs, and ensure the listed worked time is correct, as well as any other
-inputs. Add any missing inputs, such as commissions, bonuses, and :abbr:`ISR (Impuesto Sobre la
-Renta)` adjustments that are missing.
+.. tip::
+   Group the employees in pay runs by pay frequency (weekly, biweekly, monthly) to process them
+   together.
 
-Next, check the various totals (gross pay, vouchers, IMSS contributions, :abbr:`CEAV (Cesantía en
-Edad Avanzada y Vejez)`, taxes, and gross pay), then click :guilabel:`Compute Sheet` to update the
-salary calculations, if there were edits. If everything is correct, click :guilabel:`Validate`.
+.. _payroll/mexico/review:
+
+Review the payslips
+-------------------
+
+Before validating the payslips, open each one and review the following information:
+
+#. In the :guilabel:`Worked Days` tab, check that the worked days, absences, and paid leaves match
+   the period.
+#. Check that the employee's :ref:`payslip adjustments <payroll/mexico/payslip-adjustments-tab>`
+   of the period, such as commissions or bonuses, appear on the payslip. To add an amount to this
+   payslip only, click :guilabel:`Add Inputs`.
+#. Check the :guilabel:`MX: Daily Salary` and :guilabel:`MX: Integration Factor` fields at the top
+   of the payslip. The integration factor is used to compute the |SBC| and is computed from the
+   employee's :guilabel:`Holiday Bonus Rate` and :guilabel:`Christmas bonus`, and from the
+   :guilabel:`Mexico: Holiday Table` rule parameter.
+#. Check the warnings displayed at the top of the payslip, and complete any missing information on
+   the employee or company form, such as the employee's |RFC|, |CURP|, or :guilabel:`Reference`.
+#. If any information was changed, click :guilabel:`Compute Sheet` to update the payslip.
 
 .. image:: mexico/check-payslips.png
-   :alt: The worked days tab of a payslip.
+   :alt: The Worked Days tab of a payslip.
 
-Accounting check
-----------------
+.. TODO image: mexico/payslip-review.png
+   The daily salary and integration factor of a Mexican payslip.
 
-The accounting process when running payroll has two components: :ref:`creating journal entries
-<payroll/journal-mx>`, and :ref:`registering payments <payroll/register-mx>`.
+.. note::
+   The :guilabel:`MX: Integration Factor` can be modified manually on a payslip. In that case, a
+   warning appears on the payslip, and the change is logged in the chatter. To restore the computed
+   value, click the :icon:`fa-refresh` (:guilabel:`Reset integration factor`) icon next to the
+   field.
 
 .. _payroll/journal-mx:
 
-Journal entry creation
-~~~~~~~~~~~~~~~~~~~~~~
+Validate the payslips and post the journal entries
+--------------------------------------------------
 
-After payslips are confirmed and validated, journal entries are posted either individually, or in a
-batch. The journal entry is created first as a draft.
+Once the payslips are correct, :ref:`validate them <payroll/payslips/validate>`, then :ref:`post the
+journal entries <payroll/payslips/post>`.
 
-.. important::
-   It must be decided if journal entries are done individually or in batches *before* running
-   payroll.
+The salary rules are linked to the following accounts of the Mexican chart of accounts:
 
-.. image:: mexico/create-draft-entry.png
-   :alt: All payslips in a draft state.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
 
-Twenty-two accounts from the Mexico :abbr:`CoA (Chart of Accounts)` are included with the payroll
-localization:
-
-- :guilabel:`110.01.01 Employment subsidy to apply`
-- :guilabel:`210.02.01 Provision for vacation to pay`
-- :guilabel:`211.01.01 Provision for employer IMSS to pay`
-- :guilabel:`211.02.01 Provision for SAR to pay`
-- :guilabel:`216.01.01 Withholding or income tax for wages and salaries`
-- :guilabel:`216.11.01 IMSS withholding tax`
-- :guilabel:`601.01.01 Wages and salaries`
-- :guilabel:`601.07.01 Holiday Bonus`
-- :guilabel:`601.15.01 Pantry`
-- :guilabel:`601.19.01 Savings fund`
-- :guilabel:`601.26.01 IMSS quota`
-- :guilabel:`601.27.01 Contributions to infonavit`
-- :guilabel:`601.28.01 Contributions to the SAR`
-- :guilabel:`201.01.02 Employee Reimbursement`
-- :guilabel:`205.06.02 Other Various Short-Term Credits (Fonacot)`
-- :guilabel:`210.03.01 Provision for bonus to pay`
-- :guilabel:`210.04.01 Provision for savings fund to pay`
-- :guilabel:`211.03.01 Provision for infonavit to pay`
-- :guilabel:`601.12.01 Bonus`
-- :guilabel:`601.16.02 Transport (gasoline vouchers)`
-- :guilabel:`601.16.01 Transport (support)`
-- :guilabel:`601.74.01 Commissions on sales`
+   * - Code
+     - Account
+   * - `110.01.01`
+     - Employment subsidy to apply
+   * - `201.01.02`
+     - Employee Reimbursement
+   * - `205.06.02`
+     - Other Various Short-Term Credits (Fonacot)
+   * - `210.01.01`
+     - Provision of wages and salaries to pay
+   * - `210.02.01`
+     - Provision for vacation to pay
+   * - `210.03.01`
+     - Provision for bonus to pay
+   * - `210.04.01`
+     - Provision for savings fund to pay
+   * - `211.01.01`
+     - Provision for employer IMSS to pay
+   * - `211.02.01`
+     - Provision for SAR to pay
+   * - `211.03.01`
+     - Provision for infonavit to pay
+   * - `216.01.01`
+     - Withholding or income tax for wages and salaries
+   * - `216.11.01`
+     - IMSS withholding tax
+   * - `601.01.01`
+     - Wages and salaries
+   * - `601.06.01`
+     - Vacation
+   * - `601.07.01`
+     - Vacation Premium
+   * - `601.12.01`
+     - Bonus
+   * - `601.15.01`
+     - Pantry
+   * - `601.16.01`
+     - Transport
+   * - `601.16.02`
+     - Transport (gasoline vouchers)
+   * - `601.19.01`
+     - Savings fund
+   * - `601.26.01`
+     - IMSS quota
+   * - `601.27.01`
+     - Contributions to infonavit
+   * - `601.28.01`
+     - Contributions to the SAR
+   * - `601.74.01`
+     - Commissions on sales
 
 .. note::
-   The :abbr:`CoA (Chart of Accounts)` configuration is done by default when a company is located in
-   Mexico. The account codes and names can be edited to suit the company's needs. If there is no
-   :abbr:`CoA (Chart of Accounts)` account associated with a salary rule (used in a salary
-   structure), Odoo uses the account `Salary Expenses` to create the journal entry, regardless of
-   the nature of the move.
-
-If everything seems correct on the journal entry draft, post the journal entries.
+   The account codes and names can be edited to suit the company's needs. Salary rules without an
+   account use the default salary expense account.
 
 .. image:: mexico/post-entries.png
-   :alt: Journal entries posted.
+   :alt: Posted journal entries of Mexican payslips.
 
 .. _payroll/register-mx:
 
-Register Payments
+Pay the employees
 -----------------
 
-After the :ref:`journal entries <payroll/journal-mx>` are validated, Odoo can generate payments.
+Once the journal entries are posted, pay the employees as follows:
 
-.. important::
-   To generate payments from payslips,employee's **must** have a *trusted* bank account. If the
-   employee's bank account is *not* marked as `trusted`, CFDI files **cannot** be generated through
-   Odoo.
+#. :ref:`Generate a payment report <payroll/payslips/payment-report>` from the payslip or the pay
+   run, selecting the :guilabel:`CSV` export format. The file contains the name, bank account, and
+   net amount of each employee.
+#. Adapt the CSV file to the layout required by the company's bank, then upload it to the bank's
+   portal to transfer the payments.
+#. Once the transfers are done, :ref:`mark the payslips as paid <payroll/payslips/pay-employee>`.
+
+.. note::
+   Each Mexican bank defines its own layout for payroll disbursement files. Check the format
+   required by the bank, such as the column order, separator, and character encoding, before
+   uploading the file.
+
+.. TODO image: mexico/payment-report.png
+   The CSV payment report generated on a payslip.
 
 .. image:: mexico/paid.png
-   :alt: Payslips with a status of paid.
+   :alt: Payslips with the Paid status.
 
-Generate CFDI XML files
------------------------
+.. _payroll/mexico/cfdi:
 
-After payslips have been processed and paid, a :abbr:`CFDI (Comprobante Fiscal Digital por Internet)`
-XML file must be generated, which is then electronically submitted to Mexico's :abbr:`SAT (Servicio
-de Administración Tributaria)`.
+Sign the payroll CFDI
+---------------------
 
-To create the :abbr:`CFDI (Comprobante Fiscal Digital por Internet)` file, open the individual
-payslip, and click the :guilabel:`Generate CFDI` button, alternatively this can also be processed on
-the payrun.
+Once a payslip is paid and its journal entry is posted, click :guilabel:`Generate CFDI` on the
+payslip to sign its payroll |CFDI| with the |SAT| through the |PAC|. To sign the payroll |CFDI|
+documents of several payslips at once, use the same button on the pay run.
 
-Once the file has been created and sent, a record is stored in the chatter.
+Once the |SAT| signs the document, the fiscal folio (UUID) appears on the payslip, and the XML file
+is available in the :guilabel:`CFDI` tab. Click :guilabel:`Print CFDI` to download its printed
+representation.
 
-If the **documents_l10n_mx_hr_payroll_account_edi** module is :ref:`installed <payroll/mexico_apps>`,
-an email will be sent to the employee with the download link of the folder containing the XML and PDF
-files of the payslip.
+.. TODO image: mexico/cfdi-signed.png
+   A paid payslip with its signed payroll CFDI.
 
-Close Payroll
--------------
+If the :guilabel:`Documents - Mexican Payroll` module is :ref:`installed <payroll/mexico_apps>`, the
+XML and PDF files are attached to the payslip email sent to the employee.
 
-If there are no errors, payroll is completed for the pay period.
+.. important::
+   According to rule 2.7.5.1 of the *Resolución Miscelánea Fiscal*, the payroll |CFDI| can be
+   issued before the payment or within a number of business days after it, which depends on the
+   number of employees of the company. Odoo displays a warning on paid payslips whose |CFDI| is not
+   yet signed, with an estimated deadline for reference only. Complying with the legal deadline is
+   the company's responsibility; consult a qualified tax advisor to confirm the deadline that
+   applies.
 
-Run Christmas bonus payroll
-===========================
+.. _payroll/mexico/cfdi-status:
 
-To run the annual Christmas bonus, follow the same workflow for :ref:`regular Mexico payroll
-<payroll/run_mexico>`, using the :guilabel:`Mexico: Christmas Bonus` salary structure.
+SAT status
+~~~~~~~~~~
+
+Odoo regularly checks the status of the signed payroll |CFDI| documents with the |SAT|. To check the
+status of a payslip's |CFDI| immediately, click :guilabel:`Update SAT` on the payslip.
+
+.. _payroll/mexico/close:
+
+Close the payroll
+-----------------
+
+The payroll of the period is complete when all of the following conditions are met:
+
+- All payslips are paid, and their journal entries are posted.
+- All payroll |CFDI| documents are signed, and their fiscal folio appears on the payslips.
+- No warning remains on the payslips.
+
+.. _payroll/mexico/christmas-bonus:
+
+Christmas bonus payroll
+=======================
+
+Employers must pay the annual Christmas bonus (aguinaldo) before December 20, according to the
+Federal Labor Law. In Odoo, the Christmas bonus is paid with a separate payslip, using the
+:guilabel:`Mexico: Christmas Bonus` salary structure, and its payroll |CFDI| is signed as an
+extraordinary payroll.
+
+Before paying the Christmas bonus, check the number of days set in the :guilabel:`Christmas bonus`
+field of each employee's :ref:`Payroll tab <payroll/mexico/options>`.
+
+To pay the Christmas bonus, proceed as follows:
+
+#. Go to :menuselection:`Payroll --> Payslips` and click :guilabel:`Pay Run`.
+#. In the :guilabel:`New Pay Run` window, select :guilabel:`Mexico: Christmas Bonus` in the
+   :guilabel:`Pay Structure` field, and set the :guilabel:`Period` from December 31 to December 31.
+   Then, click :guilabel:`Continue`.
+#. Select the employees, then click :guilabel:`Select`.
+#. Review the payslips, then follow the :ref:`payroll processing <payroll/run_mexico>` steps to
+   validate them, post the journal entries, pay the employees, and sign the payroll |CFDI|.
+
+.. important::
+   Set the :guilabel:`Period` from December 31 to December 31, even when the Christmas bonus is
+   paid earlier. Odoo computes the Christmas bonus for the days worked in the year up to the end of
+   the period; a shorter period results in a proportional Christmas bonus.
+
+.. TODO image: mexico/christmas-bonus-pay-run.png
+   The New Pay Run window with the Mexico: Christmas Bonus structure.
+
+On each payslip, Odoo computes the following lines:
+
+- :guilabel:`Basic Christmas Bonus`: The employee's daily salary multiplied by the number of
+  Christmas bonus days, in proportion to the days worked during the year.
+- :guilabel:`Christmas Bonus Exemption`: The exempt portion of the Christmas bonus, up to 30 times
+  the daily |UMA|, according to article 93, section XIV of the Income Tax Law.
+- :guilabel:`Christmas Bonus (Taxable)`: The portion of the Christmas bonus that exceeds the
+  exemption.
+- :guilabel:`ISR (Income Tax)`: The |ISR| withheld on the taxable portion, computed according to
+  article 174 of the Income Tax Law Regulations.
+- :guilabel:`Net Christmas Bonus`: The amount paid to the employee.
+
+.. TODO image: mexico/christmas-bonus-payslip.png
+   The computed lines of a Christmas bonus payslip.
+
+.. note::
+   Absences registered after the Christmas bonus payslip is validated are not deducted
+   automatically. If needed, deduct them manually in a later payslip.
