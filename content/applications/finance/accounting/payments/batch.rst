@@ -126,7 +126,7 @@ generating batch payment files.
 
 To protect your business against :ref:`phishing scams <accounting/batch/phishing>`, Odoo configures
 all new bank accounts as "untrusted" by default, preventing outgoing wire transfers until you
-:ref:`manually verify and trust <accounting/batch/link-account-contact>` the account.
+:ref:`manually verify and trust <accounting/batch/bank-accounts-configuration>` the account.
 
 .. seealso::
    :doc:`sepa_payments`
@@ -140,71 +140,28 @@ Configuration
 .. note::
    The **Contacts** app can be :ref:`installed <general/install>` from the **Apps** dashboard.
 
-To configure your banking information, open the **Contacts** app and go to
-:guilabel:`Configuration`. From here, you can manage :guilabel:`Banks` and :guilabel:`Bank
-Accounts`.
+To configure bank accounts for your own company or its customers or vendors, open the **Contacts**
+app, select a contact, and click the :guilabel:`Accounting` tab. Then, click the :guilabel:`Bank
+accounts` field and either select an existing account or :guilabel:`Create...` one.
 
-.. _accounting/batch/create-bank:
+To create or configure a bank account, fill-in these fields:
 
-Create a bank
-~~~~~~~~~~~~~
-
-Go to :menuselection:`Configuration --> Banks` and click :guilabel:`New`. Fill in the following
-fields:
-
-- :guilabel:`Name`: The name of the bank.
-- :guilabel:`Bank Identifier Code`: The bank's SWIFT or BIC code.
-- :guilabel:`Bank Address`: Enter the :guilabel:`Country`. The :guilabel:`Street`, :guilabel:`City`,
-  :guilabel:`State`, and :guilabel:`Zip` fields are optional.
-- :guilabel:`Phone` and :guilabel:`Email`: Optional contact details.
-
-.. _accounting/batch/create-bank-account:
-
-Create a bank account
-~~~~~~~~~~~~~~~~~~~~~
-
-.. note::
-   **Prerequisite:** A bank account must be linked to a specific bank record. Ensure you have
-   created the required bank using the steps above before setting up a bank account.
-
-Go to :menuselection:`Configuration --> Bank Accounts` and click :guilabel:`New`. Enter the
-following details:
-
-- :guilabel:`Account Number`: The unique identification number for the bank account.
-- :guilabel:`Bank`: Select the associated bank from the drop-down menu.
-- :guilabel:`ABA/Routing`: The American Bankers Association routing number (if applicable).
-- :guilabel:`Account Holder Name`: The full name of the account holder.
-- :guilabel:`Account Holder`: Select the holder's :doc:`contact <../../../essentials/contacts>` from
-  the drop-down menu. If the contact does not exist yet, you can link it later by following the next
-  steps.
+- :guilabel:`Account Number`: The bank account number.
+- :guilabel:`Routing Number`: Also known as **ABA**, it is a 9-digit number used to identify
+  financial institutions in domestic United States transactions.
+- :guilabel:`BIC/SWIFT`: The :abbr:`BIC (Business Identifier Code)` or :abbr:`SWIFT (Society for
+  Worldwide Interbank Financial Telecommunication` code of the bank.
+- :guilabel:`Bank Account Type`: Define whether the account is of the :guilabel:`Savings` or
+  :guilabel:`Checking` type.
+- :guilabel:`Holder Name`: The name of the bank account's holder.
 - Toggle :guilabel:`Send Money` to mark the account as :guilabel:`Trusted`. Marking the account as
-  :guilabel:`Trusted` will enable you to send money to this account, so only do this when you are
+  :guilabel:`Trusted` enables you to send money to this account, so only do this when you are
   certain the information is correctly entered and was not provided by a :ref:`phishing attack
   <accounting/batch/phishing>`.
+- :guilabel:`Company`: In a multi-company environment, select the companies having access to the
+  account or leave blank for unrestricted access.
 
-.. _accounting/batch/link-account-contact:
-
-Link a bank account to a contact
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-If you need to link an existing bank account to a contact:
-
-1. Open an app with contact access (such as **Accounting** or **Contacts**).
-2. Select a contact and open the :guilabel:`Accounting` tab.
-3. Click the :guilabel:`Bank accounts` field and select a bank account from the drop-down
-   menu, or if no bank account is provided, click :guilabel:`Create...`.
-
-If creating a new bank account, fill out the fields:
-
-   - :guilabel:`Account Number`,
-   - :guilabel:`Clearing Number`,
-   - :guilabel:`Account Holder`,
-   - :guilabel:`Account Holder Name`,
-   - :guilabel:`Bank`,
-   - :guilabel:`Send Money`: Toggle to mark the account as :guilabel:`Trusted`,
-   - :guilabel:`Company` and :guilabel:`Currency` (if applicable).
-
-And :guilabel:`Save`.
+When done, click :guilabel:`Save`.
 
 .. _accounting/batch/phishing:
 

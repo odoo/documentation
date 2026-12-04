@@ -34,32 +34,22 @@ journals used to record gains or losses incurred on
 
 .. _accounting/foreign_currency/create-bank-journal-and-account:
 
-Create bank journals and accounts in foreign currencies
--------------------------------------------------------
+Create bank accounts in foreign currencies
+------------------------------------------
 
 To set up a bank account in a foreign currency, first :ref:`create a new bank journal
 <accounting/journals/bank>` via :menuselection:`Accounting --> Configuration --> Journals`. Set the
-journal's currency to the foreign currency, then create a new bank account:
+journal's currency to the foreign currency, then :ref:`create a new bank account
+<accounting/batch/bank-accounts>`.
 
-#. In the :guilabel:`Bank Account` field of the journal, enter the name as it should appear in the
-   chart of accounts.
-#. Click :guilabel:`Create and edit`.
-#. In the resulting :guilabel:`Create Default Account` window, :ref:`configure the account
-   <chart-of-account/create>`.
-#. Optionally, set the :guilabel:`Currency` on the bank account to the desired foreign currency.
+Optionally, set the :guilabel:`Currency` on the bank account to the desired foreign currency:
 
-   - Setting a currency on an account in the chart of accounts restricts the journal items targeting
-     the account to the selected currency.
-   - Leaving the :guilabel:`Currency` field blank on an account in the chart of accounts allows
-     journal items of any currency to target that account. In this case, journal items in the
-     foreign currency bank journal are limited to the currency specified on the journal itself. To
-     allow increased flexibility, leaving the :guilabel:`Currency` field blank is recommended.
-
-#. Click :guilabel:`Save`.
-
-On the journal, add a :ref:`Bank Account Number
-<accounting/batch/create-bank-account>` and :ref:`Bank <accounting/batch/create-bank>` if necessary
-(such as in the case of creating batch payment files).
+- Setting a currency on an account in the chart of accounts restricts the journal items targeting
+  the account to the selected currency.
+- Leaving the :guilabel:`Currency` field blank on an account in the chart of accounts allows journal
+  items of any currency to target that account. In this case, journal items in the foreign currency
+  bank journal are limited to the currency specified on the journal itself. To allow increased
+  flexibility, leaving the :guilabel:`Currency` field blank is recommended.
 
 .. seealso::
    - :doc:`Journals <../get_started/journals>`
