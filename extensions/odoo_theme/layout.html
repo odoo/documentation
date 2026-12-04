@@ -63,7 +63,7 @@
 {%- block body_tag %}<body class="d-flex flex-column min-vh-100">{% endblock %}
 
 {%- block header %}
-    <header class="o_headers sticky-top">
+    <header class="o_headers sticky-top bg-body">
         {%- include "layout_templates/header.html" %}
     </header>
 {%- endblock %}
@@ -73,7 +73,7 @@
     <div id="wrap">
         {%- include "layout_templates/assets.html" %}
         {%- if has_side_nav %}
-            <nav id="o_menu" class="o_side_nav offcanvas-lg offcanvas-start" tabindex="-1">
+            <nav id="o_menu" class="o_side_nav offcanvas-lg offcanvas-start overflow-y-auto" tabindex="-1">
                 <div class="offcanvas-header justify-content-end p-0">
                     <button
                         type="button"
@@ -84,7 +84,7 @@
                     ></button>
                 </div>
                 {%- if 'hide-page-toc' not in meta %}
-                    <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc">
+                    <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc d-xl-none">
                         {%- include "layout_templates/page_toc.html" %}
                     </aside>
                 {%- endif %}
@@ -137,7 +137,7 @@
             {%- endif %}
         </main>
         {%- if 'hide-page-toc' not in meta and pagename != master_doc %}
-            <aside id="o_page_toc" class="o_page_toc">
+            <aside id="o_page_toc" class="o_page_toc position-sticky d-none d-xl-flex flex-column py-5 pe-3">
                 {%- include "layout_templates/page_toc.html" %}
                 {%- include "layout_templates/page_actions.html" %}
             </aside>

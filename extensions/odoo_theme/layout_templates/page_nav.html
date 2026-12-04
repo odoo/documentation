@@ -1,8 +1,15 @@
 {%- if page_nav %}
-    <nav class="o_page_nav" aria-label="{{ _('Previous and next pages') }}">
+    <nav
+        class="o_page_nav d-grid gap-4 mt-4 border-top pt-3"
+        aria-label="{{ _('Previous and next pages') }}"
+    >
         {%- if page_nav.prev %}
-            <a href="{{ page_nav.prev.link|e }}" rel="prev" class="o_page_nav_prev">
-                <span class="o_page_nav_label">
+            <a
+                href="{{ page_nav.prev.link|e }}"
+                rel="prev"
+                class="o_page_nav_prev d-flex flex-column gap-1 text-decoration-none fw-medium"
+            >
+                <span class="o_page_nav_label d-flex align-items-center gap-1 text-body-secondary fw-normal">
                     <i class="o_icon" data-icon="arrow_back" aria-hidden="true"></i>
                     {{- _('Previous') }}
                 </span>
@@ -10,8 +17,12 @@
             </a>
         {%- endif %}
         {%- if page_nav.next %}
-            <a href="{{ page_nav.next.link|e }}" rel="next" class="o_page_nav_next">
-                <span class="o_page_nav_label">
+            <a
+                href="{{ page_nav.next.link|e }}"
+                rel="next"
+                class="o_page_nav_next d-flex flex-column align-items-end gap-1 text-end text-decoration-none fw-medium"
+            >
+                <span class="o_page_nav_label d-flex align-items-center gap-1 text-body-secondary fw-normal">
                     {{- _('Next') }}
                     <i class="o_icon" data-icon="arrow_forward" aria-hidden="true"></i>
                 </span>

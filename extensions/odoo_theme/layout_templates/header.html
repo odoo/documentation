@@ -1,6 +1,9 @@
-<div class="o_main_header align-items-center border-bottom {{ 'o_search_open' if pagename == 'search' else '' }}">
+<div class="o_main_header {{ 'o_search_open' if pagename == 'search' else '' }} position-relative d-flex d-md-grid align-items-center gap-2 gap-sm-3 border-bottom px-3">
     <div class="o_logo_wrapper flex-shrink-0">
-        <a href="{{ pathto(master_doc) }}" class="o_logo">
+        <a
+            href="{{ pathto(master_doc) }}"
+            class="o_logo d-inline-flex align-items-baseline gap-1 text-body-secondary text-decoration-none fw-normal"
+        >
             <img
                 src="{{ pathto('_static/img/logos/odoo_logo.svg', 1) }}"
                 class="o_logo_light"
@@ -46,11 +49,11 @@
         </button>
     </div>
 </div>
-<nav class="o_subheader border-bottom">
+<nav class="o_subheader d-grid border-bottom bg-body-tertiary">
     {%- if pagename != master_doc %}  {# The homepage has no side navigation #}
         <button
             type="button"
-            class="o_side_nav_toggler d-lg-none border-0 border-end px-3"
+            class="o_side_nav_toggler d-lg-none border-0 border-end px-3 bg-transparent text-body-emphasis lh-1"
             data-bs-toggle="offcanvas"
             data-bs-target="#o_menu"
             aria-controls="o_menu"
@@ -59,13 +62,13 @@
             <i class="o_icon" data-icon="menu" aria-hidden="true"></i>
         </button>
     {%- endif %}
-    <ul class="o_sections nav flex-nowrap overflow-x-auto">
+    <ul class="o_sections nav flex-nowrap px-3 text-nowrap overflow-x-auto">
         {%- for docname, title in [(master_doc, _('Overview'))] + sections %}
             {%- set is_active = docname == (current_section or master_doc) %}
             <li class="nav-item">
                 <a
                     href="{{ pathto(docname) }}"
-                    class="nav-link {{ 'active' if is_active else '' }}"
+                    class="nav-link {{ 'active' if is_active else '' }} d-flex align-items-center h-100 text-decoration-none"
                     {{- ' aria-current="page"' if docname == pagename else '' }}
                 >{{ title|e }}</a>
             </li>

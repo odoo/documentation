@@ -87,7 +87,7 @@ class Card(SphinxDirective):
         div_card_body += h4_title
 
         text_nodes, _ = self.state.inline_text('\n'.join(self.content), self.lineno)
-        p_card_text = nodes.paragraph('', *text_nodes, classes=['card-text', 'fw-normal'])
+        p_card_text = nodes.paragraph('', *text_nodes, classes=['card-text', 'text-body-secondary', 'fw-normal'])
         set_source_info(self, p_card_text)
         div_card_body += p_card_text
 

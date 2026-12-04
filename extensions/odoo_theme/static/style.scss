@@ -189,34 +189,16 @@ $-secondary-pressed: (
 //------------------------------------------------------------------------------
 
 header.o_headers {
-    background-color: var(--#{$prefix}body-bg);
-
     .o_main_header {
-        position: relative;
-        display: flex;
-        gap: map-get($spacers, 3);
-        padding: 0 map-get($spacers, 3);
         height: $o-header-height;
 
         // The search field is in the middle, above the tabs, as long as the sides leave room for it.
         @include media-breakpoint-up(md) {
-            display: grid;
             grid-template-columns: minmax(max-content, 1fr) minmax(0, 25rem) minmax(max-content, 1fr);
-        }
-
-        @include media-breakpoint-down(sm) {
-            gap: map-get($spacers, 2);
         }
 
         .o_logo_wrapper {
             > .o_logo {
-                display: inline-flex;
-                align-items: baseline;
-                gap: map-get($spacers, 1);
-                color: var(--#{$prefix}secondary-color);
-                text-decoration: none;
-                font-weight: $font-weight-normal;
-
                 img {
                     height: 1.5rem;
                 }
@@ -249,8 +231,6 @@ header.o_headers {
             }
 
             .o_search {
-                position: relative;
-
                 // Without vertical padding, the browser centers the text in the field.
                 .form-control {
                     padding: 0 2.5rem 0 map-get($spacers, 3);
@@ -258,12 +238,8 @@ header.o_headers {
                 }
 
                 .btn {
-                    @include o-position-absolute($top: 50%, $right: .5rem);
-                    transform: translateY(-50%);
-                    padding: 0 $o-padding-xs;
-                    color: var(--#{$prefix}secondary-color);
+                    right: .5rem;
                     font-size: 20px;
-                    line-height: 1;
                 }
             }
 
@@ -293,9 +269,7 @@ header.o_headers {
         }
 
         .o_versions .btn {
-            color: var(--#{$prefix}emphasis-color);
             @include o-font-size($font-size-sm);
-            font-weight: $font-weight-normal;
 
             @include media-breakpoint-down(sm) {
                 --#{$prefix}btn-padding-x: .25rem;
@@ -310,17 +284,12 @@ header.o_headers {
     // The tabs are in the middle, below the search field, as long as the toggler leaves room for
     // them.
     .o_subheader {
-        display: grid;
         grid-template-columns: 1fr minmax(0, max-content) 1fr;
         height: $o-subheader-height;
-        background-color: var(--#{$prefix}tertiary-bg);
 
         .o_side_nav_toggler {
             justify-self: start;
-            background-color: transparent;
-            color: var(--#{$prefix}emphasis-color);
             font-size: 20px;
-            line-height: 1;
         }
 
         .o_sections {
@@ -333,8 +302,6 @@ header.o_headers {
 
             grid-column: 2;
             gap: 1.75rem;
-            padding: 0 map-get($spacers, 3);
-            white-space: nowrap;
 
             // The edges under which the tabs scroll fade out, see layout.js.
             &.o_scroll_start, &.o_scroll_end {
@@ -356,11 +323,7 @@ header.o_headers {
             }
 
             .nav-link {
-                display: flex;
-                align-items: center;
-                height: 100%;
                 letter-spacing: o-tracking($font-size-sm);
-                text-decoration: none;
 
                 &.active {
                     color: var(--#{$prefix}emphasis-color);
@@ -379,7 +342,6 @@ header.o_headers {
     --#{$prefix}offcanvas-width: #{$o-side-nav-width};
 
     padding: map-get($spacers, 4) map-get($spacers, 2);
-    overflow-y: auto;
 
     @include media-breakpoint-up(lg) {
         position: sticky;
@@ -391,14 +353,15 @@ header.o_headers {
     }
 }
 
+// The lists of the menu and of "On this page", which Sphinx renders
+.o_main_toc ul, .o_page_toc_nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 .o_main_toc {
     $-group-gap: 1.25rem;
-
-    ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
 
     a, .o_menu_group > span {
         display: block;
@@ -524,17 +487,9 @@ header.o_headers {
 
 aside.o_page_toc {
     &:not(.o_in_nav_toc) {
-        position: sticky;
         top: $o-headers-height;
-        display: none;
-        flex-direction: column;
-        padding: map-get($spacers, 5) map-get($spacers, 3) map-get($spacers, 5) 0;
         height: fit-content;
         max-height: calc(100vh - #{$o-headers-height} - var(--o-footer-overlap, 0px));
-
-        @include media-breakpoint-up(xl) {
-            display: flex;
-        }
 
         // The space above the actions is in the list, which scrolls up to their line.
         .o_page_toc_nav {
@@ -545,10 +500,6 @@ aside.o_page_toc {
     }
 
     &.o_in_nav_toc {
-        @include media-breakpoint-up(xl) {
-            display: none;
-        }
-
         // Aligned with the text of the menu entries below it
         .o_page_toc_nav {
             margin-bottom: map-get($spacers, 3);
@@ -562,19 +513,10 @@ aside.o_page_toc {
     }
 
     .o_page_toc_label {
-        margin-bottom: map-get($spacers, 2);
-        color: var(--#{$prefix}emphasis-color);
         @include o-font-size($font-size-sm, 1.25rem);
-        font-weight: $font-weight-bold;
     }
 
     .o_page_toc_nav {
-        ul {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
         // The first entry is the title of the page. The levels below the second unfold under the
         // entry in view and its parents, see page_toc.js.
         > ul > li > a, ul ul ul ul {
@@ -593,7 +535,7 @@ aside.o_page_toc {
             display: block;
             margin-left: -$border-width;
             border-left: 2px solid transparent;
-            padding: 6px 0 6px 16px;
+            padding: $o-menu-entry-padding-y 0 $o-menu-entry-padding-y map-get($spacers, 3);
             color: var(--#{$prefix}secondary-color);
             @include o-font-size($font-size-sm, 1.25rem);
             font-weight: $font-weight-normal;
@@ -615,7 +557,7 @@ aside.o_page_toc {
             $-list: '#{$-list} ul';
 
             #{$-list} a {
-                padding-left: 16px + 8px * $level;
+                padding-left: map-get($spacers, 3) + map-get($spacers, 2) * $level;
             }
         }
     }
@@ -626,22 +568,9 @@ aside.o_page_toc {
     }
 
     .o_page_actions {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: map-get($spacers, 2);
-
         > a, > button {
-            display: inline-flex;
-            align-items: center;
-            gap: map-get($spacers, 2);
-            border: 0;
-            padding: 0;
-            background: none;
             color: var(--#{$prefix}secondary-color);
             @include o-font-size($font-size-sm, 1.25rem);
-            font-weight: $font-weight-normal;
-            text-decoration: none;
 
             &:hover {
                 color: var(--#{$prefix}emphasis-color);
@@ -763,18 +692,22 @@ main.container-fluid {
     }
 }
 
+// The cards of the homepage and of the card directive. On the gray of the hover, the darker gray
+// keeps the contrast of the text.
+.o_card, .o_toctree_card .card {
+    transition: border-color .15s, background-color .15s;
+}
+
+.o_card:hover, .o_toctree_card:hover .card {
+    --#{$prefix}border-color: var(--o-border-strong);
+    --#{$prefix}secondary-color: var(--o-text-secondary);
+
+    background-color: var(--#{$prefix}tertiary-bg);
+}
+
 .o_card {
     padding: $o-card-padding;
     @include o-font-size($font-size-sm);
-    transition: border-color .15s, background-color .15s;
-
-    // On the gray of the hover, the darker gray keeps the contrast of the text.
-    &:hover {
-        --#{$prefix}border-color: var(--o-border-strong);
-        --#{$prefix}secondary-color: var(--o-text-secondary);
-
-        background-color: var(--#{$prefix}tertiary-bg);
-    }
 
     > .o_icon {
         margin-bottom: .75rem;
@@ -797,7 +730,7 @@ main.container-fluid {
 // Lists
 .doc-body :where(ul, ol) {
     margin-bottom: map-get($spacers, 4);
-    padding-left: 1.5rem;
+    padding-left: map-get($spacers, 4);
 
     :where(ul, ol) {
         margin-bottom: 0;
@@ -963,11 +896,11 @@ article.doc-body {
         margin-bottom: $o-margin-m;
 
         > h1 {
-            margin: 3rem 0 .75rem;
+            margin: map-get($spacers, 5) 0 .75rem;
         }
 
         > h2 {
-            margin: 3rem 0 .75rem;
+            margin: map-get($spacers, 5) 0 .75rem;
         }
 
         > h3 {
@@ -975,7 +908,7 @@ article.doc-body {
         }
 
         > h4, > h5, > h6 {
-            margin-top: 1.5rem;
+            margin-top: map-get($spacers, 4);
         }
 
         &:first-of-type > h1:first-of-type {
@@ -1535,19 +1468,6 @@ span:target + h4 {
         --#{$prefix}card-border-color: var(--#{$prefix}border-color);
         --#{$prefix}card-border-radius: #{$border-radius-xl};
         --#{$prefix}card-inner-border-radius: calc(#{$border-radius-xl} - #{$border-width});
-
-        transition: border-color .15s, background-color .15s;
-    }
-
-    &:hover .card {
-        --o-card-text-color: var(--o-text-secondary);
-
-        border-color: var(--o-border-strong);
-        background-color: var(--#{$prefix}tertiary-bg);
-    }
-
-    .card-text {
-        color: var(--o-card-text-color, var(--#{$prefix}secondary-color));
     }
 }
 
@@ -1672,23 +1592,10 @@ text.heavy-text {
 //------------------------------------------------------------------------------
 
 .o_page_nav {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: map-get($spacers, 4);
-    margin-top: map-get($spacers, 4);
-    border-top: $border-width solid var(--#{$prefix}border-color);
-    padding-top: map-get($spacers, 3);
 
-    a {
-        display: flex;
-        flex-direction: column;
-        gap: map-get($spacers, 1);
-        font-weight: $font-weight-medium;
-        text-decoration: none;
-
-        &:hover .o_page_nav_title {
-            text-decoration: underline;
-        }
+    a:hover .o_page_nav_title {
+        text-decoration: underline;
     }
 
     .o_page_nav_prev {
@@ -1698,17 +1605,10 @@ text.heavy-text {
     .o_page_nav_next {
         grid-column: 2;
         justify-self: end;
-        align-items: flex-end;
-        text-align: right;
     }
 
     .o_page_nav_label {
-        display: flex;
-        align-items: center;
-        gap: map-get($spacers, 1);
-        color: var(--#{$prefix}secondary-color);
         @include o-font-size($small-font-size);
-        font-weight: $font-weight-normal;
     }
 }
 
@@ -1720,21 +1620,13 @@ text.heavy-text {
 footer {
     .o_get_help {
         @include o-layout-grid;
-        padding: map-get($spacers, 5) 0;
-        background: var(--#{$prefix}tertiary-bg);
     }
 
     .o_get_help_content {
         @include o-content-column;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: map-get($spacers, 4);
 
         h4 {
             margin-bottom: .75rem;
-            color: var(--#{$prefix}emphasis-color);
         }
     }
 

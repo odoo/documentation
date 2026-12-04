@@ -1,9 +1,9 @@
 {%- if pagename != 'search' and not pagename.startswith('legal') %}
-    <div class="o_page_actions">
+    <div class="o_page_actions d-flex flex-column align-items-start gap-2">
         {%- if sourcename %}
             <button
                 type="button"
-                class="o_copy_page"
+                class="o_copy_page d-inline-flex align-items-center gap-2 border-0 p-0 bg-transparent"
                 data-source="{{ pathto('_sources/' + sourcename, 1) }}"
             >
                 <i class="o_icon" data-icon="content_copy" aria-hidden="true"></i>
@@ -11,7 +11,10 @@
             </button>
         {%- endif %}
         {%- if github_link %}
-            <a href="{{ github_link(mode='edit') }}">
+            <a
+                href="{{ github_link(mode='edit') }}"
+                class="d-inline-flex align-items-center gap-2 text-decoration-none fw-normal"
+            >
                 <i class="o_icon" data-icon="edit" aria-hidden="true"></i>
                 {%- trans %}Edit on GitHub{%- endtrans %}
             </a>

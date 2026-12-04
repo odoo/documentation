@@ -1,10 +1,14 @@
 <div id="o_search_wrapper" class="o_search_wrapper" role="search">
     {# NOTE: the 'searchbox' id is used to hook the "Hide Search Matches" button, in the field #}
-    <form id="searchbox" class="o_search" action="{{ pathto('search') }}" method="get">
+    <form id="searchbox" class="o_search position-relative" action="{{ pathto('search') }}" method="get">
         <input type="text" name="q" id="q" class="form-control rounded-pill" placeholder="{{ _('What are you looking for?') }}">
         <input type="hidden" name="area" value="default">
         <input type="hidden" name="check_keywords" value="yes">
-        <button type="submit" class="btn d-flex" aria-label="{{ _('Search') }}">
+        <button
+            type="submit"
+            class="btn position-absolute top-50 translate-middle-y d-flex py-0 px-2 text-body-secondary lh-1"
+            aria-label="{{ _('Search') }}"
+        >
             <i class="o_icon" data-icon="search" aria-hidden="true"></i>
         </button>
     </form>
