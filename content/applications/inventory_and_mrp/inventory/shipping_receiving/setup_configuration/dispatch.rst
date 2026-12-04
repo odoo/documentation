@@ -284,6 +284,8 @@ to the delivery points.
 .. image:: dispatch/google-map.png
    :alt: Show Google Map route.
 
+.. _inventory/dispatch/cmr:
+
 Prepare consignment note (CMR)
 ==============================
 
@@ -309,7 +311,7 @@ Single-delivery |CMR|
 Print a |CMR| for a delivery order by navigating to :menuselection:`Inventory app --> Operations -->
 Deliveries`. Open the delivery order that requires a consignment note.
 
-Click the :icon:`fa-cog` :guilabel:`(Actions)` icon, then select :icon:`fa-print`
+Click the :icon:`more_vert` :guilabel:`(Actions)` icon, then select :icon:`print`
 :menuselection:`Print --> Consignment Note (CMR)`. A consignment note is generated.
 
 .. image:: dispatch/cmr-note.png
@@ -321,6 +323,13 @@ Batch delivery |CMR|
 Print |CMRs| for a batch order by navigating to :menuselection:`Inventory app --> Operations -->
 Batch Transfers`. Open the batch transfer that requires consignment notes.
 
-Click the :icon:`fa-cog` :guilabel:`(Actions)` icon, then select :icon:`fa-print`
+Click the :icon:`more_vert` :guilabel:`(Actions)` icon, then select :icon:`print`
 :menuselection:`Print --> Consignment Note (CMR)`. A consignment note is generated for each delivery
 in the batch transfer.
+
+Automatically print CMR upon validation
+---------------------------------------
+
+|CMRs| can be automatically printed when the delivery order is validated. See the
+:ref:`inventory/print_on_validation/cmr` section of the *Printable delivery PDFs* documentation for
+more information.
