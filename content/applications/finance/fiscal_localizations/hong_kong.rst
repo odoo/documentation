@@ -81,12 +81,5 @@ Then, fill out the :guilabel:`Account Number` and :guilabel:`Bank` fields, locat
 Issue invoices with FPS QR codes
 --------------------------------
 
-When creating a new invoice, open the :guilabel:`Other Info` tab and set the :guilabel:`Payment
-QR-code` option to :guilabel:`EMV Merchant-Presented QR-code`.
-
-.. image:: hong_kong/hk-qr-code-invoice-setting.png
-   :align: center
-   :alt: Select EMV Merchant-Presented QR-code option.
-
-Ensure that the :guilabel:`Recipient Bank` is configured, as Odoo uses this field to generate the
-FPS QR code.
+When creating a new invoice, ensure that the :guilabel:`Recipient Bank` is configured, as Odoo uses
+this field to generate the FPS QR code.
