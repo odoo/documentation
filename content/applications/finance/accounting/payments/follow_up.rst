@@ -93,13 +93,14 @@ Enable the :guilabel:`Attach Invoices` option and change the :guilabel:`Content 
 Then, click :guilabel:`Send` or :guilabel:`Send & Print` to send the :ref:`follow-up report
 <accounting/follow_up/follow-up-report>`.
 
-
-.. seealso::
-   :doc:`/applications/essentials/in_app_purchase`
-
 .. note::
    - The contact information on the invoice or the contact form is used to send the reminder.
    - The chatter keeps a full record of all follow-up actions.
+   - If an invoice is missing from a payment reminder, make sure the invoice's status is
+     :guilabel:`Sent`. Unsent invoices cannot have payment reminders sent.
+
+.. seealso::
+   :doc:`/applications/essentials/in_app_purchase`
 
 .. _accounting/follow_up/follow-ups-for-all-customers:
 
