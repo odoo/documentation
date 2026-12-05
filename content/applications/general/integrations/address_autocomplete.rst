@@ -83,6 +83,8 @@ create API credentials. To do so, follow these steps:
 .. important::
    Save your API key securely and never share it publicly.
 
+.. _address_autocomplete/odoo-configuration:
+
 Odoo configuration
 ==================
 
