@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:11+0000\n"
-"PO-Revision-Date: 2026-11-26 01:34+0000\n"
+"POT-Creation-Date: 2026-12-04 17:30+0000\n"
+"PO-Revision-Date: 2026-12-05 12:34+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Finnish <https://translate.odoo.com/projects/odoo-20-doc/"
 "inventory_and_mrp/fi/>\n"
@@ -190,7 +190,6 @@ msgstr "Viivakoodin koonttinäyttö määritetyn laskennan kanssa."
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.rst:32
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:19
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:48
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:36
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:49
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst:20
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.rst:36
@@ -5263,6 +5262,11 @@ msgid ""
 "barcodes, or :guilabel:`Operation type (ZPL)` to send the print job to "
 "a :ref:`ZPL-enabled printer <iot/printer/automatic-printing>`."
 msgstr ""
+"Napsauta seuraavaksi painiketta :icon:`fa-print` :guilabel:`Tulosta` ja "
+"valitse joko :guilabel:`Toimintotyyppi (PDF)` ladataksesi toimintojen "
+"viivakoodit sisältävän PDF-tiedoston, tai :guilabel:`Toimintotyyppi (ZPL)` "
+"lähettääksesi tulostustyön :ref:`ZPL-yhteensopivalle tulostimelle <iot/"
+"printer/automatic-printing>`."
 
 #: ../../export/content/applications/inventory_and_mrp/barcode/setup/operation_types.rst:112
 msgid ""
@@ -20622,6 +20626,8 @@ msgid ""
 "On the transfers list, select the checkbox to the side of the transfers to "
 "add to a batch."
 msgstr ""
+"Valitse siirtoluettelosta erään lisättävien siirtojen vieressä oleva "
+"valintaruutu."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:106
 msgid ""
@@ -20747,6 +20753,10 @@ msgid ""
 "Configuration --> Operations Types`, and select the desired operation type "
 "(e.g., :guilabel:`Delivery Orders`, :guilabel:`Receipts`, etc.)."
 msgstr ""
+"Ota *automaattiset erät* käyttöön siirtymällä kohtaan "
+":menuselection:`Varastointi-sovellus --> Asetukset --> Toimintotyypit` ja "
+"valitsemalla haluamasi toimintotyyppi (esim. :guilabel:`Toimitustilaukset`, "
+":guilabel:`Vastaanotot` jne.)."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:159
 msgid ""
@@ -21186,7 +21196,6 @@ msgstr ""
 "on valittava tällä asetussivulla."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:61
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:48
 msgid ""
 "*Storage locations* allow products to be stored in specific locations they "
 "can be picked from, while *multi-step routes* enable the picking operation "
@@ -21430,336 +21439,6 @@ msgstr ""
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:166
 msgid "Example of processing cluster pickings in *Inventory*."
 msgstr "Esimerkki klusteri-keräilyjen käsittelystä *Varastoinnissa*."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:3
-msgid "Wave transfers"
-msgstr "Aaltojen siirrot"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:7
-msgid ""
-"While a batch transfer is a group of several pickings, a **wave transfer** "
-"contains certain parts of different pickings. In Odoo, wave transfers are "
-"batch transfers with an extra step: transfers are split before being grouped "
-"in a batch."
-msgstr ""
-"Vaikka eräsiirto on ryhmä useita keräilyjä, **aaltosiirto** sisältää "
-"tietttyjä osia eri keräilyistä. Odoossa aaltosiirrot ovat eräsiirtoja "
-"lisävaiheella: siirrot jaetaan ennen kuin ne ryhmitellään eräksi."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:11
-msgid ""
-"Wave picking is ideal for warehouses that need to optimize the handling of "
-"high order volumes while managing complex picking criteria. With wave "
-"transfers, orders are grouped into waves based on factors like product "
-"location, category, or scheduled shipping times. Each wave is assigned to a "
-"different employee for the most efficient execution."
-msgstr ""
-"Aaltokeräily on ihanteellinen varastoille, joiden täytyy optimoida suurten "
-"tilausmäärien käsittelyä samalla kun hallitaan monimutkaisia "
-"keräilykriteerejä. Aaltosiirroissa tilaukset ryhmitellään aalloiksi "
-"tekijöiden, kuten tuotteen sijainnin, kategorian tai aikataulutettujen "
-"toimitusaikojen, perusteella. Jokainen aalto osoitetaan eri työntekijälle "
-"tehokkainta suoritusta varten."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:16
-msgid ""
-"Wave picking is particularly useful for operations where multiple sales "
-"orders (SOs), or a single order, must be picked across different waves. This "
-"approach enables flexible scheduling, allowing warehouses to align picking "
-"activities with shipping deadlines, or resource availability."
-msgstr ""
-"Aaltokeräily on erityisen hyödyllinen toiminnoissa, joissa useita "
-"myyntitilauksia tai yksi tilaus täytyy kerätä eri aaltojen kautta. Tämä "
-"lähestymistapa mahdollistaa joustavan aikataulutuksen, jonka avulla varastot "
-"voivat sovittaa keräilytoiminnot toimitusmääräaikojen tai resurssien "
-"saatavuuden mukaan."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:21
-msgid "|SO| 1 calls for one apple and one orange"
-msgstr "|SO| 1 vaatii yhden omenan ja yhden appelsiinin"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:22
-msgid "|SO| 2 calls for one apple and one banana"
-msgstr "|SO| 2 vaatii yhden omenan ja yhden banaanin"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:23
-msgid "|SO| 3 calls for one apple, one orange, and two bananas"
-msgstr "|SO| 3 vaatii yhden omenan, yhden appelsiinin ja kaksi banaania"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:25
-msgid ""
-"Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. A "
-"warehouse employee is assigned to the wave, and is provided with the "
-"following instructions:"
-msgstr ""
-"Omenat on varastoitu hyllyyn A, appelsiinit hyllyyn B ja banaanit hyllyyn C. "
-"Varaston työntekijä osoitetaan aallolle, ja hänelle annetaan seuraavat "
-"ohjeet:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:28
-msgid ""
-"Shelf A: Pick three apples. Place them into a central cart designated for "
-"the wave."
-msgstr ""
-"Hylly A: Kerää kolme omenaa. Aseta ne aallolle varattuun keskitettyyn "
-"kärryyn."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:29
-msgid "Shelf B: Pick two oranges. Add them to the same cart."
-msgstr "Hylly B: Kerää kaksi appelsiinia. Lisää ne samaan kärryyn."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:30
-msgid "Shelf C: Pick three bananas. Add them to the cart."
-msgstr "Hylly C: Kerää kolme banaania. Lisää ne kärryyn."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:32
-msgid ""
-"The employee then takes the cart to the sorting/packing station. Items are "
-"then sorted and packed into individual orders."
-msgstr ""
-"Työntekijä vie sitten kärryn lajittelu-/pakkausasemalle. Tuotteet "
-"lajitellaan ja pakataan yksittäisiin tilauksiin."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:38
-msgid ""
-"To enable wave picking, begin by navigating to :menuselection:`Inventory --> "
-"Configuration --> Settings`. In the :guilabel:`Operations` section, tick "
-"the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable the "
-"setting."
-msgstr ""
-"Ota aaltokeräily käyttöön siirtymällä ensin "
-"kohtaan :menuselection:`Varastointi --> Asetukset --> Asetukset`. "
-"Valitse :guilabel:`Toiminnot`-osiossa :guilabel:`Erä-, aalto- ja "
-"klusterisiirrot`-valintaruutu ottaaksesi asetuksen käyttöön."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:42
-msgid ""
-"View of Odoo Inventory app settings to enable the wave transfers option."
-msgstr ""
-"Näkymä Odoo Varastointi -sovelluksen asetuksista aaltosiirtojen vaihtoehdon "
-"käyttöönottamiseksi."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:45
-msgid ""
-"Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
-"options, under the :guilabel:`Warehouse` heading, must also be checked on "
-"this settings page."
-msgstr ""
-"Seuraavaksi :guilabel:`Varastopaikat`- ja :guilabel:`Monivaiheinen reititys`-"
-"vaihtoehdot :guilabel:`Varasto`-otsikon alla täytyy myös valita tällä "
-"asetussivulla."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:51
-msgid "Then, click :guilabel:`Save` to save the changes."
-msgstr "Klikkaa sitten :guilabel:`Tallenna` tallentaaksesi muutokset."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:54
-msgid "Create a wave"
-msgstr "Luo aalto"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:56
-msgid ""
-"Wave transfers can only contain product lines from transfers of the same "
-"operation type. To view all the transfers and product lines in a specific "
-"operation, navigate to the :menuselection:`Inventory app`. Find the desired "
-"Kanban card, then click the :icon:`fa-ellipsis-v` :guilabel:`(vertical "
-"ellipsis)` icon to open the options menu. Under :guilabel:`New`, "
-"click :guilabel:`Prepare Wave`."
-msgstr ""
-"Aaltosiirrot voivat sisältää vain tuoterivejä saman toimintotyypin "
-"siirroista. Tarkastele kaikkia siirtoja ja tuoterivejä tietystä toiminnosta "
-"siirtymällä :menuselection:`Varastointi-sovellukseen`. Etsi haluamasi Kanban-"
-"kortti ja klikkaa sitten :icon:`fa-ellipsis-v` :guilabel:`(pystysuuntainen "
-"kolme pistettä)` -kuvaketta avataksesi valikkovalinnat. "
-"Klikkaa :guilabel:`Uusi`-kohdan alla :guilabel:`Valmistele aalto`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:62
-msgid "How to get an operation type's list of operations."
-msgstr "Kuinka saat toimintotyypin toimintojen luettelon."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:66
-msgid "Create a new wave"
-msgstr "Luo uusi aalto"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:68
-msgid ""
-"On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
-"source location. Select the checkboxes for the product lines that should be "
-"added. Then, click :guilabel:`Add to Wave`."
-msgstr ""
-":guilabel:`Valmistele aalto`-ponnahdusikkunassa varastosiirtorivit on "
-"ryhmitelty lähdesijainnin mukaan. Valitse valintaruudut tuoteriveille, jotka "
-"pitäisi lisätä. Klikkaa sitten :guilabel:`Lisää aaltoon`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:71
-msgid "Select lines to add to the wave."
-msgstr "Valitse rivit, jotka lisätään aaltoon."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:75
-msgid ""
-"Use the :guilabel:`Filters` in the search bar to group lines with the same "
-"product, location, carrier, etc."
-msgstr ""
-"Käytä hakupalkin :guilabel:`Suodattimia` ryhmitelläksesi rivejä, joilla on "
-"sama tuote, sijainti, kuljettaja jne."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:79
-msgid "Add products to an existing wave"
-msgstr "Lisää tuotteita olemassa olevaan aaltoon"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:81
-msgid ""
-"To add products to an existing wave, navigate to :menuselection:`Inventory --"
-"> Operations --> Wave Transfers`. Click on the appropriate wave from the "
-"list to open it."
-msgstr ""
-"Lisätäksesi tuotteita olemassa olevaan aaltoon, siirry "
-"kohtaan :menuselection:`Varastointi --> Toiminnot --> Aaltosiirrot`. Avaa "
-"haluamasi aalto napsauttamalla sitä luettelosta."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:84
-msgid ""
-"Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a line`. "
-"Then, in the :guilabel:`Product` field, search for the desired product."
-msgstr ""
-":guilabel:`Yksityiskohtaiset toiminnot` -välilehdellä "
-"napsauta :guilabel:`Lisää rivi`. Hae sitten :guilabel:`Tuote` -kentästä "
-"haluttu tuote."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:88
-msgid "Process a wave"
-msgstr "Käsittele aalto"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:90
-msgid ""
-"To view all wave transfers and their statuses, go "
-"to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
-"the appropriate wave from the list to open it."
-msgstr ""
-"Nähdäksesi kaikki aaltosiirrot ja niiden tilat, siirry "
-"kohtaan :menuselection:`Varastointi --> Toiminnot --> Aaltosiirrot`. Avaa "
-"haluamasi aalto napsauttamalla sitä luettelosta."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:93
-msgid ""
-"To assign the wave to a specific employee, click the :guilabel:`Responsible` "
-"field and select the appropriate name from the drop-down list."
-msgstr ""
-"Määrittääksesi aallon tietylle työntekijälle, "
-"napsauta :guilabel:`Vastuuhenkilö` -kenttää ja valitse sopiva nimi "
-"pudotusvalikosta."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:96
-msgid ""
-"To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
-"select an option from the drop-down menu in the :guilabel:`Docks Location` "
-"field."
-msgstr ""
-"Määrittääksesi :ref:`laiturisijaintiin <inventory/shipping_receiving/"
-"docks>`, valitse vaihtoehto :guilabel:`Laiturisijainti` -kentän "
-"pudotusvalikosta."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:100
-msgid ""
-"The :doc:`dispatch management system <../../shipping_receiving/"
-"setup_configuration/dispatch>` feature in Odoo is used to plan and build "
-"shipments. Assigning batches to loading docks ensures the right products are "
-"pack into the appropriate trucks for delivery."
-msgstr ""
-":doc:`Lähetyksenhallinnan <../../shipping_receiving/setup_configuration/"
-"dispatch>` ominaisuutta Odoo-järjestelmässä käytetään lähetysten "
-"suunnitteluun ja rakentamiseen. Erän määrittäminen lastauspaikoille "
-"varmistaa, että oikeat tuotteet pakataan sopiviin kuorma-autoihin toimitusta "
-"varten."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:104
-msgid ""
-"Select a :guilabel:`Vehicle` from the drop-down. Making a selection in this "
-"field automatically updates the :guilabel:`Vehicle Category` field."
-msgstr ""
-"Valitse :guilabel:`Ajoneuvo` pudotusvalikosta. Valinnan tekeminen tässä "
-"kentässä päivittää automaattisesti :guilabel:`Ajoneuvoluokka` -kentän."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:107
-msgid "Enter a :guilabel:`Description` for this wave, if desired."
-msgstr "Kirjoita tälle aallolle :guilabel:`Kuvaus`, jos haluat."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:110
-msgid ""
-"The :guilabel:`Description` field is automatically generated "
-"for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
-msgstr ""
-":guilabel:`Kuvaus` -kenttä luodaan automaattisesti :ref:`automaattisille "
-"aalloille <inventory/shipping_receiving/auto-waves>`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:116
-msgid "Automatic waves"
-msgstr "Automaattiset aallot"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:118
-msgid ""
-"Waves can be automatically created and assigned based on different criteria. "
-"The *Automatic Batches* option is defined on the *operation type* level, "
-"which enables the creation of waves with distinct grouping criteria for each "
-"operation type."
-msgstr ""
-"Aaltoja voidaan luoda ja määrittää automaattisesti eri kriteerien "
-"perusteella. *Automaattiset erät* -vaihtoehto määritetään *toimintotyypin* "
-"tasolla, mikä mahdollistaa aaltojen luomisen erilaisilla "
-"ryhmittelykriteereillä kullekin toimintotyypille."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:122
-msgid ""
-"To enable *Automatic Batches*, navigate to :menuselection:`Inventory app --> "
-"Configuration --> Operation Types`, and select the desired operation type "
-"(e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
-"the :guilabel:`Batch & Wave Transfers` heading, tick "
-"the :guilabel:`Automatic Batches` checkbox."
-msgstr ""
-"Ottaaksesi käyttöön *Automaattiset erät*, siirry "
-"kohtaan :menuselection:`Varastointi-sovellus --> Asetukset --> "
-"Toimintotyypit` ja valitse haluamasi toimintotyyppi "
-"(esim. :guilabel:`Toimitus`, :guilabel:`Keräily` jne). "
-"Valitse :guilabel:`Erä- ja aaltosiirrot` -otsikon "
-"alla :guilabel:`Automaattiset erät` -valintaruutu."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:127
-msgid ""
-"Then, select one or more :guilabel:`Wave Grouping` criteria by ticking the "
-"appropriate checkbox. Even if more than one grouping option is selected, "
-"only one wave is created."
-msgstr ""
-"Valitse sitten yksi tai useampi :guilabel:`Aaltojen ryhmittely` -kriteeri "
-"valitsemalla sopiva valintaruutu. Vaikka useampi kuin yksi "
-"ryhmittelyvaihtoehto valitaan, luodaan vain yksi aalto."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:130
-msgid "Automatic waves can be created based on the following criteria:"
-msgstr "Automaattisia aaltoja voidaan luoda seuraavien kriteerien perusteella:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:132
-msgid ""
-":guilabel:`Product`: Split transfers by product, then group transfers that "
-"have the same product."
-msgstr ""
-":guilabel:`Tuote`: Jaa siirrot tuotteen mukaan ja ryhmittele sitten siirrot, "
-"joilla on sama tuote."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:133
-msgid ""
-":guilabel:`Product Category`: Split transfers by product category, then "
-"group transfers that have the same product category."
-msgstr ""
-":guilabel:`Tuoteluokka`: Jaa siirrot tuoteluokan mukaan ja ryhmittele sitten "
-"siirrot, joilla on sama tuoteluokka."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:136
-msgid ""
-"The Automatic batches feature with the wave grouping option for product "
-"category selected."
-msgstr ""
-"Automaattiset erät -ominaisuus, jossa on valittu aaltojen ryhmittely "
-"tuoteluokan mukaan."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid ""
@@ -26364,12 +26043,9 @@ msgstr "Toimitusreitin valmistelu"
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:272
 msgid ""
 "To help the driver prepare, click the :guilabel:`Map` button at the top of "
-"the batch or wave form to view delivery destinations on a map. Selecting an "
+"the batch form to view delivery destinations on a map. Selecting an "
 "individual delivery order pinpoints its location."
 msgstr ""
-"Kuljettajan avuksi valmistautumisessa klikkaa :guilabel:`Kartta`-painiketta "
-"erä- tai aaltolomakkeen yläosassa nähdäksesi toimituskohteet kartalla. "
-"Yksittäisen toimitustilauksen valitseminen osoittaa sen sijainnin."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:276
 msgid ""
@@ -27982,6 +27658,20 @@ msgid ""
 msgstr ""
 "FedEx-lähetyksiä ja -pyyntöjä ei voi tehdä staging-tietokannasta. Lähetysten "
 "luomiseen on käytettävä tuotantotietokantaa."
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:169
+msgid "Support"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:171
+msgid ""
+"If you encounter issues while setting up or working with the FedEx "
+"connector, contact `Odoo support <https://www.odoo.com/help>`_. Odoo will "
+"contact FedEx if necessary."
+msgstr ""
+"Jos kohtaat ongelmia FedEx-liittimen käyttöönotossa tai käytössä, ota "
+"yhteyttä `Odoon tukeen <https://www.odoo.com/help>`_. Odoo ottaa "
+"tarvittaessa yhteyttä FedExiin."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:3
 msgid "Shipping cost invoicing"
@@ -50512,7 +50202,7 @@ msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/basic_setup/manufacturing_work_orders.rst:34
 msgid ":doc:`two_step_manufacturing`"
-msgstr ""
+msgstr ":doc:`two_step_manufacturing`"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/basic_setup/manufacturing_work_orders.rst:35
 msgid ":doc:`three_step_manufacturing`"
@@ -59019,6 +58709,7 @@ msgid "From the Manufacturing Orders page"
 msgstr "Valmistustilausten sivulta"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst:44
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
 msgid ""
 "Navigate to :menuselection:`Manufacturing app --> Operations --> "
 "Manufacturing Orders`."
@@ -59212,7 +58903,7 @@ msgstr ""
 msgid "Unbuild orders"
 msgstr "Purkutilaukset"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:7
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:8
 msgid ""
 "In some cases, it is necessary to dismantle manufactured products into their "
 "individual components. This may be required if too many units of a product "
@@ -59224,25 +58915,82 @@ msgstr ""
 "valmistettu liikaa, tai jos yhden tuotteen komponentit on otettava talteen "
 "käytettäväksi toisen tuotteen valmistuksessa."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:11
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:12
 msgid ""
-"In Odoo *Manufacturing*, products can be dismantled, and their components "
-"returned to inventory, using *unbuild orders*. By using unbuild orders to "
+"In Odoo **Manufacturing**, products can be dismantled and their components "
+"returned to inventory using *unbuild orders*. By using unbuild orders to "
 "accomplish this task, inventory counts for the finished product and its "
-"components remain accurate, based on the quantity of products dismantled, "
-"and the quantity of components reclaimed."
+"components remain accurate based on the quantity of products dismantled and "
+"the quantity of components reclaimed."
 msgstr ""
-"Odoo *Tuotannossa* tuotteet voidaan purkaa ja niiden komponentit palauttaa "
-"varastoon käyttämällä *purkutilauksia*. Käyttämällä purkutilauksia tämän "
-"tehtävän suorittamiseen valmiin tuotteen ja sen komponenttien varastomäärät "
-"pysyvät tarkkoina purettujen tuotteiden määrän ja talteen otettujen "
+"Odoon **Tuotanto**-sovelluksessa tuotteita voidaan purkaa ja niiden "
+"komponentit palauttaa varastoon *purkutilausten* avulla. Kun käytät "
+"purkutilauksia tähän tehtävään, valmiin tuotteen ja sen komponenttien "
+"varastosaldot pysyvät tarkkoina purettujen tuotteiden ja talteen otettujen "
 "komponenttien määrän perusteella."
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:17
+msgid "Unbuild orders typically follow the same process:"
+msgstr "Purkutilaukset noudattavat yleensä samaa prosessia:"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+msgid ":ref:`Create an unbuild order <manufacturing/unbuild_orders/create>`."
+msgstr ":ref:`Luo purkutilaus <manufacturing/unbuild_orders/create>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:20
+msgid ""
+":ref:`Complete the unbuild order form <manufacturing/unbuild_orders/complete-"
+"form>`."
+msgstr ""
+":ref:`Täytä purkutilauslomake <manufacturing/unbuild_orders/complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:21
+msgid ""
+":ref:`Optional: Scrap unusable components <manufacturing/unbuild_orders/"
+"scrap>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:26
 msgid "Create unbuild order"
 msgstr "Purkutilauksen luominen"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:28
+msgid ""
+"A new unbuild order can be created in two ways: :ref:`From a manufacturing "
+"order <manufacturing/unbuild_orders/mo>` and by :ref:`using the Unbuild "
+"Orders page <manufacturing/unbuild_orders/u-o-page>`."
+msgstr ""
+"Uuden purkutilauksen voi luoda kahdella tavalla: :ref:`tuotantotilauksesta "
+"<manufacturing/unbuild_orders/mo>` sekä :ref:`käyttämällä Purkutilaukset-"
+"sivua <manufacturing/unbuild_orders/u-o-page>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:35
+msgid "From the manufacturing order"
+msgstr "Tuotantotilauksesta"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:37
+msgid "Create an unbuild order from a manufacturing order (MO):"
+msgstr "Luo purkutilaus tuotantotilauksesta (MO):"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:40
+msgid "Open an |MO| to unbuild."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:41
+msgid ""
+"Click the :icon:`more_vert` :guilabel:`(Actions)` icon at the top of the "
+"screen and select :guilabel:`Unbuild`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:43
+msgid ":ref:`Complete the form <manufacturing/unbuild_orders/complete-form>`."
+msgstr ":ref:`Täytä lomake <manufacturing/unbuild_orders/complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:48
+msgid "Use the Unbuild Orders page"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
 msgid ""
 "A new unbuild order can be created by navigating "
 "to :menuselection:`Manufacturing app --> Operations --> Unbuild Orders`, and "
@@ -59252,21 +59000,52 @@ msgstr ""
 "sovellus --> Toiminnot --> Purkutilaukset` ja "
 "napsauttamalla :guilabel:`Uusi`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:22
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
 msgid ""
-"Begin filling out the new unbuild order by selecting a :guilabel:`Product` "
-"to unbuild. After doing so, the :guilabel:`Bill of Material` field auto-"
-"populates with the corresponding bill of materials (BoM). If a different |"
-"BoM| should be used, click on the :guilabel:`Bill of Material` field, and "
-"select it from the drop-down menu."
+"Then, :ref:`complete the form <manufacturing/unbuild_orders/complete-form>`."
 msgstr ""
-"Aloita uuden purkutilauksen täyttäminen valitsemalla "
-"purettava :guilabel:`Tuote`. Tämän jälkeen :guilabel:`Materiaaliluettelo` "
-"-kenttä täyttyy automaattisesti vastaavalla materiaaliluettelolla. Jos "
-"käytettävä |BoM| on eri, napsauta :guilabel:`Materiaaliluettelo` -kenttää ja "
-"valitse se avautuvasta valikosta."
+"Tämän jälkeen :ref:`täytä lomake <manufacturing/unbuild_orders/complete-form>"
+"`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:27
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+msgid "Complete the form"
+msgstr "Täytä lomake"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:60
+msgid "Begin filling out the unbuild order."
+msgstr "Aloita purkutilauksen täyttäminen."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:62
+msgid ""
+"If necessary, specify a :guilabel:`Product` and :guilabel:`Bill of "
+"Materials`:"
+msgstr ""
+"Määritä tarvittaessa :guilabel:`Tuote` ja :guilabel:`Materiaaliluettelo`:"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+msgid ""
+"If creating an unbuild order from an |MO|, the :guilabel:`Product` "
+"and :guilabel:`Bill of Material` fields are completed already."
+msgstr ""
+"Jos purkutilaus luodaan |MO|:sta, kentät :guilabel:`Tuote` ja "
+":guilabel:`Materiaaliluettelo` on jo täytetty."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:66
+msgid ""
+"If working from the *Unbuild Orders* page, begin filling out the new unbuild "
+"order by selecting a :guilabel:`Product` to unbuild. After doing so, "
+"the :guilabel:`Bill of Material` field auto-populates with the corresponding "
+"bill of materials (BoM). If a different |BoM| should be used, click on "
+"the :guilabel:`Bill of Material` field, and select it from the drop-down "
+"menu."
+msgstr ""
+"Jos työskentelet *Purkutilaukset*-sivulta, aloita uuden purkutilauksen "
+"täyttäminen valitsemalla purettava :guilabel:`Tuote`. Tämän jälkeen kenttä "
+":guilabel:`Materiaaliluettelo` täyttyy automaattisesti vastaavalla "
+"materiaaliluettelolla (BoM). Jos käytettävä |BoM| on jokin muu, napsauta "
+"kenttää :guilabel:`Materiaaliluettelo` ja valitse se avattavasta valikosta."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:70
 msgid ""
 "Alternatively, a specific |BoM| can be selected in the :guilabel:`Bill of "
 "Material` field before selecting a product, which causes the corresponding "
@@ -59276,21 +59055,19 @@ msgstr ""
 "-kentästä ennen tuotteen valitsemista, jolloin vastaava tuote täyttyy "
 "automaattisesti :guilabel:`Tuote` -kenttään."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:31
-msgid ""
-"Next, specify the :guilabel:`Quantity` of the product that is being unbuilt."
-msgstr "Määritä seuraavaksi purettavan tuotteen :guilabel:`Määrä`."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:74
+msgid "Specify the :guilabel:`Quantity` of the product that is being unbuilt."
+msgstr "Määritä purettavan tuotteen :guilabel:`Määrä`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:33
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:75
 msgid ""
-"If the product being unbuilt was originally manufactured in a specific "
-"manufacturing order (MO), select it in the :guilabel:`Manufacturing Order` "
-"field."
+"If the product being unbuilt was originally manufactured in a specific |MO|, "
+"select it in the :guilabel:`Manufacturing Order` field."
 msgstr ""
-"Jos purettava tuote on alun perin valmistettu tietyssä tuotantotilauksessa, "
-"valitse se :guilabel:`Tuotantotilaus` -kentästä."
+"Jos purettava tuote on alun perin valmistettu tietyllä |MO|:lla, valitse se "
+"kentässä :guilabel:`Tuotantotilaus`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:36
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
 msgid ""
 "In the :guilabel:`Source Location` field, select the location where the "
 "product being unbuilt is currently stored."
@@ -59298,7 +59075,7 @@ msgstr ""
 "Valitse :guilabel:`Lähdesijainti` -kentästä sijainti, jossa purettava tuote "
 "on tällä hetkellä varastoituna."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:79
 msgid ""
 "In the :guilabel:`Destination Location` field, select the location where the "
 "reclaimed components are stored after the unbuild order is completed."
@@ -59306,89 +59083,72 @@ msgstr ""
 "Valitse :guilabel:`Kohdesijainti` -kentästä sijainti, johon talteen otetut "
 "komponentit varastoidaan purkutilauksen valmistumisen jälkeen."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:42
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:81
 msgid ""
 "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
-"*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
-"unbuild order, which can be used to specify the lot(s) or serial number(s) "
-"of the product being unbuilt, if any are assigned."
+"**Inventory** app, a :guilabel:`Lot/Serial Number` field appears on the "
+"unbuild order, which can be used to specify the lots or serial numbers of "
+"the product being unbuilt, if any are assigned."
 msgstr ""
-"*Erät ja sarjanumerot* -ominaisuuden ollessa käytössä *Varastointi*-"
-"sovelluksen asetuksissa purkutilaukseen ilmestyy :guilabel:`Erä/sarjanumero` "
-"-kenttä, jolla voidaan määrittää purettavan tuotteen erät tai sarjanumerot, "
-"jos sellaisia on määritetty."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:46
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:84
 msgid ""
 "If the Odoo database has been configured with multiple companies, "
-"a :guilabel:`Company` field appears on the unbuild order, which can be used "
-"to specify the company that owns the product being unbuilt."
+"a :guilabel:`Company` field appears on the unbuild order. Use this field to "
+"specify the company that owns the product being unbuilt."
 msgstr ""
-"Jos Odoo-tietokanta on määritetty useammalla yrityksellä, purkutilaukseen "
-"ilmestyy :guilabel:`Yritys` -kenttä, jolla voidaan määrittää purettavan "
-"tuotteen omistava yritys."
+"Jos Odoo-tietokantaan on määritetty useita yrityksiä, purkutilaukseen "
+"ilmestyy kenttä :guilabel:`Yritys`. Määritä tässä kentässä yritys, joka "
+"omistaa purettavan tuotteen."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
 msgid ""
-"Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
-"button at the top of the order to confirm that it has been completed."
+"After the product has been unbuilt, click the :guilabel:`Unbuild` button at "
+"the top of the order to confirm that it has been completed."
 msgstr ""
-"Kun tuote on lopulta purettu, napsauta tilauksen yläosassa "
-"olevaa :guilabel:`Pura` -painiketta vahvistaaksesi sen valmistumisen."
+"Kun tuote on purettu, napsauta tilauksen yläosassa olevaa :guilabel:`Pura`-"
+"painiketta vahvistaaksesi sen valmistumisen."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
-msgid "A filled-out unbuild order."
-msgstr "Täytetty purkutilaus."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:90
+msgid "A completed unbuild order form."
+msgstr ""
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:94
 msgid ""
 "While it is possible to create unbuild orders for products that have zero "
-"(or fewer) units on-hand, this is not advised, since it can lead to "
+"(or fewer) units on-hand, this is not advised because it can lead to "
 "inventory inconsistencies."
 msgstr ""
-"Vaikka on mahdollista luoda purkutilauksia tuotteille, joiden varastosaldo "
-"on nolla (tai vähemmän), tätä ei suositella, koska se voi johtaa "
-"varastoepäjohdonmukaisuuksiin."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:61
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:97
 msgid ""
 "If an unbuild order is created for a product with zero (or fewer) units on-"
-"hand, a pop-up window appears, warning the user that there is an "
-"insufficient quantity to unbuild."
+"hand, a pop-up window appears to warn the user that there is an insufficient "
+"quantity to unbuild."
 msgstr ""
-"Jos purkutilaus luodaan tuotteelle, jonka varastosaldo on nolla (tai "
-"vähemmän), näyttöön ilmestyy ponnahdusikkuna, joka varoittaa käyttäjää "
-"riittämättömästä purettavasta määrästä."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:100
 msgid ""
-"To ignore the warning, and proceed with the unbuild order, "
+"To ignore the warning and proceed with the unbuild order, "
 "click :guilabel:`Confirm` at the bottom of the pop-up window. To return to "
-"the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+"the unconfirmed unbuild order, click :guilabel:`Discard` instead."
 msgstr ""
-"Ohittaaksesi varoituksen ja jatkaaksesi purkutilauksen kanssa napsauta "
-"ponnahdusikkunan alareunassa olevaa :guilabel:`Vahvista`. Palataksesi "
-"vahvistamattomaan purkutilaukseen napsauta sen sijaan :guilabel:`Hylkää`."
+"Ohita varoitus ja jatka purkutilausta napsauttamalla ponnahdusikkunan "
+"alareunasta :guilabel:`Vahvista`. Palaa vahvistamattomaan purkutilaukseen "
+"napsauttamalla sen sijaan :guilabel:`Hylkää`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:68
-msgid ""
-"The insufficient quantity pop-up that appears after trying to confirm an "
-"unbuild order\n"
-"for a product with zero or fewer units on hand."
-msgstr ""
-"Riittämätön määrä -ponnahdusikkuna, joka ilmestyy yritettäessä vahvistaa "
-"purkutilaus tuotteelle, jonka varastosaldo on nolla tai vähemmän."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:104
+msgid "The insufficient quantity pop-up."
+msgstr "Riittämätön määrä -ponnahdusikkuna."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:73
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:107
 msgid ""
-"After completing an unbuild order, inventory counts automatically update, "
-"based on the quantity of products unbuilt, and the quantity of components "
+"After completing an unbuild order, inventory counts automatically update "
+"based on the quantity of products unbuilt and the quantity of components "
 "reclaimed."
 msgstr ""
-"Kun purkutilaus on valmis, varastomäärät päivittyvät automaattisesti "
-"purettujen tuotteiden ja takaisin saatujen komponenttien määrien perusteella."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:111
 msgid ""
 "A `Coat Rack` product is comprised of one `Wooden Pole` component and six "
 "`Wooden Dowel` components."
@@ -59396,7 +59156,7 @@ msgstr ""
 "`Coat Rack` -tuote koostuu yhdestä `Wooden Pole` -komponentista ja kuudesta "
 "`Wooden Dowel` -komponentista."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:80
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:114
 msgid ""
 "An unbuild order is created for one unit of the `Coat Rack`. Once the order "
 "is completed, the on-hand quantity of `Coat Racks` decreases by one, while "
@@ -59408,11 +59168,11 @@ msgstr ""
 "-komponenttien ja `Wooden Dowel` -komponenttien varastomäärät kasvavat "
 "yhdellä ja kuudella."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:85
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:121
 msgid "Scrap unusable components"
 msgstr "Hävittää käyttökelvottomat komponentit"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:123
 msgid ""
 "In some cases, components may be unusable after the unbuilding process is "
 "completed. To ensure that inventory counts accurately reflect the quantity "
@@ -70559,6 +70319,9 @@ msgid ""
 "check` :guilabel:`Quality Rate` smart button displays a quality rate of "
 "`43%`."
 msgstr ""
+"Seuraavassa esimerkissä tavarantoimittajalta Azure Interior ostetaan useita "
+"tuotteita. Laatutarkastusten suorittamisen jälkeen :icon:`fa-check` "
+":guilabel:`Laatuaste`-älypainike näyttää laatuasteen `43%`."
 
 #: ../../export/content/applications/inventory_and_mrp/quality/quality_management/quality_rate.rst:86
 msgid ""
@@ -71094,6 +70857,421 @@ msgid ""
 msgstr ""
 "Kun toimitus on käsitelty ja tuote on palautettu asiakkaalle, vahvista "
 "toimitus napsauttamalla :guilabel:`Vahvista`."
+
+#~ msgid "Wave transfers"
+#~ msgstr "Aaltojen siirrot"
+
+#~ msgid ""
+#~ "While a batch transfer is a group of several pickings, a **wave "
+#~ "transfer** contains certain parts of different pickings. In Odoo, wave "
+#~ "transfers are batch transfers with an extra step: transfers are split "
+#~ "before being grouped in a batch."
+#~ msgstr ""
+#~ "Vaikka eräsiirto on ryhmä useita keräilyjä, **aaltosiirto** sisältää "
+#~ "tietttyjä osia eri keräilyistä. Odoossa aaltosiirrot ovat eräsiirtoja "
+#~ "lisävaiheella: siirrot jaetaan ennen kuin ne ryhmitellään eräksi."
+
+#~ msgid ""
+#~ "Wave picking is ideal for warehouses that need to optimize the handling "
+#~ "of high order volumes while managing complex picking criteria. With wave "
+#~ "transfers, orders are grouped into waves based on factors like product "
+#~ "location, category, or scheduled shipping times. Each wave is assigned to "
+#~ "a different employee for the most efficient execution."
+#~ msgstr ""
+#~ "Aaltokeräily on ihanteellinen varastoille, joiden täytyy optimoida "
+#~ "suurten tilausmäärien käsittelyä samalla kun hallitaan monimutkaisia "
+#~ "keräilykriteerejä. Aaltosiirroissa tilaukset ryhmitellään aalloiksi "
+#~ "tekijöiden, kuten tuotteen sijainnin, kategorian tai aikataulutettujen "
+#~ "toimitusaikojen, perusteella. Jokainen aalto osoitetaan eri työntekijälle "
+#~ "tehokkainta suoritusta varten."
+
+#~ msgid ""
+#~ "Wave picking is particularly useful for operations where multiple sales "
+#~ "orders (SOs), or a single order, must be picked across different waves. "
+#~ "This approach enables flexible scheduling, allowing warehouses to align "
+#~ "picking activities with shipping deadlines, or resource availability."
+#~ msgstr ""
+#~ "Aaltokeräily on erityisen hyödyllinen toiminnoissa, joissa useita "
+#~ "myyntitilauksia tai yksi tilaus täytyy kerätä eri aaltojen kautta. Tämä "
+#~ "lähestymistapa mahdollistaa joustavan aikataulutuksen, jonka avulla "
+#~ "varastot voivat sovittaa keräilytoiminnot toimitusmääräaikojen tai "
+#~ "resurssien saatavuuden mukaan."
+
+#~ msgid "|SO| 1 calls for one apple and one orange"
+#~ msgstr "|SO| 1 vaatii yhden omenan ja yhden appelsiinin"
+
+#~ msgid "|SO| 2 calls for one apple and one banana"
+#~ msgstr "|SO| 2 vaatii yhden omenan ja yhden banaanin"
+
+#~ msgid "|SO| 3 calls for one apple, one orange, and two bananas"
+#~ msgstr "|SO| 3 vaatii yhden omenan, yhden appelsiinin ja kaksi banaania"
+
+#~ msgid ""
+#~ "Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. "
+#~ "A warehouse employee is assigned to the wave, and is provided with the "
+#~ "following instructions:"
+#~ msgstr ""
+#~ "Omenat on varastoitu hyllyyn A, appelsiinit hyllyyn B ja banaanit hyllyyn "
+#~ "C. Varaston työntekijä osoitetaan aallolle, ja hänelle annetaan seuraavat "
+#~ "ohjeet:"
+
+#~ msgid ""
+#~ "Shelf A: Pick three apples. Place them into a central cart designated for "
+#~ "the wave."
+#~ msgstr ""
+#~ "Hylly A: Kerää kolme omenaa. Aseta ne aallolle varattuun keskitettyyn "
+#~ "kärryyn."
+
+#~ msgid "Shelf B: Pick two oranges. Add them to the same cart."
+#~ msgstr "Hylly B: Kerää kaksi appelsiinia. Lisää ne samaan kärryyn."
+
+#~ msgid "Shelf C: Pick three bananas. Add them to the cart."
+#~ msgstr "Hylly C: Kerää kolme banaania. Lisää ne kärryyn."
+
+#~ msgid ""
+#~ "The employee then takes the cart to the sorting/packing station. Items "
+#~ "are then sorted and packed into individual orders."
+#~ msgstr ""
+#~ "Työntekijä vie sitten kärryn lajittelu-/pakkausasemalle. Tuotteet "
+#~ "lajitellaan ja pakataan yksittäisiin tilauksiin."
+
+#~ msgid ""
+#~ "To enable wave picking, begin by navigating to :menuselection:`Inventory "
+#~ "--> Configuration --> Settings`. In the :guilabel:`Operations` section, "
+#~ "tick the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable "
+#~ "the setting."
+#~ msgstr ""
+#~ "Ota aaltokeräily käyttöön siirtymällä ensin "
+#~ "kohtaan :menuselection:`Varastointi --> Asetukset --> Asetukset`. "
+#~ "Valitse :guilabel:`Toiminnot`-osiossa :guilabel:`Erä-, aalto- ja "
+#~ "klusterisiirrot`-valintaruutu ottaaksesi asetuksen käyttöön."
+
+#~ msgid ""
+#~ "View of Odoo Inventory app settings to enable the wave transfers option."
+#~ msgstr ""
+#~ "Näkymä Odoo Varastointi -sovelluksen asetuksista aaltosiirtojen "
+#~ "vaihtoehdon käyttöönottamiseksi."
+
+#~ msgid ""
+#~ "Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
+#~ "options, under the :guilabel:`Warehouse` heading, must also be checked on "
+#~ "this settings page."
+#~ msgstr ""
+#~ "Seuraavaksi :guilabel:`Varastopaikat`- ja :guilabel:`Monivaiheinen "
+#~ "reititys`-vaihtoehdot :guilabel:`Varasto`-otsikon alla täytyy myös valita "
+#~ "tällä asetussivulla."
+
+#~ msgid "Then, click :guilabel:`Save` to save the changes."
+#~ msgstr "Klikkaa sitten :guilabel:`Tallenna` tallentaaksesi muutokset."
+
+#~ msgid "Create a wave"
+#~ msgstr "Luo aalto"
+
+#~ msgid ""
+#~ "Wave transfers can only contain product lines from transfers of the same "
+#~ "operation type. To view all the transfers and product lines in a specific "
+#~ "operation, navigate to the :menuselection:`Inventory app`. Find the "
+#~ "desired Kanban card, then click the :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(vertical ellipsis)` icon to open the options menu. "
+#~ "Under :guilabel:`New`, click :guilabel:`Prepare Wave`."
+#~ msgstr ""
+#~ "Aaltosiirrot voivat sisältää vain tuoterivejä saman toimintotyypin "
+#~ "siirroista. Tarkastele kaikkia siirtoja ja tuoterivejä tietystä "
+#~ "toiminnosta siirtymällä :menuselection:`Varastointi-sovellukseen`. Etsi "
+#~ "haluamasi Kanban-kortti ja klikkaa sitten :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(pystysuuntainen kolme pistettä)` -kuvaketta avataksesi "
+#~ "valikkovalinnat. Klikkaa :guilabel:`Uusi`-kohdan "
+#~ "alla :guilabel:`Valmistele aalto`."
+
+#~ msgid "How to get an operation type's list of operations."
+#~ msgstr "Kuinka saat toimintotyypin toimintojen luettelon."
+
+#~ msgid "Create a new wave"
+#~ msgstr "Luo uusi aalto"
+
+#~ msgid ""
+#~ "On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
+#~ "source location. Select the checkboxes for the product lines that should "
+#~ "be added. Then, click :guilabel:`Add to Wave`."
+#~ msgstr ""
+#~ ":guilabel:`Valmistele aalto`-ponnahdusikkunassa varastosiirtorivit on "
+#~ "ryhmitelty lähdesijainnin mukaan. Valitse valintaruudut tuoteriveille, "
+#~ "jotka pitäisi lisätä. Klikkaa sitten :guilabel:`Lisää aaltoon`."
+
+#~ msgid "Select lines to add to the wave."
+#~ msgstr "Valitse rivit, jotka lisätään aaltoon."
+
+#~ msgid ""
+#~ "Use the :guilabel:`Filters` in the search bar to group lines with the "
+#~ "same product, location, carrier, etc."
+#~ msgstr ""
+#~ "Käytä hakupalkin :guilabel:`Suodattimia` ryhmitelläksesi rivejä, joilla "
+#~ "on sama tuote, sijainti, kuljettaja jne."
+
+#~ msgid "Add products to an existing wave"
+#~ msgstr "Lisää tuotteita olemassa olevaan aaltoon"
+
+#~ msgid ""
+#~ "To add products to an existing wave, navigate "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "Lisätäksesi tuotteita olemassa olevaan aaltoon, siirry "
+#~ "kohtaan :menuselection:`Varastointi --> Toiminnot --> Aaltosiirrot`. Avaa "
+#~ "haluamasi aalto napsauttamalla sitä luettelosta."
+
+#~ msgid ""
+#~ "Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a "
+#~ "line`. Then, in the :guilabel:`Product` field, search for the desired "
+#~ "product."
+#~ msgstr ""
+#~ ":guilabel:`Yksityiskohtaiset toiminnot` -välilehdellä "
+#~ "napsauta :guilabel:`Lisää rivi`. Hae sitten :guilabel:`Tuote` -kentästä "
+#~ "haluttu tuote."
+
+#~ msgid "Process a wave"
+#~ msgstr "Käsittele aalto"
+
+#~ msgid ""
+#~ "To view all wave transfers and their statuses, go "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "Nähdäksesi kaikki aaltosiirrot ja niiden tilat, siirry "
+#~ "kohtaan :menuselection:`Varastointi --> Toiminnot --> Aaltosiirrot`. Avaa "
+#~ "haluamasi aalto napsauttamalla sitä luettelosta."
+
+#~ msgid ""
+#~ "To assign the wave to a specific employee, click "
+#~ "the :guilabel:`Responsible` field and select the appropriate name from "
+#~ "the drop-down list."
+#~ msgstr ""
+#~ "Määrittääksesi aallon tietylle työntekijälle, "
+#~ "napsauta :guilabel:`Vastuuhenkilö` -kenttää ja valitse sopiva nimi "
+#~ "pudotusvalikosta."
+
+#~ msgid ""
+#~ "To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
+#~ "select an option from the drop-down menu in the :guilabel:`Docks "
+#~ "Location` field."
+#~ msgstr ""
+#~ "Määrittääksesi :ref:`laiturisijaintiin <inventory/shipping_receiving/"
+#~ "docks>`, valitse vaihtoehto :guilabel:`Laiturisijainti` -kentän "
+#~ "pudotusvalikosta."
+
+#~ msgid ""
+#~ "The :doc:`dispatch management system <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` feature in Odoo is used to plan and build "
+#~ "shipments. Assigning batches to loading docks ensures the right products "
+#~ "are pack into the appropriate trucks for delivery."
+#~ msgstr ""
+#~ ":doc:`Lähetyksenhallinnan <../../shipping_receiving/setup_configuration/"
+#~ "dispatch>` ominaisuutta Odoo-järjestelmässä käytetään lähetysten "
+#~ "suunnitteluun ja rakentamiseen. Erän määrittäminen lastauspaikoille "
+#~ "varmistaa, että oikeat tuotteet pakataan sopiviin kuorma-autoihin "
+#~ "toimitusta varten."
+
+#~ msgid ""
+#~ "Select a :guilabel:`Vehicle` from the drop-down. Making a selection in "
+#~ "this field automatically updates the :guilabel:`Vehicle Category` field."
+#~ msgstr ""
+#~ "Valitse :guilabel:`Ajoneuvo` pudotusvalikosta. Valinnan tekeminen tässä "
+#~ "kentässä päivittää automaattisesti :guilabel:`Ajoneuvoluokka` -kentän."
+
+#~ msgid "Enter a :guilabel:`Description` for this wave, if desired."
+#~ msgstr "Kirjoita tälle aallolle :guilabel:`Kuvaus`, jos haluat."
+
+#~ msgid ""
+#~ "The :guilabel:`Description` field is automatically generated "
+#~ "for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
+#~ msgstr ""
+#~ ":guilabel:`Kuvaus` -kenttä luodaan automaattisesti :ref:`automaattisille "
+#~ "aalloille <inventory/shipping_receiving/auto-waves>`."
+
+#~ msgid "Automatic waves"
+#~ msgstr "Automaattiset aallot"
+
+#~ msgid ""
+#~ "Waves can be automatically created and assigned based on different "
+#~ "criteria. The *Automatic Batches* option is defined on the *operation "
+#~ "type* level, which enables the creation of waves with distinct grouping "
+#~ "criteria for each operation type."
+#~ msgstr ""
+#~ "Aaltoja voidaan luoda ja määrittää automaattisesti eri kriteerien "
+#~ "perusteella. *Automaattiset erät* -vaihtoehto määritetään "
+#~ "*toimintotyypin* tasolla, mikä mahdollistaa aaltojen luomisen erilaisilla "
+#~ "ryhmittelykriteereillä kullekin toimintotyypille."
+
+#~ msgid ""
+#~ "To enable *Automatic Batches*, navigate to :menuselection:`Inventory app "
+#~ "--> Configuration --> Operation Types`, and select the desired operation "
+#~ "type (e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
+#~ "the :guilabel:`Batch & Wave Transfers` heading, tick "
+#~ "the :guilabel:`Automatic Batches` checkbox."
+#~ msgstr ""
+#~ "Ottaaksesi käyttöön *Automaattiset erät*, siirry "
+#~ "kohtaan :menuselection:`Varastointi-sovellus --> Asetukset --> "
+#~ "Toimintotyypit` ja valitse haluamasi toimintotyyppi "
+#~ "(esim. :guilabel:`Toimitus`, :guilabel:`Keräily` jne). "
+#~ "Valitse :guilabel:`Erä- ja aaltosiirrot` -otsikon "
+#~ "alla :guilabel:`Automaattiset erät` -valintaruutu."
+
+#~ msgid ""
+#~ "Then, select one or more :guilabel:`Wave Grouping` criteria by ticking "
+#~ "the appropriate checkbox. Even if more than one grouping option is "
+#~ "selected, only one wave is created."
+#~ msgstr ""
+#~ "Valitse sitten yksi tai useampi :guilabel:`Aaltojen ryhmittely` -kriteeri "
+#~ "valitsemalla sopiva valintaruutu. Vaikka useampi kuin yksi "
+#~ "ryhmittelyvaihtoehto valitaan, luodaan vain yksi aalto."
+
+#~ msgid "Automatic waves can be created based on the following criteria:"
+#~ msgstr ""
+#~ "Automaattisia aaltoja voidaan luoda seuraavien kriteerien perusteella:"
+
+#~ msgid ""
+#~ ":guilabel:`Product`: Split transfers by product, then group transfers "
+#~ "that have the same product."
+#~ msgstr ""
+#~ ":guilabel:`Tuote`: Jaa siirrot tuotteen mukaan ja ryhmittele sitten "
+#~ "siirrot, joilla on sama tuote."
+
+#~ msgid ""
+#~ ":guilabel:`Product Category`: Split transfers by product category, then "
+#~ "group transfers that have the same product category."
+#~ msgstr ""
+#~ ":guilabel:`Tuoteluokka`: Jaa siirrot tuoteluokan mukaan ja ryhmittele "
+#~ "sitten siirrot, joilla on sama tuoteluokka."
+
+#~ msgid ""
+#~ "The Automatic batches feature with the wave grouping option for product "
+#~ "category selected."
+#~ msgstr ""
+#~ "Automaattiset erät -ominaisuus, jossa on valittu aaltojen ryhmittely "
+#~ "tuoteluokan mukaan."
+
+#~ msgid ""
+#~ "To help the driver prepare, click the :guilabel:`Map` button at the top "
+#~ "of the batch or wave form to view delivery destinations on a map. "
+#~ "Selecting an individual delivery order pinpoints its location."
+#~ msgstr ""
+#~ "Kuljettajan avuksi valmistautumisessa klikkaa :guilabel:`Kartta`-"
+#~ "painiketta erä- tai aaltolomakkeen yläosassa nähdäksesi toimituskohteet "
+#~ "kartalla. Yksittäisen toimitustilauksen valitseminen osoittaa sen "
+#~ "sijainnin."
+
+#~ msgid ""
+#~ "In Odoo *Manufacturing*, products can be dismantled, and their components "
+#~ "returned to inventory, using *unbuild orders*. By using unbuild orders to "
+#~ "accomplish this task, inventory counts for the finished product and its "
+#~ "components remain accurate, based on the quantity of products dismantled, "
+#~ "and the quantity of components reclaimed."
+#~ msgstr ""
+#~ "Odoo *Tuotannossa* tuotteet voidaan purkaa ja niiden komponentit "
+#~ "palauttaa varastoon käyttämällä *purkutilauksia*. Käyttämällä "
+#~ "purkutilauksia tämän tehtävän suorittamiseen valmiin tuotteen ja sen "
+#~ "komponenttien varastomäärät pysyvät tarkkoina purettujen tuotteiden "
+#~ "määrän ja talteen otettujen komponenttien määrän perusteella."
+
+#~ msgid ""
+#~ "Begin filling out the new unbuild order by selecting "
+#~ "a :guilabel:`Product` to unbuild. After doing so, the :guilabel:`Bill of "
+#~ "Material` field auto-populates with the corresponding bill of materials "
+#~ "(BoM). If a different |BoM| should be used, click on the :guilabel:`Bill "
+#~ "of Material` field, and select it from the drop-down menu."
+#~ msgstr ""
+#~ "Aloita uuden purkutilauksen täyttäminen valitsemalla "
+#~ "purettava :guilabel:`Tuote`. Tämän jälkeen :guilabel:`Materiaaliluettelo` "
+#~ "-kenttä täyttyy automaattisesti vastaavalla materiaaliluettelolla. Jos "
+#~ "käytettävä |BoM| on eri, napsauta :guilabel:`Materiaaliluettelo` -kenttää "
+#~ "ja valitse se avautuvasta valikosta."
+
+#~ msgid ""
+#~ "Next, specify the :guilabel:`Quantity` of the product that is being "
+#~ "unbuilt."
+#~ msgstr "Määritä seuraavaksi purettavan tuotteen :guilabel:`Määrä`."
+
+#~ msgid ""
+#~ "If the product being unbuilt was originally manufactured in a specific "
+#~ "manufacturing order (MO), select it in the :guilabel:`Manufacturing "
+#~ "Order` field."
+#~ msgstr ""
+#~ "Jos purettava tuote on alun perin valmistettu tietyssä "
+#~ "tuotantotilauksessa, valitse se :guilabel:`Tuotantotilaus` -kentästä."
+
+#~ msgid ""
+#~ "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
+#~ "*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
+#~ "unbuild order, which can be used to specify the lot(s) or serial "
+#~ "number(s) of the product being unbuilt, if any are assigned."
+#~ msgstr ""
+#~ "*Erät ja sarjanumerot* -ominaisuuden ollessa käytössä *Varastointi*-"
+#~ "sovelluksen asetuksissa purkutilaukseen ilmestyy :guilabel:`Erä/"
+#~ "sarjanumero` -kenttä, jolla voidaan määrittää purettavan tuotteen erät "
+#~ "tai sarjanumerot, jos sellaisia on määritetty."
+
+#~ msgid ""
+#~ "If the Odoo database has been configured with multiple companies, "
+#~ "a :guilabel:`Company` field appears on the unbuild order, which can be "
+#~ "used to specify the company that owns the product being unbuilt."
+#~ msgstr ""
+#~ "Jos Odoo-tietokanta on määritetty useammalla yrityksellä, purkutilaukseen "
+#~ "ilmestyy :guilabel:`Yritys` -kenttä, jolla voidaan määrittää purettavan "
+#~ "tuotteen omistava yritys."
+
+#~ msgid ""
+#~ "Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
+#~ "button at the top of the order to confirm that it has been completed."
+#~ msgstr ""
+#~ "Kun tuote on lopulta purettu, napsauta tilauksen yläosassa "
+#~ "olevaa :guilabel:`Pura` -painiketta vahvistaaksesi sen valmistumisen."
+
+#~ msgid "A filled-out unbuild order."
+#~ msgstr "Täytetty purkutilaus."
+
+#~ msgid ""
+#~ "While it is possible to create unbuild orders for products that have zero "
+#~ "(or fewer) units on-hand, this is not advised, since it can lead to "
+#~ "inventory inconsistencies."
+#~ msgstr ""
+#~ "Vaikka on mahdollista luoda purkutilauksia tuotteille, joiden "
+#~ "varastosaldo on nolla (tai vähemmän), tätä ei suositella, koska se voi "
+#~ "johtaa varastoepäjohdonmukaisuuksiin."
+
+#~ msgid ""
+#~ "If an unbuild order is created for a product with zero (or fewer) units "
+#~ "on-hand, a pop-up window appears, warning the user that there is an "
+#~ "insufficient quantity to unbuild."
+#~ msgstr ""
+#~ "Jos purkutilaus luodaan tuotteelle, jonka varastosaldo on nolla (tai "
+#~ "vähemmän), näyttöön ilmestyy ponnahdusikkuna, joka varoittaa käyttäjää "
+#~ "riittämättömästä purettavasta määrästä."
+
+#~ msgid ""
+#~ "To ignore the warning, and proceed with the unbuild order, "
+#~ "click :guilabel:`Confirm` at the bottom of the pop-up window. To return "
+#~ "to the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+#~ msgstr ""
+#~ "Ohittaaksesi varoituksen ja jatkaaksesi purkutilauksen kanssa napsauta "
+#~ "ponnahdusikkunan alareunassa olevaa :guilabel:`Vahvista`. Palataksesi "
+#~ "vahvistamattomaan purkutilaukseen napsauta sen sijaan :guilabel:`Hylkää`."
+
+#~ msgid ""
+#~ "The insufficient quantity pop-up that appears after trying to confirm an "
+#~ "unbuild order\n"
+#~ "for a product with zero or fewer units on hand."
+#~ msgstr ""
+#~ "Riittämätön määrä -ponnahdusikkuna, joka ilmestyy yritettäessä vahvistaa "
+#~ "purkutilaus tuotteelle, jonka varastosaldo on nolla tai vähemmän."
+
+#~ msgid ""
+#~ "After completing an unbuild order, inventory counts automatically update, "
+#~ "based on the quantity of products unbuilt, and the quantity of components "
+#~ "reclaimed."
+#~ msgstr ""
+#~ "Kun purkutilaus on valmis, varastomäärät päivittyvät automaattisesti "
+#~ "purettujen tuotteiden ja takaisin saatujen komponenttien määrien "
+#~ "perusteella."
 
 #~ msgid ""
 #~ "Next, click the :icon:`fa-print` :guilabel:`Print` button and select "

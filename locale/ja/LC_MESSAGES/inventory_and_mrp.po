@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:11+0000\n"
+"POT-Creation-Date: 2026-12-04 17:30+0000\n"
 "PO-Revision-Date: 2026-12-02 09:33+0000\n"
 "Last-Translator: \"Junko Augias (juau)\" <juau@odoo.com>\n"
 "Language-Team: Japanese <https://translate.odoo.com/projects/odoo-20-doc/"
@@ -189,7 +189,6 @@ msgstr "カウント作業が割当てられたバーコードダッシュボー
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.rst:32
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:19
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:48
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:36
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:49
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst:20
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.rst:36
@@ -20254,9 +20253,9 @@ msgid ""
 "process. It is best suited for warehouses with high order volumes where "
 "organization and speed are critical."
 msgstr ""
-"クラスタピッキングは、\\ :doc:`バッチピッキング <batch>`\\ の効率性と"
-"ピッキングプロセス中の即時仕分けを組み合わせた高度なピッキング方法です。整理"
-"とスピードが重要となる、オーダ量の多い倉庫に最適です。"
+"クラスタピッキングは、\\ :doc:`バッチピッキング <batch>`\\ の効率性とピッキン"
+"グプロセス中の即時仕分けを組み合わせた高度なピッキング方法です。整理とスピー"
+"ドが重要となる、オーダ量の多い倉庫に最適です。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:14
 msgid ""
@@ -20368,7 +20367,6 @@ msgstr ""
 "と :guilabel:`複数ステップルート` オプションもチェックする必要があります。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:61
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:48
 msgid ""
 "*Storage locations* allow products to be stored in specific locations they "
 "can be picked from, while *multi-step routes* enable the picking operation "
@@ -20598,323 +20596,6 @@ msgstr ""
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:166
 msgid "Example of processing cluster pickings in *Inventory*."
 msgstr "*在庫*のクラスターピッキングの処理例。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:3
-msgid "Wave transfers"
-msgstr "ウェーブ転送"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:7
-msgid ""
-"While a batch transfer is a group of several pickings, a **wave transfer** "
-"contains certain parts of different pickings. In Odoo, wave transfers are "
-"batch transfers with an extra step: transfers are split before being grouped "
-"in a batch."
-msgstr ""
-"一括転送は複数のピックアップのグループですが、**ウェーブ転送** は異なるピック"
-"アップの特定のパーツを含みます。 Odooでは、ウェーブ転送は追加のステップを含む"
-"一括転送です。転送はバッチにグループ化される前に分割されます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:11
-msgid ""
-"Wave picking is ideal for warehouses that need to optimize the handling of "
-"high order volumes while managing complex picking criteria. With wave "
-"transfers, orders are grouped into waves based on factors like product "
-"location, category, or scheduled shipping times. Each wave is assigned to a "
-"different employee for the most efficient execution."
-msgstr ""
-"ウェーブピッキングは、大量の注文を最適に処理しながら、複雑なピッキング基準を"
-"管理する必要がある倉庫に最適です。 ウェーブ転送では、プロダクトのロケーショ"
-"ン、カテゴリ、または出荷予定時間などの要因に基づいてオーダがグループ化されま"
-"す。 最も効率的に実行できるよう、各ウェーブは異なる従業員に割当てられます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:16
-msgid ""
-"Wave picking is particularly useful for operations where multiple sales "
-"orders (SOs), or a single order, must be picked across different waves. This "
-"approach enables flexible scheduling, allowing warehouses to align picking "
-"activities with shipping deadlines, or resource availability."
-msgstr ""
-"複数の販売オーダ(SO)または単一のオーダを異なる複数ウェーブからピッキングする"
-"必要があるオペレーションでは、特にウェーブピッキングが有効です。このアプロー"
-"チにより柔軟なスケジューリングが可能になり、倉庫はピッキング活動を出荷期限や"
-"リソース空き状況と一致させることができます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:21
-msgid "|SO| 1 calls for one apple and one orange"
-msgstr "|SO| 1要求 1リンゴ、1オレンジ"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:22
-msgid "|SO| 2 calls for one apple and one banana"
-msgstr "|SO| 2要求 1リンゴ、1バナナ"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:23
-msgid "|SO| 3 calls for one apple, one orange, and two bananas"
-msgstr "|SO| 3要求 1リンゴ、1オレンジ、2バナナ"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:25
-msgid ""
-"Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. A "
-"warehouse employee is assigned to the wave, and is provided with the "
-"following instructions:"
-msgstr ""
-"りんごは棚A、オレンジは棚B、バナナは棚Cに保管されています。倉庫作業員はウェー"
-"ブに割当てられ、以下の指示が与えられます:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:28
-msgid ""
-"Shelf A: Pick three apples. Place them into a central cart designated for "
-"the wave."
-msgstr "棚A: リンゴ3個をピッキングし、中央のウェーブ用カートに入れて下さい。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:29
-msgid "Shelf B: Pick two oranges. Add them to the same cart."
-msgstr "棚B: オレンジを2個ピッキングし、同じカートに追加して下さい。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:30
-msgid "Shelf C: Pick three bananas. Add them to the cart."
-msgstr "棚C: バナナを3本ピッキングし、カートに入れて下さい。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:32
-msgid ""
-"The employee then takes the cart to the sorting/packing station. Items are "
-"then sorted and packed into individual orders."
-msgstr ""
-"次に、従業員がカートを仕分け/梱包ステーションに運びます。 アイテムはその後、"
-"個々のオーダに仕分けられ、梱包されます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:38
-msgid ""
-"To enable wave picking, begin by navigating to :menuselection:`Inventory --> "
-"Configuration --> Settings`. In the :guilabel:`Operations` section, tick "
-"the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable the "
-"setting."
-msgstr ""
-"ウェーブピッキングを有効にするには、まず最初に :menuselection:`在庫 --> 設定 "
-"--> 管理設定` に移動します。 :guilabel:`オペレーション` セクション"
-"で、:guilabel:`バッチ、ウェーブ、クラスタ転送` チェックボックスをオンにして設"
-"定を有効にします。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:42
-msgid ""
-"View of Odoo Inventory app settings to enable the wave transfers option."
-msgstr "Odoo在庫アプリの設定でウェーブ転送オプションを有効にします。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:45
-msgid ""
-"Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
-"options, under the :guilabel:`Warehouse` heading, must also be checked on "
-"this settings page."
-msgstr ""
-"次に、この管理設定ページでも、:guilabel:`倉庫` の見出しの下にある :guilabel:`"
-"保管場所` と :guilabel:`複数ステップルート` のオプションも確認する必要があり"
-"ます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:51
-msgid "Then, click :guilabel:`Save` to save the changes."
-msgstr "次に、:guilabel:`保存` をクリックして変更を保存します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:54
-msgid "Create a wave"
-msgstr "ウェーブを作成する"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:56
-msgid ""
-"Wave transfers can only contain product lines from transfers of the same "
-"operation type. To view all the transfers and product lines in a specific "
-"operation, navigate to the :menuselection:`Inventory app`. Find the desired "
-"Kanban card, then click the :icon:`fa-ellipsis-v` :guilabel:`(vertical "
-"ellipsis)` icon to open the options menu. Under :guilabel:`New`, "
-"click :guilabel:`Prepare Wave`."
-msgstr ""
-"ウェーブ転送には、同じオペレーションタイプの転送からのプロダクト明細のみ含め"
-"ることができます。特定のオペレーションの転送とプロダクト明細を全て表示するに"
-"は、:menuselection:`在庫アプリ` に移動します。目的のかんばんカードを見つ"
-"け、:icon:`fa-ellipsis-v` :guilabel:`(縦三点リーダ)` アイコンをクリックしてオ"
-"プションメニューを開きます。:guilabel:`新規作成` の下にある :guilabel:`ウェー"
-"ブを準備` をクリックします。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:62
-msgid "How to get an operation type's list of operations."
-msgstr "オペレーションタイプのオペレーションリストの入手方法"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:66
-msgid "Create a new wave"
-msgstr "新規ウェーブを作成する"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:68
-msgid ""
-"On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
-"source location. Select the checkboxes for the product lines that should be "
-"added. Then, click :guilabel:`Add to Wave`."
-msgstr ""
-":guilabel:`ウェーブを準備` ポップアップ画面では、移動明細がソース別にグループ"
-"化されています。追加するプロダクトのチェックボックスを選択します。次"
-"に、:guilabel:`ウェーブに追加` をクリックします。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:71
-msgid "Select lines to add to the wave."
-msgstr "ウェーブに追加するラインを選択します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:75
-msgid ""
-"Use the :guilabel:`Filters` in the search bar to group lines with the same "
-"product, location, carrier, etc."
-msgstr ""
-"検索バーの:guilabel:`フィルタ` を使用して、同じプロダクト、場所、配送業者など"
-"の明細をグループ化します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:79
-msgid "Add products to an existing wave"
-msgstr "プロダクトを既存のウェーブに追加する"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:81
-msgid ""
-"To add products to an existing wave, navigate to :menuselection:`Inventory --"
-"> Operations --> Wave Transfers`. Click on the appropriate wave from the "
-"list to open it."
-msgstr ""
-"既存のウェーブにプロダクトを追加するには、:menuselection:`在庫 --> オペレー"
-"ション --> ウェーブ転送` に移動します。 リストから該当するウェーブをクリック"
-"して開きます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:84
-msgid ""
-"Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a line`. "
-"Then, in the :guilabel:`Product` field, search for the desired product."
-msgstr ""
-":guilabel:`詳細オペレーション` タブで、:guilabel:`明細追加` をクリックしま"
-"す。次に、:guilabel:`プロダクト` フィールドで、希望するプロダクトを検索しま"
-"す。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:88
-msgid "Process a wave"
-msgstr "ウェーブを処理する"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:90
-msgid ""
-"To view all wave transfers and their statuses, go "
-"to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
-"the appropriate wave from the list to open it."
-msgstr ""
-"全てのウェーブ転送とそのステータスを表示するには、:menuselection:`在庫 --> オ"
-"ペレーション --> ウェーブ転送` に移動します。 リストから該当するウェーブをク"
-"リックして開きます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:93
-msgid ""
-"To assign the wave to a specific employee, click the :guilabel:`Responsible` "
-"field and select the appropriate name from the drop-down list."
-msgstr ""
-"特定の従業員にウェーブを割当てるには、:guilabel:`担当者` フィールドをクリック"
-"し、ドロップダウンリストから該当する名前を選択します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:96
-msgid ""
-"To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
-"select an option from the drop-down menu in the :guilabel:`Docks Location` "
-"field."
-msgstr ""
-":ref:`ドックロケーション <inventory/shipping_receiving/docks>` を指定するに"
-"は、:guilabel:`ドックロケーション` フィールドのドロップダウンメニューからオプ"
-"ションを選択します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:100
-msgid ""
-"The :doc:`dispatch management system <../../shipping_receiving/"
-"setup_configuration/dispatch>` feature in Odoo is used to plan and build "
-"shipments. Assigning batches to loading docks ensures the right products are "
-"pack into the appropriate trucks for delivery."
-msgstr ""
-"Odooの :doc:`発送管理システム <../../shipping_receiving/setup_configuration/"
-"dispatch>` 機能は、配送の計画と構築に使用されます。 バッチを積込みドックに割"
-"当てることで、適切なプロダクトが配送用の適切なトラックに確実に積込まれます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:104
-msgid ""
-"Select a :guilabel:`Vehicle` from the drop-down. Making a selection in this "
-"field automatically updates the :guilabel:`Vehicle Category` field."
-msgstr ""
-"ドロップダウンから :guilabel:`車両` を選択します。このフィールドで選択を行う"
-"と、:guilabel:`車両カテゴリ` フィールドが自動的に更新されます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:107
-msgid "Enter a :guilabel:`Description` for this wave, if desired."
-msgstr "必要に応じて、このウェーブの :guilabel:`説明` を入力して下さい。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:110
-msgid ""
-"The :guilabel:`Description` field is automatically generated "
-"for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
-msgstr ""
-":guilabel:`説明` フィールドは :ref:`自動ウェーブ <inventory/"
-"shipping_receiving/auto-waves>` 用に自動的に生成されます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:116
-msgid "Automatic waves"
-msgstr "自動ウェーブ"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:118
-msgid ""
-"Waves can be automatically created and assigned based on different criteria. "
-"The *Automatic Batches* option is defined on the *operation type* level, "
-"which enables the creation of waves with distinct grouping criteria for each "
-"operation type."
-msgstr ""
-"異なる基準に基づいて、ウェーブを自動的に作成し、割当てることができます。 *自"
-"動バッチ* オプションは、*オペレーションタイプ* レベルで定義され、各オペレー"
-"ションタイプに異なるグループ化基準でウェーブを作成することができます。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:122
-msgid ""
-"To enable *Automatic Batches*, navigate to :menuselection:`Inventory app --> "
-"Configuration --> Operation Types`, and select the desired operation type "
-"(e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
-"the :guilabel:`Batch & Wave Transfers` heading, tick "
-"the :guilabel:`Automatic Batches` checkbox."
-msgstr ""
-"*自動バッチ* を有効にするには、:menuselection:`在庫アプリ --> 設定 --> オペ"
-"レーションタイプ` に移動し、希望するオペレーションタイプ(例：:guilabel:`配送"
-"`、:guilabel:`ピック` など) を選択します。 :guilabel:`バッチ＆ウェーブ転送` "
-"の見出しの下にある :guilabel:`自動バッチ` チェックボックスにチェックを入れま"
-"す。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:127
-msgid ""
-"Then, select one or more :guilabel:`Wave Grouping` criteria by ticking the "
-"appropriate checkbox. Even if more than one grouping option is selected, "
-"only one wave is created."
-msgstr ""
-"次に、適切なチェックボックスをオンにして、1つまたは複数の :guilabel:`ウェーブ"
-"グループ化` 条件を選択します。複数のグループ化オプションを選択した場合でも、"
-"作成されるのは1つのウェーブのみです。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:130
-msgid "Automatic waves can be created based on the following criteria:"
-msgstr "ウェーブは、以下の基準に基づいて作成することができます:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:132
-msgid ""
-":guilabel:`Product`: Split transfers by product, then group transfers that "
-"have the same product."
-msgstr ""
-":guilabel:`プロダクト`: プロダクト別に転送を分割し、同じプロダクトを持つ転送"
-"をグループ化します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:133
-msgid ""
-":guilabel:`Product Category`: Split transfers by product category, then "
-"group transfers that have the same product category."
-msgstr ""
-":guilabel:`プロダクトカテゴリ`: プロダクトカテゴリ別に転送を分割し、同じプロ"
-"ダクトカテゴリを持つ転送をグループ化します。"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:136
-msgid ""
-"The Automatic batches feature with the wave grouping option for product "
-"category selected."
-msgstr ""
-"プロダクトカテゴリを選択したウェーブグループ化オプション付きの自動バッチ機"
-"能。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid ""
@@ -25319,12 +25000,9 @@ msgstr "配送ルートを準備する"
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:272
 msgid ""
 "To help the driver prepare, click the :guilabel:`Map` button at the top of "
-"the batch or wave form to view delivery destinations on a map. Selecting an "
+"the batch form to view delivery destinations on a map. Selecting an "
 "individual delivery order pinpoints its location."
 msgstr ""
-"ドライバーが準備できるように、バッチまたはウェーブの上部にある :guilabel:`地"
-"図` ボタンをクリックして、配送先を地図上に表示します。個々の出荷オーダを選択"
-"すると、その場所が特定されます。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:276
 msgid ""
@@ -26902,6 +26580,17 @@ msgid ""
 msgstr ""
 "ステージングデータベースからはFedExの配送やリクエストを作成できません。配送を"
 "作成するには、本番データベースを使用する必要があります。"
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:169
+msgid "Support"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:171
+msgid ""
+"If you encounter issues while setting up or working with the FedEx "
+"connector, contact `Odoo support <https://www.odoo.com/help>`_. Odoo will "
+"contact FedEx if necessary."
+msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:3
 msgid "Shipping cost invoicing"
@@ -35198,8 +34887,8 @@ msgid ""
 msgstr ""
 "処理中にプロダクトを廃棄するには、\\ :menuselection:`在庫アプリ`\\ に移動しま"
 "す。\\ :guilabel:`在庫概要`\\ から、処理のタスクカードにある\\ :guilabel:`# "
-"処理待ち`\\ ボタンをクリックします (例えば、\\ :guilabel:`5 件の入荷`\\ を\\ "
-":guilabel:`入荷`\\ カード上でクリックします)。"
+"処理待ち`\\ ボタンをクリックします (例えば、\\ :guilabel:`5 件の入荷`\\ を"
+"\\ :guilabel:`入荷`\\ カード上でクリックします)。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/scrap_inventory.rst:78
 msgid "# To Receive button on Receipts task card on Inventory Overview page."
@@ -39199,8 +38888,8 @@ msgid ""
 "location and the deliveries of sales orders made from another company's "
 "warehouse."
 msgstr ""
-"このレポートには、\\ `Inter-company transit`\\ ロケーションへの完了した移動と"
-"、別会社の倉庫から行われた販売オーダの配送が一覧表示されます。"
+"このレポートには、\\ `Inter-company transit`\\ ロケーションへの完了した移動"
+"と、別会社の倉庫から行われた販売オーダの配送が一覧表示されます。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:236
 msgid "List of inter-company moves."
@@ -39652,8 +39341,8 @@ msgid ""
 "If the stock was confirmed to be manufactured, navigate to the replenishing |"
 "MO| and click :guilabel:`Produce` to produce the finished product."
 msgstr ""
-"在庫を製造することが確認されている場合は、補充元の\\ |MO|\\ に移動し、\\ "
-":guilabel:`製造`\\ をクリックして完成品を製造します。"
+"在庫を製造することが確認されている場合は、補充元の\\ |MO|\\ に移動し、"
+"\\ :guilabel:`製造`\\ をクリックして完成品を製造します。"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/allocation_report.rst:261
 msgid ""
@@ -48775,9 +48464,9 @@ msgid ""
 "to :menuselection:`Manufacturing app --> Operations --> Manufacturing "
 "Orders`. Click :guilabel:`New` to create a new |MO|."
 msgstr ""
-"ロットまたはシリアル番号で追跡されるプロダクトを製造するには、\\ "
-":menuselection:`製造アプリ --> 処理 --> 製造オーダ`\\ に移動します。\\ "
-":guilabel:`新規`\\ をクリックして、新しい\\ |MO|\\ を作成します。"
+"ロットまたはシリアル番号で追跡されるプロダクトを製造するには、"
+"\\ :menuselection:`製造アプリ --> 処理 --> 製造オーダ`\\ に移動します。"
+"\\ :guilabel:`新規`\\ をクリックして、新しい\\ |MO|\\ を作成します。"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/basic_setup/manufacturing_work_orders.rst:339
 msgid ""
@@ -55988,9 +55677,9 @@ msgid ""
 "By default, this list is filtered by |MOs| that have the :guilabel:`To Do` "
 "status. Clear this filter to show completed |MOs|."
 msgstr ""
-"デフォルトでは、このリストは\\ |MOs|\\ のうち、\\ :guilabel:`要対応`\\ "
-"ステータスのものにフィルタリングされています。完了した\\ |MOs|\\ を表示するに"
-"は、このフィルタをクリアします。"
+"デフォルトでは、このリストは\\ |MOs|\\ のうち、\\ :guilabel:`要対応`\\ ステー"
+"タスのものにフィルタリングされています。完了した\\ |MOs|\\ を表示するには、こ"
+"のフィルタをクリアします。"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/scrap_manufacturing.rst:61
 msgid ""
@@ -56044,8 +55733,8 @@ msgid ""
 "To record a reason the product or component is being scrapped, add it in "
 "the :guilabel:`Scrap Reason` field."
 msgstr ""
-"プロダクトまたは構成品が廃棄される理由を記録するには、\\ :guilabel:`廃棄理"
-"由`\\ フィールドに追加します。"
+"プロダクトまたは構成品が廃棄される理由を記録するには、\\ :guilabel:`廃棄理由"
+"`\\ フィールドに追加します。"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/scrap_manufacturing.rst:97
 msgid ""
@@ -56149,6 +55838,7 @@ msgid "From the Manufacturing Orders page"
 msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst:44
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
 msgid ""
 "Navigate to :menuselection:`Manufacturing app --> Operations --> "
 "Manufacturing Orders`."
@@ -56323,7 +56013,7 @@ msgstr ""
 msgid "Unbuild orders"
 msgstr "解体オーダ"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:7
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:8
 msgid ""
 "In some cases, it is necessary to dismantle manufactured products into their "
 "individual components. This may be required if too many units of a product "
@@ -56334,24 +56024,73 @@ msgstr ""
 "は、プロダクトの製造数が多すぎる場合や、あるプロダクトの構成品を別のプロダク"
 "トの製造に再利用する必要がある場合に必要となります。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:11
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:12
 msgid ""
-"In Odoo *Manufacturing*, products can be dismantled, and their components "
-"returned to inventory, using *unbuild orders*. By using unbuild orders to "
+"In Odoo **Manufacturing**, products can be dismantled and their components "
+"returned to inventory using *unbuild orders*. By using unbuild orders to "
 "accomplish this task, inventory counts for the finished product and its "
-"components remain accurate, based on the quantity of products dismantled, "
-"and the quantity of components reclaimed."
+"components remain accurate based on the quantity of products dismantled and "
+"the quantity of components reclaimed."
 msgstr ""
-"Odoo *製造* では、プロダクトを分解し、その構成品を在庫に戻すことができます。"
-"分解オーダを使用してこの作業を行うことで、分解されたプロダクトの数量と再利用"
-"された構成品の数量を基に、完成品およびその構成品の在庫数量を正確に保つことが"
-"できます。"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:17
+msgid "Unbuild orders typically follow the same process:"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+msgid ":ref:`Create an unbuild order <manufacturing/unbuild_orders/create>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:20
+msgid ""
+":ref:`Complete the unbuild order form <manufacturing/unbuild_orders/complete-"
+"form>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:21
+msgid ""
+":ref:`Optional: Scrap unusable components <manufacturing/unbuild_orders/"
+"scrap>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:26
 msgid "Create unbuild order"
 msgstr "解体オーダを作成する"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:28
+msgid ""
+"A new unbuild order can be created in two ways: :ref:`From a manufacturing "
+"order <manufacturing/unbuild_orders/mo>` and by :ref:`using the Unbuild "
+"Orders page <manufacturing/unbuild_orders/u-o-page>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:35
+msgid "From the manufacturing order"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:37
+msgid "Create an unbuild order from a manufacturing order (MO):"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:40
+msgid "Open an |MO| to unbuild."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:41
+msgid ""
+"Click the :icon:`more_vert` :guilabel:`(Actions)` icon at the top of the "
+"screen and select :guilabel:`Unbuild`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:43
+msgid ":ref:`Complete the form <manufacturing/unbuild_orders/complete-form>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:48
+msgid "Use the Unbuild Orders page"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
 msgid ""
 "A new unbuild order can be created by navigating "
 "to :menuselection:`Manufacturing app --> Operations --> Unbuild Orders`, and "
@@ -56360,20 +56099,42 @@ msgstr ""
 "新しい解体オーダは、:menuselection:`製造アプリ --> 工程 --> 解体オーダ` に移"
 "動し、:guilabel:`新規` をクリックすることで作成できます。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:22
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
 msgid ""
-"Begin filling out the new unbuild order by selecting a :guilabel:`Product` "
-"to unbuild. After doing so, the :guilabel:`Bill of Material` field auto-"
-"populates with the corresponding bill of materials (BoM). If a different |"
-"BoM| should be used, click on the :guilabel:`Bill of Material` field, and "
-"select it from the drop-down menu."
+"Then, :ref:`complete the form <manufacturing/unbuild_orders/complete-form>`."
 msgstr ""
-"解体する :guilabel:`プロダクト` を選択して、新しい解体オーダの入力を開始しま"
-"す。 そうすると、 :guilabel:`部品表` フィールドに該当する部品表 (BoM) が自動"
-"的に入力されます。 別の部品表を使用する場合は、 :guilabel:`部品表` フィールド"
-"をクリックし、ドロップダウンメニューから選択します。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:27
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+msgid "Complete the form"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:60
+msgid "Begin filling out the unbuild order."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:62
+msgid ""
+"If necessary, specify a :guilabel:`Product` and :guilabel:`Bill of "
+"Materials`:"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+msgid ""
+"If creating an unbuild order from an |MO|, the :guilabel:`Product` "
+"and :guilabel:`Bill of Material` fields are completed already."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:66
+msgid ""
+"If working from the *Unbuild Orders* page, begin filling out the new unbuild "
+"order by selecting a :guilabel:`Product` to unbuild. After doing so, "
+"the :guilabel:`Bill of Material` field auto-populates with the corresponding "
+"bill of materials (BoM). If a different |BoM| should be used, click on "
+"the :guilabel:`Bill of Material` field, and select it from the drop-down "
+"menu."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:70
 msgid ""
 "Alternatively, a specific |BoM| can be selected in the :guilabel:`Bill of "
 "Material` field before selecting a product, which causes the corresponding "
@@ -56383,21 +56144,17 @@ msgstr ""
 "表を選択することもできます。これにより、対応するプロダクトが  :guilabel:`プロ"
 "ダクト` フィールドに自動入力されます。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:31
-msgid ""
-"Next, specify the :guilabel:`Quantity` of the product that is being unbuilt."
-msgstr "次に、解体されるプロダクトの :guilabel:`数量` を指定します。"
-
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:33
-msgid ""
-"If the product being unbuilt was originally manufactured in a specific "
-"manufacturing order (MO), select it in the :guilabel:`Manufacturing Order` "
-"field."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:74
+msgid "Specify the :guilabel:`Quantity` of the product that is being unbuilt."
 msgstr ""
-"組み立て解除されたプロダクトが特定の製造オーダ (MO)で製造されたものである場合"
-"は、:guilabel:`製造オーダ` フィールドで選択します。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:36
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:75
+msgid ""
+"If the product being unbuilt was originally manufactured in a specific |MO|, "
+"select it in the :guilabel:`Manufacturing Order` field."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
 msgid ""
 "In the :guilabel:`Source Location` field, select the location where the "
 "product being unbuilt is currently stored."
@@ -56405,7 +56162,7 @@ msgstr ""
 ":guilabel:`移動元ロケーション` フィールドで、アンビルドされるプロダクトが現在"
 "保存されているロケーションを選択します。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:79
 msgid ""
 "In the :guilabel:`Destination Location` field, select the location where the "
 "reclaimed components are stored after the unbuild order is completed."
@@ -56413,89 +56170,64 @@ msgstr ""
 ":guilabel:`移動先ロケーション` フィールドで、解体オーダが完了した後に回収され"
 "た構成品が保存されるロケーションを選択します。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:42
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:81
 msgid ""
 "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
-"*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
-"unbuild order, which can be used to specify the lot(s) or serial number(s) "
-"of the product being unbuilt, if any are assigned."
+"**Inventory** app, a :guilabel:`Lot/Serial Number` field appears on the "
+"unbuild order, which can be used to specify the lots or serial numbers of "
+"the product being unbuilt, if any are assigned."
 msgstr ""
-"*ロット/シリアル番号* 機能が *在庫* アプリの設定で有効になっている場合、解体"
-"オーダに :guilabel:`ロット/シリアル番号` フィールドが表示され、割当てがある場"
-"合には、解体されるプロダクトのロットまたはシリアル番号を指定するために使用す"
-"ることができます。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:46
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:84
 msgid ""
 "If the Odoo database has been configured with multiple companies, "
-"a :guilabel:`Company` field appears on the unbuild order, which can be used "
-"to specify the company that owns the product being unbuilt."
+"a :guilabel:`Company` field appears on the unbuild order. Use this field to "
+"specify the company that owns the product being unbuilt."
 msgstr ""
-"Odooデータベースが複数の会社で設定されている場合、解体オーダに :guilabel:`会"
-"社` フィールドが表示され、解体されるプロダクトの所有会社を指定するために使用"
-"できます。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
 msgid ""
-"Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
-"button at the top of the order to confirm that it has been completed."
+"After the product has been unbuilt, click the :guilabel:`Unbuild` button at "
+"the top of the order to confirm that it has been completed."
 msgstr ""
-"最後に、プロダクトが解体されたら、オーダの上部にある :guilabel:`解体` ボタン"
-"をクリックして、解体が完了したことを確認します。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
-msgid "A filled-out unbuild order."
-msgstr "記入済みの解体オーダ"
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:90
+msgid "A completed unbuild order form."
+msgstr ""
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:94
 msgid ""
 "While it is possible to create unbuild orders for products that have zero "
-"(or fewer) units on-hand, this is not advised, since it can lead to "
+"(or fewer) units on-hand, this is not advised because it can lead to "
 "inventory inconsistencies."
 msgstr ""
-"手持在庫がゼロ(またはそれ以下)のプロダクトに対して解体オーダを作成することは"
-"可能ですが、これは在庫の不整合につながる可能性があるため、お勧めできません。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:61
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:97
 msgid ""
 "If an unbuild order is created for a product with zero (or fewer) units on-"
-"hand, a pop-up window appears, warning the user that there is an "
-"insufficient quantity to unbuild."
+"hand, a pop-up window appears to warn the user that there is an insufficient "
+"quantity to unbuild."
 msgstr ""
-"手持在庫がゼロ(またはそれ以下)のプロダクトに対して解体オーダが作成された場"
-"合、解体に必要な数量が不足していることを警告するポップアップウィンドウが表示"
-"されます。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:100
 msgid ""
-"To ignore the warning, and proceed with the unbuild order, "
+"To ignore the warning and proceed with the unbuild order, "
 "click :guilabel:`Confirm` at the bottom of the pop-up window. To return to "
-"the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+"the unconfirmed unbuild order, click :guilabel:`Discard` instead."
 msgstr ""
-"警告を無視して解体オーダを進めるには、ポップアップウィンドウの下部にあ"
-"る :guilabel:`確認` をクリックします。解体オーダを未確認の状態に戻すには、代"
-"わりに :guilabel:`廃棄` をクリックします。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:68
-msgid ""
-"The insufficient quantity pop-up that appears after trying to confirm an "
-"unbuild order\n"
-"for a product with zero or fewer units on hand."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:104
+msgid "The insufficient quantity pop-up."
 msgstr ""
-"手持在庫がゼロまたはそれ以下の数量のプロダクトの解体オーダを確認しようとした"
-"後に表示される\n"
-"数量不足のポップアップ"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:73
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:107
 msgid ""
-"After completing an unbuild order, inventory counts automatically update, "
-"based on the quantity of products unbuilt, and the quantity of components "
+"After completing an unbuild order, inventory counts automatically update "
+"based on the quantity of products unbuilt and the quantity of components "
 "reclaimed."
 msgstr ""
-"解体オーダを完了すると、在庫数は自動的に更新され、解体されたプロダクトの数量"
-"と再利用された構成品の数量を基に更新されます。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:111
 msgid ""
 "A `Coat Rack` product is comprised of one `Wooden Pole` component and six "
 "`Wooden Dowel` components."
@@ -56503,7 +56235,7 @@ msgstr ""
 "プロダクト `コートラック` は、 `木製ポール` 1本と `木製ダボ` 6本で構成されて"
 "います。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:80
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:114
 msgid ""
 "An unbuild order is created for one unit of the `Coat Rack`. Once the order "
 "is completed, the on-hand quantity of `Coat Racks` decreases by one, while "
@@ -56514,11 +56246,11 @@ msgstr ""
 "ラック` の手持在庫が1本減少し、 `木製ポール` と `木製ダボ` の手持在庫がそれぞ"
 "れ1本と6本増加します。"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:85
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:121
 msgid "Scrap unusable components"
 msgstr "使用できない構成品を廃棄する"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:123
 msgid ""
 "In some cases, components may be unusable after the unbuilding process is "
 "completed. To ensure that inventory counts accurately reflect the quantity "
@@ -56769,8 +56501,8 @@ msgid ""
 "time period is updated with the previous period's :guilabel:`= Forecasted "
 "Stock`."
 msgstr ""
-"どの期間についても、\\ :guilabel:`- 予測需要`\\ および\\ :guilabel:`+ 補充`\\"
-" のセルを手動で調整できます。これにより、式に従って\\ :guilabel:`= 予測在"
+"どの期間についても、\\ :guilabel:`- 予測需要`\\ および\\ :guilabel:`+ 補充"
+"`\\ のセルを手動で調整できます。これにより、式に従って\\ :guilabel:`= 予測在"
 "庫`\\ のセルに表示される値が更新されます。それに応じて、後続の各期間の開始在"
 "庫数量も、前期間の\\ :guilabel:`= 予測在庫`\\ で更新されます。"
 
@@ -63197,9 +62929,9 @@ msgid ""
 "the :guilabel:`Vendor`, :guilabel:`Unit Price`, and :guilabel:`Quantity` of "
 "the product to auto-populate this information on an |RfQ|."
 msgstr ""
-"プロダクトフォームの\\ *購買*\\ タブで、プロダクトの\\ :guilabel:`仕入先`\\ "
-"、\\ :guilabel:`単価`\\ 、および\\ :guilabel:`数量`\\ を入力すると、この情報"
-"が\\ |RfQ|\\ に自動入力されます。"
+"プロダクトフォームの\\ *購買*\\ タブで、プロダクトの\\ :guilabel:`仕入先"
+"`\\ 、\\ :guilabel:`単価`\\ 、および\\ :guilabel:`数量`\\ を入力すると、この"
+"情報が\\ |RfQ|\\ に自動入力されます。"
 
 #: ../../export/content/applications/inventory_and_mrp/purchase/products/pricelist.rst:35
 msgid ""
@@ -67589,6 +67321,406 @@ msgid ""
 msgstr ""
 "配送が処理され、プロダクトが顧客に返送されたら、:guilabel:`検証` をクリックし"
 "て配送を検証します。"
+
+#~ msgid "Wave transfers"
+#~ msgstr "ウェーブ転送"
+
+#~ msgid ""
+#~ "While a batch transfer is a group of several pickings, a **wave "
+#~ "transfer** contains certain parts of different pickings. In Odoo, wave "
+#~ "transfers are batch transfers with an extra step: transfers are split "
+#~ "before being grouped in a batch."
+#~ msgstr ""
+#~ "一括転送は複数のピックアップのグループですが、**ウェーブ転送** は異なる"
+#~ "ピックアップの特定のパーツを含みます。 Odooでは、ウェーブ転送は追加のス"
+#~ "テップを含む一括転送です。転送はバッチにグループ化される前に分割されます。"
+
+#~ msgid ""
+#~ "Wave picking is ideal for warehouses that need to optimize the handling "
+#~ "of high order volumes while managing complex picking criteria. With wave "
+#~ "transfers, orders are grouped into waves based on factors like product "
+#~ "location, category, or scheduled shipping times. Each wave is assigned to "
+#~ "a different employee for the most efficient execution."
+#~ msgstr ""
+#~ "ウェーブピッキングは、大量の注文を最適に処理しながら、複雑なピッキング基準"
+#~ "を管理する必要がある倉庫に最適です。 ウェーブ転送では、プロダクトのロケー"
+#~ "ション、カテゴリ、または出荷予定時間などの要因に基づいてオーダがグループ化"
+#~ "されます。 最も効率的に実行できるよう、各ウェーブは異なる従業員に割当てら"
+#~ "れます。"
+
+#~ msgid ""
+#~ "Wave picking is particularly useful for operations where multiple sales "
+#~ "orders (SOs), or a single order, must be picked across different waves. "
+#~ "This approach enables flexible scheduling, allowing warehouses to align "
+#~ "picking activities with shipping deadlines, or resource availability."
+#~ msgstr ""
+#~ "複数の販売オーダ(SO)または単一のオーダを異なる複数ウェーブからピッキングす"
+#~ "る必要があるオペレーションでは、特にウェーブピッキングが有効です。このアプ"
+#~ "ローチにより柔軟なスケジューリングが可能になり、倉庫はピッキング活動を出荷"
+#~ "期限やリソース空き状況と一致させることができます。"
+
+#~ msgid "|SO| 1 calls for one apple and one orange"
+#~ msgstr "|SO| 1要求 1リンゴ、1オレンジ"
+
+#~ msgid "|SO| 2 calls for one apple and one banana"
+#~ msgstr "|SO| 2要求 1リンゴ、1バナナ"
+
+#~ msgid "|SO| 3 calls for one apple, one orange, and two bananas"
+#~ msgstr "|SO| 3要求 1リンゴ、1オレンジ、2バナナ"
+
+#~ msgid ""
+#~ "Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. "
+#~ "A warehouse employee is assigned to the wave, and is provided with the "
+#~ "following instructions:"
+#~ msgstr ""
+#~ "りんごは棚A、オレンジは棚B、バナナは棚Cに保管されています。倉庫作業員は"
+#~ "ウェーブに割当てられ、以下の指示が与えられます:"
+
+#~ msgid ""
+#~ "Shelf A: Pick three apples. Place them into a central cart designated for "
+#~ "the wave."
+#~ msgstr ""
+#~ "棚A: リンゴ3個をピッキングし、中央のウェーブ用カートに入れて下さい。"
+
+#~ msgid "Shelf B: Pick two oranges. Add them to the same cart."
+#~ msgstr "棚B: オレンジを2個ピッキングし、同じカートに追加して下さい。"
+
+#~ msgid "Shelf C: Pick three bananas. Add them to the cart."
+#~ msgstr "棚C: バナナを3本ピッキングし、カートに入れて下さい。"
+
+#~ msgid ""
+#~ "The employee then takes the cart to the sorting/packing station. Items "
+#~ "are then sorted and packed into individual orders."
+#~ msgstr ""
+#~ "次に、従業員がカートを仕分け/梱包ステーションに運びます。 アイテムはその"
+#~ "後、個々のオーダに仕分けられ、梱包されます。"
+
+#~ msgid ""
+#~ "To enable wave picking, begin by navigating to :menuselection:`Inventory "
+#~ "--> Configuration --> Settings`. In the :guilabel:`Operations` section, "
+#~ "tick the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable "
+#~ "the setting."
+#~ msgstr ""
+#~ "ウェーブピッキングを有効にするには、まず最初に :menuselection:`在庫 --> 設"
+#~ "定 --> 管理設定` に移動します。 :guilabel:`オペレーション` セクション"
+#~ "で、:guilabel:`バッチ、ウェーブ、クラスタ転送` チェックボックスをオンにし"
+#~ "て設定を有効にします。"
+
+#~ msgid ""
+#~ "View of Odoo Inventory app settings to enable the wave transfers option."
+#~ msgstr "Odoo在庫アプリの設定でウェーブ転送オプションを有効にします。"
+
+#~ msgid ""
+#~ "Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
+#~ "options, under the :guilabel:`Warehouse` heading, must also be checked on "
+#~ "this settings page."
+#~ msgstr ""
+#~ "次に、この管理設定ページでも、:guilabel:`倉庫` の見出しの下にあ"
+#~ "る :guilabel:`保管場所` と :guilabel:`複数ステップルート` のオプションも確"
+#~ "認する必要があります。"
+
+#~ msgid "Then, click :guilabel:`Save` to save the changes."
+#~ msgstr "次に、:guilabel:`保存` をクリックして変更を保存します。"
+
+#~ msgid "Create a wave"
+#~ msgstr "ウェーブを作成する"
+
+#~ msgid ""
+#~ "Wave transfers can only contain product lines from transfers of the same "
+#~ "operation type. To view all the transfers and product lines in a specific "
+#~ "operation, navigate to the :menuselection:`Inventory app`. Find the "
+#~ "desired Kanban card, then click the :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(vertical ellipsis)` icon to open the options menu. "
+#~ "Under :guilabel:`New`, click :guilabel:`Prepare Wave`."
+#~ msgstr ""
+#~ "ウェーブ転送には、同じオペレーションタイプの転送からのプロダクト明細のみ含"
+#~ "めることができます。特定のオペレーションの転送とプロダクト明細を全て表示す"
+#~ "るには、:menuselection:`在庫アプリ` に移動します。目的のかんばんカードを見"
+#~ "つけ、:icon:`fa-ellipsis-v` :guilabel:`(縦三点リーダ)` アイコンをクリック"
+#~ "してオプションメニューを開きます。:guilabel:`新規作成` の下にあ"
+#~ "る :guilabel:`ウェーブを準備` をクリックします。"
+
+#~ msgid "How to get an operation type's list of operations."
+#~ msgstr "オペレーションタイプのオペレーションリストの入手方法"
+
+#~ msgid "Create a new wave"
+#~ msgstr "新規ウェーブを作成する"
+
+#~ msgid ""
+#~ "On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
+#~ "source location. Select the checkboxes for the product lines that should "
+#~ "be added. Then, click :guilabel:`Add to Wave`."
+#~ msgstr ""
+#~ ":guilabel:`ウェーブを準備` ポップアップ画面では、移動明細がソース別にグ"
+#~ "ループ化されています。追加するプロダクトのチェックボックスを選択します。次"
+#~ "に、:guilabel:`ウェーブに追加` をクリックします。"
+
+#~ msgid "Select lines to add to the wave."
+#~ msgstr "ウェーブに追加するラインを選択します。"
+
+#~ msgid ""
+#~ "Use the :guilabel:`Filters` in the search bar to group lines with the "
+#~ "same product, location, carrier, etc."
+#~ msgstr ""
+#~ "検索バーの:guilabel:`フィルタ` を使用して、同じプロダクト、場所、配送業者"
+#~ "などの明細をグループ化します。"
+
+#~ msgid "Add products to an existing wave"
+#~ msgstr "プロダクトを既存のウェーブに追加する"
+
+#~ msgid ""
+#~ "To add products to an existing wave, navigate "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "既存のウェーブにプロダクトを追加するには、:menuselection:`在庫 --> オペ"
+#~ "レーション --> ウェーブ転送` に移動します。 リストから該当するウェーブをク"
+#~ "リックして開きます。"
+
+#~ msgid ""
+#~ "Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a "
+#~ "line`. Then, in the :guilabel:`Product` field, search for the desired "
+#~ "product."
+#~ msgstr ""
+#~ ":guilabel:`詳細オペレーション` タブで、:guilabel:`明細追加` をクリックしま"
+#~ "す。次に、:guilabel:`プロダクト` フィールドで、希望するプロダクトを検索し"
+#~ "ます。"
+
+#~ msgid "Process a wave"
+#~ msgstr "ウェーブを処理する"
+
+#~ msgid ""
+#~ "To view all wave transfers and their statuses, go "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "全てのウェーブ転送とそのステータスを表示するには、:menuselection:`在庫 --"
+#~ "> オペレーション --> ウェーブ転送` に移動します。 リストから該当するウェー"
+#~ "ブをクリックして開きます。"
+
+#~ msgid ""
+#~ "To assign the wave to a specific employee, click "
+#~ "the :guilabel:`Responsible` field and select the appropriate name from "
+#~ "the drop-down list."
+#~ msgstr ""
+#~ "特定の従業員にウェーブを割当てるには、:guilabel:`担当者` フィールドをク"
+#~ "リックし、ドロップダウンリストから該当する名前を選択します。"
+
+#~ msgid ""
+#~ "To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
+#~ "select an option from the drop-down menu in the :guilabel:`Docks "
+#~ "Location` field."
+#~ msgstr ""
+#~ ":ref:`ドックロケーション <inventory/shipping_receiving/docks>` を指定する"
+#~ "には、:guilabel:`ドックロケーション` フィールドのドロップダウンメニューか"
+#~ "らオプションを選択します。"
+
+#~ msgid ""
+#~ "The :doc:`dispatch management system <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` feature in Odoo is used to plan and build "
+#~ "shipments. Assigning batches to loading docks ensures the right products "
+#~ "are pack into the appropriate trucks for delivery."
+#~ msgstr ""
+#~ "Odooの :doc:`発送管理システム <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` 機能は、配送の計画と構築に使用されます。 "
+#~ "バッチを積込みドックに割当てることで、適切なプロダクトが配送用の適切なト"
+#~ "ラックに確実に積込まれます。"
+
+#~ msgid ""
+#~ "Select a :guilabel:`Vehicle` from the drop-down. Making a selection in "
+#~ "this field automatically updates the :guilabel:`Vehicle Category` field."
+#~ msgstr ""
+#~ "ドロップダウンから :guilabel:`車両` を選択します。このフィールドで選択を行"
+#~ "うと、:guilabel:`車両カテゴリ` フィールドが自動的に更新されます。"
+
+#~ msgid "Enter a :guilabel:`Description` for this wave, if desired."
+#~ msgstr "必要に応じて、このウェーブの :guilabel:`説明` を入力して下さい。"
+
+#~ msgid ""
+#~ "The :guilabel:`Description` field is automatically generated "
+#~ "for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
+#~ msgstr ""
+#~ ":guilabel:`説明` フィールドは :ref:`自動ウェーブ <inventory/"
+#~ "shipping_receiving/auto-waves>` 用に自動的に生成されます。"
+
+#~ msgid "Automatic waves"
+#~ msgstr "自動ウェーブ"
+
+#~ msgid ""
+#~ "Waves can be automatically created and assigned based on different "
+#~ "criteria. The *Automatic Batches* option is defined on the *operation "
+#~ "type* level, which enables the creation of waves with distinct grouping "
+#~ "criteria for each operation type."
+#~ msgstr ""
+#~ "異なる基準に基づいて、ウェーブを自動的に作成し、割当てることができます。 *"
+#~ "自動バッチ* オプションは、*オペレーションタイプ* レベルで定義され、各オペ"
+#~ "レーションタイプに異なるグループ化基準でウェーブを作成することができます。"
+
+#~ msgid ""
+#~ "To enable *Automatic Batches*, navigate to :menuselection:`Inventory app "
+#~ "--> Configuration --> Operation Types`, and select the desired operation "
+#~ "type (e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
+#~ "the :guilabel:`Batch & Wave Transfers` heading, tick "
+#~ "the :guilabel:`Automatic Batches` checkbox."
+#~ msgstr ""
+#~ "*自動バッチ* を有効にするには、:menuselection:`在庫アプリ --> 設定 --> オ"
+#~ "ペレーションタイプ` に移動し、希望するオペレーションタイプ(例：:guilabel:`"
+#~ "配送`、:guilabel:`ピック` など) を選択します。 :guilabel:`バッチ＆ウェーブ"
+#~ "転送` の見出しの下にある :guilabel:`自動バッチ` チェックボックスにチェック"
+#~ "を入れます。"
+
+#~ msgid ""
+#~ "Then, select one or more :guilabel:`Wave Grouping` criteria by ticking "
+#~ "the appropriate checkbox. Even if more than one grouping option is "
+#~ "selected, only one wave is created."
+#~ msgstr ""
+#~ "次に、適切なチェックボックスをオンにして、1つまたは複数の :guilabel:`"
+#~ "ウェーブグループ化` 条件を選択します。複数のグループ化オプションを選択した"
+#~ "場合でも、作成されるのは1つのウェーブのみです。"
+
+#~ msgid "Automatic waves can be created based on the following criteria:"
+#~ msgstr "ウェーブは、以下の基準に基づいて作成することができます:"
+
+#~ msgid ""
+#~ ":guilabel:`Product`: Split transfers by product, then group transfers "
+#~ "that have the same product."
+#~ msgstr ""
+#~ ":guilabel:`プロダクト`: プロダクト別に転送を分割し、同じプロダクトを持つ転"
+#~ "送をグループ化します。"
+
+#~ msgid ""
+#~ ":guilabel:`Product Category`: Split transfers by product category, then "
+#~ "group transfers that have the same product category."
+#~ msgstr ""
+#~ ":guilabel:`プロダクトカテゴリ`: プロダクトカテゴリ別に転送を分割し、同じプ"
+#~ "ロダクトカテゴリを持つ転送をグループ化します。"
+
+#~ msgid ""
+#~ "The Automatic batches feature with the wave grouping option for product "
+#~ "category selected."
+#~ msgstr ""
+#~ "プロダクトカテゴリを選択したウェーブグループ化オプション付きの自動バッチ機"
+#~ "能。"
+
+#~ msgid ""
+#~ "To help the driver prepare, click the :guilabel:`Map` button at the top "
+#~ "of the batch or wave form to view delivery destinations on a map. "
+#~ "Selecting an individual delivery order pinpoints its location."
+#~ msgstr ""
+#~ "ドライバーが準備できるように、バッチまたはウェーブの上部にある :guilabel:`"
+#~ "地図` ボタンをクリックして、配送先を地図上に表示します。個々の出荷オーダを"
+#~ "選択すると、その場所が特定されます。"
+
+#~ msgid ""
+#~ "In Odoo *Manufacturing*, products can be dismantled, and their components "
+#~ "returned to inventory, using *unbuild orders*. By using unbuild orders to "
+#~ "accomplish this task, inventory counts for the finished product and its "
+#~ "components remain accurate, based on the quantity of products dismantled, "
+#~ "and the quantity of components reclaimed."
+#~ msgstr ""
+#~ "Odoo *製造* では、プロダクトを分解し、その構成品を在庫に戻すことができま"
+#~ "す。分解オーダを使用してこの作業を行うことで、分解されたプロダクトの数量と"
+#~ "再利用された構成品の数量を基に、完成品およびその構成品の在庫数量を正確に保"
+#~ "つことができます。"
+
+#~ msgid ""
+#~ "Begin filling out the new unbuild order by selecting "
+#~ "a :guilabel:`Product` to unbuild. After doing so, the :guilabel:`Bill of "
+#~ "Material` field auto-populates with the corresponding bill of materials "
+#~ "(BoM). If a different |BoM| should be used, click on the :guilabel:`Bill "
+#~ "of Material` field, and select it from the drop-down menu."
+#~ msgstr ""
+#~ "解体する :guilabel:`プロダクト` を選択して、新しい解体オーダの入力を開始し"
+#~ "ます。 そうすると、 :guilabel:`部品表` フィールドに該当する部品表 (BoM) が"
+#~ "自動的に入力されます。 別の部品表を使用する場合は、 :guilabel:`部品表` "
+#~ "フィールドをクリックし、ドロップダウンメニューから選択します。"
+
+#~ msgid ""
+#~ "Next, specify the :guilabel:`Quantity` of the product that is being "
+#~ "unbuilt."
+#~ msgstr "次に、解体されるプロダクトの :guilabel:`数量` を指定します。"
+
+#~ msgid ""
+#~ "If the product being unbuilt was originally manufactured in a specific "
+#~ "manufacturing order (MO), select it in the :guilabel:`Manufacturing "
+#~ "Order` field."
+#~ msgstr ""
+#~ "組み立て解除されたプロダクトが特定の製造オーダ (MO)で製造されたものである"
+#~ "場合は、:guilabel:`製造オーダ` フィールドで選択します。"
+
+#~ msgid ""
+#~ "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
+#~ "*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
+#~ "unbuild order, which can be used to specify the lot(s) or serial "
+#~ "number(s) of the product being unbuilt, if any are assigned."
+#~ msgstr ""
+#~ "*ロット/シリアル番号* 機能が *在庫* アプリの設定で有効になっている場合、解"
+#~ "体オーダに :guilabel:`ロット/シリアル番号` フィールドが表示され、割当てが"
+#~ "ある場合には、解体されるプロダクトのロットまたはシリアル番号を指定するため"
+#~ "に使用することができます。"
+
+#~ msgid ""
+#~ "If the Odoo database has been configured with multiple companies, "
+#~ "a :guilabel:`Company` field appears on the unbuild order, which can be "
+#~ "used to specify the company that owns the product being unbuilt."
+#~ msgstr ""
+#~ "Odooデータベースが複数の会社で設定されている場合、解体オーダに :guilabel:`"
+#~ "会社` フィールドが表示され、解体されるプロダクトの所有会社を指定するために"
+#~ "使用できます。"
+
+#~ msgid ""
+#~ "Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
+#~ "button at the top of the order to confirm that it has been completed."
+#~ msgstr ""
+#~ "最後に、プロダクトが解体されたら、オーダの上部にある :guilabel:`解体` ボタ"
+#~ "ンをクリックして、解体が完了したことを確認します。"
+
+#~ msgid "A filled-out unbuild order."
+#~ msgstr "記入済みの解体オーダ"
+
+#~ msgid ""
+#~ "While it is possible to create unbuild orders for products that have zero "
+#~ "(or fewer) units on-hand, this is not advised, since it can lead to "
+#~ "inventory inconsistencies."
+#~ msgstr ""
+#~ "手持在庫がゼロ(またはそれ以下)のプロダクトに対して解体オーダを作成すること"
+#~ "は可能ですが、これは在庫の不整合につながる可能性があるため、お勧めできませ"
+#~ "ん。"
+
+#~ msgid ""
+#~ "If an unbuild order is created for a product with zero (or fewer) units "
+#~ "on-hand, a pop-up window appears, warning the user that there is an "
+#~ "insufficient quantity to unbuild."
+#~ msgstr ""
+#~ "手持在庫がゼロ(またはそれ以下)のプロダクトに対して解体オーダが作成された場"
+#~ "合、解体に必要な数量が不足していることを警告するポップアップウィンドウが表"
+#~ "示されます。"
+
+#~ msgid ""
+#~ "To ignore the warning, and proceed with the unbuild order, "
+#~ "click :guilabel:`Confirm` at the bottom of the pop-up window. To return "
+#~ "to the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+#~ msgstr ""
+#~ "警告を無視して解体オーダを進めるには、ポップアップウィンドウの下部にあ"
+#~ "る :guilabel:`確認` をクリックします。解体オーダを未確認の状態に戻すには、"
+#~ "代わりに :guilabel:`廃棄` をクリックします。"
+
+#~ msgid ""
+#~ "The insufficient quantity pop-up that appears after trying to confirm an "
+#~ "unbuild order\n"
+#~ "for a product with zero or fewer units on hand."
+#~ msgstr ""
+#~ "手持在庫がゼロまたはそれ以下の数量のプロダクトの解体オーダを確認しようとし"
+#~ "た後に表示される\n"
+#~ "数量不足のポップアップ"
+
+#~ msgid ""
+#~ "After completing an unbuild order, inventory counts automatically update, "
+#~ "based on the quantity of products unbuilt, and the quantity of components "
+#~ "reclaimed."
+#~ msgstr ""
+#~ "解体オーダを完了すると、在庫数は自動的に更新され、解体されたプロダクトの数"
+#~ "量と再利用された構成品の数量を基に更新されます。"
 
 #~ msgid ""
 #~ "Next, click the :icon:`fa-print` :guilabel:`Print` button and select "

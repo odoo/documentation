@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:11+0000\n"
-"PO-Revision-Date: 2026-11-28 12:33+0000\n"
+"POT-Creation-Date: 2026-12-04 17:30+0000\n"
+"PO-Revision-Date: 2026-12-05 12:34+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Indonesian <https://translate.odoo.com/projects/odoo-20-doc/"
 "inventory_and_mrp/id/>\n"
@@ -190,7 +190,6 @@ msgstr "Dashboard Barcode dengan penghitungan yang ditugaskan."
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.rst:32
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:19
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:48
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:36
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:49
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst:20
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.rst:36
@@ -5243,10 +5242,10 @@ msgid ""
 "barcodes, or :guilabel:`Operation type (ZPL)` to send the print job to "
 "a :ref:`ZPL-enabled printer <iot/printer/automatic-printing>`."
 msgstr ""
-"Selanjutnya, klik tombol :icon:`fa-print` :guilabel:`Cetak` dan pilih antara "
-":guilabel:`Tipe operasi (PDF)` untuk mengunduh PDF dengan kode batang "
-"operasi, atau :guilabel:`Tipe operasi (ZPL)` untuk mengirim tugas cetak ke "
-":ref:`printer yang mendukung ZPL <iot/printer/automatic-printing>`."
+"Selanjutnya, klik tombol :icon:`fa-print` :guilabel:`Cetak` dan pilih "
+"antara :guilabel:`Tipe operasi (PDF)` untuk mengunduh PDF dengan kode batang "
+"operasi, atau :guilabel:`Tipe operasi (ZPL)` untuk mengirim tugas cetak "
+"ke :ref:`printer yang mendukung ZPL <iot/printer/automatic-printing>`."
 
 #: ../../export/content/applications/inventory_and_mrp/barcode/setup/operation_types.rst:112
 msgid ""
@@ -20513,6 +20512,9 @@ msgid ""
 "displaying only pickings. This is because the :guilabel:`Operation Type` was "
 "set to `Pick` on the batch transfer form."
 msgstr ""
+"Mengklik :guilabel:`Tambahkan transfer` akan membuka jendela *Add: "
+"Transfers* yang hanya menampilkan picking. Hal ini karena :guilabel:`Tipe "
+"Operasi` diatur ke `Pick` pada formulir transfer batch."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:86
 msgid ""
@@ -20638,6 +20640,8 @@ msgid ""
 "In the *Transfers* tab, click :guilabel:`Add a move line`. The *Add: Move "
 "Lines* window opens."
 msgstr ""
+"Di tab *Transfer*, klik :guilabel:`Tambahkan baris pergerakan`. Jendela "
+"*Tambah: Baris Pergerakan* akan terbuka."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:137
 msgid "Select one or more moves to add to the batch transfer."
@@ -20736,7 +20740,7 @@ msgstr ":guilabel:`Produk`"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:172
 msgid ":guilabel:`Product Category` (select categories to group)"
-msgstr ""
+msgstr ":guilabel:`Kategori Produk` (pilih kategori untuk dikelompokkan)"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:173
 msgid ":guilabel:`Carrier`"
@@ -20832,6 +20836,9 @@ msgid ""
 "`0.00`). The `Office Chair` and `Flipover` products do not have enough stock "
 "to fulfill the order."
 msgstr ""
+"Produk, `Desk Organizer`, kehabisan stok (nilai :guilabel:`Kuantitas` adalah "
+"`0.00`). Produk `Office Chair` dan `Flipover` tidak memiliki cukup stok "
+"untuk memenuhi pesanan."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:208
 msgid ""
@@ -21114,7 +21121,6 @@ msgstr ""
 "pengaturan ini."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:61
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:48
 msgid ""
 "*Storage locations* allow products to be stored in specific locations they "
 "can be picked from, while *multi-step routes* enable the picking operation "
@@ -21356,334 +21362,6 @@ msgstr ""
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:166
 msgid "Example of processing cluster pickings in *Inventory*."
 msgstr "Contoh pemrosesan cluster picking di *Inventaris*."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:3
-msgid "Wave transfers"
-msgstr "Transfer wave"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:7
-msgid ""
-"While a batch transfer is a group of several pickings, a **wave transfer** "
-"contains certain parts of different pickings. In Odoo, wave transfers are "
-"batch transfers with an extra step: transfers are split before being grouped "
-"in a batch."
-msgstr ""
-"Sementara batch transfer adalah kelompok dari beberapa picking, **wave "
-"transfer** berisi bagian-bagian tertentu dari picking yang berbeda. Di Odoo, "
-"wave transfer adalah batch transfer dengan langkah tambahan: transfer "
-"dipecah sebelum dikelompokkan dalam batch."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:11
-msgid ""
-"Wave picking is ideal for warehouses that need to optimize the handling of "
-"high order volumes while managing complex picking criteria. With wave "
-"transfers, orders are grouped into waves based on factors like product "
-"location, category, or scheduled shipping times. Each wave is assigned to a "
-"different employee for the most efficient execution."
-msgstr ""
-"Wave picking ideal untuk gudang yang perlu mengoptimalkan penanganan volume "
-"pesanan yang tinggi sambil mengelola kriteria picking yang kompleks. Dengan "
-"wave transfer, pesanan dikelompokkan ke dalam wave berdasarkan faktor "
-"seperti lokasi produk, kategori, atau waktu pengiriman yang dijadwalkan. "
-"Setiap wave ditugaskan ke karyawan yang berbeda untuk eksekusi yang paling "
-"efisien."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:16
-msgid ""
-"Wave picking is particularly useful for operations where multiple sales "
-"orders (SOs), or a single order, must be picked across different waves. This "
-"approach enables flexible scheduling, allowing warehouses to align picking "
-"activities with shipping deadlines, or resource availability."
-msgstr ""
-"Wave picking sangat berguna untuk operasi di mana beberapa pesanan penjualan "
-"(SO), atau satu pesanan, harus dipick di berbagai wave. Pendekatan ini "
-"memungkinkan penjadwalan yang fleksibel, memungkinkan gudang untuk "
-"menyelaraskan aktivitas picking dengan tenggat waktu pengiriman, atau "
-"ketersediaan sumber daya."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:21
-msgid "|SO| 1 calls for one apple and one orange"
-msgstr "|SO| 1 meminta satu apel dan satu jeruk"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:22
-msgid "|SO| 2 calls for one apple and one banana"
-msgstr "|SO| 2 meminta satu apel dan satu pisang"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:23
-msgid "|SO| 3 calls for one apple, one orange, and two bananas"
-msgstr "|SO| 3 meminta satu apel, satu jeruk, dan dua pisang"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:25
-msgid ""
-"Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. A "
-"warehouse employee is assigned to the wave, and is provided with the "
-"following instructions:"
-msgstr ""
-"Apel disimpan di Rak A, jeruk di Rak B, dan pisang di Rak C. Seorang "
-"karyawan gudang ditugaskan untuk gelombang tersebut dan diberikan instruksi "
-"berikut:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:28
-msgid ""
-"Shelf A: Pick three apples. Place them into a central cart designated for "
-"the wave."
-msgstr ""
-"Rak A: Ambil tiga apel. Tempatkan ke dalam kereta pusat yang ditentukan "
-"untuk gelombang."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:29
-msgid "Shelf B: Pick two oranges. Add them to the same cart."
-msgstr "Rak B: Ambil dua jeruk. Tambahkan ke kereta yang sama."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:30
-msgid "Shelf C: Pick three bananas. Add them to the cart."
-msgstr "Rak C: Ambil tiga pisang. Tambahkan ke kereta."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:32
-msgid ""
-"The employee then takes the cart to the sorting/packing station. Items are "
-"then sorted and packed into individual orders."
-msgstr ""
-"Karyawan kemudian membawa kereta ke stasiun penyortiran/pengemasan. Item "
-"kemudian disortir dan dikemas ke dalam pesanan individual."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:38
-msgid ""
-"To enable wave picking, begin by navigating to :menuselection:`Inventory --> "
-"Configuration --> Settings`. In the :guilabel:`Operations` section, tick "
-"the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable the "
-"setting."
-msgstr ""
-"Untuk mengaktifkan wave picking, mulailah dengan "
-"membuka :menuselection:`Inventaris --> Konfigurasi --> Pengaturan`. Di "
-"bagian :guilabel:`Operasi`, centang kotak :guilabel:`Transfer Batch, Wave & "
-"Cluster` untuk mengaktifkan pengaturan."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:42
-msgid ""
-"View of Odoo Inventory app settings to enable the wave transfers option."
-msgstr ""
-"Tampilan pengaturan aplikasi Inventaris Odoo untuk mengaktifkan opsi "
-"transfer gelombang."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:45
-msgid ""
-"Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
-"options, under the :guilabel:`Warehouse` heading, must also be checked on "
-"this settings page."
-msgstr ""
-"Selanjutnya, opsi :guilabel:`Lokasi Penyimpanan` dan :guilabel:`Rute Multi-"
-"Langkah` di bawah bagian :guilabel:`Gudang` juga harus dicentang pada "
-"halaman pengaturan ini."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:51
-msgid "Then, click :guilabel:`Save` to save the changes."
-msgstr "Kemudian, klik :guilabel:`Simpan` untuk menyimpan perubahan."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:54
-msgid "Create a wave"
-msgstr "Buat gelombang"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:56
-msgid ""
-"Wave transfers can only contain product lines from transfers of the same "
-"operation type. To view all the transfers and product lines in a specific "
-"operation, navigate to the :menuselection:`Inventory app`. Find the desired "
-"Kanban card, then click the :icon:`fa-ellipsis-v` :guilabel:`(vertical "
-"ellipsis)` icon to open the options menu. Under :guilabel:`New`, "
-"click :guilabel:`Prepare Wave`."
-msgstr ""
-"Transfer gelombang hanya dapat berisi baris produk dari transfer dengan "
-"jenis operasi yang sama. Untuk melihat semua transfer dan baris produk dalam "
-"operasi tertentu, buka :menuselection:`aplikasi Inventaris`. Temukan kartu "
-"Kanban yang diinginkan, lalu klik ikon :icon:`fa-ellipsis-"
-"v` :guilabel:`(elipsis vertikal)` untuk membuka menu opsi. Di "
-"bawah :guilabel:`Baru`, klik :guilabel:`Siapkan Gelombang`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:62
-msgid "How to get an operation type's list of operations."
-msgstr "Cara mendapatkan daftar operasi dari jenis operasi."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:66
-msgid "Create a new wave"
-msgstr "Buat gelombang baru"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:68
-msgid ""
-"On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
-"source location. Select the checkboxes for the product lines that should be "
-"added. Then, click :guilabel:`Add to Wave`."
-msgstr ""
-"Pada pop-up :guilabel:`Siapkan Gelombang`, baris perpindahan stok "
-"dikelompokkan berdasarkan lokasi sumber. Pilih kotak centang untuk baris "
-"produk yang harus ditambahkan. Kemudian, klik :guilabel:`Tambahkan ke "
-"Gelombang`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:71
-msgid "Select lines to add to the wave."
-msgstr "Pilih baris untuk ditambahkan ke gelombang."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:75
-msgid ""
-"Use the :guilabel:`Filters` in the search bar to group lines with the same "
-"product, location, carrier, etc."
-msgstr ""
-"Gunakan :guilabel:`Filter` di bilah pencarian untuk mengelompokkan baris "
-"dengan produk, lokasi, pengangkut yang sama, dll."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:79
-msgid "Add products to an existing wave"
-msgstr "Tambahkan produk ke gelombang yang sudah ada"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:81
-msgid ""
-"To add products to an existing wave, navigate to :menuselection:`Inventory --"
-"> Operations --> Wave Transfers`. Click on the appropriate wave from the "
-"list to open it."
-msgstr ""
-"Untuk menambahkan produk ke wave yang ada, buka :menuselection:`Inventaris --"
-"> Operations --> Wave Transfers`. Klik wave yang sesuai dari daftar untuk "
-"membukanya."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:84
-msgid ""
-"Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a line`. "
-"Then, in the :guilabel:`Product` field, search for the desired product."
-msgstr ""
-"Di bawah tab :guilabel:`Detailed Operations`, klik :guilabel:`Add a line`. "
-"Kemudian, di kolom :guilabel:`Product`, cari produk yang diinginkan."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:88
-msgid "Process a wave"
-msgstr "Proses wave"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:90
-msgid ""
-"To view all wave transfers and their statuses, go "
-"to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
-"the appropriate wave from the list to open it."
-msgstr ""
-"Untuk melihat semua wave transfer dan statusnya, "
-"buka :menuselection:`Inventaris --> Operations --> Wave Transfers`. Klik "
-"wave yang sesuai dari daftar untuk membukanya."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:93
-msgid ""
-"To assign the wave to a specific employee, click the :guilabel:`Responsible` "
-"field and select the appropriate name from the drop-down list."
-msgstr ""
-"Untuk menetapkan wave ke karyawan tertentu, klik "
-"kolom :guilabel:`Responsible` dan pilih nama yang sesuai dari daftar drop-"
-"down."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:96
-msgid ""
-"To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
-"select an option from the drop-down menu in the :guilabel:`Docks Location` "
-"field."
-msgstr ""
-"Untuk menetapkan :ref:`Dock location <inventory/shipping_receiving/docks>`, "
-"pilih opsi dari menu drop-down di kolom :guilabel:`Docks Location`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:100
-msgid ""
-"The :doc:`dispatch management system <../../shipping_receiving/"
-"setup_configuration/dispatch>` feature in Odoo is used to plan and build "
-"shipments. Assigning batches to loading docks ensures the right products are "
-"pack into the appropriate trucks for delivery."
-msgstr ""
-"Fitur :doc:`dispatch management system <../../shipping_receiving/"
-"setup_configuration/dispatch>` di Odoo digunakan untuk merencanakan dan "
-"membangun pengiriman. Menetapkan batch ke dermaga pemuatan memastikan produk "
-"yang tepat dikemas ke dalam truk yang sesuai untuk pengiriman."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:104
-msgid ""
-"Select a :guilabel:`Vehicle` from the drop-down. Making a selection in this "
-"field automatically updates the :guilabel:`Vehicle Category` field."
-msgstr ""
-"Pilih :guilabel:`Vehicle` dari drop-down. Membuat pilihan di kolom ini "
-"secara otomatis memperbarui kolom :guilabel:`Vehicle Category`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:107
-msgid "Enter a :guilabel:`Description` for this wave, if desired."
-msgstr "Masukkan :guilabel:`Description` untuk wave ini, jika diinginkan."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:110
-msgid ""
-"The :guilabel:`Description` field is automatically generated "
-"for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
-msgstr ""
-"Kolom :guilabel:`Description` secara otomatis dibuat untuk :ref:`automatic "
-"waves <inventory/shipping_receiving/auto-waves>`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:116
-msgid "Automatic waves"
-msgstr "Wave otomatis"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:118
-msgid ""
-"Waves can be automatically created and assigned based on different criteria. "
-"The *Automatic Batches* option is defined on the *operation type* level, "
-"which enables the creation of waves with distinct grouping criteria for each "
-"operation type."
-msgstr ""
-"Wave dapat dibuat dan ditetapkan secara otomatis berdasarkan kriteria yang "
-"berbeda. Opsi *Automatic Batches* didefinisikan pada level *operation type*, "
-"yang memungkinkan pembuatan wave dengan kriteria pengelompokan yang berbeda "
-"untuk setiap tipe operasi."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:122
-msgid ""
-"To enable *Automatic Batches*, navigate to :menuselection:`Inventory app --> "
-"Configuration --> Operation Types`, and select the desired operation type "
-"(e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
-"the :guilabel:`Batch & Wave Transfers` heading, tick "
-"the :guilabel:`Automatic Batches` checkbox."
-msgstr ""
-"Untuk mengaktifkan *Automatic Batches*, buka :menuselection:`Inventaris app "
-"--> Configuration --> Operation Types`, dan pilih tipe operasi yang "
-"diinginkan (misalnya :guilabel:`Delivery`, :guilabel:`Pick`, dll). Di bawah "
-"bagian :guilabel:`Batch & Wave Transfers`, centang "
-"kotak :guilabel:`Automatic Batches`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:127
-msgid ""
-"Then, select one or more :guilabel:`Wave Grouping` criteria by ticking the "
-"appropriate checkbox. Even if more than one grouping option is selected, "
-"only one wave is created."
-msgstr ""
-"Kemudian, pilih satu atau beberapa kriteria :guilabel:`Wave Grouping` dengan "
-"mencentang kotak yang sesuai. Meskipun lebih dari satu opsi pengelompokan "
-"dipilih, hanya satu wave yang dibuat."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:130
-msgid "Automatic waves can be created based on the following criteria:"
-msgstr "Wave otomatis dapat dibuat berdasarkan kriteria berikut:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:132
-msgid ""
-":guilabel:`Product`: Split transfers by product, then group transfers that "
-"have the same product."
-msgstr ""
-":guilabel:`Product`: Pisahkan transfer berdasarkan produk, lalu kelompokkan "
-"transfer yang memiliki produk yang sama."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:133
-msgid ""
-":guilabel:`Product Category`: Split transfers by product category, then "
-"group transfers that have the same product category."
-msgstr ""
-":guilabel:`Product Category`: Pisahkan transfer berdasarkan kategori produk, "
-"lalu kelompokkan transfer yang memiliki kategori produk yang sama."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:136
-msgid ""
-"The Automatic batches feature with the wave grouping option for product "
-"category selected."
-msgstr ""
-"Fitur Automatic batches dengan opsi wave grouping untuk kategori produk yang "
-"dipilih."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid ""
@@ -26291,12 +25969,12 @@ msgstr "Siapkan rute pengiriman"
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:272
 msgid ""
 "To help the driver prepare, click the :guilabel:`Map` button at the top of "
-"the batch or wave form to view delivery destinations on a map. Selecting an "
+"the batch form to view delivery destinations on a map. Selecting an "
 "individual delivery order pinpoints its location."
 msgstr ""
-"Untuk membantu pengemudi mempersiapkan, klik tombol :guilabel:`Peta` di "
-"bagian atas formulir batch atau wave untuk melihat tujuan pengiriman pada "
-"peta. Memilih surat jalan individual akan menunjukkan lokasinya secara tepat."
+"Untuk membantu persiapan pengemudi, klik tombol :guilabel:`Peta` di bagian "
+"atas formulir batch guna melihat tujuan pengiriman di peta. Memilih satu "
+"surat jalan akan menunjukkan titik lokasinya secara spesifik."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:276
 msgid ""
@@ -27912,6 +27590,20 @@ msgid ""
 msgstr ""
 "Pengiriman dan permintaan FedEx tidak dapat dilakukan dari database staging. "
 "Anda harus menggunakan database produksi untuk membuat pengiriman."
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:169
+msgid "Support"
+msgstr "Dukungan"
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:171
+msgid ""
+"If you encounter issues while setting up or working with the FedEx "
+"connector, contact `Odoo support <https://www.odoo.com/help>`_. Odoo will "
+"contact FedEx if necessary."
+msgstr ""
+"Jika Anda mengalami masalah saat menyiapkan atau menggunakan konektor FedEx, "
+"hubungi `dukungan Odoo <https://www.odoo.com/help>`_. Odoo akan menghubungi "
+"FedEx jika diperlukan."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:3
 msgid "Shipping cost invoicing"
@@ -41581,7 +41273,7 @@ msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/allocation_report.rst:337
 msgid "Printed report from an allocation report."
-msgstr ""
+msgstr "Laporan cetak dari laporan alokasi."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/allocation_report.rst:340
 msgid ""
@@ -56817,6 +56509,9 @@ msgid ""
 "top of the |MO|. After doing so, inventory counts update to reflect the "
 "quantity of by-products produced, as well as the quantity of the product."
 msgstr ""
+"Ketika produksi selesai, klik tombol :guilabel:`Produksi` di bagian atas "
+"|MO|. Setelah itu, jumlah inventaris diperbarui untuk mencerminkan kuantitas "
+"produk sampingan yang diproduksi, serta kuantitas produk."
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/byproducts.rst:69
 msgid ""
@@ -58962,6 +58657,7 @@ msgid "From the Manufacturing Orders page"
 msgstr "Dari halaman Perintah Manufaktur"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst:44
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
 msgid ""
 "Navigate to :menuselection:`Manufacturing app --> Operations --> "
 "Manufacturing Orders`."
@@ -59156,7 +58852,7 @@ msgstr ""
 msgid "Unbuild orders"
 msgstr "Perintah unbuild"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:7
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:8
 msgid ""
 "In some cases, it is necessary to dismantle manufactured products into their "
 "individual components. This may be required if too many units of a product "
@@ -59168,25 +58864,87 @@ msgstr ""
 "unit produk yang dibuat, atau jika komponen dari satu produk harus diambil "
 "kembali untuk digunakan dalam manufaktur produk lain."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:11
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:12
 msgid ""
-"In Odoo *Manufacturing*, products can be dismantled, and their components "
-"returned to inventory, using *unbuild orders*. By using unbuild orders to "
+"In Odoo **Manufacturing**, products can be dismantled and their components "
+"returned to inventory using *unbuild orders*. By using unbuild orders to "
 "accomplish this task, inventory counts for the finished product and its "
-"components remain accurate, based on the quantity of products dismantled, "
-"and the quantity of components reclaimed."
+"components remain accurate based on the quantity of products dismantled and "
+"the quantity of components reclaimed."
 msgstr ""
-"Di Odoo *Manufaktur*, produk dapat dibongkar, dan komponennya dikembalikan "
-"ke inventaris, menggunakan *perintah unbuild*. Dengan menggunakan perintah "
-"unbuild untuk menyelesaikan tugas ini, jumlah inventaris untuk produk jadi "
-"dan komponennya tetap akurat, berdasarkan jumlah produk yang dibongkar, dan "
-"jumlah komponen yang diambil kembali."
+"Di Odoo **Manufaktur**, produk dapat dibongkar dan komponennya dikembalikan "
+"ke inventaris menggunakan *order pembongkaran*. Dengan menggunakan order "
+"pembongkaran untuk menyelesaikan tugas ini, hitungan inventaris untuk produk "
+"jadi dan komponennya tetap akurat berdasarkan jumlah produk yang dibongkar "
+"dan jumlah komponen yang diambil kembali."
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:17
+msgid "Unbuild orders typically follow the same process:"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+msgid ":ref:`Create an unbuild order <manufacturing/unbuild_orders/create>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:20
+msgid ""
+":ref:`Complete the unbuild order form <manufacturing/unbuild_orders/complete-"
+"form>`."
+msgstr ""
+":ref:`Lengkapi formulir perintah pembongkaran <manufacturing/unbuild_orders/"
+"complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:21
+msgid ""
+":ref:`Optional: Scrap unusable components <manufacturing/unbuild_orders/"
+"scrap>`."
+msgstr ""
+":ref:`Opsional: Buang komponen yang tidak dapat digunakan <manufacturing/"
+"unbuild_orders/scrap>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:26
 msgid "Create unbuild order"
 msgstr "Membuat perintah unbuild"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:28
+msgid ""
+"A new unbuild order can be created in two ways: :ref:`From a manufacturing "
+"order <manufacturing/unbuild_orders/mo>` and by :ref:`using the Unbuild "
+"Orders page <manufacturing/unbuild_orders/u-o-page>`."
+msgstr ""
+"Perintah pembongkaran baru dapat dibuat dengan dua cara: :ref:`Dari perintah "
+"manufaktur <manufacturing/unbuild_orders/mo>` dan dengan :ref:`menggunakan "
+"halaman Perintah Pembongkaran <manufacturing/unbuild_orders/u-o-page>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:35
+msgid "From the manufacturing order"
+msgstr "Dari perintah manufaktur"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:37
+msgid "Create an unbuild order from a manufacturing order (MO):"
+msgstr "Buat order pembongkaran dari order manufaktur (MO):"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:40
+msgid "Open an |MO| to unbuild."
+msgstr "Buka |MO| yang akan dibongkar."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:41
+msgid ""
+"Click the :icon:`more_vert` :guilabel:`(Actions)` icon at the top of the "
+"screen and select :guilabel:`Unbuild`."
+msgstr ""
+"Klik ikon :icon:`more_vert` :guilabel:`(Tindakan)` di bagian atas layar lalu "
+"pilih :guilabel:`Bongkar`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:43
+msgid ":ref:`Complete the form <manufacturing/unbuild_orders/complete-form>`."
+msgstr ":ref:`Lengkapi formulir <manufacturing/unbuild_orders/complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:48
+msgid "Use the Unbuild Orders page"
+msgstr "Gunakan halaman Order Pembongkaran"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
 msgid ""
 "A new unbuild order can be created by navigating "
 "to :menuselection:`Manufacturing app --> Operations --> Unbuild Orders`, and "
@@ -59196,21 +58954,51 @@ msgstr ""
 "ke :menuselection:`Aplikasi Manufaktur --> Operasi --> Perintah Unbuild`, "
 "dan mengklik :guilabel:`Baru`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:22
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
 msgid ""
-"Begin filling out the new unbuild order by selecting a :guilabel:`Product` "
-"to unbuild. After doing so, the :guilabel:`Bill of Material` field auto-"
-"populates with the corresponding bill of materials (BoM). If a different |"
-"BoM| should be used, click on the :guilabel:`Bill of Material` field, and "
-"select it from the drop-down menu."
+"Then, :ref:`complete the form <manufacturing/unbuild_orders/complete-form>`."
 msgstr ""
-"Mulai mengisi perintah unbuild baru dengan memilih :guilabel:`Produk` untuk "
-"dibongkar. Setelah itu, kolom :guilabel:`Bill of Material` secara otomatis "
-"terisi dengan bill of material (BoM) yang sesuai. Jika |BoM| yang berbeda "
-"harus digunakan, klik pada kolom :guilabel:`Bill of Material`, dan pilih "
-"dari menu drop-down."
+"Lalu, :ref:`lengkapi formulir <manufacturing/unbuild_orders/complete-form>`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:27
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+msgid "Complete the form"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:60
+msgid "Begin filling out the unbuild order."
+msgstr "Mulai isi perintah pembongkaran."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:62
+msgid ""
+"If necessary, specify a :guilabel:`Product` and :guilabel:`Bill of "
+"Materials`:"
+msgstr ""
+"Jika perlu, tentukan :guilabel:`Produk` dan :guilabel:`Bill of Material`:"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+msgid ""
+"If creating an unbuild order from an |MO|, the :guilabel:`Product` "
+"and :guilabel:`Bill of Material` fields are completed already."
+msgstr ""
+"Jika membuat order pembongkaran dari |MO|, field :guilabel:`Produk` dan "
+":guilabel:`Bill of Material` sudah terisi."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:66
+msgid ""
+"If working from the *Unbuild Orders* page, begin filling out the new unbuild "
+"order by selecting a :guilabel:`Product` to unbuild. After doing so, "
+"the :guilabel:`Bill of Material` field auto-populates with the corresponding "
+"bill of materials (BoM). If a different |BoM| should be used, click on "
+"the :guilabel:`Bill of Material` field, and select it from the drop-down "
+"menu."
+msgstr ""
+"Jika bekerja dari halaman *Unbuild Orders*, mulai isi perintah pembongkaran "
+"baru dengan memilih :guilabel:`Produk` yang akan dibongkar. Setelah itu, "
+"field :guilabel:`Bill of Material` akan terisi otomatis dengan bill of "
+"material (BoM) yang sesuai. Jika ingin menggunakan |BoM| yang berbeda, klik "
+"field :guilabel:`Bill of Material` dan pilih dari menu tarik-turun."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:70
 msgid ""
 "Alternatively, a specific |BoM| can be selected in the :guilabel:`Bill of "
 "Material` field before selecting a product, which causes the corresponding "
@@ -59220,22 +59008,17 @@ msgstr ""
 "sebelum memilih produk, yang menyebabkan produk yang sesuai secara otomatis "
 "terisi di kolom :guilabel:`Produk`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:31
-msgid ""
-"Next, specify the :guilabel:`Quantity` of the product that is being unbuilt."
-msgstr ""
-"Selanjutnya, tentukan :guilabel:`Kuantitas` produk yang sedang dibongkar."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:74
+msgid "Specify the :guilabel:`Quantity` of the product that is being unbuilt."
+msgstr "Tentukan :guilabel:`Kuantitas` produk yang sedang dibongkar."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:33
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:75
 msgid ""
-"If the product being unbuilt was originally manufactured in a specific "
-"manufacturing order (MO), select it in the :guilabel:`Manufacturing Order` "
-"field."
+"If the product being unbuilt was originally manufactured in a specific |MO|, "
+"select it in the :guilabel:`Manufacturing Order` field."
 msgstr ""
-"Jika produk yang dibongkar awalnya diproduksi dalam perintah manufaktur (MO) "
-"tertentu, pilih di kolom :guilabel:`Perintah Manufaktur`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:36
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
 msgid ""
 "In the :guilabel:`Source Location` field, select the location where the "
 "product being unbuilt is currently stored."
@@ -59243,7 +59026,7 @@ msgstr ""
 "Di kolom :guilabel:`Lokasi Sumber`, pilih lokasi tempat produk yang sedang "
 "dibongkar saat ini disimpan."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:79
 msgid ""
 "In the :guilabel:`Destination Location` field, select the location where the "
 "reclaimed components are stored after the unbuild order is completed."
@@ -59251,92 +59034,82 @@ msgstr ""
 "Di kolom :guilabel:`Lokasi Tujuan`, pilih lokasi tempat komponen yang "
 "diambil kembali disimpan setelah perintah unbuild selesai."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:42
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:81
 msgid ""
 "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
-"*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
-"unbuild order, which can be used to specify the lot(s) or serial number(s) "
-"of the product being unbuilt, if any are assigned."
+"**Inventory** app, a :guilabel:`Lot/Serial Number` field appears on the "
+"unbuild order, which can be used to specify the lots or serial numbers of "
+"the product being unbuilt, if any are assigned."
 msgstr ""
-"Jika fitur *Lot & Nomor Seri* diaktifkan dalam pengaturan aplikasi "
-"*Inventaris*, kolom :guilabel:`Lot/Nomor Seri` muncul pada perintah unbuild, "
-"yang dapat digunakan untuk menentukan lot atau nomor seri produk yang sedang "
-"dibongkar, jika ada yang ditetapkan."
+"Jika fitur *Lot & Nomor Seri* diaktifkan di pengaturan aplikasi "
+"**Inventaris**, field :guilabel:`Lot/Nomor Seri` akan muncul pada order "
+"pembongkaran. Field ini dapat digunakan untuk menentukan lot atau nomor seri "
+"produk yang dibongkar, jika ada yang ditetapkan."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:46
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:84
 msgid ""
 "If the Odoo database has been configured with multiple companies, "
-"a :guilabel:`Company` field appears on the unbuild order, which can be used "
-"to specify the company that owns the product being unbuilt."
+"a :guilabel:`Company` field appears on the unbuild order. Use this field to "
+"specify the company that owns the product being unbuilt."
 msgstr ""
-"Jika database Odoo telah dikonfigurasi dengan beberapa perusahaan, "
-"kolom :guilabel:`Perusahaan` muncul pada perintah unbuild, yang dapat "
-"digunakan untuk menentukan perusahaan yang memiliki produk yang sedang "
-"dibongkar."
+"Jika database Odoo telah dikonfigurasi dengan beberapa perusahaan, field "
+":guilabel:`Perusahaan` akan muncul pada perintah pembongkaran. Gunakan field "
+"ini untuk menentukan perusahaan pemilik produk yang sedang dibongkar."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
 msgid ""
-"Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
-"button at the top of the order to confirm that it has been completed."
+"After the product has been unbuilt, click the :guilabel:`Unbuild` button at "
+"the top of the order to confirm that it has been completed."
 msgstr ""
-"Akhirnya, setelah produk dibongkar, klik tombol :guilabel:`Unbuild` di "
-"bagian atas perintah untuk mengkonfirmasi bahwa telah selesai."
+"Setelah produk dibongkar, klik tombol :guilabel:`Bongkar` di bagian atas "
+"perintah untuk mengonfirmasi bahwa proses telah selesai."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
-msgid "A filled-out unbuild order."
-msgstr "Perintah unbuild yang telah diisi."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:90
+msgid "A completed unbuild order form."
+msgstr "Formulir perintah pembongkaran yang sudah dilengkapi."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:94
 msgid ""
 "While it is possible to create unbuild orders for products that have zero "
-"(or fewer) units on-hand, this is not advised, since it can lead to "
+"(or fewer) units on-hand, this is not advised because it can lead to "
 "inventory inconsistencies."
 msgstr ""
-"Meskipun dimungkinkan untuk membuat perintah unbuild untuk produk yang "
-"memiliki nol (atau kurang) unit yang tersedia, ini tidak disarankan, karena "
-"dapat menyebabkan ketidakkonsistenan inventaris."
+"Meskipun perintah pembongkaran dapat dibuat untuk produk dengan stok "
+"tersedia nol (atau kurang), hal ini tidak disarankan karena dapat "
+"menyebabkan ketidakkonsistenan inventaris."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:61
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:97
 msgid ""
 "If an unbuild order is created for a product with zero (or fewer) units on-"
-"hand, a pop-up window appears, warning the user that there is an "
-"insufficient quantity to unbuild."
+"hand, a pop-up window appears to warn the user that there is an insufficient "
+"quantity to unbuild."
 msgstr ""
-"Jika perintah unbuild dibuat untuk produk dengan nol (atau kurang) unit yang "
-"tersedia, jendela pop-up muncul, memperingatkan user bahwa ada kuantitas "
-"yang tidak cukup untuk dibongkar."
+"Jika order pembongkaran dibuat untuk produk dengan jumlah tersedia nol (atau "
+"kurang), jendela pop-up akan muncul untuk memperingatkan user bahwa jumlah "
+"yang akan dibongkar tidak mencukupi."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:100
 msgid ""
-"To ignore the warning, and proceed with the unbuild order, "
+"To ignore the warning and proceed with the unbuild order, "
 "click :guilabel:`Confirm` at the bottom of the pop-up window. To return to "
-"the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+"the unconfirmed unbuild order, click :guilabel:`Discard` instead."
 msgstr ""
-"Untuk mengabaikan peringatan dan melanjutkan pesanan pembongkaran, "
-"klik :guilabel:`Confirm` di bagian bawah jendela pop-up. Untuk kembali ke "
-"pesanan pembongkaran yang belum dikonfirmasi, klik :guilabel:`Discard`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:68
-msgid ""
-"The insufficient quantity pop-up that appears after trying to confirm an "
-"unbuild order\n"
-"for a product with zero or fewer units on hand."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:104
+msgid "The insufficient quantity pop-up."
 msgstr ""
-"Pop-up kuantitas tidak mencukupi yang muncul setelah mencoba mengonfirmasi "
-"pesanan pembongkaran untuk produk dengan jumlah nol atau kurang yang "
-"tersedia."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:73
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:107
 msgid ""
-"After completing an unbuild order, inventory counts automatically update, "
-"based on the quantity of products unbuilt, and the quantity of components "
+"After completing an unbuild order, inventory counts automatically update "
+"based on the quantity of products unbuilt and the quantity of components "
 "reclaimed."
 msgstr ""
-"Setelah menyelesaikan pesanan pembongkaran, jumlah inventaris secara "
-"otomatis diperbarui, berdasarkan kuantitas produk yang dibongkar dan "
-"kuantitas komponen yang diambil kembali."
+"Setelah menyelesaikan order pembongkaran, hitungan inventaris akan "
+"diperbarui secara otomatis berdasarkan jumlah produk yang dibongkar dan "
+"jumlah komponen yang diambil kembali."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:111
 msgid ""
 "A `Coat Rack` product is comprised of one `Wooden Pole` component and six "
 "`Wooden Dowel` components."
@@ -59344,7 +59117,7 @@ msgstr ""
 "Produk `Coat Rack` terdiri dari satu komponen `Wooden Pole` dan enam "
 "komponen `Wooden Dowel`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:80
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:114
 msgid ""
 "An unbuild order is created for one unit of the `Coat Rack`. Once the order "
 "is completed, the on-hand quantity of `Coat Racks` decreases by one, while "
@@ -59356,11 +59129,11 @@ msgstr ""
 "tersedia `Wooden Poles` dan `Wooden Dowels` bertambah masing-masing satu dan "
 "enam."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:85
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:121
 msgid "Scrap unusable components"
 msgstr "Scrap komponen yang tidak dapat digunakan"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:123
 msgid ""
 "In some cases, components may be unusable after the unbuilding process is "
 "completed. To ensure that inventory counts accurately reflect the quantity "
@@ -71054,6 +70827,422 @@ msgid ""
 msgstr ""
 "Ketika pengiriman telah diproses dan produk telah dikembalikan ke pelanggan, "
 "klik :guilabel:`Validate` untuk memvalidasi pengiriman."
+
+#~ msgid "Wave transfers"
+#~ msgstr "Transfer wave"
+
+#~ msgid ""
+#~ "While a batch transfer is a group of several pickings, a **wave "
+#~ "transfer** contains certain parts of different pickings. In Odoo, wave "
+#~ "transfers are batch transfers with an extra step: transfers are split "
+#~ "before being grouped in a batch."
+#~ msgstr ""
+#~ "Sementara batch transfer adalah kelompok dari beberapa picking, **wave "
+#~ "transfer** berisi bagian-bagian tertentu dari picking yang berbeda. Di "
+#~ "Odoo, wave transfer adalah batch transfer dengan langkah tambahan: "
+#~ "transfer dipecah sebelum dikelompokkan dalam batch."
+
+#~ msgid ""
+#~ "Wave picking is ideal for warehouses that need to optimize the handling "
+#~ "of high order volumes while managing complex picking criteria. With wave "
+#~ "transfers, orders are grouped into waves based on factors like product "
+#~ "location, category, or scheduled shipping times. Each wave is assigned to "
+#~ "a different employee for the most efficient execution."
+#~ msgstr ""
+#~ "Wave picking ideal untuk gudang yang perlu mengoptimalkan penanganan "
+#~ "volume pesanan yang tinggi sambil mengelola kriteria picking yang "
+#~ "kompleks. Dengan wave transfer, pesanan dikelompokkan ke dalam wave "
+#~ "berdasarkan faktor seperti lokasi produk, kategori, atau waktu pengiriman "
+#~ "yang dijadwalkan. Setiap wave ditugaskan ke karyawan yang berbeda untuk "
+#~ "eksekusi yang paling efisien."
+
+#~ msgid ""
+#~ "Wave picking is particularly useful for operations where multiple sales "
+#~ "orders (SOs), or a single order, must be picked across different waves. "
+#~ "This approach enables flexible scheduling, allowing warehouses to align "
+#~ "picking activities with shipping deadlines, or resource availability."
+#~ msgstr ""
+#~ "Wave picking sangat berguna untuk operasi di mana beberapa pesanan "
+#~ "penjualan (SO), atau satu pesanan, harus dipick di berbagai wave. "
+#~ "Pendekatan ini memungkinkan penjadwalan yang fleksibel, memungkinkan "
+#~ "gudang untuk menyelaraskan aktivitas picking dengan tenggat waktu "
+#~ "pengiriman, atau ketersediaan sumber daya."
+
+#~ msgid "|SO| 1 calls for one apple and one orange"
+#~ msgstr "|SO| 1 meminta satu apel dan satu jeruk"
+
+#~ msgid "|SO| 2 calls for one apple and one banana"
+#~ msgstr "|SO| 2 meminta satu apel dan satu pisang"
+
+#~ msgid "|SO| 3 calls for one apple, one orange, and two bananas"
+#~ msgstr "|SO| 3 meminta satu apel, satu jeruk, dan dua pisang"
+
+#~ msgid ""
+#~ "Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. "
+#~ "A warehouse employee is assigned to the wave, and is provided with the "
+#~ "following instructions:"
+#~ msgstr ""
+#~ "Apel disimpan di Rak A, jeruk di Rak B, dan pisang di Rak C. Seorang "
+#~ "karyawan gudang ditugaskan untuk gelombang tersebut dan diberikan "
+#~ "instruksi berikut:"
+
+#~ msgid ""
+#~ "Shelf A: Pick three apples. Place them into a central cart designated for "
+#~ "the wave."
+#~ msgstr ""
+#~ "Rak A: Ambil tiga apel. Tempatkan ke dalam kereta pusat yang ditentukan "
+#~ "untuk gelombang."
+
+#~ msgid "Shelf B: Pick two oranges. Add them to the same cart."
+#~ msgstr "Rak B: Ambil dua jeruk. Tambahkan ke kereta yang sama."
+
+#~ msgid "Shelf C: Pick three bananas. Add them to the cart."
+#~ msgstr "Rak C: Ambil tiga pisang. Tambahkan ke kereta."
+
+#~ msgid ""
+#~ "The employee then takes the cart to the sorting/packing station. Items "
+#~ "are then sorted and packed into individual orders."
+#~ msgstr ""
+#~ "Karyawan kemudian membawa kereta ke stasiun penyortiran/pengemasan. Item "
+#~ "kemudian disortir dan dikemas ke dalam pesanan individual."
+
+#~ msgid ""
+#~ "To enable wave picking, begin by navigating to :menuselection:`Inventory "
+#~ "--> Configuration --> Settings`. In the :guilabel:`Operations` section, "
+#~ "tick the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable "
+#~ "the setting."
+#~ msgstr ""
+#~ "Untuk mengaktifkan wave picking, mulailah dengan "
+#~ "membuka :menuselection:`Inventaris --> Konfigurasi --> Pengaturan`. Di "
+#~ "bagian :guilabel:`Operasi`, centang kotak :guilabel:`Transfer Batch, Wave "
+#~ "& Cluster` untuk mengaktifkan pengaturan."
+
+#~ msgid ""
+#~ "View of Odoo Inventory app settings to enable the wave transfers option."
+#~ msgstr ""
+#~ "Tampilan pengaturan aplikasi Inventaris Odoo untuk mengaktifkan opsi "
+#~ "transfer gelombang."
+
+#~ msgid ""
+#~ "Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
+#~ "options, under the :guilabel:`Warehouse` heading, must also be checked on "
+#~ "this settings page."
+#~ msgstr ""
+#~ "Selanjutnya, opsi :guilabel:`Lokasi Penyimpanan` dan :guilabel:`Rute "
+#~ "Multi-Langkah` di bawah bagian :guilabel:`Gudang` juga harus dicentang "
+#~ "pada halaman pengaturan ini."
+
+#~ msgid "Then, click :guilabel:`Save` to save the changes."
+#~ msgstr "Kemudian, klik :guilabel:`Simpan` untuk menyimpan perubahan."
+
+#~ msgid "Create a wave"
+#~ msgstr "Buat gelombang"
+
+#~ msgid ""
+#~ "Wave transfers can only contain product lines from transfers of the same "
+#~ "operation type. To view all the transfers and product lines in a specific "
+#~ "operation, navigate to the :menuselection:`Inventory app`. Find the "
+#~ "desired Kanban card, then click the :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(vertical ellipsis)` icon to open the options menu. "
+#~ "Under :guilabel:`New`, click :guilabel:`Prepare Wave`."
+#~ msgstr ""
+#~ "Transfer gelombang hanya dapat berisi baris produk dari transfer dengan "
+#~ "jenis operasi yang sama. Untuk melihat semua transfer dan baris produk "
+#~ "dalam operasi tertentu, buka :menuselection:`aplikasi Inventaris`. "
+#~ "Temukan kartu Kanban yang diinginkan, lalu klik ikon :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(elipsis vertikal)` untuk membuka menu opsi. Di "
+#~ "bawah :guilabel:`Baru`, klik :guilabel:`Siapkan Gelombang`."
+
+#~ msgid "How to get an operation type's list of operations."
+#~ msgstr "Cara mendapatkan daftar operasi dari jenis operasi."
+
+#~ msgid "Create a new wave"
+#~ msgstr "Buat gelombang baru"
+
+#~ msgid ""
+#~ "On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
+#~ "source location. Select the checkboxes for the product lines that should "
+#~ "be added. Then, click :guilabel:`Add to Wave`."
+#~ msgstr ""
+#~ "Pada pop-up :guilabel:`Siapkan Gelombang`, baris perpindahan stok "
+#~ "dikelompokkan berdasarkan lokasi sumber. Pilih kotak centang untuk baris "
+#~ "produk yang harus ditambahkan. Kemudian, klik :guilabel:`Tambahkan ke "
+#~ "Gelombang`."
+
+#~ msgid "Select lines to add to the wave."
+#~ msgstr "Pilih baris untuk ditambahkan ke gelombang."
+
+#~ msgid ""
+#~ "Use the :guilabel:`Filters` in the search bar to group lines with the "
+#~ "same product, location, carrier, etc."
+#~ msgstr ""
+#~ "Gunakan :guilabel:`Filter` di bilah pencarian untuk mengelompokkan baris "
+#~ "dengan produk, lokasi, pengangkut yang sama, dll."
+
+#~ msgid "Add products to an existing wave"
+#~ msgstr "Tambahkan produk ke gelombang yang sudah ada"
+
+#~ msgid ""
+#~ "To add products to an existing wave, navigate "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "Untuk menambahkan produk ke wave yang ada, "
+#~ "buka :menuselection:`Inventaris --> Operations --> Wave Transfers`. Klik "
+#~ "wave yang sesuai dari daftar untuk membukanya."
+
+#~ msgid ""
+#~ "Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a "
+#~ "line`. Then, in the :guilabel:`Product` field, search for the desired "
+#~ "product."
+#~ msgstr ""
+#~ "Di bawah tab :guilabel:`Detailed Operations`, klik :guilabel:`Add a "
+#~ "line`. Kemudian, di kolom :guilabel:`Product`, cari produk yang "
+#~ "diinginkan."
+
+#~ msgid "Process a wave"
+#~ msgstr "Proses wave"
+
+#~ msgid ""
+#~ "To view all wave transfers and their statuses, go "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "Untuk melihat semua wave transfer dan statusnya, "
+#~ "buka :menuselection:`Inventaris --> Operations --> Wave Transfers`. Klik "
+#~ "wave yang sesuai dari daftar untuk membukanya."
+
+#~ msgid ""
+#~ "To assign the wave to a specific employee, click "
+#~ "the :guilabel:`Responsible` field and select the appropriate name from "
+#~ "the drop-down list."
+#~ msgstr ""
+#~ "Untuk menetapkan wave ke karyawan tertentu, klik "
+#~ "kolom :guilabel:`Responsible` dan pilih nama yang sesuai dari daftar drop-"
+#~ "down."
+
+#~ msgid ""
+#~ "To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
+#~ "select an option from the drop-down menu in the :guilabel:`Docks "
+#~ "Location` field."
+#~ msgstr ""
+#~ "Untuk menetapkan :ref:`Dock location <inventory/shipping_receiving/"
+#~ "docks>`, pilih opsi dari menu drop-down di kolom :guilabel:`Docks "
+#~ "Location`."
+
+#~ msgid ""
+#~ "The :doc:`dispatch management system <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` feature in Odoo is used to plan and build "
+#~ "shipments. Assigning batches to loading docks ensures the right products "
+#~ "are pack into the appropriate trucks for delivery."
+#~ msgstr ""
+#~ "Fitur :doc:`dispatch management system <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` di Odoo digunakan untuk merencanakan dan "
+#~ "membangun pengiriman. Menetapkan batch ke dermaga pemuatan memastikan "
+#~ "produk yang tepat dikemas ke dalam truk yang sesuai untuk pengiriman."
+
+#~ msgid ""
+#~ "Select a :guilabel:`Vehicle` from the drop-down. Making a selection in "
+#~ "this field automatically updates the :guilabel:`Vehicle Category` field."
+#~ msgstr ""
+#~ "Pilih :guilabel:`Vehicle` dari drop-down. Membuat pilihan di kolom ini "
+#~ "secara otomatis memperbarui kolom :guilabel:`Vehicle Category`."
+
+#~ msgid "Enter a :guilabel:`Description` for this wave, if desired."
+#~ msgstr "Masukkan :guilabel:`Description` untuk wave ini, jika diinginkan."
+
+#~ msgid ""
+#~ "The :guilabel:`Description` field is automatically generated "
+#~ "for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
+#~ msgstr ""
+#~ "Kolom :guilabel:`Description` secara otomatis dibuat "
+#~ "untuk :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
+
+#~ msgid "Automatic waves"
+#~ msgstr "Wave otomatis"
+
+#~ msgid ""
+#~ "Waves can be automatically created and assigned based on different "
+#~ "criteria. The *Automatic Batches* option is defined on the *operation "
+#~ "type* level, which enables the creation of waves with distinct grouping "
+#~ "criteria for each operation type."
+#~ msgstr ""
+#~ "Wave dapat dibuat dan ditetapkan secara otomatis berdasarkan kriteria "
+#~ "yang berbeda. Opsi *Automatic Batches* didefinisikan pada level "
+#~ "*operation type*, yang memungkinkan pembuatan wave dengan kriteria "
+#~ "pengelompokan yang berbeda untuk setiap tipe operasi."
+
+#~ msgid ""
+#~ "To enable *Automatic Batches*, navigate to :menuselection:`Inventory app "
+#~ "--> Configuration --> Operation Types`, and select the desired operation "
+#~ "type (e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
+#~ "the :guilabel:`Batch & Wave Transfers` heading, tick "
+#~ "the :guilabel:`Automatic Batches` checkbox."
+#~ msgstr ""
+#~ "Untuk mengaktifkan *Automatic Batches*, buka :menuselection:`Inventaris "
+#~ "app --> Configuration --> Operation Types`, dan pilih tipe operasi yang "
+#~ "diinginkan (misalnya :guilabel:`Delivery`, :guilabel:`Pick`, dll). Di "
+#~ "bawah bagian :guilabel:`Batch & Wave Transfers`, centang "
+#~ "kotak :guilabel:`Automatic Batches`."
+
+#~ msgid ""
+#~ "Then, select one or more :guilabel:`Wave Grouping` criteria by ticking "
+#~ "the appropriate checkbox. Even if more than one grouping option is "
+#~ "selected, only one wave is created."
+#~ msgstr ""
+#~ "Kemudian, pilih satu atau beberapa kriteria :guilabel:`Wave Grouping` "
+#~ "dengan mencentang kotak yang sesuai. Meskipun lebih dari satu opsi "
+#~ "pengelompokan dipilih, hanya satu wave yang dibuat."
+
+#~ msgid "Automatic waves can be created based on the following criteria:"
+#~ msgstr "Wave otomatis dapat dibuat berdasarkan kriteria berikut:"
+
+#~ msgid ""
+#~ ":guilabel:`Product`: Split transfers by product, then group transfers "
+#~ "that have the same product."
+#~ msgstr ""
+#~ ":guilabel:`Product`: Pisahkan transfer berdasarkan produk, lalu "
+#~ "kelompokkan transfer yang memiliki produk yang sama."
+
+#~ msgid ""
+#~ ":guilabel:`Product Category`: Split transfers by product category, then "
+#~ "group transfers that have the same product category."
+#~ msgstr ""
+#~ ":guilabel:`Product Category`: Pisahkan transfer berdasarkan kategori "
+#~ "produk, lalu kelompokkan transfer yang memiliki kategori produk yang sama."
+
+#~ msgid ""
+#~ "The Automatic batches feature with the wave grouping option for product "
+#~ "category selected."
+#~ msgstr ""
+#~ "Fitur Automatic batches dengan opsi wave grouping untuk kategori produk "
+#~ "yang dipilih."
+
+#~ msgid ""
+#~ "To help the driver prepare, click the :guilabel:`Map` button at the top "
+#~ "of the batch or wave form to view delivery destinations on a map. "
+#~ "Selecting an individual delivery order pinpoints its location."
+#~ msgstr ""
+#~ "Untuk membantu pengemudi mempersiapkan, klik tombol :guilabel:`Peta` di "
+#~ "bagian atas formulir batch atau wave untuk melihat tujuan pengiriman pada "
+#~ "peta. Memilih surat jalan individual akan menunjukkan lokasinya secara "
+#~ "tepat."
+
+#~ msgid ""
+#~ "In Odoo *Manufacturing*, products can be dismantled, and their components "
+#~ "returned to inventory, using *unbuild orders*. By using unbuild orders to "
+#~ "accomplish this task, inventory counts for the finished product and its "
+#~ "components remain accurate, based on the quantity of products dismantled, "
+#~ "and the quantity of components reclaimed."
+#~ msgstr ""
+#~ "Di Odoo *Manufaktur*, produk dapat dibongkar, dan komponennya "
+#~ "dikembalikan ke inventaris, menggunakan *perintah unbuild*. Dengan "
+#~ "menggunakan perintah unbuild untuk menyelesaikan tugas ini, jumlah "
+#~ "inventaris untuk produk jadi dan komponennya tetap akurat, berdasarkan "
+#~ "jumlah produk yang dibongkar, dan jumlah komponen yang diambil kembali."
+
+#~ msgid ""
+#~ "Begin filling out the new unbuild order by selecting "
+#~ "a :guilabel:`Product` to unbuild. After doing so, the :guilabel:`Bill of "
+#~ "Material` field auto-populates with the corresponding bill of materials "
+#~ "(BoM). If a different |BoM| should be used, click on the :guilabel:`Bill "
+#~ "of Material` field, and select it from the drop-down menu."
+#~ msgstr ""
+#~ "Mulai mengisi perintah unbuild baru dengan memilih :guilabel:`Produk` "
+#~ "untuk dibongkar. Setelah itu, kolom :guilabel:`Bill of Material` secara "
+#~ "otomatis terisi dengan bill of material (BoM) yang sesuai. Jika |BoM| "
+#~ "yang berbeda harus digunakan, klik pada kolom :guilabel:`Bill of "
+#~ "Material`, dan pilih dari menu drop-down."
+
+#~ msgid ""
+#~ "Next, specify the :guilabel:`Quantity` of the product that is being "
+#~ "unbuilt."
+#~ msgstr ""
+#~ "Selanjutnya, tentukan :guilabel:`Kuantitas` produk yang sedang dibongkar."
+
+#~ msgid ""
+#~ "If the product being unbuilt was originally manufactured in a specific "
+#~ "manufacturing order (MO), select it in the :guilabel:`Manufacturing "
+#~ "Order` field."
+#~ msgstr ""
+#~ "Jika produk yang dibongkar awalnya diproduksi dalam perintah manufaktur "
+#~ "(MO) tertentu, pilih di kolom :guilabel:`Perintah Manufaktur`."
+
+#~ msgid ""
+#~ "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
+#~ "*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
+#~ "unbuild order, which can be used to specify the lot(s) or serial "
+#~ "number(s) of the product being unbuilt, if any are assigned."
+#~ msgstr ""
+#~ "Jika fitur *Lot & Nomor Seri* diaktifkan dalam pengaturan aplikasi "
+#~ "*Inventaris*, kolom :guilabel:`Lot/Nomor Seri` muncul pada perintah "
+#~ "unbuild, yang dapat digunakan untuk menentukan lot atau nomor seri produk "
+#~ "yang sedang dibongkar, jika ada yang ditetapkan."
+
+#~ msgid ""
+#~ "If the Odoo database has been configured with multiple companies, "
+#~ "a :guilabel:`Company` field appears on the unbuild order, which can be "
+#~ "used to specify the company that owns the product being unbuilt."
+#~ msgstr ""
+#~ "Jika database Odoo telah dikonfigurasi dengan beberapa perusahaan, "
+#~ "kolom :guilabel:`Perusahaan` muncul pada perintah unbuild, yang dapat "
+#~ "digunakan untuk menentukan perusahaan yang memiliki produk yang sedang "
+#~ "dibongkar."
+
+#~ msgid ""
+#~ "Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
+#~ "button at the top of the order to confirm that it has been completed."
+#~ msgstr ""
+#~ "Akhirnya, setelah produk dibongkar, klik tombol :guilabel:`Unbuild` di "
+#~ "bagian atas perintah untuk mengkonfirmasi bahwa telah selesai."
+
+#~ msgid "A filled-out unbuild order."
+#~ msgstr "Perintah unbuild yang telah diisi."
+
+#~ msgid ""
+#~ "While it is possible to create unbuild orders for products that have zero "
+#~ "(or fewer) units on-hand, this is not advised, since it can lead to "
+#~ "inventory inconsistencies."
+#~ msgstr ""
+#~ "Meskipun dimungkinkan untuk membuat perintah unbuild untuk produk yang "
+#~ "memiliki nol (atau kurang) unit yang tersedia, ini tidak disarankan, "
+#~ "karena dapat menyebabkan ketidakkonsistenan inventaris."
+
+#~ msgid ""
+#~ "If an unbuild order is created for a product with zero (or fewer) units "
+#~ "on-hand, a pop-up window appears, warning the user that there is an "
+#~ "insufficient quantity to unbuild."
+#~ msgstr ""
+#~ "Jika perintah unbuild dibuat untuk produk dengan nol (atau kurang) unit "
+#~ "yang tersedia, jendela pop-up muncul, memperingatkan user bahwa ada "
+#~ "kuantitas yang tidak cukup untuk dibongkar."
+
+#~ msgid ""
+#~ "To ignore the warning, and proceed with the unbuild order, "
+#~ "click :guilabel:`Confirm` at the bottom of the pop-up window. To return "
+#~ "to the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+#~ msgstr ""
+#~ "Untuk mengabaikan peringatan dan melanjutkan pesanan pembongkaran, "
+#~ "klik :guilabel:`Confirm` di bagian bawah jendela pop-up. Untuk kembali ke "
+#~ "pesanan pembongkaran yang belum dikonfirmasi, klik :guilabel:`Discard`."
+
+#~ msgid ""
+#~ "The insufficient quantity pop-up that appears after trying to confirm an "
+#~ "unbuild order\n"
+#~ "for a product with zero or fewer units on hand."
+#~ msgstr ""
+#~ "Pop-up kuantitas tidak mencukupi yang muncul setelah mencoba "
+#~ "mengonfirmasi pesanan pembongkaran untuk produk dengan jumlah nol atau "
+#~ "kurang yang tersedia."
+
+#~ msgid ""
+#~ "After completing an unbuild order, inventory counts automatically update, "
+#~ "based on the quantity of products unbuilt, and the quantity of components "
+#~ "reclaimed."
+#~ msgstr ""
+#~ "Setelah menyelesaikan pesanan pembongkaran, jumlah inventaris secara "
+#~ "otomatis diperbarui, berdasarkan kuantitas produk yang dibongkar dan "
+#~ "kuantitas komponen yang diambil kembali."
 
 #~ msgid ""
 #~ "Next, click the :icon:`fa-print` :guilabel:`Print` button and select "

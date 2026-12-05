@@ -33,8 +33,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:11+0000\n"
-"PO-Revision-Date: 2026-11-28 16:43+0000\n"
+"POT-Creation-Date: 2026-12-04 17:30+0000\n"
+"PO-Revision-Date: 2026-12-05 14:33+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-20-doc/"
 "inventory_and_mrp/es/>\n"
@@ -224,7 +224,6 @@ msgstr "El tablero de Código de barras con un recuento asignado."
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.rst:32
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:19
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:48
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:36
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:49
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst:20
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.rst:36
@@ -5448,6 +5447,11 @@ msgid ""
 "barcodes, or :guilabel:`Operation type (ZPL)` to send the print job to "
 "a :ref:`ZPL-enabled printer <iot/printer/automatic-printing>`."
 msgstr ""
+"A continuación, haz clic en el botón :icon:`fa-print` :guilabel:`Imprimir` y "
+"selecciona :guilabel:`Tipo de operación (PDF)` para descargar un PDF con los "
+"códigos de barras de la operación, o :guilabel:`Tipo de operación (ZPL)` "
+"para enviar el trabajo de impresión a una :ref:`impresora compatible con ZPL "
+"<iot/printer/automatic-printing>`."
 
 #: ../../export/content/applications/inventory_and_mrp/barcode/setup/operation_types.rst:112
 msgid ""
@@ -16914,7 +16918,7 @@ msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/product_management/product_tracking/serial_numbers.rst:371
 msgid ":doc:`../../warehouses_storage/reporting/stock`"
-msgstr ""
+msgstr ":doc:`../../warehouses_storage/reporting/stock`"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/product_management/product_tracking/serial_numbers.rst:372
 msgid ":doc:`../../warehouses_storage/reporting/detailed_stock`"
@@ -17702,6 +17706,13 @@ msgid ""
 "Orders`. Click the :guilabel:`Purchase` smart button at the top of a sales "
 "order to view the associated :abbr:`RFQ (Request for Quotation)`."
 msgstr ""
+"Cuando se crea un pedido de venta para un producto con envío directo, se "
+"genera automáticamente una solicitud de presupuesto (SdP) asociada para "
+"comprar el producto al proveedor. Puedes ver los pedidos de venta en la "
+"aplicación :menuselection:`Ventas` seleccionando :menuselection:`Pedidos --> "
+"Pedidos`. Haz clic en el botón inteligente :guilabel:`Compra` en la parte "
+"superior de un pedido de venta para ver la :abbr:`SdP (Solicitud de "
+"presupuesto)` asociada."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:63
 msgid ""
@@ -21111,7 +21122,7 @@ msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:74
 msgid "Click :guilabel:`Confirm` to confirm the batch picking."
-msgstr ""
+msgstr "Haz clic en :guilabel:`Confirmar` para confirmar el picking por lotes."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:77
 msgid ""
@@ -21739,7 +21750,6 @@ msgstr ""
 "ajustes."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:61
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:48
 msgid ""
 "*Storage locations* allow products to be stored in specific locations they "
 "can be picked from, while *multi-step routes* enable the picking operation "
@@ -21991,341 +22001,6 @@ msgid "Example of processing cluster pickings in *Inventory*."
 msgstr ""
 "Ejemplo de un procesamiento de la preparación de varios pedidos en "
 "*Inventario*."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:3
-msgid "Wave transfers"
-msgstr "Traslados por olas"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:7
-msgid ""
-"While a batch transfer is a group of several pickings, a **wave transfer** "
-"contains certain parts of different pickings. In Odoo, wave transfers are "
-"batch transfers with an extra step: transfers are split before being grouped "
-"in a batch."
-msgstr ""
-"Mientras que una transferencia por lotes es un grupo de varias "
-"preparaciones, una **transferencia por olas** contiene ciertas partes de "
-"diferentes preparaciones. En Odoo, las transferencias por olas son "
-"transferencias por lotes con un paso adicional: las transferencias se "
-"dividen antes de agruparse en un lote."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:11
-msgid ""
-"Wave picking is ideal for warehouses that need to optimize the handling of "
-"high order volumes while managing complex picking criteria. With wave "
-"transfers, orders are grouped into waves based on factors like product "
-"location, category, or scheduled shipping times. Each wave is assigned to a "
-"different employee for the most efficient execution."
-msgstr ""
-"La preparación por olas es ideal para almacenes que necesitan optimizar el "
-"manejo de altos volúmenes de pedidos mientras gestionan criterios complejos "
-"de preparación. Con las transferencias por olas, los pedidos se agrupan en "
-"olas según factores como la ubicación del producto, la categoría o los "
-"tiempos de envío programados. Cada ola se asigna a un empleado diferente "
-"para la ejecución más eficiente."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:16
-msgid ""
-"Wave picking is particularly useful for operations where multiple sales "
-"orders (SOs), or a single order, must be picked across different waves. This "
-"approach enables flexible scheduling, allowing warehouses to align picking "
-"activities with shipping deadlines, or resource availability."
-msgstr ""
-"La preparación por olas es particularmente útil para operaciones donde "
-"varios pedidos de venta, o un solo pedido, deben prepararse en diferentes "
-"olas. Este enfoque permite una programación flexible, lo que permite a los "
-"almacenes alinear las actividades de preparación con los plazos de envío o "
-"la disponibilidad de recursos."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:21
-msgid "|SO| 1 calls for one apple and one orange"
-msgstr "|SO| 1 requiere una manzana y una naranja"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:22
-msgid "|SO| 2 calls for one apple and one banana"
-msgstr "|SO| 2 requiere una manzana y un plátano"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:23
-msgid "|SO| 3 calls for one apple, one orange, and two bananas"
-msgstr "|SO| 3 requiere una manzana, una naranja y dos plátanos"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:25
-msgid ""
-"Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. A "
-"warehouse employee is assigned to the wave, and is provided with the "
-"following instructions:"
-msgstr ""
-"Las manzanas se almacenan en el Estante A, las naranjas en el Estante B y "
-"los plátanos en el Estante C. Se asigna un empleado de almacén a la oleada y "
-"se le proporcionan las siguientes instrucciones:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:28
-msgid ""
-"Shelf A: Pick three apples. Place them into a central cart designated for "
-"the wave."
-msgstr ""
-"Estante A: Recoge tres manzanas. Colócalas en un carro central designado "
-"para la oleada."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:29
-msgid "Shelf B: Pick two oranges. Add them to the same cart."
-msgstr "Estante B: Recoge dos naranjas. Añádelas al mismo carro."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:30
-msgid "Shelf C: Pick three bananas. Add them to the cart."
-msgstr "Estante C: Recoge tres plátanos. Añádelos al carro."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:32
-msgid ""
-"The employee then takes the cart to the sorting/packing station. Items are "
-"then sorted and packed into individual orders."
-msgstr ""
-"El empleado luego lleva el carro a la estación de clasificación/empaquetado. "
-"Los artículos se clasifican y empacan en pedidos individuales."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:38
-msgid ""
-"To enable wave picking, begin by navigating to :menuselection:`Inventory --> "
-"Configuration --> Settings`. In the :guilabel:`Operations` section, tick "
-"the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable the "
-"setting."
-msgstr ""
-"Para habilitar la preparación por oleadas, comienza navegando "
-"a :menuselection:`Inventario --> Configuración --> Ajustes`. En la "
-"sección :guilabel:`Operaciones`, marca la casilla :guilabel:`Transferencias "
-"por lotes, oleadas y grupos` para habilitar el ajuste."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:42
-msgid ""
-"View of Odoo Inventory app settings to enable the wave transfers option."
-msgstr ""
-"Vista de la configuración de la aplicación Inventario para habilitar la "
-"opción de Traslado por olas."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:45
-msgid ""
-"Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
-"options, under the :guilabel:`Warehouse` heading, must also be checked on "
-"this settings page."
-msgstr ""
-"A continuación, las opciones :guilabel:`Ubicaciones de almacenamiento` "
-"y :guilabel:`Rutas multipaso`, bajo el encabezado :guilabel:`Almacén`, "
-"también deben estar marcadas en esta página de ajustes."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:51
-msgid "Then, click :guilabel:`Save` to save the changes."
-msgstr "Luego, haz clic en :guilabel:`Guardar` para guardar los cambios."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:54
-msgid "Create a wave"
-msgstr "Crear una oleada"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:56
-msgid ""
-"Wave transfers can only contain product lines from transfers of the same "
-"operation type. To view all the transfers and product lines in a specific "
-"operation, navigate to the :menuselection:`Inventory app`. Find the desired "
-"Kanban card, then click the :icon:`fa-ellipsis-v` :guilabel:`(vertical "
-"ellipsis)` icon to open the options menu. Under :guilabel:`New`, "
-"click :guilabel:`Prepare Wave`."
-msgstr ""
-"Las transferencias por oleadas solo pueden contener líneas de productos de "
-"transferencias del mismo tipo de operación. Para ver todas las "
-"transferencias y líneas de productos en una operación específica, navega a "
-"la :menuselection:`aplicación Inventario`. Encuentra la tarjeta Kanban "
-"deseada y luego haz clic en el icono :icon:`fa-ellipsis-"
-"v` :guilabel:`(puntos suspensivos verticales)` para abrir el menú de "
-"opciones. Bajo :guilabel:`Nuevo`, haz clic en :guilabel:`Preparar oleada`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:62
-msgid "How to get an operation type's list of operations."
-msgstr "Cómo obtener la lista de operaciones de un tipo de operación."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:66
-msgid "Create a new wave"
-msgstr "Crear una nueva oleada"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:68
-msgid ""
-"On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
-"source location. Select the checkboxes for the product lines that should be "
-"added. Then, click :guilabel:`Add to Wave`."
-msgstr ""
-"En la ventana emergente :guilabel:`Preparar oleada`, las líneas de "
-"movimientos de stock se agrupan por ubicación de origen. Selecciona las "
-"casillas de las líneas de productos que deben agregarse. Luego, haz clic "
-"en :guilabel:`Añadir a oleada`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:71
-msgid "Select lines to add to the wave."
-msgstr "Seleccione las líneas que desee añadir a la ola."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:75
-msgid ""
-"Use the :guilabel:`Filters` in the search bar to group lines with the same "
-"product, location, carrier, etc."
-msgstr ""
-"Usa los :guilabel:`Filtros` en la barra de búsqueda para agrupar líneas con "
-"el mismo producto, ubicación, transportista, etc."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:79
-msgid "Add products to an existing wave"
-msgstr "Añadir productos a una oleada existente"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:81
-msgid ""
-"To add products to an existing wave, navigate to :menuselection:`Inventory --"
-"> Operations --> Wave Transfers`. Click on the appropriate wave from the "
-"list to open it."
-msgstr ""
-"Para añadir productos a una oleada existente, navega "
-"a :menuselection:`Inventario --> Operaciones --> Transferencias por "
-"oleadas`. Haz clic en la oleada apropiada de la lista para abrirla."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:84
-msgid ""
-"Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a line`. "
-"Then, in the :guilabel:`Product` field, search for the desired product."
-msgstr ""
-"Bajo la pestaña :guilabel:`Operaciones detalladas`, haz clic "
-"en :guilabel:`Añadir una línea`. Luego, en el campo :guilabel:`Producto`, "
-"busca el producto deseado."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:88
-msgid "Process a wave"
-msgstr "Procesar una oleada"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:90
-msgid ""
-"To view all wave transfers and their statuses, go "
-"to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
-"the appropriate wave from the list to open it."
-msgstr ""
-"Para ver todas las transferencias por oleadas y sus estados, ve "
-"a :menuselection:`Inventario --> Operaciones --> Transferencias por "
-"oleadas`. Haz clic en la oleada apropiada de la lista para abrirla."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:93
-msgid ""
-"To assign the wave to a specific employee, click the :guilabel:`Responsible` "
-"field and select the appropriate name from the drop-down list."
-msgstr ""
-"Para asignar la oleada a un empleado específico, haz clic en el "
-"campo :guilabel:`Responsable` y selecciona el nombre apropiado de la lista "
-"desplegable."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:96
-msgid ""
-"To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
-"select an option from the drop-down menu in the :guilabel:`Docks Location` "
-"field."
-msgstr ""
-"Para designar una :ref:`ubicación de muelle <inventory/shipping_receiving/"
-"docks>`, selecciona una opción del menú desplegable en el "
-"campo :guilabel:`Ubicación de muelles`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:100
-msgid ""
-"The :doc:`dispatch management system <../../shipping_receiving/"
-"setup_configuration/dispatch>` feature in Odoo is used to plan and build "
-"shipments. Assigning batches to loading docks ensures the right products are "
-"pack into the appropriate trucks for delivery."
-msgstr ""
-"La función del :doc:`sistema de gestión de envío <../../shipping_receiving/"
-"setup_configuration/dispatch>` en Odoo se utiliza para planificar y crear "
-"envíos. Asignar lotes a muelles de carga garantiza que los productos "
-"correctos se empaqueten en los camiones adecuados para la entrega."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:104
-msgid ""
-"Select a :guilabel:`Vehicle` from the drop-down. Making a selection in this "
-"field automatically updates the :guilabel:`Vehicle Category` field."
-msgstr ""
-"Selecciona un :guilabel:`Vehículo` del menú desplegable. Al hacer una "
-"selección en este campo se actualiza automáticamente el "
-"campo :guilabel:`Categoría de vehículo`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:107
-msgid "Enter a :guilabel:`Description` for this wave, if desired."
-msgstr "Introduce una :guilabel:`Descripción` para esta ola, si lo deseas."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:110
-msgid ""
-"The :guilabel:`Description` field is automatically generated "
-"for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
-msgstr ""
-"El campo :guilabel:`Descripción` se genera automáticamente para :ref:`olas "
-"automáticas <inventory/shipping_receiving/auto-waves>`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:116
-msgid "Automatic waves"
-msgstr "Olas automáticas"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:118
-msgid ""
-"Waves can be automatically created and assigned based on different criteria. "
-"The *Automatic Batches* option is defined on the *operation type* level, "
-"which enables the creation of waves with distinct grouping criteria for each "
-"operation type."
-msgstr ""
-"Las olas se pueden crear y asignar automáticamente según diferentes "
-"criterios. La opción *Lotes automáticos* se define a nivel del *tipo de "
-"operación*, lo que permite la creación de olas con distintos criterios de "
-"agrupación para cada tipo de operación."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:122
-msgid ""
-"To enable *Automatic Batches*, navigate to :menuselection:`Inventory app --> "
-"Configuration --> Operation Types`, and select the desired operation type "
-"(e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
-"the :guilabel:`Batch & Wave Transfers` heading, tick "
-"the :guilabel:`Automatic Batches` checkbox."
-msgstr ""
-"Para habilitar *Lotes automáticos*, ve a :menuselection:`aplicación "
-"Inventario --> Configuración --> Tipos de operación`, y selecciona el tipo "
-"de operación deseado (por "
-"ejemplo, :guilabel:`Entrega`, :guilabel:`Preparar`, etc.). En el "
-"encabezado :guilabel:`Transferencias por lotes y olas`, marca la "
-"casilla :guilabel:`Lotes automáticos`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:127
-msgid ""
-"Then, select one or more :guilabel:`Wave Grouping` criteria by ticking the "
-"appropriate checkbox. Even if more than one grouping option is selected, "
-"only one wave is created."
-msgstr ""
-"Luego, selecciona uno o más criterios de :guilabel:`Agrupación de olas` "
-"marcando la casilla correspondiente. Aunque se seleccione más de una opción "
-"de agrupación, solo se crea una ola."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:130
-msgid "Automatic waves can be created based on the following criteria:"
-msgstr "Las olas automáticas se pueden crear según los siguientes criterios:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:132
-msgid ""
-":guilabel:`Product`: Split transfers by product, then group transfers that "
-"have the same product."
-msgstr ""
-":guilabel:`Producto`: Divide las transferencias por producto y luego agrupa "
-"las transferencias que tienen el mismo producto."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:133
-msgid ""
-":guilabel:`Product Category`: Split transfers by product category, then "
-"group transfers that have the same product category."
-msgstr ""
-":guilabel:`Categoría de producto`: Divide las transferencias por categoría "
-"de producto y luego agrupa las transferencias que tienen la misma categoría "
-"de producto."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:136
-msgid ""
-"The Automatic batches feature with the wave grouping option for product "
-"category selected."
-msgstr ""
-"La función de lotes automáticos con la opción de agrupación de olas para "
-"categoría de producto seleccionada."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid ""
@@ -26904,6 +26579,8 @@ msgid ""
 "With the carrier set, begin adding orders to a batch transfer by ticking the "
 "checkbox."
 msgstr ""
+"Una vez configurado el transportista, empieza a añadir pedidos a un traslado "
+"por lotes marcando la casilla."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:212
 msgid ""
@@ -27064,13 +26741,13 @@ msgstr "Prepara la ruta de entrega"
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:272
 msgid ""
 "To help the driver prepare, click the :guilabel:`Map` button at the top of "
-"the batch or wave form to view delivery destinations on a map. Selecting an "
+"the batch form to view delivery destinations on a map. Selecting an "
 "individual delivery order pinpoints its location."
 msgstr ""
 "Para ayudar al conductor a prepararse, haz clic en el botón :guilabel:`Mapa` "
-"en la parte superior del formulario de lote u ola para ver los destinos de "
-"entrega en un mapa. Al seleccionar un pedido de entrega individual se señala "
-"su ubicación."
+"en la parte superior del formulario de lote para ver los destinos de entrega "
+"en un mapa. Al seleccionar un albarán de entrega individual, se señala su "
+"ubicación."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:276
 msgid ""
@@ -28723,6 +28400,20 @@ msgid ""
 msgstr ""
 "No se pueden realizar envíos ni solicitudes de FedEx desde una base de datos "
 "de prueba. Debes utilizar una base de datos de producción para crear envíos."
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:169
+msgid "Support"
+msgstr "Soporte"
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:171
+msgid ""
+"If you encounter issues while setting up or working with the FedEx "
+"connector, contact `Odoo support <https://www.odoo.com/help>`_. Odoo will "
+"contact FedEx if necessary."
+msgstr ""
+"Si encuentras algún problema al configurar o utilizar el conector de FedEx, "
+"ponte en contacto con el `soporte de Odoo <https://www.odoo.com/help>`_. "
+"Odoo se pondrá en contacto con FedEx si es necesario."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:3
 msgid "Shipping cost invoicing"
@@ -42099,7 +41790,7 @@ msgstr ""
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/allocation_report.rst:43
 msgid "Optional: Set allocation location"
-msgstr ""
+msgstr "Opcional: establecer la ubicación de asignación"
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/allocation_report.rst:45
 msgid ""
@@ -60290,6 +59981,8 @@ msgid ""
 "Click :guilabel:`Create Backorder` to split the manufacturing order into two "
 "separate orders."
 msgstr ""
+"Haz clic en :guilabel:`Crear orden parcial` para dividir la orden de "
+"fabricación en dos órdenes separadas."
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/manufacturing_backorders.rst:107
 msgid "The Produce button in the Shop Floor module."
@@ -60670,6 +60363,7 @@ msgid "From the Manufacturing Orders page"
 msgstr "Desde la página de Órdenes de fabricación"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst:44
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
 msgid ""
 "Navigate to :menuselection:`Manufacturing app --> Operations --> "
 "Manufacturing Orders`."
@@ -60865,7 +60559,7 @@ msgstr ""
 msgid "Unbuild orders"
 msgstr "Desmantelar órdenes"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:7
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:8
 msgid ""
 "In some cases, it is necessary to dismantle manufactured products into their "
 "individual components. This may be required if too many units of a product "
@@ -60877,26 +60571,90 @@ msgstr ""
 "unidades de un producto o si debe recuperar los componentes de un producto "
 "para usarlos en la fabricación de otro."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:11
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:12
 msgid ""
-"In Odoo *Manufacturing*, products can be dismantled, and their components "
-"returned to inventory, using *unbuild orders*. By using unbuild orders to "
+"In Odoo **Manufacturing**, products can be dismantled and their components "
+"returned to inventory using *unbuild orders*. By using unbuild orders to "
 "accomplish this task, inventory counts for the finished product and its "
-"components remain accurate, based on the quantity of products dismantled, "
-"and the quantity of components reclaimed."
+"components remain accurate based on the quantity of products dismantled and "
+"the quantity of components reclaimed."
 msgstr ""
-"En la aplicación *Fabricación* de Odoo es posible desmantelar productos y "
-"volver a colocar sus componentes en el inventario a través de las *órdenes "
-"de desmontaje*. Al usar estas órdenes para llevar a cabo esta tarea, los "
-"conteos de inventario del producto terminado y sus componentes siguen siendo "
-"precisos según la cantidad de productos desmantelados y de componentes "
+"En **Fabricación** de Odoo, se pueden desmantelar productos y devolver sus "
+"componentes al inventario mediante *órdenes de desensamblaje*. Al utilizar "
+"órdenes de desensamblaje para realizar esta tarea, los recuentos de "
+"inventario del producto terminado y sus componentes se mantienen precisos "
+"según la cantidad de productos desmantelados y la cantidad de componentes "
 "recuperados."
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:17
+msgid "Unbuild orders typically follow the same process:"
+msgstr "Las órdenes de desensamblaje suelen seguir el mismo proceso:"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+msgid ":ref:`Create an unbuild order <manufacturing/unbuild_orders/create>`."
+msgstr ""
+":ref:`Crea una orden de desensamblaje <manufacturing/unbuild_orders/create>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:20
+msgid ""
+":ref:`Complete the unbuild order form <manufacturing/unbuild_orders/complete-"
+"form>`."
+msgstr ""
+":ref:`Completa el formulario de la orden de desensamblaje <manufacturing/"
+"unbuild_orders/complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:21
+msgid ""
+":ref:`Optional: Scrap unusable components <manufacturing/unbuild_orders/"
+"scrap>`."
+msgstr ""
+":ref:`Opcional: desechar componentes inutilizables <manufacturing/"
+"unbuild_orders/scrap>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:26
 msgid "Create unbuild order"
 msgstr "Crear una orden de desmontaje"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:28
+msgid ""
+"A new unbuild order can be created in two ways: :ref:`From a manufacturing "
+"order <manufacturing/unbuild_orders/mo>` and by :ref:`using the Unbuild "
+"Orders page <manufacturing/unbuild_orders/u-o-page>`."
+msgstr ""
+"Se puede crear una nueva orden de desensamblaje de dos formas: :ref:`desde "
+"una orden de fabricación <manufacturing/unbuild_orders/mo>` y :ref:`mediante "
+"la página Órdenes de desensamblaje <manufacturing/unbuild_orders/u-o-page>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:35
+msgid "From the manufacturing order"
+msgstr "Desde la orden de fabricación"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:37
+msgid "Create an unbuild order from a manufacturing order (MO):"
+msgstr ""
+"Crea una orden de deconstrucción a partir de una orden de fabricación (OF):"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:40
+msgid "Open an |MO| to unbuild."
+msgstr "Abre una |MO| para deconstruir."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:41
+msgid ""
+"Click the :icon:`more_vert` :guilabel:`(Actions)` icon at the top of the "
+"screen and select :guilabel:`Unbuild`."
+msgstr ""
+"Haz clic en el icono :icon:`more_vert` :guilabel:`(Acciones)` en la parte "
+"superior de la pantalla y selecciona :guilabel:`Deconstruir`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:43
+msgid ":ref:`Complete the form <manufacturing/unbuild_orders/complete-form>`."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:48
+msgid "Use the Unbuild Orders page"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
 msgid ""
 "A new unbuild order can be created by navigating "
 "to :menuselection:`Manufacturing app --> Operations --> Unbuild Orders`, and "
@@ -60905,21 +60663,50 @@ msgstr ""
 "Vaya a :menuselection:`Fabricación --> Operaciones --> Órdenes de "
 "desmontaje` y haga clic en :guilabel:`Nuevo` para crear una."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:22
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
 msgid ""
-"Begin filling out the new unbuild order by selecting a :guilabel:`Product` "
-"to unbuild. After doing so, the :guilabel:`Bill of Material` field auto-"
-"populates with the corresponding bill of materials (BoM). If a different |"
-"BoM| should be used, click on the :guilabel:`Bill of Material` field, and "
-"select it from the drop-down menu."
+"Then, :ref:`complete the form <manufacturing/unbuild_orders/complete-form>`."
 msgstr ""
-"Empiece a completar la nueva orden de desmontaje, seleccione "
-"el :guilabel:`producto` a desmantelar, después el campo :guilabel:`Lista de "
-"materiales` se completará en automático con la lista correspondiente. Si "
-"debe utilizar una lista diferente, haga clic en el campo :guilabel:`Lista de "
-"materiales` y selecciónela del menú desplegable."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:27
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+msgid "Complete the form"
+msgstr "Completa el formulario"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:60
+msgid "Begin filling out the unbuild order."
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:62
+msgid ""
+"If necessary, specify a :guilabel:`Product` and :guilabel:`Bill of "
+"Materials`:"
+msgstr ""
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+msgid ""
+"If creating an unbuild order from an |MO|, the :guilabel:`Product` "
+"and :guilabel:`Bill of Material` fields are completed already."
+msgstr ""
+"Si creas una orden de desensamblaje a partir de una |MO|, los campos "
+":guilabel:`Producto` y :guilabel:`Lista de materiales` ya están completados."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:66
+msgid ""
+"If working from the *Unbuild Orders* page, begin filling out the new unbuild "
+"order by selecting a :guilabel:`Product` to unbuild. After doing so, "
+"the :guilabel:`Bill of Material` field auto-populates with the corresponding "
+"bill of materials (BoM). If a different |BoM| should be used, click on "
+"the :guilabel:`Bill of Material` field, and select it from the drop-down "
+"menu."
+msgstr ""
+"Si trabajas desde la página *Órdenes de desensamblaje*, empieza a rellenar "
+"la nueva orden de desensamblaje seleccionando el :guilabel:`Producto` que "
+"quieres desensamblar. Al hacerlo, el campo :guilabel:`Lista de materiales` "
+"se rellena automáticamente con la lista de materiales (LdM) correspondiente. "
+"Si debes utilizar una |BoM| diferente, haz clic en el campo :guilabel:`Lista "
+"de materiales` y selecciónala en el menú desplegable."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:70
 msgid ""
 "Alternatively, a specific |BoM| can be selected in the :guilabel:`Bill of "
 "Material` field before selecting a product, which causes the corresponding "
@@ -60930,23 +60717,19 @@ msgstr ""
 "hace que el producto correspondiente aparezca en automático en el "
 "campo :guilabel:`Producto`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:31
-msgid ""
-"Next, specify the :guilabel:`Quantity` of the product that is being unbuilt."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:74
+msgid "Specify the :guilabel:`Quantity` of the product that is being unbuilt."
 msgstr ""
-"Después, especifique la :guilabel:`cantidad` del producto a desmantelar en "
-"el campo correspondiente."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:33
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:75
 msgid ""
-"If the product being unbuilt was originally manufactured in a specific "
-"manufacturing order (MO), select it in the :guilabel:`Manufacturing Order` "
-"field."
+"If the product being unbuilt was originally manufactured in a specific |MO|, "
+"select it in the :guilabel:`Manufacturing Order` field."
 msgstr ""
-"Si el producto a desmantelar se fabricó a través de una orden de fabricación "
-"específica, selecciónela en el campo :guilabel:`Orden de fabricación`."
+"Si el producto que se va a desensamblar se fabricó originalmente en una |MO| "
+"específica, selecciónala en el campo :guilabel:`Orden de fabricación`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:36
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
 msgid ""
 "In the :guilabel:`Source Location` field, select the location where the "
 "product being unbuilt is currently stored."
@@ -60954,7 +60737,7 @@ msgstr ""
 "Seleccione la ubicación de almacenamiento actual del producto a desmantelar "
 "en el campo :guilabel:`Ubicación de origen`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:79
 msgid ""
 "In the :guilabel:`Destination Location` field, select the location where the "
 "reclaimed components are stored after the unbuild order is completed."
@@ -60963,92 +60746,85 @@ msgstr ""
 "luego de llevar a cabo la operación de desmantelamiento en el "
 "campo :guilabel:`Ubicación de destino`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:42
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:81
 msgid ""
 "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
-"*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
-"unbuild order, which can be used to specify the lot(s) or serial number(s) "
-"of the product being unbuilt, if any are assigned."
+"**Inventory** app, a :guilabel:`Lot/Serial Number` field appears on the "
+"unbuild order, which can be used to specify the lots or serial numbers of "
+"the product being unbuilt, if any are assigned."
 msgstr ""
-"Si la función *Números de lote y de serie* está habilitada en los ajustes de "
-"la aplicación *Inventario*, en la orden de desmontaje aparecerá el "
-"campo :guilabel:`Número de serie/lote` y este sirve para especificar el "
-"número de serie o lote del producto a desmantelar si tiene alguno asignado."
+"Si la función *Lotes y números de serie* está activada en los ajustes de la "
+"aplicación **Inventario**, aparece un campo :guilabel:`Número de lote/serie` "
+"en la orden de deconstrucción. Puedes usarlo para especificar los lotes o "
+"números de serie del producto que se va a deconstruir, si tiene alguno "
+"asignado."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:46
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:84
 msgid ""
 "If the Odoo database has been configured with multiple companies, "
-"a :guilabel:`Company` field appears on the unbuild order, which can be used "
-"to specify the company that owns the product being unbuilt."
+"a :guilabel:`Company` field appears on the unbuild order. Use this field to "
+"specify the company that owns the product being unbuilt."
 msgstr ""
-"Si la base de datos de Odoo está configurada con varias empresas aparecerá "
-"el campo :guilabel:`Empresa` en la orden de desmontaje. Ahí podrá "
-"especificar la empresa propietaria del producto a desmantelar."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
 msgid ""
-"Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
-"button at the top of the order to confirm that it has been completed."
+"After the product has been unbuilt, click the :guilabel:`Unbuild` button at "
+"the top of the order to confirm that it has been completed."
 msgstr ""
-"Por último, luego de que desmantele el producto, haga clic en el "
-"botón :guilabel:`Desmontar` situado en la parte superior de la orden para "
-"confirmarla."
+"Una vez deconstruido el producto, haz clic en el botón "
+":guilabel:`Deconstruir` en la parte superior de la orden para confirmar que "
+"se ha completado."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
-msgid "A filled-out unbuild order."
-msgstr "Una orden de desmontaje con información en todos los campos."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:90
+msgid "A completed unbuild order form."
+msgstr "Un formulario de orden de deconstrucción completado."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:94
 msgid ""
 "While it is possible to create unbuild orders for products that have zero "
-"(or fewer) units on-hand, this is not advised, since it can lead to "
+"(or fewer) units on-hand, this is not advised because it can lead to "
 "inventory inconsistencies."
 msgstr ""
-"Es posible crear órdenes de desmontaje para productos que tienen un total de "
-"cero (o menos) unidades disponibles, pero no es recomendable porque podría "
-"ocasionar inconsistencias en el inventario."
+"Aunque es posible crear órdenes de deconstrucción para productos con cero (o "
+"menos) unidades disponibles, no es recomendable porque puede provocar "
+"incoherencias en el inventario."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:61
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:97
 msgid ""
 "If an unbuild order is created for a product with zero (or fewer) units on-"
-"hand, a pop-up window appears, warning the user that there is an "
-"insufficient quantity to unbuild."
+"hand, a pop-up window appears to warn the user that there is an insufficient "
+"quantity to unbuild."
 msgstr ""
-"Si crea una orden de desmontaje para un producto con cero (o menos) unidades "
-"disponibles, entonces aparece una ventana emergente que le advierte al "
-"usuario que no hay cantidad suficiente para desmantelar."
+"Si se crea una orden de deconstrucción para un producto con cero (o menos) "
+"unidades disponibles, aparece una ventana emergente para advertir al usuario "
+"de que no hay suficiente cantidad para deconstruir."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:100
 msgid ""
-"To ignore the warning, and proceed with the unbuild order, "
+"To ignore the warning and proceed with the unbuild order, "
 "click :guilabel:`Confirm` at the bottom of the pop-up window. To return to "
-"the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+"the unconfirmed unbuild order, click :guilabel:`Discard` instead."
 msgstr ""
-"Para ignorar la advertencia y llevar a cabo la orden de desmontaje, haga "
-"clic en el botón :guilabel:`Confirmar` situado en la parte inferior de la "
-"ventana emergente. Haga clic en :guilabel:`Descartar` para volver a la orden."
+"Para ignorar la advertencia y continuar con la orden de desensamblaje, haz "
+"clic en :guilabel:`Confirmar` en la parte inferior de la ventana emergente. "
+"Para volver a la orden de desensamblaje sin confirmar, haz clic en "
+":guilabel:`Descartar`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:68
-msgid ""
-"The insufficient quantity pop-up that appears after trying to confirm an "
-"unbuild order\n"
-"for a product with zero or fewer units on hand."
-msgstr ""
-"La ventana emergente de cantidad insuficiente que aparece después de tratar "
-"de confirmar una orden de desmontaje\n"
-"de un producto con cero o menos unidades a mano."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:104
+msgid "The insufficient quantity pop-up."
+msgstr "La ventana emergente de cantidad insuficiente."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:73
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:107
 msgid ""
-"After completing an unbuild order, inventory counts automatically update, "
-"based on the quantity of products unbuilt, and the quantity of components "
+"After completing an unbuild order, inventory counts automatically update "
+"based on the quantity of products unbuilt and the quantity of components "
 "reclaimed."
 msgstr ""
-"Después de completar una orden de desmontaje, los conteos de inventario se "
-"actualizan de forma automática con la cantidad de productos desmantelados y "
-"de componentes recuperados."
+"Tras completar una orden de deconstrucción, los recuentos de inventario se "
+"actualizan automáticamente según la cantidad de productos deconstruidos y la "
+"cantidad de componentes recuperados."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:111
 msgid ""
 "A `Coat Rack` product is comprised of one `Wooden Pole` component and six "
 "`Wooden Dowel` components."
@@ -61056,7 +60832,7 @@ msgstr ""
 "El producto `Perchero` está constituido por un componente de `Poste de "
 "madera` y seis componentes de `Clavija de madera`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:80
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:114
 msgid ""
 "An unbuild order is created for one unit of the `Coat Rack`. Once the order "
 "is completed, the on-hand quantity of `Coat Racks` decreases by one, while "
@@ -61068,11 +60844,11 @@ msgstr ""
 "y las cantidades disponibles de `Poste de madera` y `Clavija de madera` "
 "aumentan por uno y seis, respectivamente."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:85
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:121
 msgid "Scrap unusable components"
 msgstr "Desechar componentes no utilizables"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:123
 msgid ""
 "In some cases, components may be unusable after the unbuilding process is "
 "completed. To ensure that inventory counts accurately reflect the quantity "
@@ -73119,6 +72895,436 @@ msgid ""
 msgstr ""
 "Después de procesar la entrega y devolver el producto al cliente, haga clic "
 "en :guilabel:`Validar` para validarla."
+
+#~ msgid "Wave transfers"
+#~ msgstr "Traslados por olas"
+
+#~ msgid ""
+#~ "While a batch transfer is a group of several pickings, a **wave "
+#~ "transfer** contains certain parts of different pickings. In Odoo, wave "
+#~ "transfers are batch transfers with an extra step: transfers are split "
+#~ "before being grouped in a batch."
+#~ msgstr ""
+#~ "Mientras que una transferencia por lotes es un grupo de varias "
+#~ "preparaciones, una **transferencia por olas** contiene ciertas partes de "
+#~ "diferentes preparaciones. En Odoo, las transferencias por olas son "
+#~ "transferencias por lotes con un paso adicional: las transferencias se "
+#~ "dividen antes de agruparse en un lote."
+
+#~ msgid ""
+#~ "Wave picking is ideal for warehouses that need to optimize the handling "
+#~ "of high order volumes while managing complex picking criteria. With wave "
+#~ "transfers, orders are grouped into waves based on factors like product "
+#~ "location, category, or scheduled shipping times. Each wave is assigned to "
+#~ "a different employee for the most efficient execution."
+#~ msgstr ""
+#~ "La preparación por olas es ideal para almacenes que necesitan optimizar "
+#~ "el manejo de altos volúmenes de pedidos mientras gestionan criterios "
+#~ "complejos de preparación. Con las transferencias por olas, los pedidos se "
+#~ "agrupan en olas según factores como la ubicación del producto, la "
+#~ "categoría o los tiempos de envío programados. Cada ola se asigna a un "
+#~ "empleado diferente para la ejecución más eficiente."
+
+#~ msgid ""
+#~ "Wave picking is particularly useful for operations where multiple sales "
+#~ "orders (SOs), or a single order, must be picked across different waves. "
+#~ "This approach enables flexible scheduling, allowing warehouses to align "
+#~ "picking activities with shipping deadlines, or resource availability."
+#~ msgstr ""
+#~ "La preparación por olas es particularmente útil para operaciones donde "
+#~ "varios pedidos de venta, o un solo pedido, deben prepararse en diferentes "
+#~ "olas. Este enfoque permite una programación flexible, lo que permite a "
+#~ "los almacenes alinear las actividades de preparación con los plazos de "
+#~ "envío o la disponibilidad de recursos."
+
+#~ msgid "|SO| 1 calls for one apple and one orange"
+#~ msgstr "|SO| 1 requiere una manzana y una naranja"
+
+#~ msgid "|SO| 2 calls for one apple and one banana"
+#~ msgstr "|SO| 2 requiere una manzana y un plátano"
+
+#~ msgid "|SO| 3 calls for one apple, one orange, and two bananas"
+#~ msgstr "|SO| 3 requiere una manzana, una naranja y dos plátanos"
+
+#~ msgid ""
+#~ "Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. "
+#~ "A warehouse employee is assigned to the wave, and is provided with the "
+#~ "following instructions:"
+#~ msgstr ""
+#~ "Las manzanas se almacenan en el Estante A, las naranjas en el Estante B y "
+#~ "los plátanos en el Estante C. Se asigna un empleado de almacén a la "
+#~ "oleada y se le proporcionan las siguientes instrucciones:"
+
+#~ msgid ""
+#~ "Shelf A: Pick three apples. Place them into a central cart designated for "
+#~ "the wave."
+#~ msgstr ""
+#~ "Estante A: Recoge tres manzanas. Colócalas en un carro central designado "
+#~ "para la oleada."
+
+#~ msgid "Shelf B: Pick two oranges. Add them to the same cart."
+#~ msgstr "Estante B: Recoge dos naranjas. Añádelas al mismo carro."
+
+#~ msgid "Shelf C: Pick three bananas. Add them to the cart."
+#~ msgstr "Estante C: Recoge tres plátanos. Añádelos al carro."
+
+#~ msgid ""
+#~ "The employee then takes the cart to the sorting/packing station. Items "
+#~ "are then sorted and packed into individual orders."
+#~ msgstr ""
+#~ "El empleado luego lleva el carro a la estación de clasificación/"
+#~ "empaquetado. Los artículos se clasifican y empacan en pedidos "
+#~ "individuales."
+
+#~ msgid ""
+#~ "To enable wave picking, begin by navigating to :menuselection:`Inventory "
+#~ "--> Configuration --> Settings`. In the :guilabel:`Operations` section, "
+#~ "tick the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable "
+#~ "the setting."
+#~ msgstr ""
+#~ "Para habilitar la preparación por oleadas, comienza navegando "
+#~ "a :menuselection:`Inventario --> Configuración --> Ajustes`. En la "
+#~ "sección :guilabel:`Operaciones`, marca la "
+#~ "casilla :guilabel:`Transferencias por lotes, oleadas y grupos` para "
+#~ "habilitar el ajuste."
+
+#~ msgid ""
+#~ "View of Odoo Inventory app settings to enable the wave transfers option."
+#~ msgstr ""
+#~ "Vista de la configuración de la aplicación Inventario para habilitar la "
+#~ "opción de Traslado por olas."
+
+#~ msgid ""
+#~ "Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
+#~ "options, under the :guilabel:`Warehouse` heading, must also be checked on "
+#~ "this settings page."
+#~ msgstr ""
+#~ "A continuación, las opciones :guilabel:`Ubicaciones de almacenamiento` "
+#~ "y :guilabel:`Rutas multipaso`, bajo el encabezado :guilabel:`Almacén`, "
+#~ "también deben estar marcadas en esta página de ajustes."
+
+#~ msgid "Then, click :guilabel:`Save` to save the changes."
+#~ msgstr "Luego, haz clic en :guilabel:`Guardar` para guardar los cambios."
+
+#~ msgid "Create a wave"
+#~ msgstr "Crear una oleada"
+
+#~ msgid ""
+#~ "Wave transfers can only contain product lines from transfers of the same "
+#~ "operation type. To view all the transfers and product lines in a specific "
+#~ "operation, navigate to the :menuselection:`Inventory app`. Find the "
+#~ "desired Kanban card, then click the :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(vertical ellipsis)` icon to open the options menu. "
+#~ "Under :guilabel:`New`, click :guilabel:`Prepare Wave`."
+#~ msgstr ""
+#~ "Las transferencias por oleadas solo pueden contener líneas de productos "
+#~ "de transferencias del mismo tipo de operación. Para ver todas las "
+#~ "transferencias y líneas de productos en una operación específica, navega "
+#~ "a la :menuselection:`aplicación Inventario`. Encuentra la tarjeta Kanban "
+#~ "deseada y luego haz clic en el icono :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(puntos suspensivos verticales)` para abrir el menú de "
+#~ "opciones. Bajo :guilabel:`Nuevo`, haz clic en :guilabel:`Preparar oleada`."
+
+#~ msgid "How to get an operation type's list of operations."
+#~ msgstr "Cómo obtener la lista de operaciones de un tipo de operación."
+
+#~ msgid "Create a new wave"
+#~ msgstr "Crear una nueva oleada"
+
+#~ msgid ""
+#~ "On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
+#~ "source location. Select the checkboxes for the product lines that should "
+#~ "be added. Then, click :guilabel:`Add to Wave`."
+#~ msgstr ""
+#~ "En la ventana emergente :guilabel:`Preparar oleada`, las líneas de "
+#~ "movimientos de stock se agrupan por ubicación de origen. Selecciona las "
+#~ "casillas de las líneas de productos que deben agregarse. Luego, haz clic "
+#~ "en :guilabel:`Añadir a oleada`."
+
+#~ msgid "Select lines to add to the wave."
+#~ msgstr "Seleccione las líneas que desee añadir a la ola."
+
+#~ msgid ""
+#~ "Use the :guilabel:`Filters` in the search bar to group lines with the "
+#~ "same product, location, carrier, etc."
+#~ msgstr ""
+#~ "Usa los :guilabel:`Filtros` en la barra de búsqueda para agrupar líneas "
+#~ "con el mismo producto, ubicación, transportista, etc."
+
+#~ msgid "Add products to an existing wave"
+#~ msgstr "Añadir productos a una oleada existente"
+
+#~ msgid ""
+#~ "To add products to an existing wave, navigate "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "Para añadir productos a una oleada existente, navega "
+#~ "a :menuselection:`Inventario --> Operaciones --> Transferencias por "
+#~ "oleadas`. Haz clic en la oleada apropiada de la lista para abrirla."
+
+#~ msgid ""
+#~ "Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a "
+#~ "line`. Then, in the :guilabel:`Product` field, search for the desired "
+#~ "product."
+#~ msgstr ""
+#~ "Bajo la pestaña :guilabel:`Operaciones detalladas`, haz clic "
+#~ "en :guilabel:`Añadir una línea`. Luego, en el campo :guilabel:`Producto`, "
+#~ "busca el producto deseado."
+
+#~ msgid "Process a wave"
+#~ msgstr "Procesar una oleada"
+
+#~ msgid ""
+#~ "To view all wave transfers and their statuses, go "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "Para ver todas las transferencias por oleadas y sus estados, ve "
+#~ "a :menuselection:`Inventario --> Operaciones --> Transferencias por "
+#~ "oleadas`. Haz clic en la oleada apropiada de la lista para abrirla."
+
+#~ msgid ""
+#~ "To assign the wave to a specific employee, click "
+#~ "the :guilabel:`Responsible` field and select the appropriate name from "
+#~ "the drop-down list."
+#~ msgstr ""
+#~ "Para asignar la oleada a un empleado específico, haz clic en el "
+#~ "campo :guilabel:`Responsable` y selecciona el nombre apropiado de la "
+#~ "lista desplegable."
+
+#~ msgid ""
+#~ "To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
+#~ "select an option from the drop-down menu in the :guilabel:`Docks "
+#~ "Location` field."
+#~ msgstr ""
+#~ "Para designar una :ref:`ubicación de muelle <inventory/shipping_receiving/"
+#~ "docks>`, selecciona una opción del menú desplegable en el "
+#~ "campo :guilabel:`Ubicación de muelles`."
+
+#~ msgid ""
+#~ "The :doc:`dispatch management system <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` feature in Odoo is used to plan and build "
+#~ "shipments. Assigning batches to loading docks ensures the right products "
+#~ "are pack into the appropriate trucks for delivery."
+#~ msgstr ""
+#~ "La función del :doc:`sistema de gestión de envío <../../"
+#~ "shipping_receiving/setup_configuration/dispatch>` en Odoo se utiliza para "
+#~ "planificar y crear envíos. Asignar lotes a muelles de carga garantiza que "
+#~ "los productos correctos se empaqueten en los camiones adecuados para la "
+#~ "entrega."
+
+#~ msgid ""
+#~ "Select a :guilabel:`Vehicle` from the drop-down. Making a selection in "
+#~ "this field automatically updates the :guilabel:`Vehicle Category` field."
+#~ msgstr ""
+#~ "Selecciona un :guilabel:`Vehículo` del menú desplegable. Al hacer una "
+#~ "selección en este campo se actualiza automáticamente el "
+#~ "campo :guilabel:`Categoría de vehículo`."
+
+#~ msgid "Enter a :guilabel:`Description` for this wave, if desired."
+#~ msgstr "Introduce una :guilabel:`Descripción` para esta ola, si lo deseas."
+
+#~ msgid ""
+#~ "The :guilabel:`Description` field is automatically generated "
+#~ "for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
+#~ msgstr ""
+#~ "El campo :guilabel:`Descripción` se genera automáticamente "
+#~ "para :ref:`olas automáticas <inventory/shipping_receiving/auto-waves>`."
+
+#~ msgid "Automatic waves"
+#~ msgstr "Olas automáticas"
+
+#~ msgid ""
+#~ "Waves can be automatically created and assigned based on different "
+#~ "criteria. The *Automatic Batches* option is defined on the *operation "
+#~ "type* level, which enables the creation of waves with distinct grouping "
+#~ "criteria for each operation type."
+#~ msgstr ""
+#~ "Las olas se pueden crear y asignar automáticamente según diferentes "
+#~ "criterios. La opción *Lotes automáticos* se define a nivel del *tipo de "
+#~ "operación*, lo que permite la creación de olas con distintos criterios de "
+#~ "agrupación para cada tipo de operación."
+
+#~ msgid ""
+#~ "To enable *Automatic Batches*, navigate to :menuselection:`Inventory app "
+#~ "--> Configuration --> Operation Types`, and select the desired operation "
+#~ "type (e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
+#~ "the :guilabel:`Batch & Wave Transfers` heading, tick "
+#~ "the :guilabel:`Automatic Batches` checkbox."
+#~ msgstr ""
+#~ "Para habilitar *Lotes automáticos*, ve a :menuselection:`aplicación "
+#~ "Inventario --> Configuración --> Tipos de operación`, y selecciona el "
+#~ "tipo de operación deseado (por "
+#~ "ejemplo, :guilabel:`Entrega`, :guilabel:`Preparar`, etc.). En el "
+#~ "encabezado :guilabel:`Transferencias por lotes y olas`, marca la "
+#~ "casilla :guilabel:`Lotes automáticos`."
+
+#~ msgid ""
+#~ "Then, select one or more :guilabel:`Wave Grouping` criteria by ticking "
+#~ "the appropriate checkbox. Even if more than one grouping option is "
+#~ "selected, only one wave is created."
+#~ msgstr ""
+#~ "Luego, selecciona uno o más criterios de :guilabel:`Agrupación de olas` "
+#~ "marcando la casilla correspondiente. Aunque se seleccione más de una "
+#~ "opción de agrupación, solo se crea una ola."
+
+#~ msgid "Automatic waves can be created based on the following criteria:"
+#~ msgstr ""
+#~ "Las olas automáticas se pueden crear según los siguientes criterios:"
+
+#~ msgid ""
+#~ ":guilabel:`Product`: Split transfers by product, then group transfers "
+#~ "that have the same product."
+#~ msgstr ""
+#~ ":guilabel:`Producto`: Divide las transferencias por producto y luego "
+#~ "agrupa las transferencias que tienen el mismo producto."
+
+#~ msgid ""
+#~ ":guilabel:`Product Category`: Split transfers by product category, then "
+#~ "group transfers that have the same product category."
+#~ msgstr ""
+#~ ":guilabel:`Categoría de producto`: Divide las transferencias por "
+#~ "categoría de producto y luego agrupa las transferencias que tienen la "
+#~ "misma categoría de producto."
+
+#~ msgid ""
+#~ "The Automatic batches feature with the wave grouping option for product "
+#~ "category selected."
+#~ msgstr ""
+#~ "La función de lotes automáticos con la opción de agrupación de olas para "
+#~ "categoría de producto seleccionada."
+
+#~ msgid ""
+#~ "To help the driver prepare, click the :guilabel:`Map` button at the top "
+#~ "of the batch or wave form to view delivery destinations on a map. "
+#~ "Selecting an individual delivery order pinpoints its location."
+#~ msgstr ""
+#~ "Para ayudar al conductor a prepararse, haz clic en el "
+#~ "botón :guilabel:`Mapa` en la parte superior del formulario de lote u ola "
+#~ "para ver los destinos de entrega en un mapa. Al seleccionar un pedido de "
+#~ "entrega individual se señala su ubicación."
+
+#~ msgid ""
+#~ "In Odoo *Manufacturing*, products can be dismantled, and their components "
+#~ "returned to inventory, using *unbuild orders*. By using unbuild orders to "
+#~ "accomplish this task, inventory counts for the finished product and its "
+#~ "components remain accurate, based on the quantity of products dismantled, "
+#~ "and the quantity of components reclaimed."
+#~ msgstr ""
+#~ "En la aplicación *Fabricación* de Odoo es posible desmantelar productos y "
+#~ "volver a colocar sus componentes en el inventario a través de las "
+#~ "*órdenes de desmontaje*. Al usar estas órdenes para llevar a cabo esta "
+#~ "tarea, los conteos de inventario del producto terminado y sus componentes "
+#~ "siguen siendo precisos según la cantidad de productos desmantelados y de "
+#~ "componentes recuperados."
+
+#~ msgid ""
+#~ "Begin filling out the new unbuild order by selecting "
+#~ "a :guilabel:`Product` to unbuild. After doing so, the :guilabel:`Bill of "
+#~ "Material` field auto-populates with the corresponding bill of materials "
+#~ "(BoM). If a different |BoM| should be used, click on the :guilabel:`Bill "
+#~ "of Material` field, and select it from the drop-down menu."
+#~ msgstr ""
+#~ "Empiece a completar la nueva orden de desmontaje, seleccione "
+#~ "el :guilabel:`producto` a desmantelar, después el campo :guilabel:`Lista "
+#~ "de materiales` se completará en automático con la lista correspondiente. "
+#~ "Si debe utilizar una lista diferente, haga clic en el "
+#~ "campo :guilabel:`Lista de materiales` y selecciónela del menú desplegable."
+
+#~ msgid ""
+#~ "Next, specify the :guilabel:`Quantity` of the product that is being "
+#~ "unbuilt."
+#~ msgstr ""
+#~ "Después, especifique la :guilabel:`cantidad` del producto a desmantelar "
+#~ "en el campo correspondiente."
+
+#~ msgid ""
+#~ "If the product being unbuilt was originally manufactured in a specific "
+#~ "manufacturing order (MO), select it in the :guilabel:`Manufacturing "
+#~ "Order` field."
+#~ msgstr ""
+#~ "Si el producto a desmantelar se fabricó a través de una orden de "
+#~ "fabricación específica, selecciónela en el campo :guilabel:`Orden de "
+#~ "fabricación`."
+
+#~ msgid ""
+#~ "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
+#~ "*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
+#~ "unbuild order, which can be used to specify the lot(s) or serial "
+#~ "number(s) of the product being unbuilt, if any are assigned."
+#~ msgstr ""
+#~ "Si la función *Números de lote y de serie* está habilitada en los ajustes "
+#~ "de la aplicación *Inventario*, en la orden de desmontaje aparecerá el "
+#~ "campo :guilabel:`Número de serie/lote` y este sirve para especificar el "
+#~ "número de serie o lote del producto a desmantelar si tiene alguno "
+#~ "asignado."
+
+#~ msgid ""
+#~ "If the Odoo database has been configured with multiple companies, "
+#~ "a :guilabel:`Company` field appears on the unbuild order, which can be "
+#~ "used to specify the company that owns the product being unbuilt."
+#~ msgstr ""
+#~ "Si la base de datos de Odoo está configurada con varias empresas "
+#~ "aparecerá el campo :guilabel:`Empresa` en la orden de desmontaje. Ahí "
+#~ "podrá especificar la empresa propietaria del producto a desmantelar."
+
+#~ msgid ""
+#~ "Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
+#~ "button at the top of the order to confirm that it has been completed."
+#~ msgstr ""
+#~ "Por último, luego de que desmantele el producto, haga clic en el "
+#~ "botón :guilabel:`Desmontar` situado en la parte superior de la orden para "
+#~ "confirmarla."
+
+#~ msgid "A filled-out unbuild order."
+#~ msgstr "Una orden de desmontaje con información en todos los campos."
+
+#~ msgid ""
+#~ "While it is possible to create unbuild orders for products that have zero "
+#~ "(or fewer) units on-hand, this is not advised, since it can lead to "
+#~ "inventory inconsistencies."
+#~ msgstr ""
+#~ "Es posible crear órdenes de desmontaje para productos que tienen un total "
+#~ "de cero (o menos) unidades disponibles, pero no es recomendable porque "
+#~ "podría ocasionar inconsistencias en el inventario."
+
+#~ msgid ""
+#~ "If an unbuild order is created for a product with zero (or fewer) units "
+#~ "on-hand, a pop-up window appears, warning the user that there is an "
+#~ "insufficient quantity to unbuild."
+#~ msgstr ""
+#~ "Si crea una orden de desmontaje para un producto con cero (o menos) "
+#~ "unidades disponibles, entonces aparece una ventana emergente que le "
+#~ "advierte al usuario que no hay cantidad suficiente para desmantelar."
+
+#~ msgid ""
+#~ "To ignore the warning, and proceed with the unbuild order, "
+#~ "click :guilabel:`Confirm` at the bottom of the pop-up window. To return "
+#~ "to the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+#~ msgstr ""
+#~ "Para ignorar la advertencia y llevar a cabo la orden de desmontaje, haga "
+#~ "clic en el botón :guilabel:`Confirmar` situado en la parte inferior de la "
+#~ "ventana emergente. Haga clic en :guilabel:`Descartar` para volver a la "
+#~ "orden."
+
+#~ msgid ""
+#~ "The insufficient quantity pop-up that appears after trying to confirm an "
+#~ "unbuild order\n"
+#~ "for a product with zero or fewer units on hand."
+#~ msgstr ""
+#~ "La ventana emergente de cantidad insuficiente que aparece después de "
+#~ "tratar de confirmar una orden de desmontaje\n"
+#~ "de un producto con cero o menos unidades a mano."
+
+#~ msgid ""
+#~ "After completing an unbuild order, inventory counts automatically update, "
+#~ "based on the quantity of products unbuilt, and the quantity of components "
+#~ "reclaimed."
+#~ msgstr ""
+#~ "Después de completar una orden de desmontaje, los conteos de inventario "
+#~ "se actualizan de forma automática con la cantidad de productos "
+#~ "desmantelados y de componentes recuperados."
 
 #~ msgid ""
 #~ "Next, click the :icon:`fa-print` :guilabel:`Print` button and select "

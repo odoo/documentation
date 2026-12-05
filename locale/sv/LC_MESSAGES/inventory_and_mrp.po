@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 18:11+0000\n"
-"PO-Revision-Date: 2026-11-28 14:33+0000\n"
+"POT-Creation-Date: 2026-12-04 17:30+0000\n"
+"PO-Revision-Date: 2026-12-05 14:33+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Swedish <https://translate.odoo.com/projects/odoo-20-doc/"
 "inventory_and_mrp/sv/>\n"
@@ -189,7 +189,6 @@ msgstr "Dashboard för streckkoder med en tilldelad räkning."
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/use_routes.rst:32
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:19
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:48
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:36
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:49
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies/fefo.rst:20
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/reservation_methods.rst:36
@@ -21076,7 +21075,6 @@ msgstr ""
 "inställningssida."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:61
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:48
 msgid ""
 "*Storage locations* allow products to be stored in specific locations they "
 "can be picked from, while *multi-step routes* enable the picking operation "
@@ -21310,329 +21308,6 @@ msgstr ""
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:166
 msgid "Example of processing cluster pickings in *Inventory*."
 msgstr "Exempel på bearbetning av klusterplock i *Inventory*."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:3
-msgid "Wave transfers"
-msgstr "Vågöverföringar"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:7
-msgid ""
-"While a batch transfer is a group of several pickings, a **wave transfer** "
-"contains certain parts of different pickings. In Odoo, wave transfers are "
-"batch transfers with an extra step: transfers are split before being grouped "
-"in a batch."
-msgstr ""
-"Medan en batch-överföring är en grupp av flera plockningar, innehåller en "
-"**vågöverföring** vissa delar av olika plockningar. I Odoo är "
-"vågöverföringar batch-överföringar med ett extra steg: överföringar delas "
-"upp innan de grupperas i en batch."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:11
-msgid ""
-"Wave picking is ideal for warehouses that need to optimize the handling of "
-"high order volumes while managing complex picking criteria. With wave "
-"transfers, orders are grouped into waves based on factors like product "
-"location, category, or scheduled shipping times. Each wave is assigned to a "
-"different employee for the most efficient execution."
-msgstr ""
-"Vågplockning är idealisk för lager som behöver optimera hanteringen av höga "
-"ordervolymer samtidigt som de hanterar komplexa plockkriterier. Med "
-"vågöverföringar grupperas beställningar i vågor baserat på faktorer som "
-"produktplats, kategori eller schemalagda frakttider. Varje våg tilldelas en "
-"annan anställd för mest effektiv utförande."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:16
-msgid ""
-"Wave picking is particularly useful for operations where multiple sales "
-"orders (SOs), or a single order, must be picked across different waves. This "
-"approach enables flexible scheduling, allowing warehouses to align picking "
-"activities with shipping deadlines, or resource availability."
-msgstr ""
-"Vågplockning är särskilt användbart för processer där flera "
-"försäljningsorder (SO:n), eller en enskild order, måste plockas över olika "
-"vågor. Detta tillvägagångssätt möjliggör flexibel schemahantering, vilket "
-"gör det möjligt för lager att anpassa plockaktiviteter efter "
-"frakttidsfrister eller resurstillgänglighet."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:21
-msgid "|SO| 1 calls for one apple and one orange"
-msgstr "|SO| 1 kräver ett äpple och en apelsin"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:22
-msgid "|SO| 2 calls for one apple and one banana"
-msgstr "|SO| 2 kräver ett äpple och en banan"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:23
-msgid "|SO| 3 calls for one apple, one orange, and two bananas"
-msgstr "|SO| 3 kräver ett äpple, en apelsin och två bananer"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:25
-msgid ""
-"Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. A "
-"warehouse employee is assigned to the wave, and is provided with the "
-"following instructions:"
-msgstr ""
-"Äpplen förvaras i Hylla A, apelsiner i Hylla B och bananer i Hylla C. En "
-"lageranställd tilldelas vågen och får följande instruktioner:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:28
-msgid ""
-"Shelf A: Pick three apples. Place them into a central cart designated for "
-"the wave."
-msgstr ""
-"Hylla A: Plocka tre äpplen. Placera dem i en central vagn avsedd för vågen."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:29
-msgid "Shelf B: Pick two oranges. Add them to the same cart."
-msgstr "Hylla B: Plocka två apelsiner. Lägg till dem i samma vagn."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:30
-msgid "Shelf C: Pick three bananas. Add them to the cart."
-msgstr "Hylla C: Plocka tre bananer. Lägg till dem i vagnen."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:32
-msgid ""
-"The employee then takes the cart to the sorting/packing station. Items are "
-"then sorted and packed into individual orders."
-msgstr ""
-"Den anställde tar sedan vagnen till sorterings-/packningsstationen. "
-"Artiklarna sorteras och packas sedan i individuella beställningar."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:38
-msgid ""
-"To enable wave picking, begin by navigating to :menuselection:`Inventory --> "
-"Configuration --> Settings`. In the :guilabel:`Operations` section, tick "
-"the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable the "
-"setting."
-msgstr ""
-"För att aktivera vågplockning, börja med att navigera "
-"till :menuselection:`Lager --> Konfiguration --> Inställningar`. I "
-"avsnittet :guilabel:`Processer`, markera kryssrutan :guilabel:`Batch-, våg- "
-"och klusteröverföringar` för att aktivera inställningen."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:42
-msgid ""
-"View of Odoo Inventory app settings to enable the wave transfers option."
-msgstr ""
-"Visa inställningarna för Odoo Inventory-appen för att aktivera alternativet "
-"för vågöverföringar."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:45
-msgid ""
-"Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
-"options, under the :guilabel:`Warehouse` heading, must also be checked on "
-"this settings page."
-msgstr ""
-"Därefter måste alternativen :guilabel:`Förvaringsplatser` "
-"och :guilabel:`Flerstegsvägar`, under rubriken :guilabel:`Lager`, också "
-"markeras på denna inställningssida."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:51
-msgid "Then, click :guilabel:`Save` to save the changes."
-msgstr "Klicka sedan på :guilabel:`Spara` för att spara ändringarna."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:54
-msgid "Create a wave"
-msgstr "Skapa en våg"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:56
-msgid ""
-"Wave transfers can only contain product lines from transfers of the same "
-"operation type. To view all the transfers and product lines in a specific "
-"operation, navigate to the :menuselection:`Inventory app`. Find the desired "
-"Kanban card, then click the :icon:`fa-ellipsis-v` :guilabel:`(vertical "
-"ellipsis)` icon to open the options menu. Under :guilabel:`New`, "
-"click :guilabel:`Prepare Wave`."
-msgstr ""
-"Vågöverföringar kan bara innehålla produktserier från överföringar av samma "
-"processtyp. För att visa alla överföringar och produktserier i en specifik "
-"process, navigera till :menuselection:`Lager-appen`. Hitta önskat Kanban-"
-"kort och klicka sedan på ikonen :icon:`fa-ellipsis-v` :guilabel:`(vertikala "
-"punkter)` för att öppna alternativmenyn. Under :guilabel:`Skapa`, klicka "
-"på :guilabel:`Förbered våg`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:62
-msgid "How to get an operation type's list of operations."
-msgstr "Hur man hämtar en operationstyps lista över operationer."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:66
-msgid "Create a new wave"
-msgstr "Skapa en ny våg"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:68
-msgid ""
-"On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
-"source location. Select the checkboxes for the product lines that should be "
-"added. Then, click :guilabel:`Add to Wave`."
-msgstr ""
-"I popup-fönstret :guilabel:`Förbered Våg` grupperas lagertransportrader "
-"efter ursprungsplats. Markera kryssrutorna för de produktserier som ska "
-"läggas till. Klicka sedan på :guilabel:`Lägg till i Våg`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:71
-msgid "Select lines to add to the wave."
-msgstr "Välj linjer att lägga till i vågen."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:75
-msgid ""
-"Use the :guilabel:`Filters` in the search bar to group lines with the same "
-"product, location, carrier, etc."
-msgstr ""
-"Använd :guilabel:`Filter` i sökfältet för att gruppera rader med samma "
-"produkt, plats, transportföretag osv."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:79
-msgid "Add products to an existing wave"
-msgstr "Lägg till produkter i en befintlig våg"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:81
-msgid ""
-"To add products to an existing wave, navigate to :menuselection:`Inventory --"
-"> Operations --> Wave Transfers`. Click on the appropriate wave from the "
-"list to open it."
-msgstr ""
-"För att lägga till produkter i en befintlig våg, navigera "
-"till :menuselection:`Lager --> Processer --> Vågtransporter`. Klicka på "
-"lämplig våg från listan för att öppna den."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:84
-msgid ""
-"Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a line`. "
-"Then, in the :guilabel:`Product` field, search for the desired product."
-msgstr ""
-"Under fliken :guilabel:`Detaljerade Processer`, klicka på :guilabel:`Lägg "
-"till en rad`. Sök sedan efter önskad produkt i fältet :guilabel:`Produkt`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:88
-msgid "Process a wave"
-msgstr "Behandla en våg"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:90
-msgid ""
-"To view all wave transfers and their statuses, go "
-"to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
-"the appropriate wave from the list to open it."
-msgstr ""
-"För att visa alla vågtransporter och deras statusar, gå "
-"till :menuselection:`Lager --> Processer --> Vågtransporter`. Klicka på "
-"lämplig våg från listan för att öppna den."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:93
-msgid ""
-"To assign the wave to a specific employee, click the :guilabel:`Responsible` "
-"field and select the appropriate name from the drop-down list."
-msgstr ""
-"För att tilldela vågen till en specifik anställd, klicka på "
-"fältet :guilabel:`Ansvarig` och välj rätt namn från rullgardinsmenyn."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:96
-msgid ""
-"To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
-"select an option from the drop-down menu in the :guilabel:`Docks Location` "
-"field."
-msgstr ""
-"För att ange en :ref:`Dockplats <inventory/shipping_receiving/docks>`, välj "
-"ett alternativ från rullgardinsmenyn i fältet :guilabel:`Dockarnas Plats`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:100
-msgid ""
-"The :doc:`dispatch management system <../../shipping_receiving/"
-"setup_configuration/dispatch>` feature in Odoo is used to plan and build "
-"shipments. Assigning batches to loading docks ensures the right products are "
-"pack into the appropriate trucks for delivery."
-msgstr ""
-"Funktionen :doc:`hanteringssystem för försändelser <../../shipping_receiving/"
-"setup_configuration/dispatch>` i Odoo används för att planera och bygga "
-"försändelser. Att tilldela batchar till lastkajer säkerställer att rätt "
-"produkter packas i lämpliga lastbilar för leverans."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:104
-msgid ""
-"Select a :guilabel:`Vehicle` from the drop-down. Making a selection in this "
-"field automatically updates the :guilabel:`Vehicle Category` field."
-msgstr ""
-"Välj ett :guilabel:`Fordon` från rullgardinsmenyn. Att göra ett val i detta "
-"fält uppdaterar automatiskt fältet :guilabel:`Fordonskategori`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:107
-msgid "Enter a :guilabel:`Description` for this wave, if desired."
-msgstr "Ange en :guilabel:`Beskrivning` för denna våg om så önskas."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:110
-msgid ""
-"The :guilabel:`Description` field is automatically generated "
-"for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
-msgstr ""
-"Fältet :guilabel:`Beskrivning` genereras automatiskt för :ref:`automatiska "
-"vågor <inventory/shipping_receiving/auto-waves>`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:116
-msgid "Automatic waves"
-msgstr "Automatiska vågor"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:118
-msgid ""
-"Waves can be automatically created and assigned based on different criteria. "
-"The *Automatic Batches* option is defined on the *operation type* level, "
-"which enables the creation of waves with distinct grouping criteria for each "
-"operation type."
-msgstr ""
-"Vågor kan skapas och tilldelas automatiskt baserat på olika kriterier. "
-"Alternativet *Automatiska Batchar* definieras på nivån *processtyp*, vilket "
-"möjliggör skapande av vågor med distinkta grupperingskriterier för varje "
-"processtyp."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:122
-msgid ""
-"To enable *Automatic Batches*, navigate to :menuselection:`Inventory app --> "
-"Configuration --> Operation Types`, and select the desired operation type "
-"(e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
-"the :guilabel:`Batch & Wave Transfers` heading, tick "
-"the :guilabel:`Automatic Batches` checkbox."
-msgstr ""
-"För att aktivera *Automatiska Batchar*, navigera till :menuselection:`Lager-"
-"app --> Konfiguration --> Processtyper`, och välj önskad processtyp "
-"(t.ex. :guilabel:`Leverans`, :guilabel:`Plocka`, osv). Under "
-"rubriken :guilabel:`Batch- & Vågtransporter`, markera "
-"kryssrutan :guilabel:`Automatiska Batchar`."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:127
-msgid ""
-"Then, select one or more :guilabel:`Wave Grouping` criteria by ticking the "
-"appropriate checkbox. Even if more than one grouping option is selected, "
-"only one wave is created."
-msgstr ""
-"Välj sedan ett eller flera :guilabel:`Våggruppering`-kriterier genom att "
-"markera lämplig kryssruta. Även om mer än ett grupperingsalternativ väljs "
-"skapas bara en våg."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:130
-msgid "Automatic waves can be created based on the following criteria:"
-msgstr "Automatiska vågor kan skapas baserat på följande kriterier:"
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:132
-msgid ""
-":guilabel:`Product`: Split transfers by product, then group transfers that "
-"have the same product."
-msgstr ""
-":guilabel:`Produkt`: Dela upp transporter efter produkt, gruppera sedan "
-"transporter som har samma produkt."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:133
-msgid ""
-":guilabel:`Product Category`: Split transfers by product category, then "
-"group transfers that have the same product category."
-msgstr ""
-":guilabel:`Produktkategori`: Dela upp transporter efter produktkategori, "
-"gruppera sedan transporter som har samma produktkategori."
-
-#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:136
-msgid ""
-"The Automatic batches feature with the wave grouping option for product "
-"category selected."
-msgstr ""
-"Funktionen Automatiska batcher med alternativet våggruppering för "
-"produktkategori vald."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid ""
@@ -26222,13 +25897,13 @@ msgstr "Förbered leveransrutt"
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:272
 msgid ""
 "To help the driver prepare, click the :guilabel:`Map` button at the top of "
-"the batch or wave form to view delivery destinations on a map. Selecting an "
+"the batch form to view delivery destinations on a map. Selecting an "
 "individual delivery order pinpoints its location."
 msgstr ""
-"För att hjälpa drivrutinen att förbereda, klicka på "
-"knappen :guilabel:`Karta` överst i batch- eller våg-formuläret för att visa "
-"leveransdestinationer på en karta. Att välja en individuell leveransorder "
-"markerar dess plats."
+"För att hjälpa föraren att förbereda sig klickar du på knappen "
+":guilabel:`Karta` högst upp i batchformuläret för att visa "
+"leveransdestinationer på en karta. Om du väljer en individuell leveransorder "
+"markeras dess plats."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/dispatch.rst:276
 msgid ""
@@ -27846,6 +27521,20 @@ msgid ""
 msgstr ""
 "FedEx-leveranser och förfrågningar kan inte göras från en staging-databas. "
 "Du måste använda en produktionsdatabas för att skapa leveranser."
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:169
+msgid "Support"
+msgstr "Kundtjänst"
+
+#: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/fedex.rst:171
+msgid ""
+"If you encounter issues while setting up or working with the FedEx "
+"connector, contact `Odoo support <https://www.odoo.com/help>`_. Odoo will "
+"contact FedEx if necessary."
+msgstr ""
+"Om du stöter på problem när du konfigurerar eller arbetar med FedEx-"
+"anslutningen, kontakta `Odoos kundtjänst <https://www.odoo.com/help>`_. Odoo "
+"kontaktar FedEx vid behov."
 
 #: ../../export/content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:3
 msgid "Shipping cost invoicing"
@@ -58922,6 +58611,7 @@ msgid "From the Manufacturing Orders page"
 msgstr "Från sidan Tillverkningsordrar"
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/split_merge.rst:44
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
 msgid ""
 "Navigate to :menuselection:`Manufacturing app --> Operations --> "
 "Manufacturing Orders`."
@@ -59116,7 +58806,7 @@ msgstr ""
 msgid "Unbuild orders"
 msgstr "Ej byggda order"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:7
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:8
 msgid ""
 "In some cases, it is necessary to dismantle manufactured products into their "
 "individual components. This may be required if too many units of a product "
@@ -59128,25 +58818,87 @@ msgstr ""
 "har tillverkats eller om komponenterna i en produkt måste återvinnas för att "
 "användas i tillverkningen av en annan."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:11
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:12
 msgid ""
-"In Odoo *Manufacturing*, products can be dismantled, and their components "
-"returned to inventory, using *unbuild orders*. By using unbuild orders to "
+"In Odoo **Manufacturing**, products can be dismantled and their components "
+"returned to inventory using *unbuild orders*. By using unbuild orders to "
 "accomplish this task, inventory counts for the finished product and its "
-"components remain accurate, based on the quantity of products dismantled, "
-"and the quantity of components reclaimed."
+"components remain accurate based on the quantity of products dismantled and "
+"the quantity of components reclaimed."
 msgstr ""
-"I Odoo *Manufacturing* kan produkter demonteras och deras komponenter "
+"I Odoo **Tillverkning** kan produkter demonteras och deras komponenter "
 "återföras till lagret med hjälp av *unbuild orders*. Genom att använda "
-"unbuild-order för att utföra denna uppgift förblir lagerräkningarna för den "
-"färdiga produkten och dess komponenter korrekta, baserat på mängden "
-"produkter som demonteras och mängden komponenter som återvinns."
+"unbuild orders för att utföra denna arbetsuppgift förblir lagersaldona för "
+"den färdiga produkten och dess komponenter korrekta baserat på antalet "
+"demonterade produkter och antalet återvunna komponenter."
 
 #: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:17
+msgid "Unbuild orders typically follow the same process:"
+msgstr "Unbuild orders följer vanligtvis samma process:"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+msgid ":ref:`Create an unbuild order <manufacturing/unbuild_orders/create>`."
+msgstr ":ref:`Skapa en unbuild order <manufacturing/unbuild_orders/create>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:20
+msgid ""
+":ref:`Complete the unbuild order form <manufacturing/unbuild_orders/complete-"
+"form>`."
+msgstr ""
+":ref:`Fyll i formuläret för unbuild order <manufacturing/unbuild_orders/"
+"complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:21
+msgid ""
+":ref:`Optional: Scrap unusable components <manufacturing/unbuild_orders/"
+"scrap>`."
+msgstr ""
+":ref:`Valfritt: Skrota oanvändbara komponenter <manufacturing/unbuild_orders/"
+"scrap>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:26
 msgid "Create unbuild order"
 msgstr "Skapa avbeställning av byggnation"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:19
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:28
+msgid ""
+"A new unbuild order can be created in two ways: :ref:`From a manufacturing "
+"order <manufacturing/unbuild_orders/mo>` and by :ref:`using the Unbuild "
+"Orders page <manufacturing/unbuild_orders/u-o-page>`."
+msgstr ""
+"En ny unbuild order kan skapas på två sätt: :ref:`från en tillverkningsorder "
+"<manufacturing/unbuild_orders/mo>` och genom att :ref:`använda sidan Unbuild "
+"Orders <manufacturing/unbuild_orders/u-o-page>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:35
+msgid "From the manufacturing order"
+msgstr "Från tillverkningsordern"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:37
+msgid "Create an unbuild order from a manufacturing order (MO):"
+msgstr "Skapa en unbuild order från en tillverkningsorder (MO):"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:40
+msgid "Open an |MO| to unbuild."
+msgstr "Öppna en |MO| som ska demonteras."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:41
+msgid ""
+"Click the :icon:`more_vert` :guilabel:`(Actions)` icon at the top of the "
+"screen and select :guilabel:`Unbuild`."
+msgstr ""
+"Klicka på ikonen :icon:`more_vert` :guilabel:`(Åtgärder)` högst upp på "
+"skärmen och välj :guilabel:`Demontera`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:43
+msgid ":ref:`Complete the form <manufacturing/unbuild_orders/complete-form>`."
+msgstr ":ref:`Fyll i formuläret <manufacturing/unbuild_orders/complete-form>`."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:48
+msgid "Use the Unbuild Orders page"
+msgstr "Använd sidan Unbuild Orders"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
 msgid ""
 "A new unbuild order can be created by navigating "
 "to :menuselection:`Manufacturing app --> Operations --> Unbuild Orders`, and "
@@ -59156,22 +58908,52 @@ msgstr ""
 "till :menuselection:`Manufacturing app --> Operations --> Unbuild Orders`, "
 "och klicka på :guilabel:`New`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:22
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
 msgid ""
-"Begin filling out the new unbuild order by selecting a :guilabel:`Product` "
-"to unbuild. After doing so, the :guilabel:`Bill of Material` field auto-"
-"populates with the corresponding bill of materials (BoM). If a different |"
-"BoM| should be used, click on the :guilabel:`Bill of Material` field, and "
-"select it from the drop-down menu."
+"Then, :ref:`complete the form <manufacturing/unbuild_orders/complete-form>`."
 msgstr ""
-"Börja fylla i den nya avmonteringsordern genom att välja "
-"en :guilabel:`Produkt` som ska avmonteras. När du har gjort det fylls "
-"fältet :guilabel:`Bill of Material` automatiskt i med motsvarande "
-"materialspecifikation (BoM). Om en annan materialförteckning ska användas "
-"klickar du på fältet :guilabel:`Bill of Material` och väljer den i "
-"rullgardinsmenyn."
+"Sedan :ref:`fyller du i formuläret <manufacturing/unbuild_orders/complete-"
+"form>`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:27
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+msgid "Complete the form"
+msgstr "Fyll i formuläret"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:60
+msgid "Begin filling out the unbuild order."
+msgstr "Börja fylla i unbuild ordern."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:62
+msgid ""
+"If necessary, specify a :guilabel:`Product` and :guilabel:`Bill of "
+"Materials`:"
+msgstr ""
+"Ange vid behov en :guilabel:`Produkt` och :guilabel:`Materialförteckning`:"
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+msgid ""
+"If creating an unbuild order from an |MO|, the :guilabel:`Product` "
+"and :guilabel:`Bill of Material` fields are completed already."
+msgstr ""
+"Om du skapar en unbuild order från en |MO| är fälten :guilabel:`Produkt` och "
+":guilabel:`Materialförteckning` redan ifyllda."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:66
+msgid ""
+"If working from the *Unbuild Orders* page, begin filling out the new unbuild "
+"order by selecting a :guilabel:`Product` to unbuild. After doing so, "
+"the :guilabel:`Bill of Material` field auto-populates with the corresponding "
+"bill of materials (BoM). If a different |BoM| should be used, click on "
+"the :guilabel:`Bill of Material` field, and select it from the drop-down "
+"menu."
+msgstr ""
+"Om du arbetar från sidan *Unbuild Orders* börjar du fylla i den nya unbuild "
+"ordern genom att välja en :guilabel:`Produkt` att demontera. Därefter fylls "
+"fältet :guilabel:`Materialförteckning` i automatiskt med motsvarande "
+"materialförteckning (BoM). Om en annan |BoM| ska användas klickar du på "
+"fältet :guilabel:`Materialförteckning` och väljer den i rullgardinsmenyn."
+
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:70
 msgid ""
 "Alternatively, a specific |BoM| can be selected in the :guilabel:`Bill of "
 "Material` field before selecting a product, which causes the corresponding "
@@ -59181,22 +58963,19 @@ msgstr ""
 "Material` innan en produkt väljs, vilket gör att motsvarande produkt "
 "automatiskt fylls i i fältet :guilabel:`Product`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:31
-msgid ""
-"Next, specify the :guilabel:`Quantity` of the product that is being unbuilt."
-msgstr ""
-"Därefter anger du :guilabel:`Kvantitet` för den produkt som ska avmonteras."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:74
+msgid "Specify the :guilabel:`Quantity` of the product that is being unbuilt."
+msgstr "Ange :guilabel:`Kvantitet` för produkten som demonteras."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:33
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:75
 msgid ""
-"If the product being unbuilt was originally manufactured in a specific "
-"manufacturing order (MO), select it in the :guilabel:`Manufacturing Order` "
-"field."
+"If the product being unbuilt was originally manufactured in a specific |MO|, "
+"select it in the :guilabel:`Manufacturing Order` field."
 msgstr ""
-"Om den produkt som ska avmonteras ursprungligen tillverkades i en specifik "
-"tillverkningsorder (MO), välj den i fältet :guilabel:`Tillverkningsorder`."
+"Om produkten som demonteras ursprungligen tillverkades i en specifik |MO| "
+"väljer du den i fältet :guilabel:`Tillverkningsorder`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:36
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
 msgid ""
 "In the :guilabel:`Source Location` field, select the location where the "
 "product being unbuilt is currently stored."
@@ -59204,7 +58983,7 @@ msgstr ""
 "I fältet :guilabel:`Source Location` väljer du den plats där produkten som "
 "ska avmonteras för närvarande lagras."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:39
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:79
 msgid ""
 "In the :guilabel:`Destination Location` field, select the location where the "
 "reclaimed components are stored after the unbuild order is completed."
@@ -59212,92 +58991,84 @@ msgstr ""
 "I fältet :guilabel:`Destination Location` väljer du den plats där de "
 "återvunna komponenterna lagras efter att avmonteringsordern har slutförts."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:42
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:81
 msgid ""
 "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
-"*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
-"unbuild order, which can be used to specify the lot(s) or serial number(s) "
-"of the product being unbuilt, if any are assigned."
+"**Inventory** app, a :guilabel:`Lot/Serial Number` field appears on the "
+"unbuild order, which can be used to specify the lots or serial numbers of "
+"the product being unbuilt, if any are assigned."
 msgstr ""
-"Om funktionen *Lots & Serial Numbers* är aktiverad i inställningarna för "
-"appen *Inventory* visas ett fält :guilabel:`Lot/Serial Number` på ordern för "
-"avetablering, som kan användas för att ange lot(s) eller serienummer för den "
-"produkt som avetableras, om sådana har tilldelats."
+"Om funktionen *Partier och serienummer* är aktiverad i inställningarna för "
+"appen **Lager** visas fältet :guilabel:`Parti-/serienummer` på unbuild "
+"ordern. Där kan du ange partier eller serienummer för produkten som "
+"demonteras, om sådana har tilldelats."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:46
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:84
 msgid ""
 "If the Odoo database has been configured with multiple companies, "
-"a :guilabel:`Company` field appears on the unbuild order, which can be used "
-"to specify the company that owns the product being unbuilt."
+"a :guilabel:`Company` field appears on the unbuild order. Use this field to "
+"specify the company that owns the product being unbuilt."
 msgstr ""
-"Om Odoo-databasen har konfigurerats med flera företag visas ett "
-"fält :guilabel:`Company` på avmonteringsordern, som kan användas för att "
-"ange det företag som äger den produkt som avmonteras."
+"Om Odoo-databasen har konfigurerats med flera företag visas fältet "
+":guilabel:`Företag` på unbuild ordern. Använd detta fält för att ange vilket "
+"företag som äger produkten som demonteras."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:50
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
 msgid ""
-"Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
-"button at the top of the order to confirm that it has been completed."
+"After the product has been unbuilt, click the :guilabel:`Unbuild` button at "
+"the top of the order to confirm that it has been completed."
 msgstr ""
-"När produkten har byggts om klickar du slutligen på "
-"knappen :guilabel:`Unbuild` högst upp i ordern för att bekräfta att den har "
-"slutförts."
+"När produkten har demonterats klickar du på knappen :guilabel:`Demontera` "
+"högst upp i ordern för att bekräfta att den har slutförts."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:53
-msgid "A filled-out unbuild order."
-msgstr "En ifylld order som inte är byggd."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:90
+msgid "A completed unbuild order form."
+msgstr "Ett ifyllt formulär för unbuild order."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:58
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:94
 msgid ""
 "While it is possible to create unbuild orders for products that have zero "
-"(or fewer) units on-hand, this is not advised, since it can lead to "
+"(or fewer) units on-hand, this is not advised because it can lead to "
 "inventory inconsistencies."
 msgstr ""
-"Det är visserligen möjligt att skapa avbeställningsorder för produkter som "
-"har noll (eller färre) enheter i lager, men detta rekommenderas inte "
-"eftersom det kan leda till inkonsekvenser i lagret."
+"Även om det är möjligt att skapa unbuild orders för produkter som har noll "
+"(eller färre) enheter i lager, rekommenderas detta inte eftersom det kan "
+"leda till avvikelser i lagret."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:61
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:97
 msgid ""
 "If an unbuild order is created for a product with zero (or fewer) units on-"
-"hand, a pop-up window appears, warning the user that there is an "
-"insufficient quantity to unbuild."
+"hand, a pop-up window appears to warn the user that there is an insufficient "
+"quantity to unbuild."
 msgstr ""
-"Om en avmonteringsorder skapas för en produkt med noll (eller färre) enheter "
-"i lager, visas ett popup-fönster som varnar användaren för att det inte "
-"finns tillräckligt med enheter att avmontera."
+"Om en unbuild order skapas för en produkt med noll (eller färre) enheter i "
+"lager visas ett popup-fönster som varnar användaren om att kvantiteten är "
+"otillräcklig för att demontera."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:64
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:100
 msgid ""
-"To ignore the warning, and proceed with the unbuild order, "
+"To ignore the warning and proceed with the unbuild order, "
 "click :guilabel:`Confirm` at the bottom of the pop-up window. To return to "
-"the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+"the unconfirmed unbuild order, click :guilabel:`Discard` instead."
 msgstr ""
-"Om du vill ignorera varningen och fortsätta med ombyggnadsordern klickar du "
-"på :guilabel:`Confirm` längst ner i popup-fönstret. För att återgå till den "
-"obekräftade unbuild-ordern, klicka istället på :guilabel:`Discard`."
+"Om du vill ignorera påminnelsen och fortsätta med unbuild ordern klickar du "
+"på :guilabel:`Bekräfta` längst ned i popup-fönstret. Om du vill återgå till "
+"den obekräftade unbuild ordern klickar du i stället på :guilabel:`Avbryt`."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:68
-msgid ""
-"The insufficient quantity pop-up that appears after trying to confirm an "
-"unbuild order\n"
-"for a product with zero or fewer units on hand."
-msgstr ""
-"Popup-fönstret för otillräcklig kvantitet som visas när du försöker bekräfta "
-"en order som inte byggs\n"
-"för en produkt med noll eller färre enheter i lager."
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:104
+msgid "The insufficient quantity pop-up."
+msgstr "Popup-fönstret för otillräcklig kvantitet."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:73
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:107
 msgid ""
-"After completing an unbuild order, inventory counts automatically update, "
-"based on the quantity of products unbuilt, and the quantity of components "
+"After completing an unbuild order, inventory counts automatically update "
+"based on the quantity of products unbuilt and the quantity of components "
 "reclaimed."
 msgstr ""
-"Efter att en order om avmontering har slutförts uppdateras lagernivåerna "
-"automatiskt, baserat på antalet avmonterade produkter och antalet "
-"återanvända komponenter."
+"När en unbuild order har slutförts uppdateras lagersaldon automatiskt "
+"baserat på antalet demonterade produkter och antalet återvunna komponenter."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:77
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:111
 msgid ""
 "A `Coat Rack` product is comprised of one `Wooden Pole` component and six "
 "`Wooden Dowel` components."
@@ -59305,7 +59076,7 @@ msgstr ""
 "En produkt \"rockställ\" består av en komponent \"trästolpe\" och sex "
 "komponenter \"träplugg\"."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:80
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:114
 msgid ""
 "An unbuild order is created for one unit of the `Coat Rack`. Once the order "
 "is completed, the on-hand quantity of `Coat Racks` decreases by one, while "
@@ -59317,11 +59088,11 @@ msgstr ""
 "tillgängliga kvantiteten av \"trästolpar\" och \"träpluggar\" ökar med en "
 "respektive sex."
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:85
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:121
 msgid "Scrap unusable components"
 msgstr "Skrota oanvändbara komponenter"
 
-#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:87
+#: ../../export/content/applications/inventory_and_mrp/manufacturing/workflows/unbuild_orders.rst:123
 msgid ""
 "In some cases, components may be unusable after the unbuilding process is "
 "completed. To ensure that inventory counts accurately reflect the quantity "
@@ -71014,6 +70785,421 @@ msgid ""
 msgstr ""
 "När leveransen har behandlats och produkten har återlämnats till kunden "
 "klickar du på :guilabel:`Validate` för att validera leveransen."
+
+#~ msgid "Wave transfers"
+#~ msgstr "Vågöverföringar"
+
+#~ msgid ""
+#~ "While a batch transfer is a group of several pickings, a **wave "
+#~ "transfer** contains certain parts of different pickings. In Odoo, wave "
+#~ "transfers are batch transfers with an extra step: transfers are split "
+#~ "before being grouped in a batch."
+#~ msgstr ""
+#~ "Medan en batch-överföring är en grupp av flera plockningar, innehåller en "
+#~ "**vågöverföring** vissa delar av olika plockningar. I Odoo är "
+#~ "vågöverföringar batch-överföringar med ett extra steg: överföringar delas "
+#~ "upp innan de grupperas i en batch."
+
+#~ msgid ""
+#~ "Wave picking is ideal for warehouses that need to optimize the handling "
+#~ "of high order volumes while managing complex picking criteria. With wave "
+#~ "transfers, orders are grouped into waves based on factors like product "
+#~ "location, category, or scheduled shipping times. Each wave is assigned to "
+#~ "a different employee for the most efficient execution."
+#~ msgstr ""
+#~ "Vågplockning är idealisk för lager som behöver optimera hanteringen av "
+#~ "höga ordervolymer samtidigt som de hanterar komplexa plockkriterier. Med "
+#~ "vågöverföringar grupperas beställningar i vågor baserat på faktorer som "
+#~ "produktplats, kategori eller schemalagda frakttider. Varje våg tilldelas "
+#~ "en annan anställd för mest effektiv utförande."
+
+#~ msgid ""
+#~ "Wave picking is particularly useful for operations where multiple sales "
+#~ "orders (SOs), or a single order, must be picked across different waves. "
+#~ "This approach enables flexible scheduling, allowing warehouses to align "
+#~ "picking activities with shipping deadlines, or resource availability."
+#~ msgstr ""
+#~ "Vågplockning är särskilt användbart för processer där flera "
+#~ "försäljningsorder (SO:n), eller en enskild order, måste plockas över "
+#~ "olika vågor. Detta tillvägagångssätt möjliggör flexibel schemahantering, "
+#~ "vilket gör det möjligt för lager att anpassa plockaktiviteter efter "
+#~ "frakttidsfrister eller resurstillgänglighet."
+
+#~ msgid "|SO| 1 calls for one apple and one orange"
+#~ msgstr "|SO| 1 kräver ett äpple och en apelsin"
+
+#~ msgid "|SO| 2 calls for one apple and one banana"
+#~ msgstr "|SO| 2 kräver ett äpple och en banan"
+
+#~ msgid "|SO| 3 calls for one apple, one orange, and two bananas"
+#~ msgstr "|SO| 3 kräver ett äpple, en apelsin och två bananer"
+
+#~ msgid ""
+#~ "Apples are stored in Shelf A, oranges in Shelf B, and bananas in Shelf C. "
+#~ "A warehouse employee is assigned to the wave, and is provided with the "
+#~ "following instructions:"
+#~ msgstr ""
+#~ "Äpplen förvaras i Hylla A, apelsiner i Hylla B och bananer i Hylla C. En "
+#~ "lageranställd tilldelas vågen och får följande instruktioner:"
+
+#~ msgid ""
+#~ "Shelf A: Pick three apples. Place them into a central cart designated for "
+#~ "the wave."
+#~ msgstr ""
+#~ "Hylla A: Plocka tre äpplen. Placera dem i en central vagn avsedd för "
+#~ "vågen."
+
+#~ msgid "Shelf B: Pick two oranges. Add them to the same cart."
+#~ msgstr "Hylla B: Plocka två apelsiner. Lägg till dem i samma vagn."
+
+#~ msgid "Shelf C: Pick three bananas. Add them to the cart."
+#~ msgstr "Hylla C: Plocka tre bananer. Lägg till dem i vagnen."
+
+#~ msgid ""
+#~ "The employee then takes the cart to the sorting/packing station. Items "
+#~ "are then sorted and packed into individual orders."
+#~ msgstr ""
+#~ "Den anställde tar sedan vagnen till sorterings-/packningsstationen. "
+#~ "Artiklarna sorteras och packas sedan i individuella beställningar."
+
+#~ msgid ""
+#~ "To enable wave picking, begin by navigating to :menuselection:`Inventory "
+#~ "--> Configuration --> Settings`. In the :guilabel:`Operations` section, "
+#~ "tick the :guilabel:`Batch, Wave & Cluster Transfers` checkbox to enable "
+#~ "the setting."
+#~ msgstr ""
+#~ "För att aktivera vågplockning, börja med att navigera "
+#~ "till :menuselection:`Lager --> Konfiguration --> Inställningar`. I "
+#~ "avsnittet :guilabel:`Processer`, markera kryssrutan :guilabel:`Batch-, "
+#~ "våg- och klusteröverföringar` för att aktivera inställningen."
+
+#~ msgid ""
+#~ "View of Odoo Inventory app settings to enable the wave transfers option."
+#~ msgstr ""
+#~ "Visa inställningarna för Odoo Inventory-appen för att aktivera "
+#~ "alternativet för vågöverföringar."
+
+#~ msgid ""
+#~ "Next, the :guilabel:`Storage Locations` and :guilabel:`Multi-Step Routes` "
+#~ "options, under the :guilabel:`Warehouse` heading, must also be checked on "
+#~ "this settings page."
+#~ msgstr ""
+#~ "Därefter måste alternativen :guilabel:`Förvaringsplatser` "
+#~ "och :guilabel:`Flerstegsvägar`, under rubriken :guilabel:`Lager`, också "
+#~ "markeras på denna inställningssida."
+
+#~ msgid "Then, click :guilabel:`Save` to save the changes."
+#~ msgstr "Klicka sedan på :guilabel:`Spara` för att spara ändringarna."
+
+#~ msgid "Create a wave"
+#~ msgstr "Skapa en våg"
+
+#~ msgid ""
+#~ "Wave transfers can only contain product lines from transfers of the same "
+#~ "operation type. To view all the transfers and product lines in a specific "
+#~ "operation, navigate to the :menuselection:`Inventory app`. Find the "
+#~ "desired Kanban card, then click the :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(vertical ellipsis)` icon to open the options menu. "
+#~ "Under :guilabel:`New`, click :guilabel:`Prepare Wave`."
+#~ msgstr ""
+#~ "Vågöverföringar kan bara innehålla produktserier från överföringar av "
+#~ "samma processtyp. För att visa alla överföringar och produktserier i en "
+#~ "specifik process, navigera till :menuselection:`Lager-appen`. Hitta "
+#~ "önskat Kanban-kort och klicka sedan på ikonen :icon:`fa-ellipsis-"
+#~ "v` :guilabel:`(vertikala punkter)` för att öppna alternativmenyn. "
+#~ "Under :guilabel:`Skapa`, klicka på :guilabel:`Förbered våg`."
+
+#~ msgid "How to get an operation type's list of operations."
+#~ msgstr "Hur man hämtar en operationstyps lista över operationer."
+
+#~ msgid "Create a new wave"
+#~ msgstr "Skapa en ny våg"
+
+#~ msgid ""
+#~ "On the :guilabel:`Prepare Wave` pop-up, stock moves lines are grouped by "
+#~ "source location. Select the checkboxes for the product lines that should "
+#~ "be added. Then, click :guilabel:`Add to Wave`."
+#~ msgstr ""
+#~ "I popup-fönstret :guilabel:`Förbered Våg` grupperas lagertransportrader "
+#~ "efter ursprungsplats. Markera kryssrutorna för de produktserier som ska "
+#~ "läggas till. Klicka sedan på :guilabel:`Lägg till i Våg`."
+
+#~ msgid "Select lines to add to the wave."
+#~ msgstr "Välj linjer att lägga till i vågen."
+
+#~ msgid ""
+#~ "Use the :guilabel:`Filters` in the search bar to group lines with the "
+#~ "same product, location, carrier, etc."
+#~ msgstr ""
+#~ "Använd :guilabel:`Filter` i sökfältet för att gruppera rader med samma "
+#~ "produkt, plats, transportföretag osv."
+
+#~ msgid "Add products to an existing wave"
+#~ msgstr "Lägg till produkter i en befintlig våg"
+
+#~ msgid ""
+#~ "To add products to an existing wave, navigate "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "För att lägga till produkter i en befintlig våg, navigera "
+#~ "till :menuselection:`Lager --> Processer --> Vågtransporter`. Klicka på "
+#~ "lämplig våg från listan för att öppna den."
+
+#~ msgid ""
+#~ "Under the :guilabel:`Detailed Operations` tab, click :guilabel:`Add a "
+#~ "line`. Then, in the :guilabel:`Product` field, search for the desired "
+#~ "product."
+#~ msgstr ""
+#~ "Under fliken :guilabel:`Detaljerade Processer`, klicka på :guilabel:`Lägg "
+#~ "till en rad`. Sök sedan efter önskad produkt i fältet :guilabel:`Produkt`."
+
+#~ msgid "Process a wave"
+#~ msgstr "Behandla en våg"
+
+#~ msgid ""
+#~ "To view all wave transfers and their statuses, go "
+#~ "to :menuselection:`Inventory --> Operations --> Wave Transfers`. Click on "
+#~ "the appropriate wave from the list to open it."
+#~ msgstr ""
+#~ "För att visa alla vågtransporter och deras statusar, gå "
+#~ "till :menuselection:`Lager --> Processer --> Vågtransporter`. Klicka på "
+#~ "lämplig våg från listan för att öppna den."
+
+#~ msgid ""
+#~ "To assign the wave to a specific employee, click "
+#~ "the :guilabel:`Responsible` field and select the appropriate name from "
+#~ "the drop-down list."
+#~ msgstr ""
+#~ "För att tilldela vågen till en specifik anställd, klicka på "
+#~ "fältet :guilabel:`Ansvarig` och välj rätt namn från rullgardinsmenyn."
+
+#~ msgid ""
+#~ "To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, "
+#~ "select an option from the drop-down menu in the :guilabel:`Docks "
+#~ "Location` field."
+#~ msgstr ""
+#~ "För att ange en :ref:`Dockplats <inventory/shipping_receiving/docks>`, "
+#~ "välj ett alternativ från rullgardinsmenyn i fältet :guilabel:`Dockarnas "
+#~ "Plats`."
+
+#~ msgid ""
+#~ "The :doc:`dispatch management system <../../shipping_receiving/"
+#~ "setup_configuration/dispatch>` feature in Odoo is used to plan and build "
+#~ "shipments. Assigning batches to loading docks ensures the right products "
+#~ "are pack into the appropriate trucks for delivery."
+#~ msgstr ""
+#~ "Funktionen :doc:`hanteringssystem för försändelser <../../"
+#~ "shipping_receiving/setup_configuration/dispatch>` i Odoo används för att "
+#~ "planera och bygga försändelser. Att tilldela batchar till lastkajer "
+#~ "säkerställer att rätt produkter packas i lämpliga lastbilar för leverans."
+
+#~ msgid ""
+#~ "Select a :guilabel:`Vehicle` from the drop-down. Making a selection in "
+#~ "this field automatically updates the :guilabel:`Vehicle Category` field."
+#~ msgstr ""
+#~ "Välj ett :guilabel:`Fordon` från rullgardinsmenyn. Att göra ett val i "
+#~ "detta fält uppdaterar automatiskt fältet :guilabel:`Fordonskategori`."
+
+#~ msgid "Enter a :guilabel:`Description` for this wave, if desired."
+#~ msgstr "Ange en :guilabel:`Beskrivning` för denna våg om så önskas."
+
+#~ msgid ""
+#~ "The :guilabel:`Description` field is automatically generated "
+#~ "for :ref:`automatic waves <inventory/shipping_receiving/auto-waves>`."
+#~ msgstr ""
+#~ "Fältet :guilabel:`Beskrivning` genereras automatiskt "
+#~ "för :ref:`automatiska vågor <inventory/shipping_receiving/auto-waves>`."
+
+#~ msgid "Automatic waves"
+#~ msgstr "Automatiska vågor"
+
+#~ msgid ""
+#~ "Waves can be automatically created and assigned based on different "
+#~ "criteria. The *Automatic Batches* option is defined on the *operation "
+#~ "type* level, which enables the creation of waves with distinct grouping "
+#~ "criteria for each operation type."
+#~ msgstr ""
+#~ "Vågor kan skapas och tilldelas automatiskt baserat på olika kriterier. "
+#~ "Alternativet *Automatiska Batchar* definieras på nivån *processtyp*, "
+#~ "vilket möjliggör skapande av vågor med distinkta grupperingskriterier för "
+#~ "varje processtyp."
+
+#~ msgid ""
+#~ "To enable *Automatic Batches*, navigate to :menuselection:`Inventory app "
+#~ "--> Configuration --> Operation Types`, and select the desired operation "
+#~ "type (e.g. :guilabel:`Delivery`, :guilabel:`Pick`, etc). Under "
+#~ "the :guilabel:`Batch & Wave Transfers` heading, tick "
+#~ "the :guilabel:`Automatic Batches` checkbox."
+#~ msgstr ""
+#~ "För att aktivera *Automatiska Batchar*, navigera "
+#~ "till :menuselection:`Lager-app --> Konfiguration --> Processtyper`, och "
+#~ "välj önskad processtyp (t.ex. :guilabel:`Leverans`, :guilabel:`Plocka`, "
+#~ "osv). Under rubriken :guilabel:`Batch- & Vågtransporter`, markera "
+#~ "kryssrutan :guilabel:`Automatiska Batchar`."
+
+#~ msgid ""
+#~ "Then, select one or more :guilabel:`Wave Grouping` criteria by ticking "
+#~ "the appropriate checkbox. Even if more than one grouping option is "
+#~ "selected, only one wave is created."
+#~ msgstr ""
+#~ "Välj sedan ett eller flera :guilabel:`Våggruppering`-kriterier genom att "
+#~ "markera lämplig kryssruta. Även om mer än ett grupperingsalternativ väljs "
+#~ "skapas bara en våg."
+
+#~ msgid "Automatic waves can be created based on the following criteria:"
+#~ msgstr "Automatiska vågor kan skapas baserat på följande kriterier:"
+
+#~ msgid ""
+#~ ":guilabel:`Product`: Split transfers by product, then group transfers "
+#~ "that have the same product."
+#~ msgstr ""
+#~ ":guilabel:`Produkt`: Dela upp transporter efter produkt, gruppera sedan "
+#~ "transporter som har samma produkt."
+
+#~ msgid ""
+#~ ":guilabel:`Product Category`: Split transfers by product category, then "
+#~ "group transfers that have the same product category."
+#~ msgstr ""
+#~ ":guilabel:`Produktkategori`: Dela upp transporter efter produktkategori, "
+#~ "gruppera sedan transporter som har samma produktkategori."
+
+#~ msgid ""
+#~ "The Automatic batches feature with the wave grouping option for product "
+#~ "category selected."
+#~ msgstr ""
+#~ "Funktionen Automatiska batcher med alternativet våggruppering för "
+#~ "produktkategori vald."
+
+#~ msgid ""
+#~ "To help the driver prepare, click the :guilabel:`Map` button at the top "
+#~ "of the batch or wave form to view delivery destinations on a map. "
+#~ "Selecting an individual delivery order pinpoints its location."
+#~ msgstr ""
+#~ "För att hjälpa drivrutinen att förbereda, klicka på "
+#~ "knappen :guilabel:`Karta` överst i batch- eller våg-formuläret för att "
+#~ "visa leveransdestinationer på en karta. Att välja en individuell "
+#~ "leveransorder markerar dess plats."
+
+#~ msgid ""
+#~ "In Odoo *Manufacturing*, products can be dismantled, and their components "
+#~ "returned to inventory, using *unbuild orders*. By using unbuild orders to "
+#~ "accomplish this task, inventory counts for the finished product and its "
+#~ "components remain accurate, based on the quantity of products dismantled, "
+#~ "and the quantity of components reclaimed."
+#~ msgstr ""
+#~ "I Odoo *Manufacturing* kan produkter demonteras och deras komponenter "
+#~ "återföras till lagret med hjälp av *unbuild orders*. Genom att använda "
+#~ "unbuild-order för att utföra denna uppgift förblir lagerräkningarna för "
+#~ "den färdiga produkten och dess komponenter korrekta, baserat på mängden "
+#~ "produkter som demonteras och mängden komponenter som återvinns."
+
+#~ msgid ""
+#~ "Begin filling out the new unbuild order by selecting "
+#~ "a :guilabel:`Product` to unbuild. After doing so, the :guilabel:`Bill of "
+#~ "Material` field auto-populates with the corresponding bill of materials "
+#~ "(BoM). If a different |BoM| should be used, click on the :guilabel:`Bill "
+#~ "of Material` field, and select it from the drop-down menu."
+#~ msgstr ""
+#~ "Börja fylla i den nya avmonteringsordern genom att välja "
+#~ "en :guilabel:`Produkt` som ska avmonteras. När du har gjort det fylls "
+#~ "fältet :guilabel:`Bill of Material` automatiskt i med motsvarande "
+#~ "materialspecifikation (BoM). Om en annan materialförteckning ska användas "
+#~ "klickar du på fältet :guilabel:`Bill of Material` och väljer den i "
+#~ "rullgardinsmenyn."
+
+#~ msgid ""
+#~ "Next, specify the :guilabel:`Quantity` of the product that is being "
+#~ "unbuilt."
+#~ msgstr ""
+#~ "Därefter anger du :guilabel:`Kvantitet` för den produkt som ska "
+#~ "avmonteras."
+
+#~ msgid ""
+#~ "If the product being unbuilt was originally manufactured in a specific "
+#~ "manufacturing order (MO), select it in the :guilabel:`Manufacturing "
+#~ "Order` field."
+#~ msgstr ""
+#~ "Om den produkt som ska avmonteras ursprungligen tillverkades i en "
+#~ "specifik tillverkningsorder (MO), välj den i "
+#~ "fältet :guilabel:`Tillverkningsorder`."
+
+#~ msgid ""
+#~ "If the *Lots & Serial Numbers* feature is enabled in the settings of the "
+#~ "*Inventory* app, a :guilabel:`Lot/Serial Number` field appears on the "
+#~ "unbuild order, which can be used to specify the lot(s) or serial "
+#~ "number(s) of the product being unbuilt, if any are assigned."
+#~ msgstr ""
+#~ "Om funktionen *Lots & Serial Numbers* är aktiverad i inställningarna för "
+#~ "appen *Inventory* visas ett fält :guilabel:`Lot/Serial Number` på ordern "
+#~ "för avetablering, som kan användas för att ange lot(s) eller serienummer "
+#~ "för den produkt som avetableras, om sådana har tilldelats."
+
+#~ msgid ""
+#~ "If the Odoo database has been configured with multiple companies, "
+#~ "a :guilabel:`Company` field appears on the unbuild order, which can be "
+#~ "used to specify the company that owns the product being unbuilt."
+#~ msgstr ""
+#~ "Om Odoo-databasen har konfigurerats med flera företag visas ett "
+#~ "fält :guilabel:`Company` på avmonteringsordern, som kan användas för att "
+#~ "ange det företag som äger den produkt som avmonteras."
+
+#~ msgid ""
+#~ "Finally, once the product has been unbuilt, click the :guilabel:`Unbuild` "
+#~ "button at the top of the order to confirm that it has been completed."
+#~ msgstr ""
+#~ "När produkten har byggts om klickar du slutligen på "
+#~ "knappen :guilabel:`Unbuild` högst upp i ordern för att bekräfta att den "
+#~ "har slutförts."
+
+#~ msgid "A filled-out unbuild order."
+#~ msgstr "En ifylld order som inte är byggd."
+
+#~ msgid ""
+#~ "While it is possible to create unbuild orders for products that have zero "
+#~ "(or fewer) units on-hand, this is not advised, since it can lead to "
+#~ "inventory inconsistencies."
+#~ msgstr ""
+#~ "Det är visserligen möjligt att skapa avbeställningsorder för produkter "
+#~ "som har noll (eller färre) enheter i lager, men detta rekommenderas inte "
+#~ "eftersom det kan leda till inkonsekvenser i lagret."
+
+#~ msgid ""
+#~ "If an unbuild order is created for a product with zero (or fewer) units "
+#~ "on-hand, a pop-up window appears, warning the user that there is an "
+#~ "insufficient quantity to unbuild."
+#~ msgstr ""
+#~ "Om en avmonteringsorder skapas för en produkt med noll (eller färre) "
+#~ "enheter i lager, visas ett popup-fönster som varnar användaren för att "
+#~ "det inte finns tillräckligt med enheter att avmontera."
+
+#~ msgid ""
+#~ "To ignore the warning, and proceed with the unbuild order, "
+#~ "click :guilabel:`Confirm` at the bottom of the pop-up window. To return "
+#~ "to the unconfirmed unbuild order, click :guilabel:`Discard`, instead."
+#~ msgstr ""
+#~ "Om du vill ignorera varningen och fortsätta med ombyggnadsordern klickar "
+#~ "du på :guilabel:`Confirm` längst ner i popup-fönstret. För att återgå "
+#~ "till den obekräftade unbuild-ordern, klicka istället "
+#~ "på :guilabel:`Discard`."
+
+#~ msgid ""
+#~ "The insufficient quantity pop-up that appears after trying to confirm an "
+#~ "unbuild order\n"
+#~ "for a product with zero or fewer units on hand."
+#~ msgstr ""
+#~ "Popup-fönstret för otillräcklig kvantitet som visas när du försöker "
+#~ "bekräfta en order som inte byggs\n"
+#~ "för en produkt med noll eller färre enheter i lager."
+
+#~ msgid ""
+#~ "After completing an unbuild order, inventory counts automatically update, "
+#~ "based on the quantity of products unbuilt, and the quantity of components "
+#~ "reclaimed."
+#~ msgstr ""
+#~ "Efter att en order om avmontering har slutförts uppdateras lagernivåerna "
+#~ "automatiskt, baserat på antalet avmonterade produkter och antalet "
+#~ "återanvända komponenter."
 
 #~ msgid ""
 #~ "Next, click the :icon:`fa-print` :guilabel:`Print` button and select "
