@@ -95,6 +95,16 @@ The solution is the usage of tags, one for each report line, to filter accounts 
 Put the tags in the :file:`data/account_account_tag_data.xml` file.
 
 .. example::
+  `addons/l10n_lt/data/account_account_tag_data.xml <{GITHUB_PATH}/addons/l10n_lt/data/account_account_tag_data.xml>`_
+
+  .. literalinclude:: {ODOO_RELPATH}/addons/l10n_lt/data/account_account_tag_data.xml
+    :condition: odoo_dir_in_path
+    :language: xml
+    :end-at: </record>
+
+Then, set the tags on the accounts using the ``tag_ids`` column.
+
+.. example::
   `addons/l10n_lt/data/template/account.account-lt.csv <{GITHUB_PATH}/addons/l10n_lt/data/template/account.account-lt.csv>`_
 
   .. literalinclude:: {ODOO_RELPATH}/addons/l10n_lt/data/template/account.account-lt.csv
