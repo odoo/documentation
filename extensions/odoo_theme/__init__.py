@@ -15,6 +15,7 @@ def setup(app):
     app.connect('html-page-context', set_missing_meta)
     app.connect('html-page-context', add_sections)
     app.connect('html-page-context', add_page_nav)
+    app.connect('html-page-context', set_has_page_toc)
 
     app.add_js_file('js/utils.js')  # Keep in first position
     app.add_js_file('js/layout.js')
@@ -88,6 +89,18 @@ def add_page_nav(app, pagename, templatename, context, doctree):
                 'link': app.builder.get_relative_uri(pagename, docname),
                 'title': app.builder.render_partial(app.env.titles[docname])['title'],
             }
+
+
+def set_has_page_toc(app, pagename, templatename, context, doctree):
+    """ Tell whether the page shows "On this page": its title and at least two sections.
+
+    The layout depends on it below lg, where "On this page" is a bar of the header.
+    """
+    context['has_page_toc'] = (
+        app.env.toc_num_entries.get(pagename, 0) > 2
+        and 'hide-page-toc' not in context['meta']
+        and pagename != app.config.root_doc
+    )
 
 
 def _get_section(app, docname):

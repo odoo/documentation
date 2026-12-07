@@ -17,6 +17,8 @@
     --o-border-strong: #{$gray-400};
     --o-surface-active: #{mix($link-color, $white, 10%)};
     --o-code-lineno-color: #{$gray-500};
+    // Below lg, the bar of "On this page" adds to it, see .o_has_page_toc.
+    --o-headers-height: #{$o-headers-height};
 }
 
 @include color-mode(dark) {
@@ -504,8 +506,39 @@ a:hover .o_link_title {
 // Navigation - "On This Page" local toctree
 //------------------------------------------------------------------------------
 
+// Below lg, "On this page" is a bar that ends the header, named after the section in view (see
+// page_toc.js). It opens the list over the content.
+.o_has_page_toc {
+    @include media-breakpoint-down(lg) {
+        --o-headers-height: #{$o-headers-height + $o-page-toc-bar-height};
+    }
+}
+
+.o_page_toc_bar {
+    height: $o-page-toc-bar-height;
+
+    > .dropdown {
+        @include o-content-column;
+    }
+
+    .o_page_toc_bar_toggle {
+        @include o-font-size($font-size-sm, 1.25rem);
+
+        .o_icon {
+            font-size: $o-icon-size-sm;
+            @include transition(transform .15s ease-in-out);
+        }
+
+        &[aria-expanded="true"] .o_icon {
+            transform: rotate(180deg);
+        }
+    }
+}
+
 aside.o_page_toc {
-    &:not(.o_in_nav_toc) {
+    @include o-font-size($font-size-sm, 1.25rem);
+
+    &:not(.o_in_nav_toc, .o_in_bar_toc) {
         top: $o-headers-height;
         height: fit-content;
         max-height: calc(100vh - #{$o-headers-height} - var(--o-footer-overlap, 0px));
@@ -531,8 +564,31 @@ aside.o_page_toc {
         }
     }
 
-    .o_page_toc_label {
-        @include o-font-size($font-size-sm, 1.25rem);
+    &.o_in_bar_toc {
+        $-inset: calc(#{map-get($spacers, 2)} - var(--#{$prefix}dropdown-border-width));
+
+        --#{$prefix}dropdown-spacer: #{map-get($spacers, 2)};
+
+        // Inset from the sides of the bar as far as below it, with the entries in line with the label
+        right: $-inset;
+        left: $-inset;
+
+        // It ends as far above the bottom of the window as it starts below the bar. Its box replaces
+        // the line along the entries, which keep their padding from it.
+        .o_page_toc_nav {
+            padding: map-get($spacers, 2) map-get($spacers, 3) map-get($spacers, 2) 0;
+            max-height: calc(100dvh - var(--o-headers-height) - var(--#{$prefix}dropdown-spacer) * 2);
+            overflow-y: auto;
+
+            > ul > li > ul {
+                border-left: 0;
+            }
+
+            a {
+                margin-left: 0;
+                border-left: 0;
+            }
+        }
     }
 
     .o_page_toc_nav {
@@ -556,7 +612,6 @@ aside.o_page_toc {
             border-left: 2px solid transparent;
             padding: $o-menu-entry-padding-y 0 $o-menu-entry-padding-y map-get($spacers, 3);
             color: var(--#{$prefix}secondary-color);
-            @include o-font-size($font-size-sm, 1.25rem);
             text-decoration: none;
 
             &:hover, &.o_active_toc_entry {
@@ -580,7 +635,7 @@ aside.o_page_toc {
         }
     }
 
-    .o_page_toc_nav:where(:not([hidden])) + .o_page_actions {
+    .o_page_toc_nav + .o_page_actions {
         border-top: $border-width solid var(--#{$prefix}border-color);
         padding-top: map-get($spacers, 3);
     }
@@ -588,7 +643,6 @@ aside.o_page_toc {
     .o_page_actions {
         > a, > button {
             color: var(--#{$prefix}secondary-color);
-            @include o-font-size($font-size-sm, 1.25rem);
 
             &:hover {
                 color: var(--#{$prefix}emphasis-color);
@@ -1272,7 +1326,7 @@ span.viewcode-link {
         position: sticky;
         z-index: 2;
         background-color: var(--#{$prefix}body-bg);
-        top: $o-headers-height;
+        top: var(--o-headers-height);
     }
 }
 
