@@ -60,11 +60,16 @@
 {%- endblock %}
 
 {#- On a page shorter than the window, the footer (mt-auto) sits at its bottom. #}
-{%- block body_tag %}<body class="d-flex flex-column min-vh-100">{% endblock %}
+{%- block body_tag %}
+    <body class="{{ 'o_has_page_toc' if has_page_toc else '' }} d-flex flex-column min-vh-100">
+{%- endblock %}
 
 {%- block header %}
     <header class="o_headers sticky-top bg-body">
         {%- include "layout_templates/header.html" %}
+        {%- if has_page_toc %}
+            {%- include "layout_templates/page_toc_bar.html" %}
+        {%- endif %}
     </header>
 {%- endblock %}
 
@@ -89,9 +94,9 @@
                     ></button>
                 </div>
                 {%- set has_nav_actions = has_page_actions and not has_code_column %}
-                {%- if 'hide-page-toc' not in meta or has_nav_actions %}
-                    <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc d-xl-none">
-                        {%- if 'hide-page-toc' not in meta %}
+                {%- if has_page_toc or has_nav_actions %}  {# Below lg, the TOC is a bar of the header #}
+                    <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc d-none d-lg-block d-xl-none">
+                        {%- if has_page_toc %}
                             {%- include "layout_templates/page_toc.html" %}
                         {%- endif %}
                         {%- if has_nav_actions %}
@@ -148,7 +153,7 @@
         </main>
         {%- if has_side_nav and not has_code_column %}
             <aside id="o_page_toc" class="o_page_toc position-sticky d-none d-xl-flex flex-column py-5 pe-3">
-                {%- if 'hide-page-toc' not in meta %}
+                {%- if has_page_toc %}
                     {%- include "layout_templates/page_toc.html" %}
                 {%- endif %}
                 {%- if has_page_actions %}
