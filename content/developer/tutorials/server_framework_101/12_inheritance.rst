@@ -50,7 +50,7 @@ and :meth:`~odoo.models.Model.unlink`.
 These methods (and any other method defined on :class:`~odoo.models.Model`) can be extended to add
 specific business logic::
 
-    from odoo import fields, models
+    from odoo import api, fields, models
 
     class TestModel(models.Model):
         _name = "test_model"
@@ -58,16 +58,19 @@ specific business logic::
 
         ...
 
-        @api.model
+        @api.model_create_multi
         def create(self, vals_list):
-            # Do some business logic, modify vals...
-            ...
+            # Do some business logic, modify the values of each record...
+            for vals in vals_list:
+                ...
             # Then call super to execute the parent method
             return super().create(vals_list)
 
-The decorator :func:`~odoo.api.model` is necessary for the :meth:`~odoo.models.Model.create`
-method because the content of the recordset ``self`` is not relevant in the context of creation,
-but it is not necessary for the other CRUD methods.
+The decorator :func:`~odoo.api.model_create_multi` is necessary for the
+:meth:`~odoo.models.Model.create` method because the content of the recordset ``self`` is not
+relevant in the context of creation, and because :meth:`~odoo.models.Model.create` receives a list
+of dictionaries (``vals_list``), one for each record to create. It is not necessary for the other
+CRUD methods.
 
 It is also important to note that even though we can directly override the
 :meth:`~odoo.models.Model.unlink` method, you will almost always want to write a new method with
@@ -95,9 +98,10 @@ when you need to call the parent method with a modified recordset.
     - At offer creation, set the property state to 'Offer Received'. Also raise an error if the user
       tries to create an offer with a lower amount than an existing offer.
 
-    Tip: the ``property_id`` field is available in the ``vals``, but it is an ``int``. To
-    instantiate an ``estate.property`` object, use ``self.env[model_name].browse(value)``
-    (`example <https://github.com/odoo/odoo/blob/136e4f66cd5cafe7df450514937c7218c7216c93/addons/gamification/models/badge.py#L57>`__)
+    Tip: the ``property_id`` field is available in each dictionary of ``vals_list``, but it is
+    an ``int``. To instantiate an ``estate.property`` object, use
+    ``self.env[model_name].browse(value)``
+    (`example <https://github.com/odoo/odoo/blob/33254ef596a7a05235c1bc287f840663c2220120/addons/hr/models/hr_employee.py#L507-L511>`__)
 
 Model Inheritance
 =================
