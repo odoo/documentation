@@ -1135,14 +1135,13 @@ Many2one (`many2one`)
 
     Attributes:
 
-    - `can_create`: allow the creation of related records
-      (takes precedence over `no_create` option)
+    - `can_create`: allow the creation of related records (default: `true`). The `no_create`
+      option takes precedence: when it is set, related records cannot be created, whatever the
+      value of `can_create`.
 
     - `can_write`: allow the editing of related records (default: `true`)
 
     Options:
-
-    - `quick_create`: allow the quick creation of related records (default: `true`)
 
     - `no_create`: prevent the creation of related records - hide both the **Create "xxx"**
       and **Create and Edit** dropdown menu items (default: `false`)
@@ -1155,10 +1154,6 @@ Many2one (`many2one`)
     - `create_name_field`: when creating a related record, if this option is set,
       the value of the `create_name_field` will be filled with the value of the input
       (default: `name`)
-
-    - `always_reload`: boolean, default to `false`. If `true`, the widget will always
-      do an additional `name_get` to fetch its name value. This is used for the
-      situations where the `name_get` method is overridden (please do not do that)
 
     - `no_open`: boolean, default to `false`. If set to `true`, the many2one will not
       redirect on the record when clicking on it (in readonly mode)
