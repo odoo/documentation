@@ -10,14 +10,14 @@ from sphinx.writers.html5 import HTML5Translator
 #         └── Odoo Translator
 
 ADMONITION_MAPPING = {
-    'note': 'alert-primary',
+    'tip': 'alert-primary o_tip',
     'seealso': 'alert-primary',
-    'example': 'alert-primary',
-    'exercise': 'alert-primary',
+    'example': 'alert-primary o_example',
+    'exercise': 'alert-primary o_exercise',
 
     'important': 'alert-info',
 
-    'tip': 'alert-success',
+    'note': 'alert-success',
 
     'warning': 'alert-warning',
     'attention': 'alert-warning',

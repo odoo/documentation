@@ -15,6 +15,8 @@
 :root {
     --o-text-secondary: #{$gray-700};
     --o-border-strong: #{$gray-400};
+    // The colored alerts change the border color for their content, see .alert.
+    --o-border-color: var(--#{$prefix}border-color);
     --o-surface-active: #{mix($link-color, $white, 10%)};
     --o-code-lineno-color: #{$gray-500};
     // Below lg, the bar of "On this page" adds to it, see .o_has_page_toc.
@@ -1225,6 +1227,7 @@ ol ol {
 
 //File
     &.file {
+        border-color: var(--#{$prefix}info-border-subtle);
         padding-right: .4rem;
         background-color: var(--#{$prefix}info-bg-subtle);
         font-family: $font-family-base;
@@ -1425,12 +1428,34 @@ span:target + h4 {
         background-color: var(--#{$prefix}body-bg);
     }
 
-    // Note, See also, Example, Exercise
+    // Tip, See also, Example, Exercise
     &.alert-primary {
         --#{$prefix}alert-bg: transparent;
         --#{$prefix}alert-border-color: var(--#{$prefix}border-color);
         --o-alert-icon: 'info';
         --o-alert-icon-color: var(--#{$prefix}secondary-color);
+
+        // Nested in another alert, on the background of the page with the edge of its parent
+        .alert & {
+            --#{$prefix}alert-bg: var(--#{$prefix}body-bg);
+        }
+    }
+
+    &.o_example {
+        --o-alert-icon: 'menu_book';
+    }
+
+    &.o_exercise {
+        --o-alert-icon: 'exercise';
+    }
+
+    &.o_tip {
+        --o-alert-icon: 'lightbulb';
+    }
+
+    // What is bordered on the fill of a colored alert takes its edge.
+    &.alert-info, &.alert-success, &.alert-warning, &.alert-danger {
+        --#{$prefix}border-color: var(--#{$prefix}alert-border-color);
     }
 
     // Important, with the text colors of Frost
@@ -1439,9 +1464,9 @@ span:target + h4 {
         --o-alert-icon-color: #0180A5;
     }
 
-    // Tip
+    // Note
     &.alert-success {
-        --o-alert-icon: 'lightbulb';
+        --o-alert-icon: 'info';
         --o-alert-icon-color: #008818;
     }
 
@@ -1462,6 +1487,12 @@ span:target + h4 {
             --o-alert-icon-color: var(--#{$prefix}#{$state}-text-emphasis);
         }
     }
+}
+
+// Inside a nested alert or tabs, the borders are those of the page again. Without specificity, so
+// that a colored alert nested there still gives its content its own edge.
+:where(.alert .alert.alert-primary, .alert .sphinx-tabs-panel) > * {
+    --#{$prefix}border-color: var(--o-border-color);
 }
 
 // The paragraphs and lists of the alerts and spoilers are closer than in the text.
