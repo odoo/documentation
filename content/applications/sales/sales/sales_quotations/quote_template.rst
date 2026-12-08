@@ -14,7 +14,7 @@ Configuration
 =============
 
 To use quotation and section templates, begin by activating the setting in :menuselection:`Sales app
---> Configuration --> Settings`, and scroll to the :guilabel:`Quotations &_Orders` heading.
+--> Configuration --> Settings`, and scroll to the :guilabel:`Quotations & Orders` heading.
 
 Under the heading, tick the :guilabel:`Quotation Templates` checkbox. Doing so reveals a new
 :guilabel:`Default Template` field, in which a default quotation template can be chosen from the
@@ -219,67 +219,16 @@ template using the name given the section on the sales quote.
 To find a section template, navigate to :menuselection:`Sales --> Configuration --> Templates`. In
 the search bar, delete the :guilabel:`Quotation Templates filter` to display all template types.
 
-.. _sales/quote_template/use-templates:
+.. _sales/quote_template/use:
 
-Use templates
-=============
+Use quotation templates
+=======================
 
-When :ref:`creating a quote <sales/create_quotations/create-quotation>` (:menuselection:`Sales app
---> New`), choose a preconfigured template in the :guilabel:`Quotation Template` field.
-
-.. note::
-   The order of the templates in the :guilabel:`Quotation Template` field is determined by the order
-   of the templates in the Quotation Templates form. The order of the quotations in the Quotation
-   Templates form does **not** affect anything else.
-
-To apply a section template, click :guilabel:`Add a section` and select a template from the
-drop-down menu.
-
-To view what the customer will see, click the :guilabel:`Preview` button at the top of the page to
-see how the quotation template appears on the front-end of the website through Odoo's customer
-portal.
-
-.. image:: quote_template/quotations-templates-preview.png
-   :alt: Customer preview of a quotation template in Odoo Sales.
-
-When all blocks and customizations are complete, click the :guilabel:`Save` button to save the
-configuration.
-
-The blue banner located at the top of the quotation template preview can be used to quickly return
-:icon:`fa-arrow-right` :guilabel:`Back to edit mode`. When clicked, Odoo returns to the quotation
-form in the back-end of the *Sales* application.
-
-Mass cancel quotations/sales orders
-===================================
-
-Cancel multiple quotations (or sales orders) by navigating to the :menuselection:`Sales app -->
-Orders --> Quotations` dashboard, landing, by default, in the list view. Then, on the left side of
-the table, tick the checkboxes for the quotations to be canceled.
-
-.. tip::
-   Select all records in the table by selecting the checkbox column header at the top-left of the
-   table; the total number of selected items are displayed at the top of the page.
-
-Then, with the desired quotations (or sales orders) selected from the list view on the
-:guilabel:`Quotations` page, click the :icon:`fa-cog` :guilabel:`Actions` button to reveal a
-drop-down menu.
-
-From this drop-down menu, select :guilabel:`Cancel quotations`.
-
-.. image:: quote_template/cancel-quotations.png
-   :alt: The Cancel quotations option on the Actions drop-down menu in the Odoo Sales application.
-
-.. note::
-   This action can be performed for quotations in *any* stage, even if it is confirmed as a sales
-   order.
-
-Upon selecting the :guilabel:`Cancel quotations` option, a :guilabel:`Cancel quotations`
-confirmation pop-up window appears. To complete the cancellation, click the :guilabel:`Cancel
-quotations` button.
-
-.. note::
-   An error pop-up message appears when attempting to cancel an order for an ongoing subscription
-   that has an invoice.
+When :ref:`creating a quotation <sales/create_quotations/create-quotation>`, choose a preconfigured
+template from the :guilabel:`Quotation Template` drop-down menu. The order of the templates in the
+:guilabel:`Quotation Template` field is determined by the order of the templates in the Quotation
+Templates form. The order of the quotations in the Quotation Templates form does **not** affect
+anything else.
 
 .. seealso::
    - :doc:`get_signature_to_validate`
