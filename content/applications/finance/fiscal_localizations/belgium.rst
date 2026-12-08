@@ -671,7 +671,7 @@ earnings (excluding VAT, drinks, and take-away food) exceed 25,000 euros.
 
 This government-certified system entails the use of a :ref:`certified POS system
 <belgium/certified-pos>`, along with a device called a :ref:`Fiscal Data Module <belgium/fdm>` (or
-**black box**) and a :ref:`VAT Signing Card <belgium/vat>`.
+**Blackbox**) and a :ref:`VAT Signing Card <belgium/vat>`.
 
 .. important::
    Do not forget to register as *foodservice industry manager* on the `Federal Public Service
@@ -724,7 +724,7 @@ POS.
 Fiscal Data Module (FDM)
 ------------------------
 
-An FDM, or **black box**, is a government-certified device that works together with the Point of
+An FDM, or **Blackbox**, is a government-certified device that works together with the Point of
 Sale application and saves your POS orders information. Concretely, a **hash** (:dfn:`unique code`)
 is generated for each POS order and added to its receipt. This allows the government to verify that
 all revenue is declared.
@@ -734,6 +734,12 @@ all revenue is declared.
    <https://www.systemedecaisseenregistreuse.be/fr/systemes-certifies#FDM%20certifiés>`_ is
    supported by Odoo. `Contact the manufacturer (GCV BMC) <https://www.boîtenoire.be/contact>`_ to
    order one.
+
+.. seealso::
+   - `Setting up your Blackbox <https://k-series-support.lightspeedhq
+     .com/hc/en-us/articles/17688959361947-Setting-up-your-Blackbox-Fiscal-Data-Module-Belgium>`_
+   - `Blackbox (video tutorial) <https://www.youtube
+     .com/watch?v=q5gbbepaxPE&list=PL1-aSABtP6ACWF_7fU-Z2H_JVwNo8_Bie&index=23>`_
 
 Configuration
 ~~~~~~~~~~~~~
@@ -748,23 +754,16 @@ Before setting up your database to work with an FDM, ensure you have the followi
 
 .. _belgium/blackbox:
 
-Black box module
-****************
+Blackbox module
+***************
 
 As a pre-requisite, :ref:`activate <general/install>` the `Belgian Registered Cash Register` module
-(technical name: `pos_blackbox_be`).
-
-.. image:: belgium/be-modules.png
-   :alt: black box modules for belgian fiscal certification
-
-Once the module is activated, add your VAT number to your company information. To set it up, go to
-:menuselection:`Settings --> Companies --> Update Info`, and fill in the :guilabel:`VAT` field.
-Then, enter a national registration number for every staff member who operates the POS system. To do
-so, go to the :guilabel:`Employees` app and open an employee form. There, go to :menuselection:`HR
-settings tab --> Attendance/Point of Sale`, and fill in the :guilabel:`INSZ or BIS number` field.
-
-.. image:: belgium/bis-number.png
-   :alt: ISNZ or BIS number field on employee form
+(technical name: `pos_blackbox_be`). Then, go to :menuselection:`Settings --> Companies --> Update
+Info` and fill in the :guilabel:`VAT` field. Access the :guilabel:`Employees` app and open an
+employee form. To enter the Belgian National Register number for every staff member who
+operates the POS system, click the :guilabel:`Settings` tab, and, in the
+:guilabel:`Attendance/Point of Sale/Manufacturing` section, fill in the :guilabel:`INSZ or BIS
+number` field.
 
 .. tip::
    To input your information, click on your avatar, go to :menuselection:`My Profile --> Preference
@@ -780,7 +779,7 @@ IoT Box
 *******
 
 In order to use an :abbr:`FDM (Fiscal Data Module)`, you need a registered IoT Box. To register your
-IoT box, you must contact us through our `support contact form <https://www.odoo.com/help>`_ and
+IoT Box, you must contact us through our `support contact form <https://www.odoo.com/help>`_ and
 provide the following information:
 
 - your VAT number;
