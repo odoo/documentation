@@ -138,8 +138,8 @@ To add a note, which appears as a piece of text for the customer on the quotatio
 :guilabel:`Add a note` in the :guilabel:`Lines` tab. When clicked, a blank field appears, in which
 the desired note can be typed. When the note has been entered, click away to secure the note.
 
-Then, drag and drop the note to the desired position, via the :icon:`oi-apps`
-:guilabel:`(six squares)` icon.
+Then, drag and drop the note to the desired position, via the :icon:`oi-apps` :guilabel:`(six
+squares)` icon.
 
 To delete any line item from the :guilabel:`Lines` tab (product, section, and/or note), click the
 :icon:`fa-trash` :guilabel:`(remove record)` icon on the far-right side of the line.
@@ -152,8 +152,8 @@ with a core product. The aim is to offer useful and related products to customer
 in an increased sale.
 
 .. example::
-   If a customer wants to buy a car, they have the choice to order massaging seats as
-   an additional product that compliments the car, or ignore the offer and buy the car alone.
+   If a customer wants to buy a car, they have the choice to order massaging seats as an additional
+   product that compliments the car, or ignore the offer and buy the car alone.
 
 Optional products appear as a section on the bottom of sales orders and eCommerce pages. Customers
 can immediately add them to their online sales orders themselves, if desired.
@@ -187,62 +187,16 @@ quotation template. To add terms and conditions, type the desired terms and cond
 .. note::
    Terms and conditions are **not** required to create a quotation template.
 
+.. _sales/quote_template/use:
+
 Use quotation templates
 =======================
 
-When creating a quotation (:menuselection:`Sales app --> New`), choose a preconfigured template in
-the :guilabel:`Quotation Template` field.
-
-.. note::
-   The order of the templates in the :guilabel:`Quotation Template` field is determined by the order
-   of the templates in the Quotation Templates form. The order of the quotations in the Quotation
-   Templates form does **not** affect anything else.
-
-To view what the customer will see, click the :guilabel:`Preview` button at the top of the page to
-see how the quotation template appears on the front-end of the website through Odoo's customer
-portal.
-
-.. image:: quote_template/quotations-templates-preview.png
-   :alt: Customer preview of a quotation template in Odoo Sales.
-
-When all blocks and customizations are complete, click the :guilabel:`Save` button to save the
-configuration.
-
-The blue banner located at the top of the quotation template preview can be used to quickly return
-:icon:`fa-arrow-right` :guilabel:`Back to edit mode`. When clicked, Odoo returns to the quotation
-form in the back-end of the *Sales* application.
-
-Mass cancel quotations/sales orders
-===================================
-
-Cancel multiple quotations (or sales orders) by navigating to the :menuselection:`Sales app -->
-Orders --> Quotations` dashboard, landing, by default, in the list view. Then, on the left side of
-the table, tick the checkboxes for the quotations to be canceled.
-
-.. tip::
-   Select all records in the table by selecting the checkbox column header at the top-left of the
-   table; the total number of selected items are displayed at the top of the page.
-
-Then, with the desired quotations (or sales orders) selected from the list view on the
-:guilabel:`Quotations` page, click the :icon:`fa-cog` :guilabel:`Actions` button to reveal a
-drop-down menu.
-
-From this drop-down menu, select :guilabel:`Cancel quotations`.
-
-.. image:: quote_template/cancel-quotations.png
-   :alt: The Cancel quotations option on the Actions drop-down menu in the Odoo Sales application.
-
-.. note::
-   This action can be performed for quotations in *any* stage, even if it is confirmed as a sales
-   order.
-
-Upon selecting the :guilabel:`Cancel quotations` option, a :guilabel:`Cancel quotations`
-confirmation pop-up window appears. To complete the cancellation, click the :guilabel:`Cancel
-quotations` button.
-
-.. note::
-   An error pop-up message appears when attempting to cancel an order for an ongoing subscription
-   that has an invoice.
+When :ref:`creating a quotation <sales/create-quotation>`, choose a preconfigured template from the
+:guilabel:`Quotation Template` drop-down menu. The order of the templates in the
+:guilabel:`Quotation Template` field is determined by the order of the templates in the Quotation
+Templates form. The order of the quotations in the Quotation Templates form does **not** affect
+anything else.
 
 .. seealso::
    - :doc:`get_signature_to_validate`

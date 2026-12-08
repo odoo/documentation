@@ -104,9 +104,9 @@ Next, if they have not already been auto-populated with the customer's informati
 appropriate addresses in the :guilabel:`Invoice Address` and :guilabel:`Delivery Address` fields.
 Both of these fields are **required**.
 
-Then, if desired, choose a :guilabel:`Quotation Template` from the drop-down field to apply to this
-quotation. It should be noted that some additional fields may appear, depending on the template
-selected.
+Then, if desired, choose a :doc:`template <quote_template>` from the :guilabel:`Quotation Template`
+drop-down field to apply to this quotation. It should be noted that some additional fields may
+appear, depending on the template selected.
 
 The default date that appears in the :guilabel:`Expiration` field is based on the number configured
 in the :ref:`Default Quotation Validity setting <sales/quotation-settings>` (in
@@ -326,6 +326,37 @@ invoiced and paid for.
 
 For more information about invoicing, refer to the :doc:`Invoice based on delivered or ordered
 quantities <../invoicing/invoicing_policy>`
+
+.. _sales/create_quotations/mass-cancel:
+
+Bulk cancel quotations/sales orders
+===================================
+
+Cancel multiple quotations (or sales orders) by navigating to the :menuselection:`Sales app -->
+Orders --> Quotations` dashboard, landing, by default, in the list view. Then, on the left side of
+the table, tick the checkboxes for the quotations to be canceled.
+
+.. tip::
+   Select all records in the table by selecting the checkbox column header at the top-left of the
+   table; the total number of selected items are displayed at the top of the page.
+
+Then, with the desired quotations (or sales orders) selected from the list view on the
+:guilabel:`Quotations` page, click the :icon:`fa-cog` :guilabel:`Actions` button to reveal a
+drop-down menu.
+
+From this drop-down menu, select :guilabel:`Cancel quotations`. This action can be performed for
+quotations in *any* stage, even if it is confirmed as a sales order.
+
+.. image:: create_quotations/cancel-quotations.png
+   :alt: The Cancel quotations option on the Actions drop-down menu in the Odoo Sales application.
+
+Upon selecting the :guilabel:`Cancel quotations` option, a :guilabel:`Cancel quotations`
+confirmation pop-up window appears. To complete the cancellation, click the :guilabel:`Cancel
+quotations` button.
+
+.. note::
+   An error pop-up message appears when attempting to cancel an order for an ongoing subscription
+   that has an invoice.
 
 .. seealso::
    - :doc:`quote_template`
