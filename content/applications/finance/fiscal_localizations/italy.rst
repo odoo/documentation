@@ -687,25 +687,32 @@ If the |PA| business doesn't reply within 15 days, you need to contact the |PA| 
 sending them both the invoice and the received deadline notification by email. You can make an
 arrangement with them and manually set the correct :guilabel:`SdI State` on your invoice.
 
+Point of Sale
+=============
+
+Italian businesses are required to record and report sales data electronically to the |AdE|. To meet
+this requirement, each POS register in Odoo can be connected to a physical :ref:`fiscal printer
+<localizations/italy/pos-printers>` or integrated with the cloud-based service :ref:`fiskaly
+<localizations/italy/fiskaly>`.
+
 .. _localizations/italy/pos-printers:
 
-Point of sale fiscal printers
-=============================
+Fiscal printers
+---------------
 
 .. warning::
    Fiscal printers are distinct from :doc:`ePOS printers
    </applications/sales/point_of_sale/hardware_network/receipt_printers>`. The IP address for a fiscal
    printer should not be entered in the ePOS IP address settings.
 
-Fiscal regulations mandate using certified RT devices, such as RT printers or RT servers, to ensure
-compliant sales receipts and secure communication with the Tax Authority. These devices
-automatically transmit fiscal data daily. RT printers, designed for individual POS terminals, handle
-transactions, print receipts, and report to the authorities, ensuring data integrity and compliance.
+A fiscal printer is a certified registratore telematico (RT) installed at the POS register to print
+receipts and transmit sales data to the |AdE|. Odoo Point of Sale connects to fiscal printers over
+the local network so that each sale and refund is printed and recorded.
 
 .. _localizations/italy/simulation-mode:
 
 Simulation mode
----------------
+~~~~~~~~~~~~~~~
 
 .. warning::
    Since the simulation mode sends data to the authorities, it should only be enabled at the very
@@ -734,7 +741,7 @@ To configure the printer for production, repeat the steps above.
 .. _localizations/italy/printer-setup:
 
 Setting up the printer to work with Odoo
-----------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Fiscal printers are meant to work only in the local network. This means the printer and the
 device running :doc:`Odoo Point of Sale </applications/sales/point_of_sale>` must be connected to
@@ -770,6 +777,42 @@ Then, to ensure :doc:`Odoo Point of Sale </applications/sales/point_of_sale>` is
 fiscal printer, go to :menuselection:`Point of Sale --> Configuration --> Settings`. In the
 :guilabel:`Connected Devices` section, add the IP address in the :guilabel:`Italian Fiscal Printer
 IP address` and enable :guilabel:`Use HTTPS`.
+
+.. _localizations/italy/fiskaly:
+
+fiskaly
+-------
+
+fiskaly is a cloud-based alternative to a physical registratore telematico (RT) that transmits
+fiscal data electronically to the |AdE|. Odoo Point of Sale integrates with fiskaly to automatically
+send sales and refunds to the AdE.
+
+Configuration
+~~~~~~~~~~~~~
+
+TODO: To enable fiskaly in a company, follow these steps:
+
+#. :ref:`Install the module <general/install>` :guilabel:`Italy - Point of Sale Sign IT`
+   (`l10n_it_pos_fiskaly`).
+#. Go to :menuselection:`Settings --> Users & Companies --> Companies` and click the relevant
+   company.
+#. Go to the :guilabel:`Fiskaly` tab and configure the fields as follows:
+
+   #. :guilabel:`Test Sign IT`: Enable this field when testing the fiskaly.
+   #. :guilabel:`API Key`
+   #. :guilabel:`API Secret`
+   #. Click the :icon:`cloud_upload` (:guilabel:`Save manually`) button.
+   #. Go back to the :guilabel:`Fiskaly` tab and click :guilabel:`Authenticate Keys`.
+   #. :guilabel:`Fisconline Tax ID Number`
+   #. :guilabel:`Fisconline PIN`
+   #. :guilabel:`Fisconline Password`
+   #. Click :guilabel:`Create Organization`
+   #. Click :guilabel:`Create Subject`
+   #. Click :guilabel:`Create Taxpayer`
+   #. In the :guilabel:`Confirmation` popup that appears, click :guilabel:`Ok`.
+   #. In the :guilabel:`Fiskaly Taxpayer State` field, click :guilabel:`Commission`.
+   #. Click :guilabel:`Create Location`
+   #. In the :guilabel:`Fiskaly Location State` field, click :guilabel:`Commission`.
 
 .. _localizations/italy/riba:
 
