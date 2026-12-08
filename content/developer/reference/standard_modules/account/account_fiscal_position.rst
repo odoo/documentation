@@ -4,7 +4,7 @@
 Fiscal Position
 ===============
 
-.. automodel:: odoo.addons.account.models.partner.AccountFiscalPosition
+.. automodel:: odoo.addons.account.models.account_fiscal_position.AccountFiscalPosition
     :main:
 
     .. autofield:: sequence
