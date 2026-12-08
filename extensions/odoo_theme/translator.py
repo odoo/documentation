@@ -12,7 +12,7 @@ from sphinx.writers.html5 import HTML5Translator
 ADMONITION_MAPPING = {
     'note': 'alert-primary',
     'seealso': 'alert-primary',
-    'example': 'alert-primary',
+    'example': 'alert-primary o_example',
     'exercise': 'alert-primary',
 
     'important': 'alert-info',
