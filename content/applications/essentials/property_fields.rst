@@ -214,5 +214,5 @@ models. Once set, the property is shared by all records that are linked to the s
   The following models do not depend on any *parent* and apply to all records:
 
   - :doc:`Contact Form <../../../applications/essentials/contacts>` in the :guilabel:`Contacts` app
-  - :ref:`Mailing List Contacts <marketing/mailing-list/contacts>` in the :guilabel:`Email
+  - :ref:`Mailing List Contacts <email_marketing/mailing_lists/contacts>` in the :guilabel:`Email
     Marketing` app
