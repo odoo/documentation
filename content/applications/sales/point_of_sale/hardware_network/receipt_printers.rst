@@ -42,9 +42,8 @@ To link the printer with the Point of Sale, follow the next steps:
 #. Click the :guilabel:`Printers` field, then select :guilabel:`Create`.
 #. In the :guilabel:`Create Receipt Printers` popup, enter the printer's :guilabel:`Name`.
 #. Specify the printer's purpose by selecting either :guilabel:`Preparation` or :guilabel:`Receipt`.
-#. Set the :guilabel:`Printer Type` to :ref:`IP address <pos/epos-printers/supported-printers>`,
-   :ref:`IMIN <pos/epos-printers/imin-printer>`, or :ref:`IoT
-   <pos/epos-printers/iot-supported-printers>`.
+#. Set the :guilabel:`Printer Type` to :ref:`IP address <pos/epos-printers/supported-printers>` or
+   :ref:`IoT <pos/epos-printers/iot-supported-printers>`.
 #. Depending on the selected :guilabel:`Printer Type`, enter the :guilabel:`Epson Printer IP
    Address` or select the relevant :guilabel:`IoT Device`.
 #. Enable :guilabel:`Use Local Network Access` to allow the printer to be detected through
@@ -108,46 +107,16 @@ Before activating :doc:`pos_lna` when configuring an Epson printer, follow these
 #. Go to :menuselection:`Network Security --> SSL/TLS --> Basic` and tick the :guilabel:`Disable`
    option.
 
-.. _pos/epos-printers/imin-printer:
+.. _pos/epos-printers/sunmi-printer:
 
-iMin POS systems
-----------------
+Sunmi POS systems
+-----------------
 
-`iMin POS devices <https://www.imin.com/products/#desktop>`_ are Android-based systems that combine
-POS management and printing functionality.
+`Sunmi POS devices <https://www.sunmi.com/en/products>`_ are Android-based systems that combine POS
+management and printing functionality. The `Sunmi D3 <https://www.sunmi.com/en/d3-family>`_ and
+`Sunmi T3 <https://www.sunmi.com/en/t3-family/>`_ include a built-in receipt printer.
 
-.. note::
-   - Odoo is compatible with `Swan 2 <https://www.imin.com/product/swan-2/>`_ and `Falcon 2
-     <https://www.imin.com/product/falcon-2/>`_ POS devices, which can be purchased from `iMin
-     business partners <https://www.imin.com/contact-us/>`_.
-   - `Falcon 2 <https://www.imin.com/product/falcon-2/>`_ devices require the base device to be
-     connected to the dock before printing receipts.
-   - iMin POS devices are network-based and do not require an IoT system to operate.
-
-.. important::
-   Do not use iMin POS devices to :ref:`print preparation orders <pos/restaurant/orders-printing>`.
-
-To configure an iMin POS device, connect it to a network via Ethernet or WI-Fi, then follow the
-next steps:
-
-#. Install the latest iMinOS version.
-#. Download and install the Odoo and Android System WebView apps from iMin's App Store.
-#. Optionally, install a security certificate if any connected devices require HTTPS, such as
-   :doc:`payment terminals <../payment_methods/terminals>` or :ref:`preparation printers
-   <pos/restaurant/orders-printing>`. To do so, go to :menuselection:`Settings --> Security --> More
-   security settings --> Encryption & credentials`, then click :guilabel:`Install a certificate`.
-
-Once the device is set up, :ref:`install <general/install>` the :guilabel:`POS iMin` module and
-:ref:`connect the device to your Odoo database<pos/epos-printers/configuration>`, leaving the IP
-address field empty. This action automatically links the device with Odoo.
-
-.. tip::
-   To ensure the device's printer works correctly, access the :guilabel:`TestTools` app on the
-   device interface. A test ticket is automatically printed. If not, click :guilabel:`Print`.
-
-.. seealso::
-   `iMin device troubleshooting guide
-   <https://oss-sg.imin.sg/docs/demo/Troubleshooting%20Guide%20for%20iMin%20Device(Eng).pdf>`_
+To set up a Sunmi device, check the :doc:`Odoo Station <odoo_station>` page.
 
 .. _pos/epos-printers/iot-supported-printers:
 
