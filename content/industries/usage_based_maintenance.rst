@@ -143,7 +143,7 @@ Schedule and complete the intervention
     **Corrective Maintenance**.
 
   - The dedicated section displays the Serial number, the **Recurring Maintenance Rule** (when
-    applicable), as well as any linked Sales Order, customer details, and the Under Warranty
+    applicable), as well as any linked sales order, customer details, and the Under Warranty
     checkbox.
 
 - Assign the slot to a technician in the Resources field, set the Date and Allocated Time, then
