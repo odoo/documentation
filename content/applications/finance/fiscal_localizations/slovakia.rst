@@ -88,15 +88,15 @@ on the official government portal:
    - Go to the `governmental portal <https://vpds.financnasprava.sk/>`_ and designate Odoo as your
      service provider (Access Point).
 
-#. Retrieve the validation token sent to you by email.
+#. Retrieve the validation token sent by email to your **Slovak governmental inbox**.
 
    .. note::
       - The token will also be sent to Odoo to confirm your identity.
       - Without this token, your company will not be able to send or receive electronic invoices via
         Peppol in Slovakia.
 
-#. In Odoo, enter the token received by email in the :guilabel:`Enter the verification token below`
-   field.
+#. In Odoo, enter the token emailed to your **Slovak governmental inbox** in the :guilabel:`Enter
+   the verification token below` field.
 #. Finally, click :guilabel:`Activate Peppol`.
 
 Tax data documents
