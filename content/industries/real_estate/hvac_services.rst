@@ -8,13 +8,13 @@ HVAC services
 =============
 
 The **HVAC Services** industry package helps HVAC installation and service businesses manage
-installation quotations, maintenance agreements, technician visits, device histories, parts, and
-billing in Odoo. It follows equipment from installation through maintenance and repairs, using
-serial numbers and service records.
+installation quotations, maintenance agreements, technician shifts, device histories, parts,
+refrigerant compliance, and billing in Odoo. It follows equipment from installation through
+maintenance and repairs, using serial numbers and service records.
 
 Use the package to quote installations, organize maintenance contracts, and plan service visits.
-Device history, product documents, and refrigerant records give technicians the information they
-need while purchases and invoices stay connected to the work.
+Device history, product documents, and hazardous product records give technicians the information
+they need while purchases and invoices stay connected to the work.
 
 .. _industries/hvac_services/basics:
 
@@ -23,17 +23,20 @@ Basics
 
 The main dashboard provides access to every installed app in the database.
 
-* The **Sales** app: Quote installations, maintenance, and repair services.
-* The **Field Service** app: Schedule visits, complete worksheets, and follow device-related tasks.
-* The **Timesheets** app: Record technician time on service tasks.
-* The **Inventory** app and the **Purchase** app: Replenish devices and supplies and record
-  serialized receipts.
-* The **Invoicing** app: Bill installations and chargeable service work.
-* The **Contacts** app: Find customer devices and their delivery and service history.
-* The **Documents** app: Store and share installation manuals and product brochures.
+- The **Sales** app: Quote installations, maintenance agreements, and repair services.
+- The **Planning** app: Schedule visits, manage technician shifts, complete worksheets, and follow
+  device-related interventions.
+- The **Timesheets** app: Record technician time on service shifts.
+- The **Inventory** app and the **Purchase** app: Replenish devices and supplies, manage hazardous
+  product categories, and record serialized receipts.
+- The **Invoicing** app: Bill installations and chargeable service work.
+- The **Contacts** app: Find customer devices and their delivery, maintenance, and shift history.
+- The **Documents** app: Store and share installation manuals and product brochures.
+- The **Dashboards** app: Monitor hazardous product transactions and compliance metrics.
 
 .. note::
-   The Odoo mobile app provides access to the database from a phone.
+   The Odoo mobile app and Progressive Web App (PWA) provide access to the database directly from
+   a phone on customer sites.
 
 .. _industries/hvac_services/prepare-installation-and-maintenance-orders:
 
@@ -59,59 +62,78 @@ Create templates for the installation types the business handles regularly.
 Maintenance agreements
 ----------------------
 
-Create a quotation with :guilabel:`Maintenance` template. Select the customer and add the serial
-numbers of the devices covered by the agreement. Send and confirm the order to start the configured
-maintenance workflow.
+Create a quotation with the :guilabel:`Maintenance` template. Select the customer and add the
+serial numbers of the devices covered by the agreement. Send and confirm the order to start the
+configured maintenance workflow.
 
 .. _industries/hvac_services/schedule-service-visits:
 
-Schedule service visits
-=======================
+Planning and executing services
+===============================
 
-Open :menuselection:`Field Service --> All Tasks --> To Schedule Tasks`. Set each task's
-:guilabel:`Planned Date` and :guilabel:`Assignee`.
+The **Planning** app is the central workspace to schedule, dispatch, and follow up on work
+performed at customer sites.
 
-The demonstration maintenance tasks recur yearly. Completing a task creates the next occurrence
-according to that recurrence, ready for scheduling.
+.. _industries/hvac_services/planning-interventions:
 
-Use :guilabel:`Planning by User` to review upcoming assignments. The map under :guilabel:`My Tasks`
-provides a location-based view of interventions, with today's tasks selected by default.
+Planning interventions
+----------------------
 
-.. _industries/hvac_services/complete-on-site-work:
-
-Complete on-site work
-=====================
-
-1. Open the day's task in the **Field Service** app and start the timer.
-2. Complete the worksheet as the work progresses.
-3. Add any other serviced devices on :guilabel:`Lots/Serial Numbers` so the task is linked to their
-   history.
-4. Use the :guilabel:`Products` smart button to record parts and supplies consumed during the visit.
-5. For an installation, open the linked customer delivery and validate it after the device is
-   delivered.
-6. Mark the task done. The timer stops and records a timesheet entry. Time can also be entered
-   manually on the :guilabel:`Timesheets` tab.
+- Open the **Planning** app and expand the right-hand side drawer to view all unscheduled shifts
+  to be planned.
+- Drag and drop shifts onto the schedule to plan and assign them to technicians.
+- Switch to the **Planning by User** view to review assigned tasks across upcoming weeks and balance
+  technician workloads.
+- Open the map view of interventions for a visual overview of customer site locations alongside
+  employee schedules.
 
 .. note::
-   When :guilabel:`Under Warranty` is selected on the task, the package does not charge the
-   recorded time
-   or consumed products to the customer.
+   You can configure a recurrence on a shift (such as *every year*). Once the shift is marked as
+   done, a new shift is automatically generated for the following year, ready to be assigned.
 
-Technicians can use the Odoo Progressive Web App to access their tasks on a mobile device at the
-customer's site.
+.. _industries/hvac_services/executing-interventions:
+
+Executing interventions
+-----------------------
+
+When technicians (such as *Mike* and *Tom* in the demonstration database) arrive on-site, they
+manage their entire workflow directly from their scheduled shifts in the **Planning** app:
+
+- Open the shift of the day and click :guilabel:`Start` to launch the live time counter.
+- Fill in the intervention worksheet while performing the installation, maintenance, or repair work.
+- If servicing additional serialized units on-site, add them under the :guilabel:`Equipment` tab so
+  the shift is automatically recorded in those devices' service histories as well.
+- Log consumed spare parts and supplies using the dedicated products button on the shift.
+- Validate the delivery of new devices to the customer using the delivery smart button at the top
+  of the shift screen.
+- When the work is finished, mark the shift as completed to stop the time counter and automatically
+  generate a timesheet entry.
+
+.. note::
+   If the :guilabel:`Under Warranty` checkbox is enabled on the shift, neither the logged time
+   spent nor the consumed products are billed to the customer.
+
+.. tip::
+   Make sure technicians install the Odoo Progressive Web App (PWA) on their mobile devices to
+   start timers, complete worksheets, and validate deliveries directly from the customer's site.
 
 :doc:`Install the Odoo Progressive Web App <../../administration/mobile>`
 
-:doc:`Field Service <../../applications/services/planning/field_service>`
+:doc:`Planning <../../applications/services/planning>`
 
 .. _industries/hvac_services/bill-repair-work:
 
-Bill repair work
-================
+Bill repair interventions
+=========================
 
-Open the repair's sales order from the task's smart button. Review the chargeable timesheets and
-consumed products, then create the invoice according to their invoicing policies. Review and confirm
-the invoice, send it to the customer, and register payment when received.
+Once a chargeable repair shift is completed, time spent and consumed parts can be invoiced to the
+customer:
+
+- Open the repair's sales order directly from the smart button at the top of the shift.
+- Click :guilabel:`Create Invoice` to bill the reported timesheet entries and consumed products
+  according to their invoicing policies.
+- Review the draft invoice details, confirm it, send it to the customer, and register payment when
+  received.
 
 .. _industries/hvac_services/replenish-devices-and-supplies:
 
@@ -139,8 +161,9 @@ quantity, vendor, and date before confirming the purchase.
 Supplier orders
 ---------------
 
-Open the **Purchase** app to review the generated requests. The demonstration has two supplier
-requests: one from automatic replenishment and one from manual ordering, for different suppliers.
+Open the **Purchase** app to review the generated requests. The demonstration database includes two
+supplier requests: one from automatic replenishment and one from manual ordering, for different
+suppliers.
 
 On the *Third Company* request, add *Com Koil Cleaner* when more cleaning supplies are needed, then
 confirm the order. Confirm the *Fourth Company* request for the serialized devices as well.
@@ -156,8 +179,8 @@ Receiving goods
 Open :menuselection:`Inventory --> Overview --> Receipts` and select the incoming order. Record the
 quantities received and validate the receipt.
 
-For the Fourth Company devices, open :guilabel:`Details` on each line and enter the serial numbers
-before validation. The **Barcode** app can support product and serial-number scanning during
+For the *Fourth Company* devices, open :guilabel:`Details` on each line and enter the serial
+numbers before validation. The **Barcode** app can support product and serial-number scanning during
 receiving.
 
 .. _industries/hvac_services/find-a-customer-s-device-history:
@@ -165,16 +188,35 @@ receiving.
 Find a customer's device history
 ================================
 
-In the **Contacts** app, open the customer and click :guilabel:`Lots/Serial Numbers`. The
-demonstration includes *Jessica Martinez*. Use the search bar when a customer has many devices.
+Locating equipment installed at a customer site and reviewing its full operational history is
+essential during service calls. Device records remain synchronized between the **Contacts** app and
+the **Planning** app.
 
-Review the first delivery date alongside the warranty terms and the maintenance indicator. Open a
-device's serial record to follow its linked information:
+When a customer calls to report an incident on a unit:
 
-* :guilabel:`Transfers`: Device deliveries and movements.
-* :guilabel:`Sales`: The device's sales order.
-* :guilabel:`Maintenance`: Maintenance-subscription orders for the device.
-* :guilabel:`Field Services`: Related installation, maintenance, and repair tasks.
+- Open the **Contacts** app and select the customer (such as *Jessica Martinez* in the demonstration
+  database).
+- Click the :guilabel:`Lots/Serial Numbers` smart button at the top of the contact form.
+
+.. tip::
+   Residential customers typically own only a few units, making them easy to spot immediately. For
+   commercial accounts with large fleets of equipment, use the search bar at the top of the list to
+   filter by serial number or model.
+
+Review the key status indicators on the device record:
+
+- **First delivery date:** Verify when the equipment was delivered to determine whether it is still
+  covered under warranty.
+- **Maintenance indicator:** Check at a glance whether the unit is covered by an active maintenance
+  agreement.
+
+Open a specific serial number record to access its complete lifecycle history via its smart buttons:
+
+- :guilabel:`Transfers`: View all device deliveries and stock movements.
+- :guilabel:`Sales`: Access the original sales order for the equipment.
+- :guilabel:`Maintenance`: Review active and past maintenance subscription orders.
+- :guilabel:`Shifts`: View every installation, preventive maintenance, and repair intervention
+  linked to the device.
 
 .. _industries/hvac_services/add-an-existing-customer-device:
 
@@ -192,7 +234,7 @@ If required details are missing, record them as pending and create an activity t
 the form requires a temporary value, identify it as provisional and replace it when the details are
 confirmed. Use confirmed device information when reviewing warranty coverage.
 
-The recorded device can then be linked to a maintenance agreement or repair task.
+The recorded device can then be linked to a maintenance agreement or repair shift.
 
 .. _industries/hvac_services/share-product-documents:
 
@@ -205,24 +247,30 @@ files. Add document tags and configure which files are attached to quotations fr
 list.
 
 Product documents are linked to files stored in the **Documents** app. To access one during a visit,
-open the product catalog from the field-service task, click the document shortcut on the product
-tile, and click :guilabel:`Preview`. Use :guilabel:`Share` and select the customer when sending a
-document.
+open the product catalog from the shift, click the document shortcut on the product tile, and click
+:guilabel:`Preview`. Use :guilabel:`Share` and select the customer when sending a document.
 
 :doc:`Documents <../../applications/productivity/documents>`
 
 .. _industries/hvac_services/record-refrigerant-consumption:
 
-Record refrigerant consumption
-==============================
+Monitoring refrigerant transactions
+===================================
 
-Assign the :guilabel:`Refrigerant` category to the relevant products and enable :guilabel:`Is
-Refrigerant`. Only products with that setting are available in the worksheet's refrigerant
-selection.
+Hazardous products such as refrigerants are subject to strict environmental regulations. Dedicated
+tracking capabilities streamline compliance from field entry to regulatory reporting:
 
-Technicians record the refrigerant added and removed on the field-service worksheet. Open
-:menuselection:`Field Service --> Reporting --> Refrigerant Consumption` to review those quantities
-by date and product. The report uses the worksheet entries recorded during interventions.
+- On a refrigerant product form, select the appropriate hazardous product category and reporting
+  unit (such as mass in kg).
+- During an intervention, capture refrigerant movements in the dedicated hazardous products tab on
+  the shift by selecting the product, quantity, associated serialized device, and recovery/disposal
+  recipient if applicable.
+- Analyze transaction logs and compliance totals from **Planning** reports or directly inside the
+  **Dashboards** app under the *Hazardous Products* dashboard.
+
+.. tip::
+   Configure hazardous product categories and authorized recipients directly from the
+   **Inventory** app configuration menus.
 
 .. _industries/hvac_services/go-further:
 .. _industries/hvac_services/additional-apps:
@@ -233,10 +281,10 @@ Additional apps
 Warehouse scanning, new service inquiries, and financial follow-up can be connected to the
 installation and maintenance work:
 
-* Use the **Barcode** app to scan devices, parts, and serial numbers during warehouse operations.
-* Use the **Website** app and the **CRM** app to present installation and maintenance services and
+- Use the **Barcode** app to scan devices, parts, and serial numbers during warehouse operations.
+- Use the **Website** app and the **CRM** app to present installation and maintenance services and
   follow inquiries.
-* Use the **Accounting** app to manage customer payments, supplier bills, and financial reporting.
+- Use the **Accounting** app to manage customer payments, supplier bills, and financial reporting.
 
 For further training, explore `Odoo Tutorials
 <https://www.odoo.com/slides/tag/odoo-tutorials-9?prevent_redirect=True>`__.
