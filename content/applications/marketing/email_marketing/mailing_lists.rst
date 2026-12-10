@@ -6,7 +6,7 @@ In the **Email Marketing** app, mailing lists are used for both pre- and post-sa
 They provide sales teams with qualified lead lists, focus group participants, or current customers
 that fulfill specific criteria.
 
-Each mailing list contains *mailing contacts*. While mailing contacts are separate from contacts
+Each mailing list contains *mailing contacts*. While mailing contacts are separate from contact
 records in the **Contacts** app, they can still be linked to a **Contacts** record.
 
 Mailing lists can be used in the following ways:
@@ -110,7 +110,7 @@ merge performs the following actions:
 - Duplicate contacts are merged into one contact.
 - Mailings sent to the other lists are linked to the remaining list.
 - The opt-out status of a contact on the remaining list is kept. If the contact was not on the
-  remaining list, and opted out of any of the other lists, they stay opted out.
+  remaining list and opted out of any of the other lists, they stay opted out.
 - The other lists are emptied and archived.
 
 To combine several mailing lists into one, follow these steps:
@@ -136,7 +136,7 @@ block <email_marketing/mailing_lists/website>`.
 Import contacts
 ---------------
 
-To import contacts into a mailing list, click the :guilabel:`Import Contacts` button on the card or
+To import contacts into a mailing list, click :guilabel:`Import Contacts` on the card or
 the form of a mailing list. Then, on the *Import Mailing Contacts* pop-up window, follow these
 steps:
 
@@ -196,7 +196,7 @@ the contact. A notification then shows how many contacts were added, already sub
 or ignored because they have no email address.
 
 Once a contact is linked to a mailing contact, a :guilabel:`Mailing Contact` smart button appears on
-the contact form, to open the linked mailing contact.
+the contact form to open the linked mailing contact.
 
 .. note::
    Up to 500 contacts can be added to mailing lists at once.
