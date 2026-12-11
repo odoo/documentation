@@ -131,7 +131,14 @@ is:
 
     <button type="action" name="%(test.test_model_action)d" string="My Action"/>
 
-We use ``type="action"`` and we refer to the :term:`external identifier` in the ``name``.
+We use ``type="action"`` and we refer to the :term:`external identifier` of the action in the
+``name``. Unlike the ``object`` buttons of the previous section, which call a Python method of the
+model, an ``action`` button opens an action: its ``name`` must be the database id of this action.
+Since this id is not known when writing the view, the external identifier is written between
+``%(`` and ``)d``, and Odoo replaces it with the database id of the action when it loads the XML
+file. Here, ``test.test_model_action`` is the action with the XML id ``test_model_action`` defined
+in the ``test`` module. The module prefix can be omitted when the action is defined in the same
+module as the view, e.g. ``%(test_model_action)d``.
 
 In the :doc:`next chapter <10_constraints>` we'll see how we can prevent
 encoding incorrect data in Odoo.
