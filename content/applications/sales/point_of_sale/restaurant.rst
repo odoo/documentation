@@ -31,6 +31,7 @@ orders:
    and manage bookings.
 
 .. seealso::
+<<<<<<< 17b8096002cfa0887b4c528c2414a4652c96f894
    :doc:`restaurant/urban_piper`
 
    .. card:: APAC food delivery integrations
@@ -39,6 +40,12 @@ orders:
 
       Integrate with popular APAC food delivery platforms, allowing for synchronizing orders,
       updating menus, managing store details directly from the POS.
+||||||| c42adb3596533b403c8c3376c76d7d20690d30bf
+   - :doc:`UrbanPiper order management for food delivery <restaurant/urban_piper>`
+   - :doc:`Order management for APAC food delivery <restaurant/APAC_food_delivery>`
+=======
+   :doc:`Food delivery <restaurant/food_delivery>`
+>>>>>>> 0e6171e50ed7706edeb478e970351a59b5be6c2d
 
 .. _pos/restaurant/default:
 
@@ -302,8 +309,15 @@ To process an order from the POS register, follow these steps:
 
 .. seealso::
    - :doc:`extra/preparation`
+<<<<<<< 17b8096002cfa0887b4c528c2414a4652c96f894
    - :doc:`UrbanPiper order management for food delivery <restaurant/urban_piper>`
    - :doc:`Ordermangement for APAC food delivery <restaurant/APAC_food_delivery>`
+||||||| c42adb3596533b403c8c3376c76d7d20690d30bf
+   - :doc:`UrbanPiper order management for food delivery <restaurant/urban_piper>`
+   - :doc:`Order management for APAC food delivery <restaurant/APAC_food_delivery>`
+=======
+   - :doc:`Food delivery <restaurant/food_delivery>`
+>>>>>>> 0e6171e50ed7706edeb478e970351a59b5be6c2d
 
 .. _pos/restaurant/floors/transfer:
 
@@ -578,5 +592,4 @@ after payment, follow these steps:
 .. toctree::
    :titlesonly:
 
-   restaurant/urban_piper
-   restaurant/APAC_food_delivery
+   restaurant/food_delivery
