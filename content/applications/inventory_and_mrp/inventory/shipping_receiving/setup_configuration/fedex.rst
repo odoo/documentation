@@ -17,28 +17,25 @@ Enable shipping connector
 
 To enable the shipping connector for FedEx, first :doc:`activate developer mode
 <../../../../general/developer_mode>`. Then open the :menuselection:`Apps` app and search for
-`FedEx`. :guilabel:`Activate` the `delivery_fedex_certified` shipping connector.
+`FedEx`. :guilabel:`Activate` the `delivery_fedex` shipping connector.
 
 .. image:: fedex/correct-module.png
-   :alt: The delivery_fedex_certified connector is installed.
-
-.. important::
-   Other FedEx modules are out-of-date and should not be installed.
+   :alt: The delivery_fedex connector is installed.
 
 Configure shipping method
 =========================
 
 After the FedEx shipping connector is enabled, ensure that *Delivery Methods* is enabled. Navigate
-to :menuselection:`Inventory app --> Configuration --> Settings`, and scroll to the *Shipping*
+to :menuselection:`Inventory --> Configuration --> Settings`, and scroll to the :guilabel:`Shipping`
 section. Enable :guilabel:`Delivery Methods`, then click :guilabel:`Save` at the top of the
-*Settings* page.
+:guilabel:`Settings` page.
 
-After *Delivery Methods* is enabled, it is necessary to configure at least one shipping method.
-After doing so, the shipping method can be included in sales orders (SOs), and used to compute
-shipping costs and print shipping labels.
+After :guilabel:`Delivery Methods` is enabled, it is necessary to configure at least one shipping
+method. After doing so, the shipping method can be included in sales orders (SOs), and used to
+compute shipping costs and print shipping labels.
 
 To see all shipping methods for every shipper with a connector enabled, navigate to
-:menuselection:`Inventory app --> Configuration --> Shipping Methods`.
+:menuselection:`Inventory --> Configuration --> Shipping Methods`.
 
 Select a FedEx shipping method to open its form. Alternatively, click :guilabel:`New` to open a
 blank form, and configure a new shipping method.
@@ -59,9 +56,9 @@ The remaining fields should be completed as outlined in the
 FedEx Configuration tab
 -----------------------
 
-The options in the *FedEx Configuration* tab of a FedEx shipping method form are used to connect the
-method to a FedEx account, and configure the shipping details associated with the method (drop-off
-type, package type, etc.).
+The options in the :guilabel:`FedEx Configuration` tab of a FedEx shipping method form are used to
+connect the method to a FedEx account, and configure the shipping details associated with the method
+(drop-off type, package type, etc.).
 
 A FedEx business account is required to obtain the information needed to fill out the fields in this
 tab. To create a new account, navigate to FedEx's `Open Account
@@ -72,16 +69,17 @@ Register FedEx account in database
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 After registering for a business account through FedEx, register the FedEx account in the database.
-Click the :guilabel:`Register FedEx Account` button. The *FedEx Account Registration* window opens.
+Click the :guilabel:`Register FedEx Account` button. The :guilabel:`FedEx Account Registration`
+window opens.
 
 Accept the end user license agreement (EULA) by selecting the :guilabel:`I acknowledge the reading
 of the FedEx End User License Agreement` and :guilabel:`I accept the terms of FedEx EULA to start
 shipping` checkboxes, then click :guilabel:`Accept and Continue`.
 
-In the *FedEx Account Registration - Shipper Information* window, enter the :guilabel:`FedEx Account
-Number`. Enter the name of the company in the :guilabel:`Customer Name` field and provide the
-business address. If products are being shipped from a residential address, select the
-:guilabel:`Residential Address` checkbox. Click the :guilabel:`Validate Address` button.
+In the :guilabel:`FedEx Account Registration - Shipper Information` window, enter the
+:guilabel:`FedEx Account Number`. Enter the name of the company in the :guilabel:`Customer Name`
+field and provide the business address. If products are being shipped from a residential address,
+select the :guilabel:`Residential Address` checkbox. Click the :guilabel:`Validate Address` button.
 
 Next, choose a :guilabel:`Validation Option` to verify access to the account. This is a form of
 multi-factor authentication (MFA). Two options are available:
@@ -93,25 +91,25 @@ multi-factor authentication (MFA). Two options are available:
 
 Click :guilabel:`Continue` to proceed.
 
-If validating via invoice, in the *FedEx Account Registration - Invoice Validation* window, enter a
-recent :guilabel:`Invoice Number`, :guilabel:`Invoice Date`, :guilabel:`Invoice Amount`, and the
-:guilabel:`Currency` used on the invoice. Click :guilabel:`Validate Invoice`.
+If validating via invoice, in the :guilabel:`FedEx Account Registration - Invoice Validation`
+window, enter a recent :guilabel:`Invoice Number`, :guilabel:`Invoice Date`, :guilabel:`Invoice
+Amount`, and the :guilabel:`Currency` used on the invoice. Click :guilabel:`Validate Invoice`.
 
 .. image:: fedex/invoice-validation.png
    :alt: A completed Invoice Validation form.
 
-If validating via PIN, in the *FedEx Account Registration - PIN Validation* window, select from the
-list of :guilabel:`PIN Options`, then click :guilabel:`Send Code`. Enter the :guilabel:`6 digits
-secure code`, then click :guilabel:`Validate Code`.
+If validating via PIN, in the :guilabel:`FedEx Account Registration - PIN Validation` window, select
+from the list of :guilabel:`PIN Options`, then click :guilabel:`Send Code`. Enter the :guilabel:`6
+digits secure code`, then click :guilabel:`Validate Code`.
 
 .. image:: fedex/pin-validation.png
    :alt: A completed PIN Validation form.
 
-If successful, the *FedEx Account Registration - Success* window displays, and the account is
-available for all companies. To change this setting, click :guilabel:`Open FedEx Account Form` and
-modify the company settings.
+If successful, the :guilabel:`FedEx Account Registration - Success` window displays, and the account
+is available for all companies. To change this setting, click :guilabel:`Open FedEx Account Form`
+and modify the company settings.
 
-In the *FedEx Configuration* tab, provide more information about the shipping method:
+In the :guilabel:`FedEx Configuration` tab, provide more information about the shipping method:
 
 - :guilabel:`FedEx Service Type`: Select the FedEx service used to ship a package.
 - :guilabel:`Drop-Off Type`: Select the method for getting a package into FedEx's possession.
@@ -125,16 +123,16 @@ In the *FedEx Configuration* tab, provide more information about the shipping me
 - :guilabel:`Label Format`: Select the file format used by Odoo to generate shipping labels.
 
 .. important::
-   The options that should be selected on the *FedEx Configuration* tab of a shipping method depend
-   on the negotiated shipping services of the associated FedEx account. To confirm the available
-   services for a FedEx account, visit the *Account Management* page after logging in to the FedEx
-   website or speak with a customer service representative.
+   The options that should be selected on the :guilabel:`FedEx Configuration` tab of a shipping
+   method depend on the negotiated shipping services of the associated FedEx account. To confirm the
+   available services for a FedEx account, visit the :guilabel:`Account Management` page after
+   logging in to the FedEx website or speak with a customer service representative.
 
 Options section
 ***************
 
-The :guilabel:`Options` section of the *FedEx Configuration* tab provides a few additional options
-to further configure the shipping method:
+The :guilabel:`Options` section of the :guilabel:`FedEx Configuration` tab provides a few additional
+options to further configure the shipping method:
 
 - :guilabel:`Generate Return Label`: Select this checkbox to automatically generate a return label
   when a delivery is validated.
