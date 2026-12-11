@@ -657,7 +657,7 @@ to the model and to specific types of views:
         <field name="model_id" ref="estate.model_real_estate_property"/>
         <field name="state">code</field>
         <field name="binding_model_id" ref="estate.model_real_estate_property"/>
-        <field name="binding_view_types">tree,form</field>
+        <field name="binding_view_types">list,form</field>
         <field name="code"><![CDATA[
     for property in records:
         property.x_offer_ids.write({'x_status': 'refused'})
