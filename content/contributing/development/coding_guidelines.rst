@@ -370,6 +370,11 @@ should have a real naming as it is used as display name.
         ...
     </record>
 
+A menu whose action opens a dialog or a wizard (window or client action with
+``target="new"``) ends its name with ``...``, e.g., ``Import Translation...``.
+Set this name on the ``menuitem`` rather than on the action, so that the dialog
+title, which comes from the action name, stays without it.
+
 Inheriting XML
 ~~~~~~~~~~~~~~
 
