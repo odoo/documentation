@@ -9,14 +9,14 @@ showing how managers and employees collaborate at each stage.
   *Employee's Feedback* template. Responses remain hidden until the employee shares them with the
   appraisers.
 - :ref:`Manager feedback <appraisals/manager-feedback>`: While the employee works on their section,
-  the manager reviews goals, gathers peer input if needed, and fills out the *Manager's Feedback*
-  template. Feedback can remain hidden until the appraisal meeting.
+  the manager reviews goals and skills, gathers peer input if needed, and fills out the *Manager's
+  Feedback* template. Feedback can remain hidden until the appraisal meeting.
 - :ref:`Appraisal review <appraisals/review>`: Manager and employee meet to discuss both feedback
   sections, update skills and goals, and agree on next steps. The meeting can be scheduled directly
   from the appraisal or the calendar.
 - :ref:`Completion and rating <appraisals/complete>`: After the discussion, the manager assigns a
-  final rating, adds any private notes, and marks the appraisal as done. The record then locks
-  unless it is reopened for further edits.
+  final rating, adds any private notes, and marks the appraisal as done. Both feedback sections are
+  then shared, and the record locks unless it is reopened for further edits.
 
 Throughout the process, optional actions, such as requesting peer feedback or logging private
 manager notes, enhance the appraisal's accuracy and relevance.
@@ -56,6 +56,10 @@ will show here once published`. Once the employee has completed their half of th
 click the toggle between :guilabel:`Private` and :guilabel:`Shared to Appraisers`.
 :guilabel:`Shared to Appraisers` turns green, and their responses are then visible to the
 appraisers.
+
+Appraisers can also share the employee's feedback, by clicking the toggle in the *Employee's
+Feedback* section. Because this shares the feedback without the employee's consent, a confirmation
+pop-up window appears, and the action is logged in the chatter.
 
 .. tip::
    Click the :icon:`expand_content` :guilabel:`(Expand Employee's Feedback)` icon next to the
@@ -136,7 +140,8 @@ at this time, and updated as needed.
 Schedule appraisal review
 -------------------------
 
-Meetings to review appraisals are scheduled from the appraisal itself.
+Meetings to review appraisals are scheduled from the appraisal itself, while its status is
+:guilabel:`Ongoing`.
 
 To schedule an appraisal meeting, navigate to :menuselection:`Appraisals app --> Appraisals`, and
 click on the desired Kanban card.
@@ -190,11 +195,12 @@ Each skill is grouped with like skills, and the following information is display
   :guilabel:`Recommend Goals` link appears. Click it to open the matching goal templates, and
   assign them to the employee.
 
-If a :guilabel:`Skill Level` has changed since the last appraisal, the level must be updated.
+If a :guilabel:`Skill Level` has changed since the last appraisal, the appraiser updates the level.
 
 .. note::
    The *Skills* tab does **not** appear on the appraisal until the appraisal is confirmed. While the
-   appraisal is ongoing, it is only visible to the appraisers, not to the employee being evaluated.
+   appraisal is :guilabel:`Ongoing`, only the appraisers can see and update it. Once the appraisal
+   is :guilabel:`Done`, the employee being evaluated can see the tab, and the skills are read-only.
 
 .. image:: new_appraisals/skills-tab.png
    :alt: The Skills tab of an appraisal, with job targets and goal recommendations.
@@ -236,12 +242,15 @@ When completed, click the :guilabel:`Mark as Done` button in the corner of the a
 
 Once the appraisal is marked as *Done*, the status changes from :guilabel:`Ongoing` to
 :guilabel:`Done`, and the :guilabel:`Mark as Done` button changes to a :guilabel:`Reopen` button.
+Both the *Employee's Feedback* and *Manager's Feedback* sections are automatically shared, and the
+appraisal's followers are notified that the appraisal is completed.
 
 .. tip::
    When an appraisal is marked as done, it is locked and modifications are not possible. To make any
    changes to an appraisal with a status of :guilabel:`Done`, click the :guilabel:`Reopen` button,
-   then make any needed modifications. Once all modifications are complete, click the
-   :guilabel:`Mark as Done` button again.
+   then make any needed modifications. Reopening the appraisal sets its status back to
+   :guilabel:`Ongoing`, and both feedback sections become :guilabel:`Private` again. Once all
+   modifications are complete, click the :guilabel:`Mark as Done` button again.
 
 .. note::
    To start an ongoing appraisal over, click the :guilabel:`Reset` button. After confirmation, the
@@ -255,7 +264,7 @@ Add a private note
 ------------------
 
 Managers can log notes on an appraisal that are **only** visible to other managers. Enter any notes
-in the *Private Note* tab. This can be done anytime during the appraisal process.
+in the *Private Note* tab, at any time until the appraisal is :guilabel:`Done`.
 
 The employee being evaluated does **not** have access to this tab, and the tab does **not** appear
 on their appraisal.
