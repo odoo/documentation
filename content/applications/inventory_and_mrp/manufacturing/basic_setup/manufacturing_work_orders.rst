@@ -16,15 +16,18 @@ finished products into stock.
 .. tip::
    The number of steps used in manufacturing is set at the warehouse level, allowing for each
    warehouse to use a different number of steps. To change the number of steps used for a specific
-   warehouse, navigate to :menuselection:`Inventory app --> Configuration --> Warehouses`, then
-   select a warehouse from the *Warehouses* page.
+   warehouse, first navigate to :menuselection:`Inventory --> Configuration --> Settings` and enable
+   :guilabel:`Multi-Step Routes`. Then, navigate to :menuselection:`Inventory --> Configuration -->
+   Warehouses`, then select a warehouse from the :guilabel:`Warehouses` page.
 
-   On the *Warehouse Configuration* tab, find the :guilabel:`Manufacture` radio input field and
-   select one of the three options:
+   On the :guilabel:`Warehouse Configuration` tab, find the :guilabel:`Manufacture` radio input
+   field and select one of the three options:
 
    - :guilabel:`Manufacture (1 step)`.
    - :guilabel:`Pick components then manufacture (2 steps)`.
-   - :guilabel:`Pick components, manufacture, then store products (3 steps)`.
+   - :guilabel:`Manufacture (1 step)`
+   - :guilabel:`Pick components then manufacture (2 steps)`
+   - :guilabel:`Pick components, manufacture, then store products (3 steps)`
 
    .. image:: manufacturing_work_orders/warehouse-manufacture-field.png
       :alt: Select the number of steps the warehouse should use for manufacturing.
@@ -39,123 +42,123 @@ finished products into stock.
 Create a manufacturing order
 ============================
 
-To manufacture a product in Odoo **Manufacturing**, begin by navigating to
-:menuselection:`Manufacturing app --> Operations --> Manufacturing Orders`, then click
-:guilabel:`New` to create a new |MO|.
+To manufacture a product in Odoo **Manufacturing**:
 
-On the new |MO|, select the product to be produced from the :guilabel:`Product` drop-down menu. The
-:guilabel:`Bill of Material` field auto-populates with the associated bill of materials (BoM).
+#. Navigate to :menuselection:`Manufacturing --> Operations --> Manufacturing Orders`, then click
+   :guilabel:`New` to create a new |MO|.
+#. Select the product to be produced from the :guilabel:`Product` drop-down menu. The
+   :guilabel:`Bill of Material` field auto-populates with the associated |BoM|.
 
-Specify the :guilabel:`Quantity` of the product to be produced.
+   If a product has more than one |BoM| configured for it, the specific |BoM| can be selected in the
+   :guilabel:`Bill of Material` field, and the :guilabel:`Product` field auto-populates with the
+   associated product.
 
-If a product has more than one |BoM| configured for it, the specific |BoM| can be selected in the
-:guilabel:`Bill of Material` field, and the :guilabel:`Product` field auto-populates with the
-associated product.
+#. Specify the :guilabel:`Quantity` of the product to be produced.
 
-After a |BoM| is selected, the *Components* and *Work Orders* tabs auto-populate with the components
-and operations specified on the |BoM|. If additional components or operations are required for the
-|MO|, add them to the *Components* and *Work Orders* tabs by clicking :guilabel:`Add a line`.
+   After a |BoM| is selected, the :guilabel:`Components` and :guilabel:`Work Orders` tabs
+   auto-populate with the components and operations specified on the |BoM|.
 
-Finally, click :guilabel:`Confirm` to confirm the |MO|.
+#. If additional components or operations are required, add them to the :guilabel:`Components` and
+   :guilabel:`Work Orders` tabs by clicking :guilabel:`Add a line`.
+#. Finally, click :guilabel:`Confirm` to confirm the |MO|.
 
 .. _manufacturing/basic_setup/process-mo:
 
-Process manufacturing order
-===========================
+Process a manufacturing order
+=============================
 
-An |MO| is processed by completing all of the work orders listed under its *Work Orders* tab. This
-can be done on the |MO| itself or from the *Shop Floor* module.
+Work orders can be completed from the :ref:`Work Orders tab <manufacturing/basic_setup/wo-tab>` or
+from :ref:`Shop Floor <manufacturing/basic_setup/shop-floor>`.
 
-.. _manufacturing/basic_setup/process-mo-from-mo:
+.. _manufacturing/basic_setup/wo-tab:
 
-Basic workflow
---------------
+Process form work orders tab
+----------------------------
 
-Work orders can be completed from the :ref:`Work Orders tab
-<manufacturing/basic_setup/process-wo-from-mo>` or a :ref:`work order form
-<manufacturing/basic_setup/process-wo-from-wo>`.
+To complete work orders from the |MO| itself:
 
-.. _manufacturing/basic_setup/process-wo-from-mo:
+#. Navigate to :menuselection:`Manufacturing --> Operations --> Manufacturing Orders`, then select
+   an |MO|.
+#. Open the :guilabel:`Work Orders` tab.
+#. When work begins on the first work order that needs to be completed, click the :icon:`play_arrow`
+   :guilabel:`(Start)` button for that work order. Odoo **Manufacturing** then starts a timer that
+   tracks how long the work order takes to complete.
 
-Work Orders tab
-~~~~~~~~~~~~~~~
+   .. image:: manufacturing_work_orders/wo-start.png
+      :alt: Click the Start button to start work on a work order.
 
-To complete work orders from the |MO| itself, navigate to :menuselection:`Manufacturing app -->
-Operations --> Manufacturing Orders`, then select an |MO|.
+#. When the work order is completed, click the :icon:`check` :guilabel:`(Done)` button for that work
+   order.
+#. Repeat the same process for each work order listed in the :guilabel:`Work Orders` tab.
 
-On the |MO| form, open the *Work Orders* tab. When work begins on the first work order that needs to
-be completed, click the :icon:`fa-play` :guilabel:`(Start)` button for that work order. Odoo
-**Manufacturing** then starts a timer that tracks how long the work order takes to complete.
+   .. image:: manufacturing_work_orders/wo-operation-in-process.png
+      :alt: Click the Done button to complete work on a work order.
 
-.. image:: manufacturing_work_orders/wo-start.png
-   :alt: Click the Start button to start work on a work order.
+#. After all work orders are complete, click :guilabel:`Produce` at the top of the |MO| form. The
+   |MO| is marked as :guilabel:`Done` and the manufactured products are entered into inventory.
 
-When the work order is completed, click the :icon:`fa-check` :guilabel:`(Done)` button for that work
-order. Repeat the same process for each work order listed in the *Work Orders* tab.
+.. _manufacturing/basic_setup/shop-floor:
 
-.. image:: manufacturing_work_orders/wo-operation-in-process.png
-   :alt: Click the Done button to complete work on a work order.
+Process from Shop Floor
+-----------------------
 
-After all work orders are complete, :ref:`complete the MO <manufacturing/basic_setup/complete-mo>`.
+Alternatively, use *Shop Floor* to complete work orders.
 
-.. _manufacturing/basic_setup/process-wo-from-wo:
+#. Open *Shop Floor* in one of two ways:
 
-Work order form
-~~~~~~~~~~~~~~~
+   - From the main Odoo dashboard, open the :menuselection:`Shop Floor` module. On the
+     :guilabel:`Overview`, select an |MO| to work on.
+   - Navigate to :menuselection:`Manufacturing --> Operations --> Manufacturing Orders` and open an
+     |MO|. Click the :icon:`oi_view-kanban` :guilabel:`Shop Floor` smart button,
 
-To process work orders from their forms, open the *Work Orders* page by navigating to
-:menuselection:`Manufacturing app --> Operations --> Work Orders`. A list of work orders displays.
-Choose a work order from the list. The work order form opens.
+   .. tip::
+      If *Shop Floor* has not been opened before, the :guilabel:`Activate Your Work Center` button
+      appears. Click it to open the :guilabel:`Select Work Centers` window. Select the work centers
+      to display, then click :guilabel:`Confirm`.
 
-In the top corner of the form, the status of the work order is displayed. When changing the status
-from :guilabel:`To Do` to :guilabel:`In Progress`, a new :guilabel:`Time Tracking` entry is created.
-The :guilabel:`Planned Date` updates to the current date and time, with the end time based on the
-:guilabel:`Expected Duration`.
+   *Shop Floor* displays the work center where the work order is configured to be carried out. The
+   page shows a card for the work order that displays the |MO| number, the product and number of
+   units to be produced, and the steps required to complete the work order.
 
-Work on a work order can be split into different :guilabel:`Time Tracking` entries. To end an entry
-and pause work, change the status of the work order to :guilabel:`To Do`. Then, to add a new entry
-and begin work, change the status of the work order back to :guilabel:`In Progress`.
+   .. image:: manufacturing_work_orders/work-order-card.png
+      :alt: A work order card on a work center page in the Shop Floor module.
 
-If :guilabel:`Instructions` are included, click an instruction. The *Open: Check* window opens.
-Click the :icon:`fa-expand` :guilabel:`(Expand)` icon in the top corner of the pop-up window. A
-quality check order form opens. Follow the :guilabel:`Instructions`, then click :guilabel:`Pass` to
-mark the instruction as completed.
+#. Process a work order by completing each step listed on its card. Click on a step and complete the
+   pop-up window that appears or providing requested information.
+#. After completing all of the steps for a work order, a button appears on the footer of the work
+   order card. Click it to proceed:
+
+   - :guilabel:`Mark as Done`: Appears if any other work orders must be completed before the |MO|
+     can be closed. The work order card disappears, and the work order's status is marked as
+     :guilabel:`Done` on the |MO|. The next work order appears in the *Shop Floor* module on the
+     work center page where it is configured to be carried out. Process additional work orders using
+     the instructions detailed in this section.
+   - :guilabel:`Produce`: Appears if there are no additional work orders to complete. The work order
+     card disappears, and the |MO| is marked as :guilabel:`Done`. The units of the product that were
+     produced are entered into inventory.
 
 .. tip::
-   For an easier path to complete work orders, click the :icon:`oi-view-kanban` :guilabel:`Open Shop
-   Floor` smart button to open the *Shop Floor* module, filtered to the |MO|, then :ref:`process the
-   work order in Shop Floor <manufacturing/basic_setup/complete-wo>`.
-
-After all instructions are completed, complete the work order by changing its status to
-:guilabel:`Done`.
-
-After all work orders for the |MO| are complete, :ref:`complete the MO
-<manufacturing/basic_setup/complete-mo>`.
-
-.. _manufacturing/basic_setup/complete-mo:
-
-Complete the MO
-~~~~~~~~~~~~~~~
-
-Back in the |MO| form, after completing all work orders, click :guilabel:`Produce` at the top of the
-screen to mark the |MO| as :guilabel:`Done` and register the manufactured products into inventory.
+   This section details the basic workflow for processing an |MO| in the *Shop Floor* module. For a
+   more in-depth explanation of the module and all of its features, please see the
+   :doc:`../shop_floor/shop_floor_overview` documentation.
 
 .. _manufacturing/basic_setup/partially-complete-mo:
 
 Partially complete the MO
-*************************
+-------------------------
 
 To produce a partial quantity of the manufacturing order, enter the number in the
 :guilabel:`Quantity` field at the top of the manufacturing order, then click :guilabel:`Produce`. If
 the quantity of consumed materials does not match the quantity of products produced, a
-*Consumption Warning* pop-up window appears. Click :guilabel:`Confirm` to keep the existing quantity
-of consumed materials, or click :guilabel:`Update Quantities & Validate` to match the consumed
-quantities to the partial MO quantity of products produced.
-
-Click :guilabel:`Close Production` in the *You produced less than the initial demand* pop-up window,
-and a second *Consumption Warning* pop-up window appears. Click :guilabel:`Confirm` to keep the
+:guilabel:`Consumption Warning` pop-up window appears. Click :guilabel:`Confirm` to keep the
 existing quantity of consumed materials, or click :guilabel:`Update Quantities & Validate` to match
-the consumed quantities to the full MO quantity of products produced.
+the consumed quantities to the partial MO quantity of products produced.
+
+Click :guilabel:`Close Production` in the :guilabel:`You produced less than the initial demand`
+pop-up window, and a second :guilabel:`Consumption Warning` pop-up window appears. Click
+:guilabel:`Confirm` to keep the existing quantity of consumed materials, or click :guilabel:`Update
+Quantities & Validate` to match the consumed quantities to the full MO quantity of products
+produced.
 
 The |MO| is marked as :guilabel:`Done` and the manufactured products are registered into inventory.
 
@@ -163,117 +166,61 @@ The |MO| is marked as :guilabel:`Done` and the manufactured products are registe
    To create a backorder for the remaining quantity, see :ref:`Manufacturing backorders
    <manufacturing/manufacturing-backorders/create-backorder-manufacturing-app>`.
 
-.. _manufacturing/basic_setup/process-mo-from-shop-floor:
+.. _manufacturing/manufacturing_work_orders/cancel:
 
-Shop Floor workflow
--------------------
+Cancel a manufacturing order
+============================
 
-To complete the work orders for an |MO| using the *Shop Floor* module, begin by navigating to
-:menuselection:`Manufacturing app --> Operations --> Manufacturing Orders`, and then select an |MO|.
+If an |MO| is no longer required, cancel it:
 
-Manufacturing orders can be opened in the *Shop Floor* module from two different locations:
+#. Navigate to :menuselection:`Manufacturing --> Operations --> Manufacturing Orders`.
+#. Open a manufacturing order.
+#. Click the :guilabel:`Cancel` button above the |MO| form.
+#. Click :guilabel:`Cancel this order` in the confirmation pop-up window.
 
-- :ref:`From the MO form <manufacturing/basic_setup/shop-floor-from-mo>`
-- :ref:`From the main Odoo dashboard <manufacturing/basic_setup/shop-floor-from-dashboard>`
+Reopen a canceled manufacturing order
+-------------------------------------
+
+If an |MO| was canceled in error, reopen it by clicking the :guilabel:`Reset to Draft` button above
+the |MO| form. The |MO| is reset to *draft* state.
 
 .. note::
-   To partially complete the MO, see :ref:`Partially complete the MO
-   <manufacturing/basic_setup/partially-complete-mo>`.
-
-.. _manufacturing/basic_setup/shop-floor-from-mo:
-
-MO form
-~~~~~~~
-
-On the |MO|, click the :icon:`oi-view-kanban` :guilabel:`Shop Floor` smart button. The |MO| opens in
-the *Shop Floor* module.
-
-.. image:: manufacturing_work_orders/shop-floor-mo.png
-   :alt: Open Shop Floor from a manufacturing order.
-
-When accessed directly from an |MO|, the *Shop Floor* page defaults to the *Overview* for the |MO|
-to be carried out. The page shows a card for the |MO| that displays the |MO| number, the product,
-the number of units to be produced, and the next work order required for the |MO|.
-
-.. image:: manufacturing_work_orders/mo-link-shop-floor.png
-   :alt: Tap the work order to open its work orders.
-
-Click the work order in the *Overview* to open it in its work center, then :ref:`process it in Shop
-Floor <manufacturing/basic_setup/complete-wo>`.
-
-.. _manufacturing/basic_setup/shop-floor-from-dashboard:
-
-Shop Floor module
-~~~~~~~~~~~~~~~~~
-
-Open *Shop Floor* from the main Odoo dashboard.
-
-Click the |MO| or work order from the *Overview* or work center view, then :ref:`process the work
-order in the Shop Floor module <manufacturing/basic_setup/complete-wo>`.
-
-.. seealso::
-   :doc:`../shop_floor/shop_floor_overview`
-
-.. _manufacturing/basic_setup/complete-wo:
-
-Complete work orders in Shop Floor
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Process the work order by completing each step listed on its card. Click a step and follow the
-instructions in the pop-up window. Repeat this process until all steps are addressed.
-
-After completing all steps for a work order, a button appears in the footer of the work order card.
-If any other work orders must be completed before the |MO| can be closed, the button is labeled
-:guilabel:`Mark as Done`. If there are no additional work orders to complete, the button is labeled
-:guilabel:`Close Production`.
-
-Clicking :guilabel:`Mark as Done` causes the work order card to disappear. After it disappears, the
-work order's status is marked as :guilabel:`Done` on the |MO|, and the next work order appears in
-the *Shop Floor* module, on the work center page, where it is configured to be carried out. Any
-additional work orders can be processed using the instructions detailed in this section.
-
-Clicking :guilabel:`Close Production` causes the work order card to disappear. The |MO| is marked as
-:guilabel:`Done`, and the units of the product that were produced are entered into inventory.
-
-.. tip::
-   This section details the basic workflow for processing an |MO| in the *Shop Floor* module. For a
-   more in-depth explanation of the module and all of its features, please see the
-   :doc:`../shop_floor/shop_floor_overview` documentation.
+   If you cancel a *confirmed* |MO| and reopen it, it will be reset to *draft* state.
 
 .. _manufacturing/basic_setup/wo-components:
 
-Adding or editing work order components
-=======================================
+Add or edit work order components
+=================================
 
-Components can be edited from the work order form.
+Components can be edited from the work order form:
 
-Open a work order form by navigating to :menuselection:`Manufacturing app --> Operations --> Work
-Orders` and selecting a work order from the list.
-
-In the work order form, open the *Components* tab.
-
-Mark components as :guilabel:`Consumed` by selecting the checkbox for them on the product line.
-
-Add components by clicking the :guilabel:`Add component` link and adding them from the *Products*
-form. After all additional components are added, return to the work order form by clicking
-:guilabel:`Back to Order`.
+#. Open a work order form by navigating to :menuselection:`Manufacturing --> Operations --> Work
+   Orders`.
+#. Select a work order from the list.
+#. In the work order form, open the :guilabel:`Components` tab.
+#. Mark components as :guilabel:`Consumed` by selecting the checkbox for them on the product line.
+#. Add components by clicking the :guilabel:`Add component` link and adding them from the
+   :guilabel:`Products` form.
+#. After all additional components are added, return to the work order form by clicking
+   :guilabel:`Back to Order`.
 
 .. _manufacturing/basic_setup/wo-properties:
 
 Work order properties
 =====================
 
-Add properties to a work order to customize it.
+Add properties to a work order to customize it:
 
-Open a work order form by navigating to :menuselection:`Manufacturing app --> Operations --> Work
-Orders` and selecting a work order from the list.
-
-In the work order form, click the :icon:`fa-cog` :guilabel:`(Actions)` icon, then select
-:icon:`fa-cogs` :guilabel:`Edit Properties`. Add a property to the work order form. To add
-additional properties, click the :icon:`fa-plus` :guilabel:`Add Property` link.
-
-When all properties are added, click the :icon:`fa-cog` :guilabel:`(Actions)` icon, then select
-:icon:`fa-cogs` :guilabel:`Save Properties`. The properties are added to the form.
+#. Open a work order form by navigating to :menuselection:`Manufacturing --> Operations --> Work
+   Orders`.
+#. Select a work order from the list.
+#. In the work order form, click the :icon:`more_vert` :guilabel:`(Actions)` icon, then select
+   :icon:`settings_applications` :guilabel:`Edit Properties`.
+#. Add a property to the work order form.
+#. To add additional properties, click the :icon:`add` :guilabel:`Add Property` link.
+#. When all properties are added, click the :icon:`more_vert` :guilabel:`(Actions)` icon, then
+   select :icon:`settings_applications` :guilabel:`Save Properties`. The properties are added to the
+   form.
 
 .. example::
    In the work order form for a `Table`, a `Wood Type` property is added to track the type of wood
@@ -302,18 +249,18 @@ Configure products for tracking
 By default, Odoo tracks the quantity of each product on hand, but does not track individual units of
 a product. Lot or serial number tracking must be enabled for each product individually.
 
-To track a product using lots or serial numbers, begin by navigating to :menuselection:`Inventory
-app --> Configuration --> Settings`, then scroll down to the :guilabel:`Traceability` section and
-select the :guilabel:`Lots & Serial Numbers` checkbox. Finally, click :guilabel:`Save` to save the
-change.
+To track a product using lots or serial numbers:
 
-Next, click on :menuselection:`Inventory app --> Products --> Products` and select a product to
-track. In the *General Information* tab, update the :guilabel:`Tracking` field.
+#. Navigate to :menuselection:`Inventory --> Configuration --> Settings`, then scroll down to the
+   :guilabel:`Traceability` section and select the :guilabel:`Lots & Serial Numbers` checkbox.
+   Finally, click :guilabel:`Save` to save the change.
+#. Next, click on :menuselection:`Inventory --> Products --> Products` and select a product to
+   track.
+#. In the :guilabel:`General Information` tab, update the :guilabel:`Tracking` field.
 
-The default :guilabel:`Tracking` setting is :guilabel:`By Quantity`, which only tracks the quantity
-on hand. Select :guilabel:`By Lots` to track the product using lot numbers, or :guilabel:`By Unique
-Serial Number` to track the product using serial numbers. To specify that a product should not be
-tracked, select :guilabel:`None` in the :guilabel:`Tracking` field.
+   The default :guilabel:`Tracking` setting is :guilabel:`By Quantity`, which only tracks the
+   quantity on hand. Select :guilabel:`By Lots` to track the product using lot numbers, or
+   :guilabel:`By Unique Serial Number` to track the product using serial numbers.
 
 Doing so enables the :guilabel:`Lot/Serial Number` field on an |MO| or the :guilabel:`Register
 Production` instruction on a work order operation.
@@ -332,12 +279,13 @@ Production` instruction on a work order operation.
 Configure an MO for products with lot or serial numbers
 -------------------------------------------------------
 
-To manufacture a product tracked by lots or serial numbers, navigate to
-:menuselection:`Manufacturing app --> Operations --> Manufacturing Orders`. Click :guilabel:`New` to
-create a new |MO|.
+To manufacture a product tracked by lots or serial numbers:
 
-In the :guilabel:`Product` field, select a product tracked using lots or serial numbers and enter
-the desired :guilabel:`Quantity`. Click :guilabel:`Confirm` to confirm the |MO|.
+#. Navigate to :menuselection:`Manufacturing --> Operations --> Manufacturing Orders`.
+#. Click :guilabel:`New` to create a new |MO|.
+#. In the :guilabel:`Product` field, select a product tracked using lots or serial numbers and enter
+   the desired :guilabel:`Quantity`.
+#. Click :guilabel:`Confirm` to confirm the |MO|.
 
 After the |MO| is confirmed, the :guilabel:`Lot/Serial Number` field appears above the tabs of the
 |MO| form. By default, this field is empty.
@@ -346,10 +294,10 @@ Lot number manufacturing
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 To populate the :guilabel:`Lot/Serial Number` field with a lot number, click the :guilabel:`Generate
-Lot` button next to the field. Doing so automatically generates a lot using the next available
-number and enters it in the field.
+Lot Number` button next to the field. Doing so automatically generates a lot using the next
+available number and enters it in the field.
 
-Alternatively, click on the :guilabel:`Lot/Serial Number` field and select an existing lot number,
+Alternatively, click in the :guilabel:`Lot/Serial Number` field and select an existing lot number,
 or manually enter a new lot number and click :guilabel:`Create "#"`  in the drop-down menu.
 
 .. image:: manufacturing_work_orders/generate-lot.png
@@ -363,32 +311,30 @@ lot using the next available number.
 Serial number manufacturing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Clicking the :guilabel:`Produce` button closes the |MO| and automatically generates and assigns
-serial numbers for the quantity of the products being produced.
+Generate or assign serial numbers in one of the following ways:
 
-For single-unit |MOs|, enter a number manually in the :guilabel:`Lot/Serial Number` field and click
-:guilabel:`Create "#"`, or click the :guilabel:`Generate Serial` button next to the field to
-automatically populate the field with the next available serial number.
+- Click the :guilabel:`Produce` button to close the |MO| and automatically generate and assign
+  serial numbers for the quantity of the products being produced.
+- Enter serial numbers manually in the :guilabel:`Lot/Serial Number` field.
+- Click the :guilabel:`Generate Serial Numbers` button.
 
-.. image:: manufacturing_work_orders/generate-serial.png
-   :alt: Enter or generate a serial number for the products in a manufacturing order.
+  A serial number is generated and assigned for single-unit |MOs|.
 
-For |MOs| that manufacture multiple units, click the :guilabel:`Generate Serial` button next to the
-:guilabel:`Lot/Serial Number` field. The *Assign Serial Numbers* pop-up window opens.
+  .. image:: manufacturing_work_orders/generate-serial.png
+     :alt: Enter or generate a serial number for the products in a manufacturing order.
 
-In this window, the next available serial number is automatically entered into the :guilabel:`First
-SN` field. Keep this number or enter a number manually into the field.
+  For multi-unit |MOs|, The :guilabel:`Assign Serial Numbers` window opens. The next available
+  serial number populates the :guilabel:`First SN` field. This value can be changed. Specify how
+  many serial numbers to generate in the :guilabel:`Number of SN` field, then click
+  :guilabel:`Generate`. Finally, click :guilabel:`Apply` to apply the serial numbers to the products
+  in the |MO|.
 
-The :guilabel:`Number of SN` field is automatically populated with the number of units produced by
-the |MO|. Keep this number or enter a number manually into the field, then click the
-:guilabel:`Generate` button to generate serial numbers for the units in the |MO|. Click
-:guilabel:`Apply` to apply the serial numbers to the products in the MO.
-
-.. image:: manufacturing_work_orders/assign-sns.png
-   :alt: Complete the fields of the Assign Serial Numbers window to generate serial numbers.
+  .. image:: manufacturing_work_orders/assign-sns.png
+     :alt: Complete the fields of the Assign Serial Numbers window to generate serial numbers.
 
 On the |MO|, click :guilabel:`Produce` to mark the products as produced and mark the |MO| as
 :guilabel:`Done`.
 
 .. seealso::
    :doc:`../advanced_configuration/work_order_dependencies`
+
