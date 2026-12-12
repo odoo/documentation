@@ -1,0 +1,20 @@
+{#- Below lg, "On this page" is a bar of the header, named after the section in view (page_toc.js) #}
+<div class="o_page_toc_bar d-lg-none border-bottom">
+    <div class="dropdown h-100">
+        <button
+            type="button"
+            class="o_page_toc_bar_toggle d-flex align-items-center justify-content-between gap-2 border-0 p-0 w-100 h-100 bg-transparent text-body-emphasis fw-bold"
+            data-bs-toggle="dropdown"
+            data-bs-display="static"
+            aria-expanded="false"
+        >
+            <span class="o_page_toc_bar_label text-truncate">{{ _("On this page") }}</span>
+            <i class="o_icon" data-icon="expand_more" aria-hidden="true"></i>
+        </button>
+        <aside class="o_page_toc o_in_bar_toc dropdown-menu p-0">
+            <nav class="o_page_toc_nav">
+                {{ toc }}
+            </nav>
+        </aside>
+    </div>
+</div>

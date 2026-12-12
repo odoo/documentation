@@ -1,5 +1,8 @@
+import os
+
 from docutils import nodes
 from docutils.parsers.rst import roles
+from pygments.formatters import HtmlFormatter
 from sphinx import addnodes
 from sphinx.environment.adapters import toctree
 
@@ -10,12 +13,20 @@ def setup(app):
     app.set_translator('html', translator.BootstrapTranslator)
 
     app.connect('html-page-context', set_missing_meta)
+    app.connect('html-page-context', add_sections)
+    app.connect('html-page-context', add_page_nav)
+    app.connect('html-page-context', set_has_page_toc)
 
     app.add_js_file('js/utils.js')  # Keep in first position
     app.add_js_file('js/layout.js')
     app.add_js_file('js/menu.js')
     app.add_js_file('js/page_toc.js')
     app.add_js_file('js/switchers.js')
+    app.add_js_file('js/copy.js')
+    app.add_js_file('js/color_mode.js')
+
+    app.add_css_file('pygments_dark.css')
+    app.connect('build-finished', write_dark_pygments_style)
 
     roles.register_canonical_role('icon', icon_role)
 
@@ -27,6 +38,115 @@ def setup(app):
 def set_missing_meta(app, pagename, templatename, context, doctree):
     if context.get('meta') is None:  # Pages without title (used with `include::`) have no meta
         context['meta'] = {}
+
+
+def write_dark_pygments_style(app, exception):
+    """ Write the style of the code blocks in Bootstrap's dark color mode. """
+    if exception or app.builder.format != 'html':
+        return
+    selector = '[data-bs-theme="dark"] .highlight'
+    style_defs = HtmlFormatter(style=pygments_override.OdooDarkStyle).get_style_defs(selector)
+    # Pygments >= 2.7 adds unscoped rules for the line numbers, already styled by the theme.
+    style_defs = '\n'.join(line for line in style_defs.splitlines() if line.startswith(selector))
+    with open(os.path.join(app.builder.outdir, '_static', 'pygments_dark.css'), 'w') as file:
+        file.write(style_defs + '\n')
+
+
+def add_sections(app, pagename, templatename, context, doctree):
+    """ Add the sections of the documentation (the entries of the root toctree) to the context.
+
+    Each section is a tab of the header, and the side navigation only holds the toctree of the
+    section of the page. Pages outside of the sections (the homepage, the search page...) belong to
+    the "Overview" tab.
+    """
+    env = app.env
+    sections = env.toctree_includes.get(app.config.root_doc, [])
+    current_section = _get_section(app, pagename)
+    context['sections'] = [(section, env.titles[section].astext()) for section in sections]
+    context['current_section'] = current_section
+    context['section_toctree'] = lambda: _render_section_toctree(
+        app, pagename, current_section, collapse=bool(context.get('collapse_menu'))
+    )
+
+
+def add_page_nav(app, pagename, templatename, context, doctree):
+    """ Add the links to the previous and next pages to the context.
+
+    The pages follow the order of the side navigation, without the titles of groups it doesn't
+    link to, and the links stop at the edges of the section of the page.
+    """
+    context['page_nav'] = {}
+    current_section = context['current_section']
+    if not current_section:
+        return
+    relations = app.builder.relations  # {docname: [parent, previous, next]}
+    for key, index in (('prev', 1), ('next', 2)):
+        docname = relations.get(pagename, [None] * 3)[index]
+        while docname and _is_menu_group(app.env, docname):
+            docname = relations[docname][index]
+        if docname and _get_section(app, docname) == current_section:
+            context['page_nav'][key] = {
+                'link': app.builder.get_relative_uri(pagename, docname),
+                'title': app.builder.render_partial(app.env.titles[docname])['title'],
+            }
+
+
+def set_has_page_toc(app, pagename, templatename, context, doctree):
+    """ Tell whether the page shows "On this page": its title and at least two sections.
+
+    The layout depends on it below lg, where "On this page" is a bar of the header.
+    """
+    context['has_page_toc'] = (
+        app.env.toc_num_entries.get(pagename, 0) > 2
+        and 'hide-page-toc' not in context['meta']
+        and pagename != app.config.root_doc
+    )
+
+
+def _get_section(app, docname):
+    """ Return the section of a page, the entry of the root toctree it descends from, if any. """
+    sections = app.env.toctree_includes.get(app.config.root_doc, [])
+    ancestors = toctree.TocTree(app.env).get_toctree_ancestors(docname)
+    return ancestors[-1] if ancestors and ancestors[-1] in sections else None
+
+
+def _is_menu_group(env, docname):
+    """ Tell whether the side navigation shows the page as the title of its children's group,
+    without a link to it (see `_clear_reference_if_empty_page`). """
+    return (
+        docname in env.toctree_includes
+        and 'show-content' not in env.metadata[docname]
+        and any(not node['hidden'] for node in env.get_doctree(docname).traverse(addnodes.toctree))
+    )
+
+
+def _render_section_toctree(app, pagename, section, collapse):
+    """ Render the toctrees of a section page, as seen from `pagename`.
+
+    The entries with children are flagged with the class `o_menu_group`, as they are shown as the
+    titles of their children's group.
+    """
+    adapter = toctree.TocTree(app.env)
+    resolved_toctrees = [
+        adapter.resolve(
+            pagename, app.builder, toctree_node, maxdepth=-1,  # Ignore the `maxdepth` option.
+            titles_only=True, collapse=collapse, includehidden=False,
+        )
+        for toctree_node in app.env.get_doctree(section).traverse(addnodes.toctree)
+    ]
+    resolved_toctrees = [resolved_toctree for resolved_toctree in resolved_toctrees if resolved_toctree]
+    if not resolved_toctrees:
+        return ''
+    result = resolved_toctrees[0]
+    for resolved_toctree in resolved_toctrees[1:]:
+        result.extend(resolved_toctree.children)
+    for bullet_list in result.children:
+        if not isinstance(bullet_list, nodes.bullet_list):  # The caption of the toctree
+            continue
+        for list_item in bullet_list.children:
+            if any(isinstance(child, nodes.bullet_list) for child in list_item.children):
+                list_item['classes'].append('o_menu_group')
+    return app.builder.render_partial(result)['fragment']
 
 class Monkey:
     """ Replace patched method of an object by a new method receiving the old one in argument. """
@@ -59,7 +179,6 @@ def _resolve_toctree_and_patch_nodes(old_resolve, env_or_tree, docname, *args, *
         if isinstance(_node, nodes.reference):  # The node is a reference (<a/>)
             _node_docname = _get_docname(_node)
             _clear_reference_if_empty_page(_node, _node_docname)
-            _set_docname_as_class(_node, _node_docname)
         elif isinstance(_node, (addnodes.compact_paragraph, nodes.bullet_list, nodes.list_item)):
             for _subnode in _node.children:
                 _update_toctree_nodes(_subnode)
@@ -103,10 +222,6 @@ def _resolve_toctree_and_patch_nodes(old_resolve, env_or_tree, docname, *args, *
         ):  # The node references a toc
             if 'show-content' not in env.metadata[_node_docname]:
                 _reference_node['refuri'] = '#'  # The page must not be accessible
-
-    def _set_docname_as_class(_reference_node, _node_docname):
-        _node_docname = _node_docname or docname  # refuri==None <-> href="#"
-        _reference_node.parent.parent['classes'].append(f'o_menu_{_node_docname.replace("/", "_")}')
 
     resolved_toc = old_resolve(env_or_tree, docname, *args, **kwargs)
     if resolved_toc:  # `resolve` returns None if the depth of the TOC to resolve is too high

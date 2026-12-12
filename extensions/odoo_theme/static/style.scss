@@ -5,12 +5,28 @@
 @import "scss/_variables";
 @import "scss/_mixins";
 @import "scss/_typography";
-@import "scss/_iconfont";
 @import "scss/_material_symbols";
 @import "scss/_odoo_ui_icons";
 @import "scss/_font_awesome";
 @import "scss/_icons_compat";
 
+
+:root {
+    --o-text-secondary: #{$gray-700};
+    --o-border-strong: #{$gray-400};
+    --o-surface-active: #{mix($link-color, $white, 10%)};
+    --o-code-lineno-color: #{$gray-500};
+    // Below lg, the bar of "On this page" adds to it, see .o_has_page_toc.
+    --o-headers-height: #{$o-headers-height};
+}
+
+@include color-mode(dark) {
+    --o-text-secondary: #B3B4B8;
+    --o-border-strong: #56575E;
+    --o-surface-active: #{mix($link-color-dark, $body-bg-dark, 15%)};
+    --#{$prefix}focus-ring-color: #{rgba($link-color-dark, .5)};
+    --o-code-lineno-color: #6E6F77;
+}
 
 div.related[role="navigation"] {
     display: none;
@@ -20,14 +36,13 @@ body {
     position: relative;
 
     a {
-        text-underline-position: from-font;
+        &:hover {
+            text-decoration-thickness: 2px;
+        }
 
         &.external:not(.image-reference):after {
             //see https://www.odoo.com/documentation/master/contributing/documentation/rst_cheat_sheet.html#external-hyperlinks
-            content: '#{$i-external-link}';
-            margin: 0 $o-icon-margin;
-            font-family: icomoon, sans-serif !important;
-            @include font-size($font-size-base/1.3);
+            @include o-external-link-arrow;
         }
 
         @include media-breakpoint-down(lg) {
@@ -42,156 +57,298 @@ body {
 
 }
 
+// A link holding more than its title underlines only the title on hover.
+a:hover .o_link_title {
+    text-decoration: underline;
+}
+
 .hidden {
     display: none !important;
     opacity: 0 !important;
     visibility: hidden !important;
 }
 
+// Every button has the focus ring of the theme, whatever its variant.
+.btn {
+    --#{$prefix}btn-focus-box-shadow: #{$focus-ring-box-shadow};
+}
+
+// The other buttons too. Bootstrap's close buttons and spoilers show it on focus, so after a click:
+// they only get it from the keyboard.
+:where(button):focus-visible {
+    outline: 0;
+    box-shadow: $focus-ring-box-shadow;
+}
+
+.btn-close:focus-visible {
+    --#{$prefix}btn-close-focus-shadow: #{$focus-ring-box-shadow};
+}
+
+// In the dark mode, the cross is drawn light rather than inverted by Bootstrap's filter, which would
+// gray its ring too.
+@include color-mode(dark) {
+    .btn-close {
+        $-light-cross: str-replace($btn-close-bg, "#{$btn-close-color}", "#{$white}");
+
+        --#{$prefix}btn-close-bg: #{escape-svg($-light-cross)};
+        --#{$prefix}btn-close-filter: none;
+    }
+}
+
+.accordion-button:focus-visible {
+    --#{$prefix}accordion-btn-focus-box-shadow: #{$focus-ring-box-shadow};
+}
+
+// In the dark mode, the dark button turns light and the light one dark.
+.btn-dark {
+    @include o-button-colors(
+        var(--#{$prefix}body-bg), var(--#{$prefix}emphasis-color), var(--o-text-secondary)
+    );
+}
+
+.btn-light {
+    @include o-button-colors(
+        var(--#{$prefix}emphasis-color), var(--#{$prefix}secondary-bg), var(--o-border-strong)
+    );
+}
+
+// The buttons without a variant keep their color on hover and when pressed.
 :where(.btn) {
-    --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}primary-rgb);
+    --#{$prefix}btn-hover-color: var(--#{$prefix}btn-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}btn-color);
     --#{$prefix}btn-active-border-color: transparent;
     --#{$prefix}btn-disabled-border-color: transparent;
 }
 
+@include color-mode(dark) {
+    .btn-primary {
+        @include button-variant($o-primary-dark, $o-primary-dark);
+    }
+}
+
+// The outlined secondary buttons of Odoo: a gray edge, a gray fill on hover, and the selection teal
+// when pressed. Their colors are the ones of the page, which follow the color mode.
+.btn-outline-secondary {
+    --#{$prefix}btn-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-hover-color: var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-hover-bg: var(--#{$prefix}secondary-bg);
+    --#{$prefix}btn-hover-border-color: var(--#{$prefix}border-color);
+    --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-active-bg: var(--o-surface-active);
+    --#{$prefix}btn-active-border-color: var(--#{$prefix}link-color);
+    --#{$prefix}btn-disabled-color: var(--#{$prefix}body-color);
+    --#{$prefix}btn-disabled-border-color: var(--#{$prefix}border-color);
+}
+
+.o_icon_button {
+    --#{$prefix}btn-padding-x: .5rem;
+    --#{$prefix}btn-padding-y: .5rem;
+    --#{$prefix}btn-color: var(--#{$prefix}emphasis-color);
+    --#{$prefix}btn-hover-bg: var(--#{$prefix}secondary-bg);
+    --#{$prefix}btn-active-bg: var(--#{$prefix}secondary-bg);
+    --#{$prefix}btn-border-radius: 50%;
+
+    display: inline-flex;
+    font-size: $o-icon-size;
+
+    // Down to 320px, the header holds the logo, the version and three of them.
+    @include media-breakpoint-down(sm) {
+        --#{$prefix}btn-padding-x: .25rem;
+        --#{$prefix}btn-padding-y: .25rem;
+    }
+}
+
+.o_color_mode_toggle .o_icon::before {
+    content: 'sunny';
+
+    [data-bs-theme="dark"] & {
+        content: 'dark_mode';
+    }
+}
+
+.o_cta {
+    --#{$prefix}btn-padding-y: 0;
+    --#{$prefix}btn-padding-x: 1rem;
+    --#{$prefix}btn-font-size: #{$font-size-sm};
+    --#{$prefix}btn-border-radius: 50rem;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    letter-spacing: o-tracking($font-size-sm);
+
+    .o_icon {
+        font-size: $o-icon-size-sm;
+        font-weight: $font-weight-medium;
+    }
+}
+
+.o_logo_dark, [data-bs-theme="dark"] .o_logo_light {
+    display: none;
+}
+
+[data-bs-theme="dark"] .o_logo_dark {
+    display: inline;
+}
+
 //------------------------------------------------------------------------------
-// Header with logo, searchbar and switchers
+// Header with logo, searchbar, switchers and the tabs of the sections
 //------------------------------------------------------------------------------
 
-header {
-    position: fixed;
-    width: 100%;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
+.o_main_header {
+    height: $o-header-height;
 
-    .o_main_header {
-        height: $o-header-mobile-height;
-        padding: 0 $o-padding-s;
-        background-color: $o-header-bg;
+    // The search field is in the middle, above the tabs, as long as the sides leave room for it.
+    @include media-breakpoint-up(md) {
+        grid-template-columns: minmax(max-content, 1fr) minmax(0, 25rem) minmax(max-content, 1fr);
+    }
+}
 
-        @include media-breakpoint-up(lg) {
-            height: $o-header-height;
-            padding: 0 $o-padding-m;
+.o_logo_wrapper {
+    img {
+        height: 1.5rem;
+    }
+
+    span {
+        @include o-easter-egg($img: 'img/ducky.svg', $align: left);
+
+        // Below 360px, the logo alone leaves room for the controls of the header.
+        @media (max-width: 359.98px) {
+            display: none;
         }
+    }
+}
 
-        @include media-breakpoint-up(xl) {
-            padding: 0 $o-padding-l 0 $o-padding-m;
-        }
+.o_search_wrapper {
+    // Below md, it is folded into a button of the header and opens over it.
+    @include media-breakpoint-down(md) {
+        @include o-position-absolute(0, 0, 0, 0);
+        z-index: 1;
+        display: none;
+        align-items: center;
+        gap: map-get($spacers, 2);
+        padding: 0 map-get($spacers, 2) 0 map-get($spacers, 3);
+        background-color: var(--#{$prefix}body-bg);
 
-        .o_logo_wrapper {
-            margin-right: $o-margin-s;
-
-            @include media-breakpoint-up(xl) {
-                width: calc(#{$o-side-nav-width} - #{$o-padding-m});
-            }
-
-            @include media-breakpoint-up(lg) {
-                margin-right: $o-margin-l;
-            }
-
-            > .o_logo {
-                text-decoration: none;
-
-                img {
-                    vertical-align: baseline;
-                    margin-bottom: -2px;
-                }
-
-                span {
-                    @include o-easter-egg($img:'img/ducky.svg');
-                    @include font-size($font-size-base);
-                    color: $secondary;
-                }
-            }
-        }
-
-        .o_logo img {
-            @include media-breakpoint-up(lg) {
-                height: 30px
-            }
-        }
-
-        > div:not(.o_logo_wrapper) {
-            @include media-breakpoint-up(lg) {
-                width: calc(100% - (#{$o-side-nav-width}));
-            }
-        }
-
-        .o_search_wrapper {
-            position: relative;
-
-            @include media-breakpoint-up(lg) {
-                margin-right: $o-padding-m;
-            }
-
-            .o_search {
-                position: relative;
-                width: 100%;
-
-                .btn {
-                    @include o-position-absolute($top: 50%, $right: .5rem);
-                    transform: translateY(-50%);
-                    padding: 0 $o-padding-xs;
-                    font-size: 1.2rem;
-                    color: $o-gray;
-                }
-
-                .form-control {
-                    @include media-breakpoint-down(lg) {
-                        padding: 0.275rem 0.5rem;
-                        font-size: $font-size-sm;
-                    }
-                }
-
-            }
-
-            .highlight-link {
-                margin-bottom: 0;
-                @include font-size(0);
-
-                a {
-                    text-decoration: none;
-                    color: $o-gray;
-
-                    &:before {
-                        @include o-position-absolute($top: 50%, $right: 3rem);
-                        content: $i-close;
-                        transform: translateY(-50%);
-                        @include o-inline-icon(auto, middle, 1.2rem);
-                    }
-                }
-            }
+        .o_search {
+            flex-grow: 1;
         }
     }
 
-    .o_subheader {
-        height: $o-subheader-height;
-        padding-right: $o-padding-s;
-        background: $o-gray-bg;
-
-        @include media-breakpoint-up(lg) {
-            padding: 0 $o-padding-m;
+    .o_search {
+        // Without vertical padding, the browser centers the text in the field.
+        .form-control {
+            padding: 0 2.5rem 0 map-get($spacers, 3);
+            height: 40px;
         }
 
-        @include media-breakpoint-up(xl) {
-            padding: 0 $o-padding-l 0 0;
+        .btn {
+            right: .5rem;
+            font-size: $o-icon-size;
         }
+    }
 
-        .o_side_nav_toggler_wrapper {
-            height: 100%;
+    .highlight-link {
+        margin-bottom: 0;
+        @include font-size(0);
 
-            button {
-                &:focus, &:focus-visible{
-                    box-shadow: none;
-                    outline:none;
-                }
+        a {
+            text-decoration: none;
+            color: var(--#{$prefix}secondary-color);
 
-                &[aria-expanded="true"]{
-                    background-color: rgba(0,0,0, .2);
-                }
+            &:before {
+                @include o-position-absolute($top: 50%, $right: 3rem);
+                @include o-icon;
+                content: 'close';
+                transform: translateY(-50%);
+                font-size: $o-icon-size;
             }
+        }
+    }
+}
+
+.o_search_open .o_search_wrapper {
+    @include media-breakpoint-down(md) {
+        display: flex;
+    }
+}
+
+.o_versions .btn {
+    @include o-font-size($font-size-sm);
+
+    @include media-breakpoint-down(sm) {
+        --#{$prefix}btn-padding-x: .25rem;
+    }
+
+    .o_icon {
+        font-size: $o-icon-size-sm;
+    }
+}
+
+// The tabs are in the middle, below the search field, as long as the toggler leaves room for
+// them.
+.o_subheader {
+    grid-template-columns: 1fr minmax(0, max-content) 1fr;
+    height: $o-subheader-height;
+}
+
+.o_side_nav_toggler {
+    justify-self: start;
+    font-size: $o-icon-size;
+}
+
+.o_sections {
+    --#{$prefix}nav-link-padding-x: 0;
+    --#{$prefix}nav-link-padding-y: 0;
+    --#{$prefix}nav-link-font-size: #{$font-size-sm};
+    --#{$prefix}nav-link-font-weight: #{$font-weight-medium};
+    --#{$prefix}nav-link-color: var(--o-text-secondary);
+    --#{$prefix}nav-link-hover-color: var(--#{$prefix}emphasis-color);
+
+    grid-column: 2;
+    gap: 1.75rem;
+
+    // The edges under which the tabs scroll fade out, see layout.js.
+    &.o_scroll_start, &.o_scroll_end {
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            #000 var(--o-fade-start, 0px),
+            #000 calc(100% - var(--o-fade-end, 0px)),
+            transparent
+        );
+    }
+
+    &.o_scroll_start {
+        --o-fade-start: 3rem;
+    }
+
+    &.o_scroll_end {
+        --o-fade-end: 3rem;
+    }
+
+    .nav-link {
+        letter-spacing: o-tracking($font-size-sm);
+
+        // The bar would clip a ring around the whole tab: it goes around the title.
+        &:focus-visible {
+            box-shadow: none;
+
+            &::before {
+                $-title-padding: map-get($spacers, 2);
+
+                @include o-position-absolute($-title-padding, -$-title-padding, $-title-padding, -$-title-padding);
+                content: '';
+                border-radius: var(--#{$prefix}border-radius);
+                box-shadow: $focus-ring-box-shadow;
+            }
+        }
+
+        &.active {
+            color: var(--#{$prefix}emphasis-color);
+            box-shadow: inset 0 -2px 0 currentColor;
         }
     }
 }
@@ -201,186 +358,146 @@ header {
 //------------------------------------------------------------------------------
 
 .o_side_nav {
-    .o_mobile-overlay {
-        @include o-position-absolute($top: 0, $bottom: 0, $left: 0, $right:0);
-        z-index: -100;
-        opacity: 0;
-        transition: opacity .2s linear;
-        background-color: rgba(0,0,0,.3);
+    --#{$prefix}offcanvas-width: #{$o-side-nav-width};
+
+    padding: map-get($spacers, 4) map-get($spacers, 2);
+
+    @include media-breakpoint-up(lg) {
+        position: sticky;
+        top: $o-headers-height;
+        // The text of the first entry starts at the height of the page title.
+        padding-top: calc(#{map-get($spacers, 5)} - #{$o-menu-entry-padding-y});
+        // Above the footer when it is in view, see layout.js
+        height: calc(100vh - #{$o-headers-height} - var(--o-footer-overlap, 0px));
     }
+}
 
-    .o_side_nav-inner {
-        position: fixed;
-        left: -100%;
-        z-index: 10;
-        width: 90%;
-        height: calc(100% - #{$o-headers-mobile-height});
-        transition: all, .3s;
-        overflow-y: auto;
-        padding-left: $o-padding-s;
-        background-color: lighten($secondary, 70%) ;
-        color: $secondary;
-        font-weight: $font-weight-normal;
-
-        @include media-breakpoint-up(lg) {
-            width: $o-side-nav-width;
-            height: calc(100vh - #{$o-headers-height});
-            left: 0;
-            padding-top: $o-padding-m;
-            padding-left: $o-padding-s;
-        }
-
-        &::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        &::-webkit-scrollbar-track {
-            background: $white;
-        }
-
-        &::-webkit-scrollbar-thumb {
-            background-color: $secondary;
-            border-radius: 0;
-        }
-    }
-
-    &.show {
-        .o_mobile-overlay {
-            opacity: 1;
-            z-index: 1;
-        }
-
-        .o_side_nav-inner {
-            left: 0;
-        }
-    }
-
+// The lists of the menu and of "On this page", which Sphinx renders
+.o_main_toc ul, .o_page_toc_nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .o_main_toc {
-    ul {
-        &.current li.o_active_toc_entry {
-            color: $secondary;
-        }
-    }
+    $-group-gap: 1.25rem;
 
-    .toctree-l1 {
-        padding-bottom: $o-padding-xs;
+    @include o-font-size($font-size-sm, 1.25rem);
 
-        > .o_toc_entry_wrapper {
-            a, i {
-                color: $secondary;
-                font-weight: $font-weight-medium;
-            }
-        }
-
-        &[class*="o_menu_"] {
-            &.o_deepest_active_toc_entry > .o_toc_entry_wrapper i {
-                color: $white;
-            }
-
-            > .o_toc_entry_wrapper > i:before {
-                @include o-inline-icon(0 $o-icon-margin 0 0);
-            }
-        }
-
-        &.o_menu_applications > .o_toc_entry_wrapper > i:before {
-            content:'#{$i-doc-apps}';
-        }
-
-        &.o_menu_administration > .o_toc_entry_wrapper > i:before {
-            content:'#{$i-doc-admin}';
-        }
-
-        &.o_menu_developer > .o_toc_entry_wrapper > i:before {
-            content:'#{$i-doc-dev}';
-        }
-
-        &.o_menu_services > .o_toc_entry_wrapper > i:before {
-            content:'#{$i-doc-services}';
-        }
-
-        &.o_menu_contributing > .o_toc_entry_wrapper > i:before {
-            content:'#{$i-doc-contribute}';
-        }
-    }
-}
-
-.o_main_toc, .o_page_toc_nav {
-
-    .o_toc_entry_wrapper {
-        display: flex;
-        align-items: baseline;
-        border-radius: $border-radius 0 0 $border-radius;
+    a, .o_menu_group > span {
+        display: block;
+        border-radius: $border-radius-lg;
+        padding: $o-menu-entry-padding-y $o-menu-entry-padding-x;
+        color: var(--o-text-secondary);
+        text-decoration: none;
     }
 
     a {
-        padding: .3rem;
-        text-decoration: none;
-        color: $o-gray-color;
-        font-weight: $font-weight-normal;
-        @include font-size($font-size-sm);
+        &:hover {
+            background-color: var(--#{$prefix}secondary-bg);
+        }
+
+        &.current {
+            background-color: var(--o-surface-active);
+            color: var(--#{$prefix}emphasis-color);
+            font-weight: $font-weight-medium;
+        }
     }
 
-    ul {
-        padding-left: $o-padding-s;
-        list-style: none;
+    .o_menu_group {
+        margin-top: $-group-gap;
 
-        li {
-            &.o_active_toc_entry {
-                font-weight: $font-weight-bolder;
+        > :first-child {
+            color: var(--#{$prefix}emphasis-color);
+            font-weight: $font-weight-bold;
 
-                &:not(.toctree-l1) > .o_toc_entry_wrapper i[class^="i-"]:not(.collapsed) {
-                    transform: rotate(90deg);
-                }
-
-                > .o_toc_entry_wrapper a, > a {
-                    color: inherit;
-                    font-weight: inherit;
-                }
-
-                &.o_deepest_active_toc_entry {
-                    > a,  > .o_toc_entry_wrapper, > .o_toc_entry_wrapper a {
-                        background-color: $secondary;
-                        color: $white;
-                        font-weight: inherit;
-                    }
-                }
+            &[href="#"] {
+                pointer-events: none;
             }
+        }
 
-            &:not(.toctree-l1) .o_toc_entry_wrapper {
-                > i[class^="i-"] {
-                    transition: rotate, .3s;
-                    font-size: .75rem;
+        // The entries after a group are set apart from its children.
+        + li:where(:not(.o_menu_group)) {
+            margin-top: $-group-gap;
+        }
+    }
 
-                    &[aria-expanded="true"] {
-                        transform: rotate(90deg);
-                    }
+    // Outside sections, the menu opens with a group, whose title starts at the height of the page
+    // title like the first entry of the other menus.
+    > ul:first-child > .o_menu_group:first-child {
+        margin-top: 0;
+    }
 
-                }
-            }
+    // Each level is indented by the width of the chevrons, which sit in the indent of their entry.
+    $-chevron-width: 16px;
 
-            &:not(.o_deepest_active_toc_entry) {
-                > .o_toc_entry_wrapper:hover, > a:hover {
-                    background-color: $o-gray-bg;
-                }
-            }
+    @for $level from 2 through 8 {
+        $-padding-left: $o-menu-entry-padding-x + $-chevron-width * ($level - 1);
 
-            .o_toc_entry_wrapper > i {
-                cursor: pointer;
-                margin-left: $o-icon-margin;
-            }
-
+        .toctree-l#{$level} {
             > a {
-                display: block;
-                padding-left: 1.25rem;
-                border-radius: $border-radius 0 0 $border-radius;
+                padding-left: $-padding-left;
+            }
+
+            > .o_menu_toggle {
+                left: $-padding-left - $-chevron-width * 1.5;
+            }
+
+            > a > .o_menu_chevron {
+                left: $-padding-left - $-chevron-width;
             }
         }
     }
 
-    > ul {
-        padding-left: 0;
+    // Lists below the items of the groups are expanded on the path of the current page, or with
+    // their chevron (see menu.js).
+    .toctree-l2 ul {
+        display: none;
+    }
+
+    li.current:where(:not(.o_has_children)) > ul, li.o_expanded > ul {
+        display: block;
+    }
+
+    .o_has_children {
+        position: relative;
+    }
+
+    // The chevron is as high as the first line of its entry, in a button for the entries with a
+    // page.
+    .o_menu_toggle, a > .o_menu_chevron {
+        @include o-position-absolute($top: 0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 2rem;
+        color: var(--#{$prefix}secondary-color);
+    }
+
+    a > .o_menu_chevron {
+        width: $-chevron-width;
+    }
+
+    // The button also covers the empty indent on the left of the chevron, for a larger target.
+    .o_menu_toggle {
+        border: 0;
+        border-radius: $border-radius-lg;
+        padding: 0 0 0 $-chevron-width * .5;
+        width: $-chevron-width * 1.5;
+        background: none;
+
+        &:hover {
+            color: var(--#{$prefix}emphasis-color);
+        }
+    }
+
+    .o_menu_chevron {
+        font-size: $o-icon-size-sm;
+        @include transition(transform .15s ease-in-out);
+    }
+
+    .o_has_children:where(:not(.o_expanded)) > * > .o_menu_chevron {
+        transform: rotate(-90deg);
     }
 }
 
@@ -388,45 +505,151 @@ header {
 // Navigation - "On This Page" local toctree
 //------------------------------------------------------------------------------
 
+// Below lg, "On this page" is a bar that ends the header, named after the section in view (see
+// page_toc.js). It opens the list over the content.
+.o_has_page_toc {
+    @include media-breakpoint-down(lg) {
+        --o-headers-height: #{$o-headers-height + $o-page-toc-bar-height};
+    }
+}
+
+.o_page_toc_bar {
+    height: $o-page-toc-bar-height;
+
+    > .dropdown {
+        @include o-content-column;
+    }
+
+    .o_page_toc_bar_toggle {
+        @include o-font-size($font-size-sm, 1.25rem);
+
+        .o_icon {
+            font-size: $o-icon-size-sm;
+            @include transition(transform .15s ease-in-out);
+        }
+
+        &[aria-expanded="true"] .o_icon {
+            transform: rotate(180deg);
+        }
+    }
+}
+
 aside.o_page_toc {
-    color: $body-color;
+    @include o-font-size($font-size-sm, 1.25rem);
 
-    &:not(.o_in_nav_toc) {
-        position: -webkit-sticky;
-        position: sticky;
-        display: none;
-        height: 100%;
-        max-height: calc(100vh - #{$o-headers-height});
+    &:not(.o_in_nav_toc, .o_in_bar_toc) {
+        top: $o-headers-height;
+        height: fit-content;
+        max-height: calc(100vh - #{$o-headers-height} - var(--o-footer-overlap, 0px));
 
-        @include media-breakpoint-up(xl) {
-            display: block;
-            grid-area: toc;
-            top: $o-headers-height;
-            padding: $o-padding-m 0;
+        // The space above the actions is in the list, which scrolls up to their line.
+        .o_page_toc_nav {
+            min-height: 0;
+            padding-bottom: map-get($spacers, 4);
             overflow-y: auto;
         }
     }
 
     &.o_in_nav_toc {
-        display: block;
+        // Aligned with the text of the menu entries below it
+        .o_page_toc_nav {
+            margin-bottom: map-get($spacers, 3);
+            border-bottom: $border-width solid var(--#{$prefix}border-color);
+            padding: $o-menu-entry-padding-y $o-menu-entry-padding-x map-get($spacers, 3);
 
-        @include media-breakpoint-up(xl) {
-            display: none;
+            ul ul ul {
+                display: none;
+            }
         }
     }
 
-    h5 {
-        margin-bottom: $o-padding-xs;
-        font-weight: $font-weight-bolder;
-        color: $o-gray-color;
-        text-transform: uppercase;
+    &.o_in_bar_toc {
+        $-inset: calc(#{map-get($spacers, 2)} - var(--#{$prefix}dropdown-border-width));
+
+        --#{$prefix}dropdown-spacer: #{map-get($spacers, 2)};
+
+        // Inset from the sides of the bar as far as below it, with the entries in line with the label
+        right: $-inset;
+        left: $-inset;
+
+        // It ends as far above the bottom of the window as it starts below the bar. Its box replaces
+        // the line along the entries, which keep their padding from it.
+        .o_page_toc_nav {
+            padding: map-get($spacers, 2) map-get($spacers, 3) map-get($spacers, 2) 0;
+            max-height: calc(100dvh - var(--o-headers-height) - var(--#{$prefix}dropdown-spacer) * 2);
+            overflow-y: auto;
+
+            > ul > li > ul {
+                border-left: 0;
+            }
+
+            a {
+                margin-left: 0;
+                border-left: 0;
+            }
+        }
     }
 
-    .o_page_toc_title {
-        display:none;
+    .o_page_toc_nav {
+        // The first entry is the title of the page. The levels below the second unfold under the
+        // entry in view and its parents, see page_toc.js.
+        > ul > li > a, ul ul ul ul {
+            display: none;
+        }
 
-        + ul {
-            padding-left: 0;
+        li.o_open > ul {
+            display: block;
+        }
+
+        > ul > li > ul {
+            border-left: $border-width solid var(--#{$prefix}border-color);
+        }
+
+        a {
+            display: block;
+            margin-left: -$border-width;
+            border-left: 2px solid transparent;
+            padding: $o-menu-entry-padding-y 0 $o-menu-entry-padding-y map-get($spacers, 3);
+            color: var(--#{$prefix}secondary-color);
+            text-decoration: none;
+
+            &:hover, &.o_active_toc_entry {
+                color: var(--#{$prefix}emphasis-color);
+            }
+
+            &.o_active_toc_entry {
+                border-left-color: currentColor;
+            }
+        }
+
+        // Each level below the first is indented by one more step
+        $-list: 'ul ul';
+
+        @for $level from 1 through 4 {
+            $-list: '#{$-list} ul';
+
+            #{$-list} a {
+                padding-left: map-get($spacers, 3) + map-get($spacers, 2) * $level;
+            }
+        }
+    }
+
+    .o_page_toc_nav + .o_page_actions {
+        border-top: $border-width solid var(--#{$prefix}border-color);
+        padding-top: map-get($spacers, 3);
+    }
+
+    .o_page_actions {
+        > a, > button {
+            color: var(--#{$prefix}secondary-color);
+
+            &:hover {
+                color: var(--#{$prefix}emphasis-color);
+            }
+
+            .o_icon {
+                font-size: $o-icon-size-sm;
+            }
         }
     }
 }
@@ -436,35 +659,21 @@ aside.o_page_toc {
 //------------------------------------------------------------------------------
 
 #wrap {
-    display: grid;
-    grid-template-areas: "main";
-    grid-template-columns: minmax(0,100%);
-    margin-top: $o-headers-mobile-height;
-
-    @include media-breakpoint-up(lg) {
-        grid-template-areas: "sidebar main toc";
-        grid-template-columns: minmax(0,$o-side-nav-width) minmax(0,auto) minmax(0,$o-on-page-width);
-        margin-top: $o-headers-height;
-    }
+    @include o-layout-grid;
 }
 
-main.container-fluid {
+main {
     position: relative;
-    grid-area: main;
-    padding-bottom: $o-padding-l;
+    @include o-content-column;
+    padding-top: map-get($spacers, 5);
+    padding-bottom: map-get($spacers, 5);
 
-    @include media-breakpoint-up(lg) {
-        grid-column-end: toc;
-        margin: 0;
-        padding: $o-padding-m $o-padding-l;
+    &.o_index, &.o_has_code_column {
+        @include o-content-column($wide: true);
     }
 
-    @include media-breakpoint-up(xl) {
-        grid-column-end: main;
-    }
-
-    &.o_index, &.o_fullwidth_page, &.o_has_code_column {
-        grid-column-end: toc;
+    &.o_no_side_nav {
+        grid-column: 1 / -1;
     }
 }
 
@@ -475,66 +684,119 @@ main.container-fluid {
 // Homepage
 // https://www.odoo.com/documentation/master/index.html
 
-.o_index {
-    .o_content_fw_banner {
-        align-items: center;
-        margin: 0 -0.75rem $o-margin-m;
-        padding: $o-padding-m $o-padding-s;
-        @include o-gradient();
+// The radius of the hero follows the one of its links, at the distance of its padding.
+.o_overview_hero {
+    $-padding: map-get($spacers, 2) + map-get($spacers, 1);
 
-        @include media-breakpoint-up(lg) {
-            margin: -#{$o-margin-m} -#{$o-margin-l} $o-margin-m;
-            padding: $o-padding-m $o-padding-m;
-        }
+    margin-top: 1.75rem;
+    border-radius: calc(#{$border-radius-xl} + #{$-padding});
+    padding: $-padding;
 
-        @include media-breakpoint-up(xl) {
-            margin: -#{$o-margin-m} -#{$o-margin-l} $o-margin-l;
-            padding: $o-padding-l $o-padding-l;
-        }
-    }
-    .row:first-of-type h2.border-top {
-        @include media-breakpoint-up(lg) {
-            border-top: 0 solid transparent !important;
-        }
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: 1fr 1fr;
     }
 
-    h5 {
-        font-size: 12px;
+    // The text lines up with the one of the cards below.
+    .o_overview_hero_intro {
+        padding-inline: calc(#{$o-card-padding} + #{$border-width} - #{$-padding});
+
+        // On the gray of the hero, the darker gray keeps the contrast of the text.
+        p {
+            max-width: 25rem;
+            color: var(--o-text-secondary);
+        }
     }
 
-    ul > li {
-        position: relative;
-        display: flex;
-        align-items: center;
-        padding-bottom: $o-padding-xs;
+    .o_overview_hero_links a {
+        gap: $o-inner-spacer;
+        border-radius: calc(#{$border-radius-xl} - #{map-get($spacers, 1)});
+        padding-block: 10px;
+        @include o-font-size($font-size-sm, 1.25rem);
 
-        &:before {
-            content: $i-article;
-            @include o-inline-icon(0 $o-icon-margin 0 0);
-            color: $o-gray-light;
+        &:hover {
+            background-color: var(--#{$prefix}tertiary-bg);
+        }
+
+        .o_icon {
+            font-size: $o-icon-size;
         }
     }
 }
 
-// First level legal page and pages with toctrees
+// A band of links at the end of the page, in the small text of its links
+.o_overview_resources {
+    @include o-font-size($font-size-sm, 1.25rem);
+
+    .o_icon {
+        font-size: $o-icon-size;
+    }
+
+    .o_overview_resource_title::after {
+        @include o-external-link-arrow;
+        color: var(--#{$prefix}secondary-color);
+    }
+}
+
+
+// The cards of the homepage and of the card directive. On the gray of the hover, the darker gray
+// keeps the contrast of the text.
+.o_card, .o_toctree_card .card {
+    @include transition(border-color .15s, background-color .15s);
+}
+
+.o_card:hover, .o_toctree_card:hover .card {
+    --#{$prefix}border-color: var(--o-border-strong);
+    --#{$prefix}secondary-color: var(--o-text-secondary);
+
+    background-color: var(--#{$prefix}tertiary-bg);
+}
+
+.o_card {
+    padding: $o-card-padding;
+    @include o-font-size($font-size-sm);
+
+    > .o_icon {
+        margin-bottom: $o-inner-spacer;
+        font-size: $o-icon-size-lg;
+    }
+
+    p {
+        margin-bottom: $o-inner-spacer;
+    }
+
+    .o_card_link .o_icon {
+        font-size: $o-icon-size-sm;
+    }
+}
+
+// Lists
+.doc-body :where(ul, ol) {
+    margin-bottom: map-get($spacers, 4);
+    padding-left: map-get($spacers, 4);
+
+    :where(ul, ol) {
+        margin-bottom: 0;
+    }
+
+    > li + li, :where(ul, ol) {
+        margin-top: map-get($spacers, 1);
+    }
+}
+
+// First level legal page and pages with toctrees, their groups side by side
 // (ex: https://www.odoo.com/documentation/master/developer.html)
 .o_fullwidth_page div.toctree-wrapper > ul {
-    flex-wrap: wrap;
-    display: flex;
+    @include o-content-grid;
 
     > li {
+        margin-top: 0;
+    }
+}
 
-        @include media-breakpoint-down(lg) {
-            width: 100%;
-        }
-
-        @include media-breakpoint-up(lg) {
-            width: 33%;
-
-            &:not(:nth-of-type(3n)){
-                padding-right: $o-padding-m;
-            }
-        }
+// Pages whose groups take two per row (ex: https://www.odoo.com/documentation/master/applications.html)
+.o_two_columns div.toctree-wrapper > ul {
+    @include media-breakpoint-up(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -544,10 +806,6 @@ main.container-fluid {
 .o_has_code_column {
     article.doc-body {
         @include media-breakpoint-up(xl) {
-            .o_git_link {
-                right: calc(#{$o-codecol-width} + #{$o-padding-l});
-            }
-
             section {
                 > * {
                     float: left;
@@ -569,7 +827,7 @@ main.container-fluid {
                     clear: none;
                     width: $o-codecol-width;
                     margin-left: 57%;
-                    padding: $o-padding-s;
+                    padding: map-get($spacers, 3);
 
                     blockquote {
                         font-weight: $font-weight-bold;
@@ -583,10 +841,6 @@ main.container-fluid {
             }
         }
     }
-
-    + aside.o_page_toc{
-        display: none;
-    }
 }
 
 .o_hide_toc .toctree-wrapper {
@@ -594,39 +848,71 @@ main.container-fluid {
 }
 
 .toctree-wrapper {
-    %toctree-custom-link {
-        > a:not([href="#"]){
-            --#{$prefix}link-color-rgb: #{to-rgb($o-gray-color)};
+    --o-link-fontweight: #{$font-weight-normal};
 
-            &:hover {
-                --#{$prefix}link-color-rgb: #{to-rgb($primary)};
-            }
+    // A navigation list: the entries are links, underlined on hover.
+    a {
+        color: var(--o-toc-link-color, var(--#{$prefix}link-color));
+        text-decoration: none;
 
-            &:after {
-                content: ' #{$i-link}';
-                @include o-inline-icon(auto, baseline, 0.7em, $font-weight-bold);
-                color: $primary;
-            }
+        &:hover {
+            --o-toc-link-color: var(--#{$prefix}link-hover-color);
+            --o-toc-arrow-color: currentColor;
+
+            text-decoration: underline;
         }
     }
 
-    > ul, .toctree-l1 > ul {
+    // The titles of the groups. Only the ones with a page are links, marked with an arrow.
+    %toctree-custom-link {
+        > a {
+            font-weight: $font-weight-bold;
+        }
+
+        > a:not([href="#"]) {
+            --o-toc-link-color: var(--#{$prefix}emphasis-color);
+
+            &:hover {
+                --o-toc-link-color: var(--#{$prefix}link-hover-color);
+            }
+        }
+
+        > a:not([href="#"]):after {
+            @include o-icon;
+            content: 'arrow_forward';
+            margin-left: .3em;
+            color: var(--o-toc-arrow-color, var(--#{$prefix}secondary-color));
+            font-size: .75em;
+        }
+    }
+
+    ul {
         padding-left: 0;
+        line-height: 1.5rem;
         list-style: none;
     }
 
-    &:not(.o_toc_l1_to_l2) .toctree-l1 {
+    &:where(:not(.o_toc_l1_to_l2)) .toctree-l1 {
         @extend %toctree-custom-link;
         margin-bottom: 2rem;
 
         > a {
             display: block;
-            margin-top: $o-padding-m;
-            margin-bottom: $o-margin-s;
-            padding-bottom: $o-padding-xs;
-            border-bottom: 1px solid $o-gray-border;
-            @include font-size($h2-font-size);
-            font-weight: $font-weight-bolder;
+            margin-top: map-get($spacers, 4);
+            margin-bottom: map-get($spacers, 3);
+            padding-bottom: map-get($spacers, 2);
+            border-bottom: 1px solid var(--#{$prefix}border-color);
+            @include o-font-size($h2-font-size, (28 / 22));
+        }
+    }
+
+    // An index whose groups all have a page, some with sub-groups: one size per level.
+    &.o_toc_l1_to_l2 .toctree-l1 {
+        @extend %toctree-custom-link;
+        margin-bottom: map-get($spacers, 4);
+
+        > a {
+            @include o-font-size($h3-font-size, (24 / 18));
         }
     }
 
@@ -636,75 +922,73 @@ main.container-fluid {
     }
 
     a[href="#"] {
-        color: $o-gray-color;
+        color: var(--#{$prefix}emphasis-color);
         font-weight: $font-weight-bold;
         pointer-events: none;
         cursor: default;
-    }
-
-    .toctree-l3 > a {
-        --o-link-fontweight: #{$font-weight-medium};
     }
 }
 
 article.doc-body {
     position: relative;
-    padding-top: $o-padding-s;
-
-    .o_git_link {
-        @include o-position-absolute($top: 0px, $right: $o-margin-s);
-        @include font-size($font-size-sm);
-
-        @include media-breakpoint-up(lg) {
-            @include o-position-absolute($top: 10px, $right: $o-margin-s);
-        }
-
-        i {
-            margin-right: .2rem;
-        }
-    }
 
     // Search items highlighted
     span.highlighted {
-        background-color: lighten($warning, 15%);
+        background-color: var(--#{$prefix}highlight-bg);
     }
 
     section {
-        margin-bottom: $o-margin-m;
+        margin-bottom: map-get($spacers, 4);
 
-        > h1 {
-            margin-bottom: $o-margin-s;
-            color: $secondary;
-            font-weight: $font-weight-bolder;
-
-            @include media-breakpoint-up(lg) {
-                max-width: calc(100% - 120px);
-            }
-        }
-
-        > h2 {
-            margin-bottom: $o-margin-s;
-            padding-bottom: .3rem;
-            border-bottom: 1px solid $o-gray-border;
-            font-family: $o-font-family-serif;
-            color: $o-gray-color;
+        > h1, > h2 {
+            margin: map-get($spacers, 5) 0 $o-inner-spacer;
         }
 
         > h3 {
-            font-size: $font-size-base * 1.3;
-            font-weight: $font-weight-bold;
+            margin-top: 2rem;
+        }
+
+        > h4, > h5, > h6 {
+            margin-top: map-get($spacers, 4);
+        }
+
+        &:first-of-type > h1:first-of-type {
+            margin-top: 0;
         }
 
         img {
-            margin-bottom: $o-margin-s;
+            margin-bottom: map-get($spacers, 3);
         }
 
         img:not(.o-no-modal) {
-            cursor: pointer;
+            cursor: zoom-in;
+        }
+
+        // An image that opens in a modal, on a see-through mat unlike the grays of the screenshots,
+        // see layout.js
+        .o_image {
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: map-get($spacers, 3);
+            border-radius: var(--#{$prefix}border-radius);
+            padding: map-get($spacers, 2);
+            width: fit-content;
+            max-width: 100%;
+            background-color: rgba(var(--#{$prefix}secondary-bg-rgb), .75);
+
+            &.align-center {
+                display: block;
+                margin-inline: auto;
+            }
+
+            > img {
+                display: block;
+                margin-bottom: 0;
+            }
         }
 
         iframe {
-            margin-bottom: $o-margin-s;
+            margin-bottom: map-get($spacers, 3);
         }
 
         p > img {
@@ -716,7 +1000,7 @@ article.doc-body {
         .figure {
             .caption, .caption-text {
                 font-weight: $font-weight-bold;
-                color: $o-gray;
+                color: var(--#{$prefix}secondary-color);
             }
 
             .caption, .caption-text, .legend, .legend p {
@@ -742,14 +1026,15 @@ article.doc-body {
             }
 
             &:after {
-                content: '#{$i-link}';
+                @include o-icon;
+                content: 'link';
                 visibility: hidden;
                 opacity: 0;
                 transition: all, .1s;
                 margin: 0 0 0 .3rem;
-                color: $o-gray-light;
-                font-family: icomoon, sans-serif !important;
-                @include font-size($font-size-base);
+                color: var(--#{$prefix}secondary-color);
+                font-size: $o-icon-size-sm;
+                vertical-align: -3px;
             }
         }
 
@@ -758,38 +1043,113 @@ article.doc-body {
             visibility: visible;
             opacity: 1;
         }
-
-        table.table {
-            @include media-breakpoint-down(lg){
-                display: block;
-                overflow-x: auto;
-
-                code {
-                    overflow-wrap: break-word;
-                }
-            }
-        }
     }
 }
 
-div[class^="highlight"] {
-    // This styles the consoles like read-the-doc's consoles
-    overflow-x: auto;
-    margin: 1px 0 24px 0;
-    border: 1px solid $o-gray-border;
-    border-radius: $border-radius;
+//------------------------------------------------------------------------------
+// Code blocks
+//------------------------------------------------------------------------------
 
-    div[class^="highlight"] {
-        margin: 0;
-        padding: 0;
-        border: none;
+// Code blocks and tabs hold controls in their corners. The radius of a control is the one of its
+// box minus the space around it, so that the corners are concentric: the box's radius is the large
+// radius of the tab track and the copy button, plus their inset.
+div[class^="highlight-"], .sphinx-tabs {
+    --o-box-inset: #{map-get($spacers, 2)};
+    --o-box-radius: calc(#{$border-radius-lg} + var(--o-box-inset));
+    --o-box-padding-x: 1.25rem;
+    --o-box-button-size: 32px;
+
+    position: relative;
+    margin-bottom: map-get($spacers, 4);
+    border: $border-width solid var(--#{$prefix}border-color);
+    border-radius: var(--o-box-radius);
+    background-color: var(--#{$prefix}body-bg);
+
+    // Without a header, the copy button floats over the first line of the code.
+    > .o_copy_code {
+        @include o-position-absolute($top: var(--o-box-inset), $right: var(--o-box-inset));
     }
+}
+
+div[class^="highlight-"] {
+    isolation: isolate;
+    overflow: hidden;
+
+    .highlight {
+        background: none;
+    }
+
     pre {
         display: block;
-        overflow: auto;
-        white-space: pre;
         margin: 0;
-        padding: 1rem;
+        padding: map-get($spacers, 3) var(--o-box-padding-x);
+        font-size: .8125rem;
+        line-height: 1.25rem;
+        white-space: pre;
+        overflow: auto;
+    }
+
+    .lineno, .linenos {
+        padding-right: map-get($spacers, 3);
+        color: var(--o-code-lineno-color);
+        user-select: none;
+    }
+
+    // Pygments < 2.7 ends the line numbers with a space.
+    .lineno {
+        padding-right: map-get($spacers, 2);
+    }
+
+    // An emphasized line is tinted across the block, behind its number, and marked like the
+    // current entry of "On this page".
+    .hll::before {
+        content: '';
+        @include o-position-absolute($right: 0, $left: 0);
+        z-index: -1;
+        height: 1lh;
+        background-color: var(--o-surface-active);
+        box-shadow: inset 2px 0 0 var(--#{$prefix}link-color);
+    }
+}
+
+.literal-block-wrapper {
+    padding: 0;
+}
+
+.o_code_header {
+    display: flex;
+    align-items: center;
+    border-bottom: $border-width solid var(--#{$prefix}border-color);
+    padding: var(--o-box-inset);
+
+    // Aligned with the code
+    .o_code_language {
+        margin: 0;
+        padding: 0 0 0 calc(var(--o-box-padding-x) - var(--o-box-inset));
+        color: var(--#{$prefix}secondary-color);
+        @include o-font-size(.8125rem);
+        font-weight: $font-weight-bold;
+    }
+}
+
+.o_copy_code {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border: 0;
+    border-radius: calc(var(--o-box-radius) - var(--o-box-inset));
+    padding: 0;
+    width: var(--o-box-button-size);
+    height: var(--o-box-button-size);
+    background-color: var(--#{$prefix}body-bg);
+    color: var(--#{$prefix}secondary-color);
+    font-size: $o-icon-size-sm;
+
+    &:hover {
+        background-color: var(--#{$prefix}secondary-bg);
+        color: var(--#{$prefix}emphasis-color);
     }
 }
 
@@ -820,30 +1180,38 @@ ol ol {
 //------------------------------------------------------------------------------
 
 // Technical Terms (Literals)
-.o_code, .sig [class^="sig-"] {
-    @include o-code;
-}
-
 .o_code {
-    padding: 0 .3rem;
+    @include o-code;
+    border: $border-width solid var(--#{$prefix}border-color);
     border-radius: $border-radius;
+    // No vertical padding, so the chip is no taller than the line it sits in.
+    padding: 0 5px;
+    font-size: $code-font-size;
+
+    // A key combination holds the keys, it is not a key itself.
+    &.kbd.compound {
+        border: 0;
+        padding: 0;
+        background: none;
+        font-size: inherit;
+    }
 
 //File
     &.file {
         padding-right: .4rem;
-        background-color: $blue-100;
+        background-color: var(--#{$prefix}info-bg-subtle);
         font-family: $font-family-base;
         font-weight: $font-weight-medium;
         font-style: italic;
-        color: $blue-700;
+        letter-spacing: o-tracking($code-font-size);
+        color: var(--#{$prefix}info-text-emphasis);
     }
 }
 
 // Definitions
 .dfn{
-    @include font-size($font-size-sm);
-    line-height: 1;
-    color: $blue-600;
+    @include o-font-size($font-size-sm, 1);
+    color: var(--#{$prefix}info-text-emphasis);
     font-weight: $font-weight-bold;
 
     &:before {
@@ -852,10 +1220,9 @@ ol ol {
         width: 15px;
         height: 15px;
         margin: 0 .1rem;
-        border: 2px solid $blue-600;
+        border: 2px solid currentColor;
         border-radius: 20px;
         text-align: center;
-        color: $blue-600;
         font-size: 12px;
         font-weight: $font-weight-bolder;
         font-style: normal;
@@ -863,12 +1230,8 @@ ol ol {
 }
 
 //Abbreviations
-abbr {
-    text-underline-offset: 2px;
-
-    &[title="Pull Request"] {
-        @include o-easter-egg();
-    }
+abbr[title="Pull Request"] {
+    @include o-easter-egg();
 }
 
 //GUI Element & Menu Selection
@@ -879,61 +1242,33 @@ abbr {
 // API and Reference Styles
 //(ex: https://www.odoo.com/documentation/master/developer/reference/backend/orm.html#fields)
 
+// The signature of an object, as one line of code
 .sig {
-    font-size: 0.875rem;
-    .sig-prename {
-        padding-left: .3rem;
-
-        &+ .sig-name {
-            padding-right: .3rem;
-        }
-    }
-
-    .sig-name:first-of-type {
-        padding-left: .3rem;
-    }
-
-    .sig-name:last-of-type {
-        padding-right: .3rem;
-    }
-
-    em.property + .sig-name {
-        padding-left: .3rem;
-    }
-
-    .sig-paren:last-of-type {
-        padding-right: .3rem;
-    }
+    @include o-code;
+    display: block;
+    border-radius: $border-radius-lg;
+    padding: map-get($spacers, 1) map-get($spacers, 2);
+    font-size: $font-size-sm;
 }
 
-dl.py, dl.js, dl.o-definition-list {
+dl.py, dl.js, dl.std.option, dl.o-definition-list {
     > dd {
         margin-top: -0.075rem;
-        padding-left: $o-padding-s;
-        padding-top: $o-padding-xs;
-        border-left: 3px solid $o-literals-border;
-    }
-
-    &.class em.property {
-        font-size: $font-size-sm;
-
-        &:first-child {
-            border-bottom: 3px solid $o-literals-border;
-        }
-
-        &:not(:first-child) {
-            @include o-code;
-            padding: 0 .3rem;
-        }
+        padding-left: map-get($spacers, 3);
+        padding-top: map-get($spacers, 2);
+        border-left: 3px solid var(--#{$prefix}secondary-bg);
     }
 }
 
 // The field-lists are generated Parameters and Arguments
 // within the References (ex: https://www.odoo.com/documentation/master/developer/reference/backend/orm.html#odoo.fields.Field)
 dl.field-list {
+    // The fields are further apart than the items of a field.
+    row-gap: map-get($spacers, 2);
     padding: .5rem;
-    border: 1px solid $o-gray-border;
-    @include font-size($font-size-sm);
+    border: 1px solid var(--o-border-strong);
+    border-radius: $border-radius-xl;
+    @include o-font-size($font-size-sm);
 
     @include media-breakpoint-down(lg) {
         display: block;
@@ -946,15 +1281,11 @@ dl.field-list {
     ul {
         list-style: none;
         padding-left: 0;
-
-        li:not(:last-child) {
-            padding-bottom: $o-padding-xs;
-        }
     }
 }
 
 .cheat-sheet dl dd {
-    margin-left: $o-margin-s;
+    margin-left: map-get($spacers, 3);
 }
 
 // Child of source-code URL
@@ -964,25 +1295,44 @@ span.viewcode-link {
     margin-left: .3rem;
 }
 
-.table > thead > :last-child > * {
-    border-bottom-color: currentcolor;
+.table {
+    @include o-font-size($font-size-sm, 1.25rem);
+
+    // Without row fills or borders, the outer columns are aligned with the text.
+    &:where(:not(.table-striped, .table-hover, .table-bordered)) > :not(caption) > * {
+        > :first-child {
+            padding-left: 0;
+        }
+
+        > :last-child {
+            padding-right: 0;
+        }
+    }
+
+    > thead > :last-child > * {
+        border-bottom-color: var(--o-border-strong);
+    }
+
+    th {
+        color: var(--#{$prefix}emphasis-color);
+        font-weight: $font-weight-bold;
+    }
+
+    .o_code {
+        white-space: nowrap;
+    }
 }
 
 // Table with sticky header (for long tables)
 // Offset top by header height so table header sticks below the site header
 .table-sticky-header  {
-    // override the display: block in the mobile override
-    display: table!important;
     border-collapse: separate;
     border-spacing: 0;
     thead th {
         position: sticky;
         z-index: 2;
-        background-color: $white;
-        top: $o-headers-mobile-height;
-        @include media-breakpoint-up(lg) {
-            top: $o-headers-height;
-        }
+        background-color: var(--#{$prefix}body-bg);
+        top: var(--o-headers-height);
     }
 }
 
@@ -999,10 +1349,10 @@ span:target + h4 {
 
 @keyframes highlight-fade {
     0% {
-        background-color: lighten($warning, 15%);
+        background-color: var(--#{$prefix}highlight-bg);
     }
     50% {
-        background-color: lighten($warning, 15%);
+        background-color: var(--#{$prefix}highlight-bg);
     }
     100% {
         background-color: transparent;
@@ -1013,108 +1363,88 @@ span:target + h4 {
 // Alerts
 //------------------------------------------------------------------------------
 
+// The alerts keep Bootstrap's fills and edges, with the color of the text.
 .alert {
-    border-width: 0 0 0 $alert-border-width;
+    --#{$prefix}alert-color: var(--#{$prefix}body-color);
 
-    @each $state, $color in $theme-colors {
-        &.alert-#{$state} {
-            @include o-alert-variant($color);
-        }
+    display: grid;
+    grid-template-columns: $o-icon-size minmax(0, 1fr);
+    column-gap: $o-inner-spacer;
+
+    &::before {
+        @include o-icon;
+        content: var(--o-alert-icon);
+        color: var(--o-alert-icon-color);
+        font-size: $o-icon-size;
+        // One line of the alert's text, to center the icon on the title
+        line-height: 1lh;
     }
 
-    > *:not(.sphinx-tabs) .o_code, > *:not(.sphinx-tabs) div[class^="highlight"] {
-        border: 1px solid var(--o-alert-code-border-color,#{$o-gray-border}) ;
-        background-color: $white !important;
-        color: inherit;
+    > * {
+        grid-column: 2;
     }
 
-    > p , > ul {
-        margin-bottom: .5rem;
+    > .alert-title {
+        margin-bottom: map-get($spacers, 1);
+        color: var(--#{$prefix}emphasis-color);
+        font-weight: $font-weight-bold;
     }
 
-    > *:last-child {
-        margin-bottom: 0;
+    > *:not(.sphinx-tabs) .o_code {
+        background-color: var(--#{$prefix}body-bg);
     }
 
-    > h3, > .alert-title {
-        margin: 0 0 10px 0;
-        @include font-size($h5-font-size);
-        line-height: 1em;
-        font-weight: $font-weight-bolder;
-
-        &:before {
-            content: var(--o-alert-icon, #{$o-alert-default-icon});
-            @include o-inline-icon(0 $o-icon-margin 0 0, baseline, inherit, inherit);
-
-            @include media-breakpoint-down(md) {
-                display:none;
-            }
-        }
-        .graphviz {
-            overflow-x: auto;
-            white-space: nowrap;
-            img {
-                max-width: unset;
-            }
-        }
-    }
-
-    // Custom Admonitions
-    &[class^="admonition"] {
-        --o-alert-icon: '#{$i-info}';
-        --o-alert-code-border-color: tint-color($info, 30%);
-
-        @include o-alert-variant($info);
-    }
-
-    // Note
+    // Note, See also, Example, Exercise
     &.alert-primary {
-        --o-alert-code-border-color: #{tint-color($primary, 50%)};
-        --o-alert-icon: '#{$i-note}';
+        --#{$prefix}alert-bg: transparent;
+        --#{$prefix}alert-border-color: var(--#{$prefix}border-color);
+        --o-alert-icon: 'info';
+        --o-alert-icon-color: var(--#{$prefix}secondary-color);
     }
 
-    // See Also
-    &.alert-secondary {
-        --o-alert-icon: '#{$i-article}';
-        --o-alert-code-border-color: #{tint-color($secondary, 30%)};
+    &.o_example {
+        --o-alert-icon: 'menu_book';
+    }
 
-        a {
-            color: $secondary;
-        }
+    // Important, with the text colors of Frost
+    &.alert-info {
+        --o-alert-icon: 'error';
+        --o-alert-icon-color: #0180A5;
     }
 
     // Tip
-    &.alert-tip {
-        --o-alert-icon: '#{$i-lightbulb}';
-        --o-alert-code-border-color: #{$o-gray-border};
-
-        @include o-alert-variant($primary, $o-gray-bg);
-    }
-
-    // Example
     &.alert-success {
-        --o-alert-icon: '#{$i-knowledge}';
-        --o-alert-code-border-color: #{tint-color($success, 50%)};
+        --o-alert-icon: 'lightbulb';
+        --o-alert-icon-color: #008818;
     }
 
-    // Warning & Important
+    // Warning
     &.alert-warning {
-        --o-alert-icon: '#{$i-warning}';
-        --o-alert-code-border-color: #{tint-color($warning, 50%)};
+        --o-alert-icon: 'warning';
+        --o-alert-icon-color: #9A6B01;
     }
 
     // Danger
     &.alert-danger {
-        --o-alert-icon: '#{$i-danger}';
-        --o-alert-code-border-color: #{tint-color($danger, 50%)};
+        --o-alert-icon: 'dangerous';
+        --o-alert-icon-color: #D23F3A;
     }
 
-    // Exercises
-    &.alert-dark {
-        --o-alert-icon: '#{$i-exercise}';
-        --o-alert-code-border-color: $dark;
+    @each $state in info, success, warning, danger {
+        [data-bs-theme="dark"] &.alert-#{$state} {
+            --o-alert-icon-color: var(--#{$prefix}#{$state}-text-emphasis);
+        }
+    }
+}
 
-        background: $gray-200;
+// The paragraphs and lists of the alerts and spoilers are closer than in the text.
+.alert, .o_spoiler .accordion-body {
+    > p, > ul {
+        margin-bottom: .5rem;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
     }
 }
 
@@ -1123,7 +1453,9 @@ span:target + h4 {
 //------------------------------------------------------------------------------
 
 .o_spoiler {
-    @include o-alert-variant($accordion-color, $gray-200);
+    --#{$prefix}alert-bg: var(--#{$prefix}tertiary-bg);
+
+    display: block;
 
     .accordion-button {
         &::after {
@@ -1137,19 +1469,11 @@ span:target + h4 {
 
     .accordion-body {
         > *:first-child {
-            margin-top: $o-margin-s;
-        }
-
-        > p , > ul {
-            margin-bottom: .5rem;
-        }
-
-        > *:last-child {
-            margin-bottom: 0;
+            margin-top: map-get($spacers, 3);
         }
 
         code, div[class^="highlight"] {
-            border-color: tint-color($dark, 50%);
+            border-color: var(--o-border-strong);
 
             &:first-child:last-child {
                 margin-bottom: 0;
@@ -1162,22 +1486,21 @@ span:target + h4 {
 // Cards
 //------------------------------------------------------------------------------
 
+// Spaced like the cards of the homepage
+.o_cards {
+    $-gap: map-get($spacers, 3);
+
+    @include o-content-grid($-gap);
+    row-gap: $-gap;
+    margin-bottom: map-get($spacers, 4);
+}
+
 .o_toctree_card {
+    text-decoration: none;
 
-    &:hover {
-        text-decoration: none;
-        cursor: pointer;
-
-        .card {
-            background-color: rgba($teal-100, 0.2);
-        }
-
+    &.o_toctree_card_large {
+        grid-column: 1 / -1;
     }
-
-    .card {
-        transition: all 200ms;
-    }
-
 }
 
 //------------------------------------------------------------------------------
@@ -1185,51 +1508,43 @@ span:target + h4 {
 //------------------------------------------------------------------------------
 
 .sphinx-tabs {
-    margin-bottom: $o-margin-s;
+    --o-tabs-padding: #{map-get($spacers, 1)};
+
     padding: 0;
 
-    div[role="tablist"] {
+    // The header of the tabs, as a track of segments
+    > div[role="tablist"] {
         display: inline-flex;
-        width: 100%;
+        gap: map-get($spacers, 1);
+        margin: var(--o-box-inset);
+        border: 0;
+        border-radius: calc(var(--o-box-radius) - var(--o-box-inset));
+        padding: var(--o-tabs-padding);
+        max-width: calc(100% - 2 * var(--o-box-inset));
+        background-color: var(--#{$prefix}secondary-bg);
         overflow-x: auto;
-        overflow-y: clip;
     }
 
-    *:focus-visible {
-        outline: none;
-    }
-
-    button {
-        display: inline;
-
-        &:focus {
-            outline: none;
-        }
+    &.o_code_tabs > div[role="tablist"] {
+        max-width: calc(100% - 3 * var(--o-box-inset) - var(--o-box-button-size));
     }
 
     .sphinx-tabs-tab {
-        padding: $o-padding-xs $o-padding-s;
+        flex-shrink: 0;
+        margin: 0;
         border: 0;
-        border-top: solid 1px $o-gray-border;
-        background-color: $o-gray-bg;
-        color: lighten($o-gray-color, 15%);
+        border-radius: calc(var(--o-box-radius) - var(--o-box-inset) - var(--o-tabs-padding));
+        padding: 0 10px;
+        height: 24px;
+        background: none;
+        color: var(--o-text-secondary);
+        font-family: inherit;
+        @include o-font-size(.8125rem, 24px);
+        font-weight: $font-weight-bold;
+        white-space: nowrap;
 
         &:hover {
-            &:not([aria-selected="true"]) {
-                color: $o-gray-color;
-                background-color: darken($o-gray-bg, 3%);
-                transition: color .2s, background .2s;
-            }
-        }
-
-        &:first-of-type {
-            border-left: solid 1px $o-gray-border;
-            border-radius: $border-radius 0 0 0;
-        }
-
-        &:last-of-type {
-            border-right: solid 1px $o-gray-border;
-            border-radius: 0 $border-radius 0 0;
+            color: var(--#{$prefix}emphasis-color);
         }
 
         &:focus {
@@ -1237,34 +1552,44 @@ span:target + h4 {
         }
 
         &[aria-selected="true"] {
-            font-weight: $font-weight-bolder;
-            border-left: 1px solid $o-gray-border;
-            border-right: 1px solid $o-gray-border;
-            color: $o-gray-color;
-            background: $white;
-            &:hover {
-                cursor: unset;
-            }
+            background-color: var(--#{$prefix}body-bg);
+            color: var(--#{$prefix}emphasis-color);
+            box-shadow: 0 1px 2px rgba($black, .08), 0 0 0 1px rgba($black, .04);
+            cursor: default;
+        }
+
+        // The ring replaces the shadow of the selected tab.
+        &:focus-visible {
+            box-shadow: $focus-ring-box-shadow;
         }
     }
 
     .sphinx-tabs-panel {
-        padding: $o-padding-s;
-        border: 1px solid $o-gray-border;
-        background: $white;
-        color: $o-gray-color;
-        border-radius: 0 $border-radius $border-radius $border-radius;
+        margin: 0;
+        border: 0;
+        border-top: $border-width solid var(--#{$prefix}border-color);
+        padding: map-get($spacers, 3) var(--o-box-padding-x);
+        background: none;
 
         &:focus {
             outline: none;
         }
 
-        > div[class^="highlight-"]{
-            border: 0 !important;
+        &.code-tab {
+            padding: 0;
+        }
+
+        // At the bottom of the box, inside its border
+        > div[class^="highlight-"] {
+            $-radius: calc(var(--o-box-radius) - #{$border-width});
+
+            margin: 0;
+            border: 0;
+            border-radius: 0 0 $-radius $-radius;
         }
 
         > *:last-child {
-            margin-bottom: 0 !important;
+            margin-bottom: 0;
         }
     }
 }
@@ -1286,24 +1611,49 @@ text.heavy-text {
 }
 
 //------------------------------------------------------------------------------
+// Previous and next pages
+//------------------------------------------------------------------------------
+
+.o_page_nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .o_page_nav_prev {
+        justify-self: start;
+    }
+
+    .o_page_nav_next {
+        grid-column: 2;
+        justify-self: end;
+    }
+
+    .o_page_nav_label {
+        @include o-font-size($small-font-size);
+    }
+}
+
+//------------------------------------------------------------------------------
 // Footer
 //------------------------------------------------------------------------------
 
+// On the layout grid, in line with the content of the page above it
 footer {
     .o_get_help {
-        padding-top: $o-padding-l;
-        padding-bottom: $o-padding-l;
-        background: $o-gray-bg;
+        @include o-layout-grid;
+    }
 
-        @include media-breakpoint-up(lg) {
-            padding-left: calc(#{$o-side-nav-width} + #{$o-padding-l})
-        }
+    .o_get_help_content {
+        @include o-content-column;
 
         h4 {
-            margin-bottom: $o-margin-s;
-            color: $secondary;
-            font-weight: $font-weight-bolder;
+            margin-bottom: $o-inner-spacer;
         }
+    }
 
+    &.o_wide .o_get_help_content {
+        @include o-content-column($wide: true);
+    }
+
+    &.o_no_side_nav .o_get_help_content {
+        grid-column: 1 / -1;
     }
 }
