@@ -18,46 +18,24 @@ particularly useful for businesses that need different configurations depending 
 .. seealso::
    `Odoo Presets Tutorial <https://www.odoo.com/slides/slide/manage-presets-12827>`_
 
-.. _pos/presets/configuration:
-
 Configuration
 =============
+
+.. _pos/presets/create-presets:
+
+Create presets
+--------------
 
 .. note::
    If a :doc:`restaurant POS <../../point_of_sale/restaurant>` exists in the database, preconfigured
    presets are automatically available.
 
-To enable and set presets for a POS, follow these steps:
-
-#. Go to the :ref:`POS settings <pos/use/settings>` and select the relevant :guilabel:`Point of
-   Sale`.
-#. Under :guilabel:`Point of Sale`, enable :guilabel:`Take out / Delivery / Members`.
-#. In the :guilabel:`Available` field:
-
-    - If preconfigured presets are available, select the relevant one(s) or click :guilabel:`Search
-      more...`, then :guilabel:`Create New` to create and :ref:`configure <pos/presets/preset-form>`
-      a new preset.
-    - If no preconfigured presets are available, click :guilabel:`Create ...`, then :ref:`configure
-      <pos/presets/preset-form>` the preset.
-
-#. Define a default preset in the :guilabel:`Default` field.
-#. Click :guilabel:`Save`.
-#. If necessary, click :icon:`oi-arrow-right` :guilabel:`Configure Presets`, then click the desired
-   preset to edit it, or click :guilabel:`New` to create a new one.
-
-.. tip::
-   - Once presets exist in the database, they can be accessed from :menuselection:`Point of Sale -->
-     Configuration --> Presets`.
-   - Presets are automatically enabled when creating a new restaurant point of sale :ref:`through the
-     onboarding screen <pos/use/create-pos>` and selecting the :guilabel:`Restaurant` card.
-
-.. _pos/presets/preset-form:
-
-On the relevant :guilabel:`Presets` form, apply or edit the following options:
+To create a preset, go to :menuselection:`Point of Sale --> Configuration --> Presets`, click
+:guilabel:`New`, then configure the preset as follows:
 
 - Enter a preset :guilabel:`Label`.
-- If needed, add an image by clicking the :icon:`fa-pencil` (:guilabel:`Edit`) button when hovering
-  over the camera image. This image is displayed in :ref:`kiosk mode <extra/presets/apply-presets>`.
+- Optionally, hover over the camera image and click the :icon:`edit` (:guilabel:`Edit`) button to
+  add an image displayed in :ref:`self-ordering mode <extra/presets/apply-presets>`.
 - :guilabel:`Pricelist`: Select or :doc:`configure a pricelist
   <../../sales/products_prices/prices/pricing>`.
 - :guilabel:`Fiscal Position`: Select or :doc:`configure a fiscal position
@@ -78,46 +56,106 @@ On the relevant :guilabel:`Presets` form, apply or edit the following options:
   are entered as negative quantities.
 - :guilabel:`Color`: Define the preset button's color in the :ref:`register
   <pos/restaurant/orders>`.
-- In the :guilabel:`Self Ordering` tab, click the :icon:`fa-toggle-on` :guilabel:`(toggle-on)` icon
-  to enable :guilabel:`Available in self` and display the preset in the :doc:`self-order interface
-  <self_order>`, then customize the fields as follows:
 
-  - Select a service zone in the :guilabel:`Service at` field.
-  - Select or :doc:`configure an email template </applications/general/companies/email_template>` in
-    the :guilabel:`Email Confirmation` field.
+.. _pos/presets/self-ordering-tab:
 
-- In the :guilabel:`Options` tab:
+Self Ordering tab
+~~~~~~~~~~~~~~~~~
 
-  - Enable :guilabel:`Service Fee` to add an automatic service fee to orders, then customize the
-    fields as follows:
+To display a preset in :doc:`self-ordering mode <self_order>`, go to the :guilabel:`Self Ordering`
+tab, click the :icon:`toggle_on` :guilabel:`(toggle-on)` icon to enable :guilabel:`Available in
+self`, then customize the fields as follows:
 
-    - :guilabel:`Service Fee Product`: Select a product to :ref:`determine the income account and
-      taxes <accounting/get_started/products>` for the service fee.
-    - Service fee :guilabel:`Type`: Choose either :guilabel:`Fixed Price` or :guilabel:`Percent` of
-      the order total. If set to :guilabel:`Percent`, specify whether the fee is :guilabel:`Based
-      on` the order total before or after discounts are applied.
+- :guilabel:`Service at`: Choose between :guilabel:`Pickup zone`, :guilabel:`Table`, or
+  :guilabel:`Delivery`.
 
-      .. note::
-         Discounts are applied through :ref:`discount and loyalty programs <pos/pricing/loyalty>`,
-         :ref:`global and line discounts <pos/pricing/discounts>`, and :ref:`pricelists
-         <pos/pricing/pricelists>`.
+  To add an automatic delivery fee to self-orders, set the field to :guilabel:`Delivery`, then
+  customize the displayed delivery fields as follows:
 
-  - Enable :guilabel:`Guest` to prompt users to enter the number of guests when :ref:`taking an
-    order <pos/restaurant/orders>`.
+  - :guilabel:`Sender address`: Enter the address deliveries are sent from. By default, the
+    company's address is used.
+  - :guilabel:`Fixed Price`: Enter the cost of delivery.
+  - :guilabel:`Free if order amount is above`: Enter the minimum order amount for free delivery.
+  - :guilabel:`Max radius`: Enter the delivery distance limit and select the unit of length next to
+    the value, either kilometers (:guilabel:`km`) or miles (:guilabel:`mi`). The delivery distance
+    is calculated as the straight-line distance from the :guilabel:`Sender address`, and the radius
+    is checked only if the :ref:`Google Places API is connected to Odoo
+    <address_autocomplete/odoo-configuration>`.
+
+    .. note::
+       If the :guilabel:`Max radius` is set to `0`, then delivery is allowed to any address.
+
+  - :guilabel:`Delivery Product`: Select a product to determine the delivery fee's :ref:`income
+    account and taxes <accounting/get_started/products>`. The delivery fee is added to orders only
+    if a product is selected.
+
+  .. important::
+     Set :guilabel:`Identification` to :guilabel:`Address` to ensure the customer adds a delivery
+     address at checkout.
+
+- :guilabel:`Email Confirmation`: Select an :doc:`email template
+  </applications/general/companies/email_template>`.
+
+Options tab
+~~~~~~~~~~~
+
+To add a service fee to orders or ask for the number of guests, go to the :guilabel:`Options` tab,
+then configure the following fields:
+
+- Enable :guilabel:`Service Fee` to add an automatic service fee to orders, then customize the
+  fields as follows:
+
+  - :guilabel:`Service Fee Product`: Select a product to :ref:`determine the income account and
+    taxes <accounting/get_started/products>` for the service fee.
+  - Service fee :guilabel:`Type`: Choose either :guilabel:`Fixed Price` or :guilabel:`Percent` of
+    the order total. If set to :guilabel:`Percent`, specify whether the fee is :guilabel:`Based on`
+    the order total before or after discounts are applied.
+
+    .. note::
+       Discounts are applied through :ref:`discount and loyalty programs <pos/pricing/loyalty>`,
+       :ref:`global and line discounts <pos/pricing/discounts>`, and :ref:`pricelists
+       <pos/pricing/pricelists>`.
+
+- Enable :guilabel:`Guest` to prompt users to enter the number of guests when :ref:`taking an order
+  <pos/restaurant/orders>`.
+
+Assign presets
+--------------
+
+To assign presets to a POS, follow these steps:
+
+#. Go to the :ref:`POS settings <pos/use/settings>` and select the relevant :guilabel:`Point of
+   Sale`.
+#. In the :guilabel:`Point of Sale` section, enable :guilabel:`Take out / Delivery / Members`.
+#. In the :guilabel:`Available` field:
+
+    - If presets are available, select the relevant presets or click :guilabel:`Search more...`,
+      then :guilabel:`Create New` :ref:`to create and configure <pos/presets/create-presets>` a new
+      preset.
+    - If no presets are available, click :guilabel:`Create ...`, then :ref:`configure
+      <pos/presets/create-presets>` the preset.
+
+#. In the :guilabel:`Default` field, select a default preset.
+#. Click :guilabel:`Save`.
+
+After the presets have been assigned, click :icon:`east` :guilabel:`Configure Presets` under the
+same setting to :ref:`configure <pos/presets/create-presets>` the desired presets.
 
 .. tip::
-   On the preset form, click the :icon:`fa-shopping-cart` :guilabel:`Order(s)` smart button to
-   access the list of all orders created with the selected preset.
+   - Alternatively, to configure and edit presets, go to :menuselection:`Point of Sale -->
+     Configuration --> Presets`.
+   - Presets are automatically enabled when creating a new restaurant point of sale :ref:`through
+     the onboarding screen <pos/use/create-pos>` and selecting the :guilabel:`Restaurant` card.
 
 .. _extra/presets/apply-presets:
 
 Apply presets to POS orders
 ===========================
 
-Presets are available in both the :ref:`POS register <pos/restaurant/orders>` and the :doc:`kiosk
-<self_order>` (provided the :guilabel:`Available in self` feature is :ref:`enabled
-<pos/presets/preset-form>`). The workflow varies based on the :ref:`preset configuration
-<pos/presets/preset-form>`.
+Presets are available in both the :ref:`POS register <pos/restaurant/orders>` and the
+:doc:`self-ordering mode <self_order>` (provided the :guilabel:`Available in self` feature is
+:ref:`enabled <pos/presets/self-ordering-tab>`). The workflow varies based on the :ref:`preset
+configuration <pos/presets/create-presets>`.
 
 .. tabs::
 
@@ -134,7 +172,7 @@ Presets are available in both the :ref:`POS register <pos/restaurant/orders>` an
          :alt: Select a preset in the POS register.
          :scale: 70%
 
-      The features :ref:`configured for presets <pos/presets/configuration>` trigger specific
+      The features :ref:`configured for presets <pos/presets/create-presets>` trigger specific
       actions in the POS register:
 
       - If :guilabel:`Identification` is required for the selected preset, you must enter specific
@@ -144,8 +182,8 @@ Presets are available in both the :ref:`POS register <pos/restaurant/orders>` an
           an order name (only for :doc:`restaurant points of sale <../restaurant>`).
 
           .. tip::
-             To modify the order name, click the :icon:`fa-ellipsis-v` (:guilabel:`Actions`) menu
-             and select :icon:`fa-pencil-square-o` :guilabel:`Set Order Name`.
+             To modify the order name, click the :icon:`more_vert` (:guilabel:`Actions`) menu and
+             select :icon:`edit_square` :guilabel:`Set Order Name`.
 
         - :guilabel:`Address`: Ensure the selected or newly created customer has an address
           assigned. Click the customer's name :ref:`in the pad <pos/use/customers>` to select a
@@ -153,7 +191,7 @@ Presets are available in both the :ref:`POS register <pos/restaurant/orders>` an
           <contacts/contact-form>` if needed.
 
           .. tip::
-             Use the :icon:`fa-search` search bar to find a customer.
+             Use the :icon:`search` search bar to find a customer.
 
 
       - If the :guilabel:`Manage orders by time` option is enabled for the selected preset, select a
@@ -176,18 +214,18 @@ Presets are available in both the :ref:`POS register <pos/restaurant/orders>` an
           <pos/use/sell>` of the service fee order line can be modified, for example, to increase
           the fee if there are several guests.
 
-   .. tab:: Kiosk
+   .. tab:: Self ordering
 
-      Presets can be used in the :ref:`kiosk of the self-ordering mode
-      <pos/self_order/use>`. Once the customer taps the :guilabel:`Order Now` button,
-      all available preset options, along with their respective images, are displayed.
+      In :ref:`self-ordering mode <pos/self_order/use>`, if several presets are available, the
+      customer must select one at the start of the order. The presets are displayed with their
+      images. If only one preset is available, the preset is selected automatically.
 
       .. image:: presets/kiosk-presets.png
-         :alt: Presets in kiosk mode.
+         :alt: Presets in the self-ordering kiosk.
          :scale: 60%
 
-      The features :ref:`configured for presets <pos/presets/configuration>` trigger specific
-      actions in the kiosk:
+      The features :ref:`configured for presets <pos/presets/create-presets>` trigger specific
+      actions in self-ordering mode:
 
       - If the :guilabel:`Manage orders by time` option is enabled, customers must select a date and
         time in the :guilabel:`Select an hour` pop-up. Time slots that reach :guilabel:`Preparation
@@ -205,9 +243,18 @@ Presets are available in both the :ref:`POS register <pos/restaurant/orders>` an
         - If the :guilabel:`Email confirmation` field is set: Customers must enter their
           :guilabel:`Email` to proceed.
 
-      - If :guilabel:`Table` is selected in the :guilabel:`Service at` field for :guilabel:`Self
-        ordering` mode, customers must enter their tracker number at the end of the ordering
-        process.
+      - If the :guilabel:`Service at` field in the :ref:`Self Ordering tab
+        <pos/presets/self-ordering-tab>` is set to:
+
+        - :guilabel:`Table`: In kiosk mode, customers must enter a tracker number at checkout.
+        - :guilabel:`Delivery`: A delivery fee is added automatically to orders that do not qualify
+          for free delivery, and customers cannot modify it. If :guilabel:`Identification` is set to
+          :guilabel:`Address`, customers must enter their delivery address at checkout, and if the
+          :ref:`Google Places API is connected to Odoo <address_autocomplete/odoo-configuration>`, a
+          list of addresses appears for the customer to choose from. Only addresses within the
+          :guilabel:`Max radius` are accepted; otherwise, customers are prompted to choose a
+          different preset.
+
       - If the :guilabel:`Service Fee` option is enabled, a service fee is automatically added to
         the order, and customers cannot modify it.
 
