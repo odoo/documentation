@@ -1003,9 +1003,10 @@ a record).
          var record []any
          if err := models.Call("execute_kw", []any{
              db, uid, password,
-             "res.partner", "name_get",
+             "res.partner", "read",
              []any{
                  []int64{id},
+                 []string{"display_name"},
              },
          }, &record); err != nil {
              log.Fatal(err)
@@ -1015,7 +1016,7 @@ a record).
 
    .. code-block:: json
 
-      [[78, "Newer partner"]]
+      [{"id": 78, "display_name": "Newer partner"}]
 
 Delete records
 --------------

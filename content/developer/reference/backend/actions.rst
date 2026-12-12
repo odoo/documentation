@@ -76,7 +76,7 @@ Its fields are:
     an optional database id (or ``False``). If no id is provided, the client
     should fetch the default view of the specified type for the requested
     model (this is automatically done by
-    :meth:`~odoo.models.Model.fields_view_get`). The first type of the
+    :meth:`~odoo.models.Model.get_views`). The first type of the
     list is the default view type and will be open by default when the action
     is executed. Each view type should be present at most once in the list
 ``res_id`` (optional)
