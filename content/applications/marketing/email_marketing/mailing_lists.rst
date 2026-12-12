@@ -2,225 +2,334 @@
 Mailing lists
 =============
 
-Mailing lists in Odoo are used for both pre and post sales communications in the *Email Marketing*
-application. They provide sales teams with qualified lead lists, focus group participants, or
-current customers that fulfill specific criteria.
+In the **Email Marketing** app, mailing lists are used for both pre- and post-sales communications.
+They provide sales teams with qualified lead lists, focus group participants, or current customers
+that fulfill specific criteria.
 
-Mailing lists can be generated in Odoo, and exported as a downloadable file, or into the
-*Knowledge*, *Dashboards*, or *Spreadsheets* applications, or imported via copy/paste or file
-upload.
+Each mailing list contains *mailing contacts*. While mailing contacts are separate from contact
+records in the **Contacts** app, they can still be linked to a **Contacts** record.
 
-Create mailing lists
+Mailing lists can be used in the following ways:
+
+- Generate and export a mailing list as a downloadable file.
+- Upload a mailing list via copy and paste or via file upload.
+- Import a mailing list into the **Knowledge**, **Dashboard**, or **Spreadsheets** apps.
+
+.. note::
+   To target recipients with rules instead of a fixed list of contacts, use *dynamic lists*
+   (:menuselection:`Email Marketing app --> Recipients --> Dynamic Lists`). Dynamic lists update
+   themselves to include every record that matches their conditions.
+
+.. _email_marketing/mailing_lists/create:
+
+Create a mailing list
+=====================
+
+To create a mailing list, follow these steps:
+
+#. Go to :menuselection:`Email Marketing app --> Recipients --> Mailing Lists`, and click
+   :guilabel:`New`.
+#. In the *Create a Mailing List* pop-up window, enter a name for the mailing list in the
+   :guilabel:`List Name` field.
+#. (optional) To let recipients manage their subscription to this list from the subscription
+   management page, enable the :guilabel:`Show In Preferences` option.
+#. (optional) Select a :guilabel:`Color` to tag the mailing list.
+#. Click :guilabel:`Create Mailing List` to save the new mailing list, or :guilabel:`Discard` to
+   cancel.
+
+.. image:: mailing_lists/create-mailing-list-popup.png
+   :alt: The Create a Mailing List pop-up window in the Email Marketing app.
+
+Odoo creates the mailing list and opens its *Mailing Contacts* page, where contacts can be
+:ref:`added to the list <email_marketing/mailing_lists/contacts>`.
+
+.. note::
+   The :guilabel:`Show In Preferences` toggle controls where the mailing list is offered to
+   recipients:
+
+   - On the subscription management page, where recipients update their preferences.
+   - In the :guilabel:`Newsletter Aside` website block, which shows a checkbox for each of these
+     lists.
+   - On the website, for visitors who are not logged in to the database. They can **only** subscribe
+     to mailing lists that have this toggle enabled. See
+     :ref:`email_marketing/mailing_lists/website`.
+
+.. _email_marketing/mailing_lists/manage-lists:
+
+Manage mailing lists
 ====================
 
-To create a mailing list in the *Email Marketing* application, navigate to :menuselection:`Email
-Marketing app --> Mailing Lists --> Mailing Lists --> New`.
+To open the form of a mailing list, go to :menuselection:`Email Marketing app --> Recipients -->
+Mailing Lists`, click the :icon:`more_vert` :guilabel:`(Dropdown menu)` icon on the card of the
+mailing list, and select :guilabel:`Edit`. The form shows the :guilabel:`Mailing List` name, the
+:guilabel:`Show In Preferences` toggle, and the :guilabel:`Color`.
 
-Clicking :guilabel:`New` reveals a blank mailing list form.
+To add contacts to the list from its form, click :guilabel:`Import Contacts`.
 
-.. image:: mailing_lists/new-mailing-list-form.png
-   :align: center
-   :alt: View of the mailing list form in the Odoo Email Marketing application.
+Mailing list metrics
+--------------------
 
-On the form, type a name in the :guilabel:`Mailing List` field at the top.
+A series of smart buttons at the top of the mailing list displays various engagement metrics for the
+mailing list, including the following:
 
-If the mailing list should be accessible by recipients from the subscription management page,
-allowing them to update their preferences, tick the box next to :guilabel:`Show In Preferences`.
+- :guilabel:`Recipients`: The number of contacts subscribed to the mailing list.
+- :guilabel:`Mailings`: The number of mailings sent to this mailing list.
+- :guilabel:`% Bounce`: The percentage of mailings related to this mailing list that bounced back.
+- :guilabel:`% Opt-out`: The percentage of recipients that opted out of mailings from this mailing
+  list.
+- :guilabel:`% Blacklist`: The percentage of recipients that blacklisted themselves from all
+  mailings.
 
-In the upper-left corner of the mailing list form, there are two buttons: :guilabel:`Send Mailing`
-and :guilabel:`Send SMS`.
+Send a mailing to a mailing list
+--------------------------------
 
-.. important::
-   The :guilabel:`Send SMS` button **only** appears if the *SMS Marketing* application is installed.
+To send a mailing to a mailing list, follow these steps:
 
-Clicking :guilabel:`Send Mailing` reveals a separate page with a blank email template form, which
-can be filled out by following steps explained in the :doc:`Email Marketing doc
-<../email_marketing>`.
+#. Go to :menuselection:`Email Marketing app --> Recipients --> Mailing Lists`.
+#. On the card of the mailing list, click the :icon:`more_vert` :guilabel:`(Dropdown menu)` icon.
 
-Clicking :guilabel:`Send SMS` reveals a separate page with a blank SMS template form, which can be
-filled out by following steps explained in the :doc:`SMS Marketing doc
-<../sms_marketing>`.
+   .. image:: mailing_lists/mailing-list-card-menu.png
+      :alt: The drop-down menu of a mailing list card, with the New Mailing and New SMS options.
 
-At the top of the mailing list form is a series of smart buttons that display a variety of metrics
-related to the specific mailing list. When any of the smart buttons are clicked, a separate page is
-revealed, showcasing detailed analytics related to that particular statistic.
+#. Select one of the following options:
 
-The smart buttons available on a mailing list form are:
+   - :guilabel:`New Mailing`: Opens a new email mailing. Follow the steps in the :doc:`Email
+     Marketing <../email_marketing>` documentation.
+   - :guilabel:`New SMS`: Opens a new SMS mailing. Follow the steps in the :doc:`SMS Marketing
+     <../sms_marketing>` documentation.
 
-- :guilabel:`Recipients`: how many people are subscribed to the mailing list
-- :guilabel:`Mailings`: how many mailings have been sent using this mailing list
-- :guilabel:`% Bounce`: percentage of mailings related to this mailing list that have been bounced
-  back
-- :guilabel:`% Opt-out`: percentage of recipients that have opted-out of mailings from this mailing
-  list
-- :guilabel:`% Blacklist`: percentage of recipients that have blacklisted themselves from the
-  mailing list altogether
+.. note::
+   The :guilabel:`New SMS` option **only** appears if the **SMS Marketing** app is installed.
 
-Once all the configurations on the mailing list form are complete, Odoo automatically adds the new
-mailing list to the :guilabel:`Mailing List` page in the *Email Marketing* app
-(:menuselection:`Email Marketing app --> Mailing Lists --> Mailing Lists`).
+Merge mailing lists
+-------------------
 
-.. _marketing/mailing-list/contacts:
+Multiple mailing lists can be merged into the one with the most recipients (or the most mailings). A
+merge performs the following actions:
 
-Add contacts to mailing list
-============================
+- Duplicate contacts are merged into one contact.
+- Mailings sent to the other lists are linked to the remaining list.
+- The opt-out status of a contact on the remaining list is kept. If the contact was not on the
+  remaining list and opted out of any of the other lists, they stay opted out.
+- The other lists are emptied and archived.
 
-In Odoo *Email Marketing*, there are a few different ways to add contacts to a mailing list.
+To combine several mailing lists into one, follow these steps:
 
-From the :guilabel:`Mailing Lists` page (:menuselection:`Email Marketing --> Mailing Lists -->
-Mailing Lists`), click the :guilabel:`Total Contacts` link on the line of the desired mailing list
-to which contacts should be added.
+#. Go to :menuselection:`Email Marketing app --> Recipients --> Mailing Lists`, and switch to the
+   :icon:`reorder` :guilabel:`(List)` view.
+#. Select the checkboxes of the mailing lists to merge.
+#. Click :guilabel:`Merge`.
 
-Doing so reveals a separate :guilabel:`Mailing List Contacts` page for that specific mailing list,
-where contacts can be created or imported, and then added to the specific mailing list.
+.. warning::
+   Merging mailing lists **cannot** be undone. Review the selected lists before clicking
+   :guilabel:`Merge`.
 
-This same page can also be accessed by clicking the desired mailing list from the :guilabel:`Mailing
-Lists` page, and then clicking the :guilabel:`Recipients` smart button on the mailing list form.
+.. _email_marketing/mailing_lists/contacts:
 
-Doing so *also* reveals a separate :guilabel:`Mailing List Contacts` page for that specific mailing
-list, where contacts can be created or imported, and then added to the specific mailing list.
+Add contacts to a mailing list
+==============================
 
-Contacts can also be directly imported to a specific mailing list from the :guilabel:`Mailing Lists`
-page, by clicking :guilabel:`Import Contacts` to the far-right of the desired mailing list.
+Contacts can be imported into a mailing list, added from existing mailing contacts, or added from
+the **Contacts** app. Website visitors can also subscribe themselves through a :ref:`newsletter
+block <email_marketing/mailing_lists/website>`.
 
-.. image:: mailing_lists/import-contacts-button.png
-   :align: center
-   :alt: The import contacts button of a mailing list line in Odoo Email Marketing.
+Import contacts
+---------------
 
-Doing so reveals an :guilabel:`Import Mailing Contacts` pop-up form.
+To import contacts into a mailing list, click :guilabel:`Import Contacts` on the card or
+the form of a mailing list. Then, on the *Import Mailing Contacts* pop-up window, follow these
+steps:
+
+#. In the :guilabel:`Import contacts in` field, check that the right mailing list is selected, or
+   select one or more mailing lists.
+#. In the :guilabel:`Contact List` field, write or paste the email addresses to import, one per
+   line.
+#. Click :guilabel:`Import`.
 
 .. image:: mailing_lists/import-mailing-contacts-popup.png
-   :align: center
-   :alt: The import mailing contacts pop-up form that appears in Odoo Email Marketing.
+   :alt: The Import Mailing Contacts pop-up window with email addresses in the Contact List field.
 
-Here, the desired mailing list is auto-populated in the :guilabel:`Import contacts in` field.
-Beneath that, write or paste email addresses in the :guilabel:`Contact List` field.
-
-The option to import a country, company name, and more is available, via the :guilabel:`Upload a
-file` link at the bottom of the pop-up form.
-
-When all contacts and configurations are complete, click :guilabel:`Import`.
-
-To add contacts to a specific mailing list from a master list of all mailing list contacts in the
-database, navigate to :menuselection:`Email Marketing app --> Mailing Lists --> Mailing List
-Contacts`. Doing so reveals the :guilabel:`Mailing List Contacts` page, featuring a list of all
-contacts associated with every mailing list.
-
-.. image:: mailing_lists/mailing-list-page.png
-   :align: center
-   :alt: The Mailing List page in the Odoo Email Marketing application.
-
-The default :guilabel:`Exclude Blacklisted Emails` filter appears in the search bar.
-
-From the :guilabel:`Mailing List Contacts` page, contacts can be created and/or imported, and then
-added to a mailing list.
-
-To add an existing contact to a mailing list, select the desired contact from the list on the
-:guilabel:`Mailing List Contacts` page to reveal their contact form.
-
-At the bottom of their contact form, click :guilabel:`Add a line` under the :guilabel:`Mailing List`
-column, locate the desired mailing list from the drop-down menu, and select it.
-
-.. image:: mailing_lists/contact-form-mailing-list-add.png
-   :align: center
-   :alt: The Add a line for mailing lists on a standard contact form in Odoo Email Marketing.
+Alternatively, to create a single contact manually, click the card of the mailing list to open its
+*Mailing Contacts* page, and click :guilabel:`New` to configure a new contact.
 
 .. tip::
-   A mailing list can be created directly from a contact form, by typing the name of the new mailing
-   list in the :guilabel:`Mailing List` field. Then, after a new mailing list name has been entered,
-   two options appear on the drop-down menu beneath the new mailing list name.
+   To import more details such as a country or company name, click :guilabel:`Upload a file` at the
+   bottom of the pop-up window, or :guilabel:`Upload` on the *Mailing Contacts* page, and import a
+   spreadsheet file instead.
 
-   From this drop-down menu, select :guilabel:`Create` to create the mailing list and edit it later,
-   or select :guilabel:`Create and edit...` to create and edit the new mailing list right away.
+Add existing mailing contacts
+-----------------------------
 
-To remove a contact from a mailing list that the contact has been added to, enable the
-:guilabel:`Opt Out` checkbox. If the :guilabel:`Opt Out` checkbox is ticked, the ability to add a
-:guilabel:`Reason` why the contact opted-out is also available.
+To add existing mailing contacts to one or more mailing lists at once, follow these steps:
 
-When/if a contact *has* opted-out of a mailing list, the date they activated their opt-out appears
-in the :guilabel:`Unsubscription Date` column on their contact form.
+#. Go to :menuselection:`Email Marketing app --> Recipients --> Mailing Contacts`.
+#. Select the checkboxes of the contacts.
+#. Click :guilabel:`Add to List`.
+#. In the :guilabel:`Mailing Lists` field, select one or more mailing lists.
+#. Click :guilabel:`Add to Lists`.
 
-Lastly, the initial :guilabel:`Subscription Date` can be seen, as well. This field is auto-populated
-with the date and time their subscription to the mailing list has been saved.
+Alternatively, to add a single contact to a mailing list from its form, follow these steps:
 
-Multiple mailing lists can be added to a single contact form.
+#. Open the contact from the *Mailing Contacts* page.
+#. In the *Subscriptions* tab, click :guilabel:`Add a line`.
+#. In the :guilabel:`Mailing List` column, select the mailing list.
+#. Click :guilabel:`Save`.
 
-To delete any mailing list from a contact form, simply click the :guilabel:`🗑️ (trash can)` icon.
+Add contacts from the Contacts app
+----------------------------------
 
-Link mailing list to website
-============================
+Contacts from the **Contacts** app can be added to mailing lists without importing them. To do so,
+follow these steps:
 
-When a mailing list is created in the database, Odoo provides the option to directly link the
-mailing list to the Odoo-built website (created via the Odoo *Website* application).
+#. Go to the **Contacts** app, and open a contact, or select the checkboxes of several contacts in
+   the list view.
+#. Click the :icon:`more_vert` :guilabel:`(Actions)` icon, and select :guilabel:`Add to Mailing
+   List`.
+#. In the :guilabel:`Mailing Lists` field, select one or more mailing lists.
+#. Click :guilabel:`Add to Lists`.
 
-To link a mailing list to a website, navigate to the front-end of the website, which can be
-accomplished in a variety of ways throughout the database. The most direct way to get to the
-front-end of the website is to simply open the :menuselection:`Website` application from the main
-Odoo dashboard.
+.. image:: mailing_lists/add-to-mailing-list-popup.png
+   :alt: The Add to Mailing List pop-up window opened from the Contacts app.
 
-Doing so reveals the designated homepage of the Odoo-built website for the database.
+Odoo finds the existing mailing contact with the same email address, or creates one, and links it to
+the contact. A notification then shows how many contacts were added, already subscribed, opted out,
+or ignored because they have no email address.
 
-From the front-end of the website, click the :guilabel:`Edit` button in the upper-right corner. When
-clicked, Odoo reveals a right-sidebar, filled with drag-and-drop *building blocks*, packed with
-various features, options, and design elements.
+Once a contact is linked to a mailing contact, a :guilabel:`Mailing Contact` smart button appears on
+the contact form to open the linked mailing contact.
 
-Next, in the search bar of the right-sidebar, search for `Newsletter`. The :guilabel:`Newsletter`
-selection of building blocks is used to add subscription fields for any mailing list onto the
-website.
+.. note::
+   Up to 500 contacts can be added to mailing lists at once.
+
+.. _email_marketing/mailing_lists/manage-contacts:
+
+Manage mailing contacts
+=======================
+
+To configure a mailing contact, select a contact on the *Mailing Contacts* page or create a new
+contact.
+
+At the top of the form, the following smart buttons show the contact's engagement with past
+mailings: :guilabel:`Mailings`, :guilabel:`Received`, :guilabel:`Opened`, :guilabel:`Clicked`, and
+:guilabel:`Replied`.
+
+The form also includes the following fields:
+
+- :guilabel:`Contact Name`: The name of the mailing contact.
+- :guilabel:`Contact`: The contact record from the **Contacts** app that is linked to this mailing
+  contact.
+- :guilabel:`Email`: The email address of the mailing contact.
+- :guilabel:`Tags`: Tags used to organize mailing contacts.
+- :guilabel:`Company Name`: The company of the mailing contact.
+- :guilabel:`Country`: The country of the mailing contact.
+
+Manage subscriptions
+--------------------
+
+The *Subscriptions* tab of the mailing contact form lists the mailing lists the contact belongs to.
+The :guilabel:`Subscription Date` column shows when the contact was added to each mailing list. The
+:guilabel:`Unsubscription Date` column shows when the contact opted out of a mailing list, if
+applicable.
+
+To remove a contact from a mailing list without deleting the subscription, follow these steps:
+
+#. In the *Subscriptions* tab, click the :icon:`tune` :guilabel:`(Optional columns)` icon, and
+   select :guilabel:`Opt Out` and :guilabel:`Reason`.
+#. On the line of the mailing list, select the :guilabel:`Opt Out` checkbox.
+#. (optional) Select a :guilabel:`Reason` why the contact opted out.
+#. Click :guilabel:`Save`.
+
+.. image:: mailing_lists/subscriptions-tab.png
+   :alt: The Subscriptions tab of a mailing contact, with the Opt Out and Reason columns shown.
+
+Alternatively, to delete the subscription completely, click the :icon:`delete` :guilabel:`(Delete
+row)` icon on its line.
+
+.. seealso::
+   :doc:`unsubscriptions`
+
+.. _email_marketing/mailing_lists/website:
+
+Let visitors subscribe from the website
+=======================================
+
+Mailing lists can be linked to the website built with the **Website** app, letting visitors
+subscribe through a newsletter block.
+
+Add a newsletter block
+----------------------
+
+To add a newsletter block to a website page, open the website editor, and :ref:`add a building
+block <website/building_blocks/add>` from the :guilabel:`Contact & Forms` category. In the *Insert a
+block* pop-up window, search for `Newsletter` to show only the newsletter blocks.
 
 .. image:: mailing_lists/newsletter-block-search.png
-   :align: center
-   :alt: View of how to quickly search for Newsletter blocks in the Odoo Website application.
+   :alt: The Insert a block pop-up window filtered on Newsletter blocks.
 
-Doing so reveals the following building block options: :guilabel:`Newsletter Block`,
-:guilabel:`Newsletter Popup`, and :guilabel:`Newsletter`. Any of these options can be used to add
-subscription fields for a mailing list onto the website.
+The following newsletter blocks are available:
 
-The :guilabel:`Newsletter Block` option places a customizable block onto the body of the website
-where a visitor to enter their email and click a button to subscribe to a designated mailing list.
+- :guilabel:`Newsletter Block`, :guilabel:`Newsletter Box`, :guilabel:`Newsletter Centered`,
+  :guilabel:`Newsletter Grid`: Sections of varying layouts in which visitors enter their email
+  address, and click a button to subscribe to the mailing list.
+- :guilabel:`Newsletter Aside`: A section with a subscription form showing a checkbox for each
+  mailing list with the :guilabel:`Show In Preferences` toggle enabled, letting visitors choose the
+  lists to subscribe to.
+- :guilabel:`Waiting List`: A section to collect sign-ups.
+- :guilabel:`Newsletter SMS Notifications`: A section letting visitors subscribe with their phone
+  number. This block **only** appears if the **SMS Marketing** app is installed.
+- :guilabel:`Newsletter Popup`, :guilabel:`Newsletter Benefits`: Pop-up windows appearing when a
+  visitor scrolls to the section of the page where the block is placed, letting visitors subscribe
+  by entering their email address.
 
-.. image:: mailing_lists/newsletter-block-sample.png
-   :align: center
-   :alt: Sample of how a newsletter block appears on an Odoo Website.
+Configure the newsletter block
+------------------------------
 
-The :guilabel:`Newsletter Popup` option reveals a customizable pop-up window that appears when a
-visitor scrolls to the specific section of the webpage on which the building block is placed. When
-the visitor reaches the designated section, a pop-up window appears, in which a visitor can enter
-their email address, click a button, and subscribe to that predetermined mailing list.
+To :ref:`edit a newsletter block <website/building_blocks/edit>`, select it on the page, and click
+the *Style* tab. The following options are specific to newsletter blocks:
 
-.. image:: mailing_lists/newsletter-popup-sample.png
-   :align: center
-   :alt: Sample of how a newsletter popup block appears on an Odoo Website.
+- :guilabel:`Template`: The type of subscription form. Select :guilabel:`Email Subscription` for an
+  email field, :guilabel:`SMS Subscription` for a phone number field, or :guilabel:`Form
+  Subscription` for a form with additional fields. This option is only available on the
+  :guilabel:`Newsletter Block`, and :guilabel:`SMS Subscription` only appears if the **SMS
+  Marketing** app is installed.
+- :guilabel:`Newsletter`: The mailing list that visitors subscribe to.
+- :guilabel:`Display Thanks Message`: When enabled, shows the message that appears after a visitor
+  subscribes.
 
-The :guilabel:`Newsletter` option provides the same functionality as the other options. However, it
-only consists of a field for the visitor to enter their email address, and a button to subscribe to
-the mailing list.
+.. image:: mailing_lists/newsletter-block-options.png
+   :alt: The Newsletter Block options in the Style tab of the website editor.
 
-It is covertly designed in this fashion to be cleanly implemented into the content of the webpage
-and/or footer.
+After configuration, visitors can then subscribe to the mailing list via the website. They are also
+added as a contact for that mailing list in the **Email Marketing** app.
 
-.. image:: mailing_lists/newsletter-sample.png
-   :align: center
-   :alt: Sample of how a newsletter block appears on an Odoo Website.
+.. note::
+   If the mailing list linked to a block is archived or deleted, a warning appears on the block in
+   the website builder: *This block is not linked to an active Newsletter. Pick one or remove this
+   block.* Select another mailing list in the :guilabel:`Newsletter` option, or remove the block.
 
-Once the desired newsletter building block is chosen, drag-and-drop it onto the body of the
-website. Then, select the newly-placed newsletter building block to reveal its configuration options
-on the right-sidebar.
+.. important::
+   Visitors who are not logged in can only subscribe to mailing lists with the :ref:`Show In
+   Preferences <email_marketing/mailing_lists/create>` toggle enabled. Otherwise, they see an
+   *Invalid mailing list* error.
 
-From there, open the :guilabel:`Newsletter` drop-down menu, and select the specific mailing list
-that should be applied to the block.
+Subscribe visitors with a form
+------------------------------
 
-.. image:: mailing_lists/newsletter-dropdown-customize-sidebar.png
-   :align: center
-   :alt: The newsletter drop-down menu in the customize sidebar that appears in Odoo Website.
+To collect more information or let visitors choose between several mailing lists, use a :doc:`form
+block <../../websites/website/web_design/building_blocks/forms>` with the :guilabel:`Subscribe to
+Newsletter` :ref:`action <building_blocks/forms/action>`.
 
-Once the desired configurations and customizations are complete, be sure to click the
-:guilabel:`Save` button in the upper-right corner.
+When this action is selected, the form fields are replaced with the following fields:
 
-Now, when a visitor enters their email address, and clicks the button to subscribe, they are
-instantly subscribed to that pre-configured mailing list. They are also added as a contact for that
-mailing list in Odoo *Email Marketing*.
+- :guilabel:`Your Name`: The name of the visitor.
+- :guilabel:`Your Email`: The email address of the visitor.
+- :guilabel:`Subscribe to`: A checkbox for each mailing list with the :guilabel:`Show In
+  Preferences` toggle enabled. Visitors **must** select at least one mailing list.
+
+When a visitor submits the form, Odoo creates a mailing contact, and subscribes it to the selected
+mailing lists.
 
 .. seealso::
    - :doc:`../email_marketing`
-   - :doc:`unsubscriptions`
+   - :doc:`../marketing_automation`
+   - :doc:`../../websites/website/web_design/building_blocks`
