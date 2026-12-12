@@ -19,8 +19,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:42+0000\n"
-"PO-Revision-Date: 2026-12-05 11:39+0000\n"
+"POT-Creation-Date: 2026-12-11 17:30+0000\n"
+"PO-Revision-Date: 2026-12-12 11:33+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Ukrainian <https://translate.odoo.com/projects/odoo-19-doc/"
 "finance/uk/>\n"
@@ -171,6 +171,7 @@ msgstr "Синхронізація банку, звірка та касові а
 #: ../../content/applications/finance/accounting/customer_invoices/deferred_revenues.rst:95
 #: ../../content/applications/finance/accounting/reporting.rst:5
 #: ../../content/applications/finance/accounting/reporting/budget.rst:126
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:83
 #: ../../content/applications/finance/accounting/vendor_bills/deferred_expenses.rst:95
 #: ../../content/applications/finance/fiscal_localizations/argentina.rst:241
 #: ../../content/applications/finance/fiscal_localizations/ecuador.rst:333
@@ -597,7 +598,7 @@ msgid "Depreciation schedule"
 msgstr "План амортизації"
 
 #: ../../content/applications/finance/accounting.rst:239
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:215
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:224
 #: ../../content/applications/finance/fiscal_localizations/united_arab_emirates.rst:212
 msgid "Disallowed expenses"
 msgstr "Заборонені витрати"
@@ -986,7 +987,7 @@ msgid ":doc:`bank/bank_synchronization`"
 msgstr ":doc:`bank/bank_synchronization`"
 
 #: ../../content/applications/finance/accounting/bank.rst:42
-#: ../../content/applications/finance/accounting/payments/batch.rst:164
+#: ../../content/applications/finance/accounting/payments/batch.rst:165
 msgid "Create a bank account"
 msgstr "Створіть банківський рахунок"
 
@@ -1094,8 +1095,8 @@ msgstr ":doc:`transactions`"
 #: ../../content/applications/finance/accounting/get_started/journals.rst:122
 #: ../../content/applications/finance/accounting/get_started/multi_currency.rst:13
 #: ../../content/applications/finance/accounting/get_started/tax_units.rst:22
-#: ../../content/applications/finance/accounting/payments/batch.rst:28
-#: ../../content/applications/finance/accounting/payments/batch.rst:138
+#: ../../content/applications/finance/accounting/payments/batch.rst:29
+#: ../../content/applications/finance/accounting/payments/batch.rst:139
 #: ../../content/applications/finance/accounting/payments/follow_up.rst:17
 #: ../../content/applications/finance/accounting/payments/pay_checks.rst:11
 #: ../../content/applications/finance/accounting/payments/sepa_payments.rst:44
@@ -1107,6 +1108,7 @@ msgstr ":doc:`transactions`"
 #: ../../content/applications/finance/accounting/taxes/eu_distance_selling.rst:17
 #: ../../content/applications/finance/accounting/taxes/fiscal_positions.rst:22
 #: ../../content/applications/finance/accounting/taxes/retention.rst:11
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:28
 #: ../../content/applications/finance/accounting/vendor_bills.rst:177
 #: ../../content/applications/finance/accounting/vendor_bills/assets.rst:236
 #: ../../content/applications/finance/accounting/vendor_bills/deferred_expenses.rst:29
@@ -1124,9 +1126,9 @@ msgstr ":doc:`transactions`"
 #: ../../content/applications/finance/fiscal_localizations/austria.rst:60
 #: ../../content/applications/finance/fiscal_localizations/austria.rst:179
 #: ../../content/applications/finance/fiscal_localizations/belgium.rst:59
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:373
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:569
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:739
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:382
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:578
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:748
 #: ../../content/applications/finance/fiscal_localizations/brazil.rst:212
 #: ../../content/applications/finance/fiscal_localizations/brazil.rst:473
 #: ../../content/applications/finance/fiscal_localizations/brazil.rst:666
@@ -1863,7 +1865,7 @@ msgstr "`Відповідність CDR <https://api.basiq.io/docs/cdr-complianc
 
 #: ../../content/applications/finance/accounting/bank/bank_synchronization/basiq.rst:49
 #: ../../content/applications/finance/accounting/bank/bank_synchronization/ponto.rst:53
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:579
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:588
 msgid "Connection with Odoo"
 msgstr "З'єднання з Odoo"
 
@@ -2860,7 +2862,7 @@ msgstr ""
 "кожен рік на період дії позики."
 
 #: ../../content/applications/finance/accounting/bank/reconciliation.rst:3
-#: ../../content/applications/finance/accounting/payments/batch.rst:102
+#: ../../content/applications/finance/accounting/payments/batch.rst:103
 msgid "Bank reconciliation"
 msgstr "Звірка з банком"
 
@@ -5286,7 +5288,6 @@ msgid ":doc:`payment_terms`"
 msgstr ":doc:`payment_terms`"
 
 #: ../../content/applications/finance/accounting/customer_invoices/cash_discounts.rst:22
-#: ../../content/applications/finance/accounting/payments/batch.rst:23
 msgid ":doc:`../payments`"
 msgstr ":doc:`../payments`"
 
@@ -11463,9 +11464,9 @@ msgid ""
 "Peppol Authority."
 msgstr ""
 "Формати, сумісні з Peppol: Odoo підтримує формат Peppol BIS Billing 3.0 "
-"(UBL) на основі стандарту EN 16931 і реєструє словацькі компанії за їхнім "
-":abbr:`DIČ (ідентифікаційний номер платника податків)`, як того вимагає "
-"Словацький орган Peppol."
+"(UBL) на основі стандарту EN 16931 і реєструє словацькі компанії за "
+"їхнім :abbr:`DIČ (ідентифікаційний номер платника податків)`, як того "
+"вимагає Словацький орган Peppol."
 
 #: ../../content/applications/finance/accounting/customer_invoices/electronic_invoicing/slovakia.rst:38
 msgid ""
@@ -12664,6 +12665,8 @@ msgstr ""
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:915
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:925
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:941
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:142
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:173
 #: ../../content/applications/finance/esg.rst:210
 #: ../../content/applications/finance/esg.rst:224
 #: ../../content/applications/finance/esg.rst:236
@@ -12688,6 +12691,8 @@ msgstr "Рахунок"
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:915
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:925
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:941
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:143
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:174
 #: ../../content/applications/finance/fiscal_localizations/france.rst:514
 msgid "Debit"
 msgstr "Дебет"
@@ -12708,6 +12713,8 @@ msgstr "Дебет"
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:915
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:925
 #: ../../content/applications/finance/accounting/get_started/cheat_sheet.rst:941
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:144
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:175
 #: ../../content/applications/finance/fiscal_localizations/france.rst:516
 msgid "Credit"
 msgstr "Кредит"
@@ -13082,7 +13089,7 @@ msgid "The document must not contain more than 8 physical pages."
 msgstr "Документ не повинен містити більше 8 фізичних сторінок."
 
 #: ../../content/applications/finance/accounting/customer_invoices/snailmail.rst:44
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:170
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:168
 msgid "Pricing"
 msgstr "Ціноутворення"
 
@@ -16717,6 +16724,7 @@ msgid "Profit & Loss"
 msgstr "Доходи та витрати"
 
 #: ../../content/applications/finance/accounting/get_started/chart_of_accounts.rst:87
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:145
 #: ../../content/applications/finance/fiscal_localizations/united_states.rst:363
 msgid "Income"
 msgstr "Дохід"
@@ -21629,7 +21637,11 @@ msgstr ""
 "локалізацію <../../fiscal_localizations>` вашої країни, щоб перевірити "
 "підтримувані формати."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:30
+#: ../../content/applications/finance/accounting/payments/batch.rst:23
+msgid ":doc:`../payments` :doc:`sepa_payments`"
+msgstr ":doc:`../payments` :doc:`sepa_payments`"
+
+#: ../../content/applications/finance/accounting/payments/batch.rst:31
 msgid ""
 "Make sure batch payments are enabled by opening the **Accounting** app, "
 "going to :menuselection:`Configuration --> Settings`, scrolling down to "
@@ -21641,11 +21653,11 @@ msgstr ""
 "прокрутивши вниз до розділу :guilabel:`Платежі клієнтів` та "
 "ввімкнувши :guilabel:`Пакетні платежі`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:35
+#: ../../content/applications/finance/accounting/payments/batch.rst:36
 msgid "This enables both customer *and* vendor batch payments."
 msgstr "Це вмикає пакетні платежі як для клієнтів, *так і* для постачальників."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:38
+#: ../../content/applications/finance/accounting/payments/batch.rst:39
 msgid ""
 "According to your needs, check that the following apps are installed in the "
 "**Apps** app:"
@@ -21653,32 +21665,32 @@ msgstr ""
 "Залежно від ваших потреб переконайтеся, що в додатку **Додатки** встановлено "
 "такі програми:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:40
+#: ../../content/applications/finance/accounting/payments/batch.rst:41
 msgid ":doc:`SEPA Credit Transfer <sepa_payments>`"
 msgstr ":doc:`Переказ кредитів SEPA <sepa_payments>`"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:41
+#: ../../content/applications/finance/accounting/payments/batch.rst:42
 msgid ":doc:`SEPA Direct Debit <sepa_payments>`"
 msgstr ":doc:`Пряме дебетування SEPA <sepa_payments>`"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:42
+#: ../../content/applications/finance/accounting/payments/batch.rst:43
 msgid ":doc:`SEPA Payments for Payroll <../../../hr/payroll>`"
 msgstr ":doc:`Платежі SEPA для Зарплата <../../../hr/payroll>`"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:43
+#: ../../content/applications/finance/accounting/payments/batch.rst:44
 msgid ":doc:`Payment Provider: Sepa Direct Debit <sepa_payments>`"
 msgstr ":doc:`Платіжний провайдер: пряме дебетування Sepa <sepa_payments>`"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:44
+#: ../../content/applications/finance/accounting/payments/batch.rst:45
 #: ../../content/applications/finance/fiscal_localizations/united_states.rst:80
 msgid ":ref:`NACHA Payments <l10n_us/nacha>`"
 msgstr ":ref:`Платежі NACHA <l10n_us/nacha>`"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:49
+#: ../../content/applications/finance/accounting/payments/batch.rst:50
 msgid "Batch creation"
 msgstr "Створення пакету"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:51
+#: ../../content/applications/finance/accounting/payments/batch.rst:52
 msgid ""
 "To create customer or vendor batch payments and add existing payments to "
 "them, follow these steps:"
@@ -21686,8 +21698,8 @@ msgstr ""
 "Щоб створити групові платежі клієнтів або постачальників і додати до них "
 "наявні платежі, виконайте такі дії:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:53
-#: ../../content/applications/finance/accounting/payments/batch.rst:73
+#: ../../content/applications/finance/accounting/payments/batch.rst:54
+#: ../../content/applications/finance/accounting/payments/batch.rst:74
 msgid ""
 "Make sure all payments to be included in the batch have "
 "been :ref:`registered <accounting/payments/from-invoice-bill>`."
@@ -21695,7 +21707,7 @@ msgstr ""
 "Переконайтеся, що всі платежі, які мають бути включені до партії, "
 "були :ref:`зареєстровані <accounting/payments/from-invoice-bill>`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:55
+#: ../../content/applications/finance/accounting/payments/batch.rst:56
 msgid ""
 "Open the **Accounting** app and go to :menuselection:`Customers --> Batch "
 "Payments` or :menuselection:`Vendors --> Batch payments` according to the "
@@ -21705,11 +21717,11 @@ msgstr ""
 "Групові платежі` або :menuselection:`Постачальники --> Групові платежі` "
 "відповідно до типу платежу та натисніть :guilabel:`Створити`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:58
+#: ../../content/applications/finance/accounting/payments/batch.rst:59
 msgid "Next, configure the batch payment:"
 msgstr "Далі налаштуйте груповий платіж:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:60
+#: ../../content/applications/finance/accounting/payments/batch.rst:61
 msgid ""
 ":guilabel:`Batch Type`: select whether the money is being transferred to "
 "your account (:guilabel:`Inbound`) or to someone else's account "
@@ -21718,7 +21730,7 @@ msgstr ""
 ":guilabel:`Тип групи`: укажіть, куди переказуються кошти — на ваш рахунок "
 "(:guilabel:`Вхідний`) чи на рахунок іншої особи (:guilabel:`Вихідний`)."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:62
+#: ../../content/applications/finance/accounting/payments/batch.rst:63
 msgid ""
 ":guilabel:`Bank`: the bank :doc:`journal <../get_started/journals>` to use "
 "for this batch."
@@ -21726,7 +21738,7 @@ msgstr ""
 ":guilabel:`Банк`: банківський :doc:`журнал <../get_started/journals>`, який "
 "слід використовувати для цієї групи."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:63
+#: ../../content/applications/finance/accounting/payments/batch.rst:64
 msgid ""
 ":guilabel:`Payment Method`: the payment method used for the invoices' "
 "payments. Only payments matching the payment method selected will appear."
@@ -21735,11 +21747,11 @@ msgstr ""
 "рахунків. Відображатимуться лише платежі, що відповідають обраному способу "
 "оплати."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:65
+#: ../../content/applications/finance/accounting/payments/batch.rst:66
 msgid ":guilabel:`Date`: the batch's creation date."
 msgstr ":guilabel:`Дата`: дата створення пакету."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:66
+#: ../../content/applications/finance/accounting/payments/batch.rst:67
 msgid ""
 ":guilabel:`Reference`: the reference of the batch. Leave it empty to "
 "generate it automatically."
@@ -21747,7 +21759,7 @@ msgstr ""
 ":guilabel:`Референс`: референс пакету. Залиште поле порожнім, щоб "
 "згенерувати його автоматично."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:67
+#: ../../content/applications/finance/accounting/payments/batch.rst:68
 msgid ""
 ":guilabel:`Add a line`: click it to select the payments to include in the "
 "batch."
@@ -21755,8 +21767,8 @@ msgstr ""
 ":guilabel:`Додати рядок`: натисніть, щоб вибрати платежі для включення в "
 "пакет."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:69
-#: ../../content/applications/finance/accounting/payments/batch.rst:83
+#: ../../content/applications/finance/accounting/payments/batch.rst:70
+#: ../../content/applications/finance/accounting/payments/batch.rst:84
 msgid ""
 "Once all desired payments are included, click :guilabel:`Validate` to "
 "finalize the batch."
@@ -21764,7 +21776,7 @@ msgstr ""
 "Коли всі потрібні платежі включено, натисніть :guilabel:`Підтвердити`, щоб "
 "завершити створення пакету."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:71
+#: ../../content/applications/finance/accounting/payments/batch.rst:72
 msgid ""
 "Alternatively, you can select the relevant payments and create a batch "
 "payment directly from them:"
@@ -21772,7 +21784,7 @@ msgstr ""
 "Ви також можете вибрати відповідні платежі та створити пакетний платіж "
 "безпосередньо з них:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:75
+#: ../../content/applications/finance/accounting/payments/batch.rst:76
 msgid ""
 "Open the **Accounting** app and go to :menuselection:`Customers --> "
 "Payments` or :menuselection:`Vendors --> Payments` and select all payments "
@@ -21782,7 +21794,7 @@ msgstr ""
 "Платежі` або :menuselection:`Постачальники --> Платежі` і виберіть усі "
 "платежі, які потрібно включити в пакет."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:77
+#: ../../content/applications/finance/accounting/payments/batch.rst:78
 msgid ""
 "Click :guilabel:`Create Batch`, *or* :icon:`fa-cog` :guilabel:`(Actions)`, "
 "and select :guilabel:`Create batch payment`."
@@ -21790,7 +21802,7 @@ msgstr ""
 "Натисніть :guilabel:`Створити пакет`, *або* :icon:`fa-"
 "cog` :guilabel:`(Дії)`, і виберіть :guilabel:`Створити пакетний платіж`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:79
+#: ../../content/applications/finance/accounting/payments/batch.rst:80
 msgid ""
 "In the view form, review the selected payments. If any individual payments "
 "are missing, click :guilabel:`Add a line`, then select the missing payments "
@@ -21800,7 +21812,7 @@ msgstr ""
 "бракує, натисніть :guilabel:`Додати рядок`, а потім виберіть відсутні "
 "платежі для включення в пакет."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:81
+#: ../../content/applications/finance/accounting/payments/batch.rst:82
 msgid ""
 "If you're using ISO 20022 as :guilabel:`Payment Method`, you can define the "
 "charge baring options in the :guilabel:`Charge Bearer` field."
@@ -21808,7 +21820,7 @@ msgstr ""
 "Якщо ви використовуєте ISO 20022 як :guilabel:`Спосіб оплати`, ви можете "
 "визначити параметри розподілу комісії в полі :guilabel:`Платник комісії`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:85
+#: ../../content/applications/finance/accounting/payments/batch.rst:86
 msgid ""
 "To view existing batch payments, go to :menuselection:`Customers --> Batch "
 "Payments` or :menuselection:`Vendors --> Batch Payments`."
@@ -21816,13 +21828,13 @@ msgstr ""
 "Щоб переглянути наявні пакетні платежі, перейдіть до :menuselection:`Клієнти "
 "--> Пакетні платежі` або :menuselection:`Постачальники --> Пакетні платежі`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:89
+#: ../../content/applications/finance/accounting/payments/batch.rst:90
 msgid "All payments in a batch *must* use the same payment method."
 msgstr ""
 "Усі платежі в пакеті *повинні* використовувати один і той самий спосіб "
 "оплати."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:90
+#: ../../content/applications/finance/accounting/payments/batch.rst:91
 msgid ""
 "Once validated, no additional payments can be added to a batch. You can "
 "delete the batch if necessary by clicking :icon:`fa-"
@@ -21832,7 +21844,7 @@ msgstr ""
 "ви можете видалити пакет, натиснувши :icon:`fa-cog` :guilabel:`(Дії)`, а "
 "потім :icon:`fa-trash-o` :guilabel:`(Видалити)`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:95
+#: ../../content/applications/finance/accounting/payments/batch.rst:96
 msgid ""
 "Click :icon:`fa-print` :guilabel:`Print` to download a list of the included "
 "payments."
@@ -21840,7 +21852,7 @@ msgstr ""
 "Натисніть :icon:`fa-print` :guilabel:`Друк`, щоб завантажити список "
 "включених платежів."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:96
+#: ../../content/applications/finance/accounting/payments/batch.rst:97
 msgid ""
 "To filter payments by payment method, click on the :guilabel:`Payment "
 "Method` column header during the batch payment creation step."
@@ -21848,7 +21860,7 @@ msgstr ""
 "Щоб відфільтрувати платежі за способом оплати, натисніть на заголовок "
 "стовпця :guilabel:`Спосіб оплати` на етапі створення пакетного платежу."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:104
+#: ../../content/applications/finance/accounting/payments/batch.rst:105
 msgid ""
 "Once the :doc:`bank transactions <../bank/transactions>` have been created "
 "in your database, you can :ref:`reconcile them with the batch payment "
@@ -21862,7 +21874,7 @@ msgstr ""
 msgid "Reconciling the batch payment with all its transactions"
 msgstr "Звірка пакетного платежу з усіма його операціями"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:111
+#: ../../content/applications/finance/accounting/payments/batch.rst:112
 msgid ""
 "If a specific payment could not be processed by the bank or is missing, "
 "remove the line corresponding to that payment by using the :icon:`fa-trash-"
@@ -21874,11 +21886,11 @@ msgstr ""
 "trash-o` (:guilabel:`Видалити`) перед підтвердженням звірки пакетного "
 "платежу."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:118
+#: ../../content/applications/finance/accounting/payments/batch.rst:119
 msgid "Bank accounts"
 msgstr "Банківські рахунки"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:120
+#: ../../content/applications/finance/accounting/payments/batch.rst:121
 msgid ""
 "Odoo distinguishes between :guilabel:`Banks` (the financial institution "
 "issuing the account) and :guilabel:`Bank Accounts` (the specific account "
@@ -21888,7 +21900,7 @@ msgstr ""
 "і :guilabel:`Банківські рахунки` (конкретний номер рахунку та реквізити "
 "маршрутизації)."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:123
+#: ../../content/applications/finance/accounting/payments/batch.rst:124
 msgid ""
 "You can store banking details for both your own company and "
 "your :doc:`contacts <../../../essentials/contacts>`. Odoo automatically uses "
@@ -21899,7 +21911,7 @@ msgstr ""
 "використовує цю інформацію за потреби, наприклад, під час створення файлів "
 "пакетних платежів."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:127
+#: ../../content/applications/finance/accounting/payments/batch.rst:128
 msgid ""
 "To protect your business against :ref:`phishing scams <accounting/batch/"
 "phishing>`, Odoo configures all new bank accounts as \"untrusted\" by "
@@ -21912,11 +21924,11 @@ msgstr ""
 "ви :ref:`вручну не перевірите та не підтвердите <accounting/batch/link-"
 "account-contact>` рахунок."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:132
+#: ../../content/applications/finance/accounting/payments/batch.rst:133
 msgid ":doc:`sepa_payments` :ref:`NACHA <l10n_us/nacha>`"
 msgstr ":doc:`sepa_payments` :ref:`NACHA <l10n_us/nacha>`"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:141
+#: ../../content/applications/finance/accounting/payments/batch.rst:142
 msgid ""
 "The **Contacts** app can be :ref:`installed <general/install>` from the "
 "**Apps** dashboard."
@@ -21924,7 +21936,7 @@ msgstr ""
 "Додаток **Контакти** можна :ref:`встановити <general/install>` з дашборду "
 "**Додатки**."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:143
+#: ../../content/applications/finance/accounting/payments/batch.rst:144
 msgid ""
 "To configure your banking information, open the **Contacts** app and go "
 "to :guilabel:`Configuration`. From here, you can manage :guilabel:`Banks` "
@@ -21934,11 +21946,11 @@ msgstr ""
 "та перейдіть до :guilabel:`Налаштування`. Звідси ви можете "
 "керувати :guilabel:`Банками` та :guilabel:`Банківськими рахунками`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:150
+#: ../../content/applications/finance/accounting/payments/batch.rst:151
 msgid "Create a bank"
 msgstr "Створення банку"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:152
+#: ../../content/applications/finance/accounting/payments/batch.rst:153
 msgid ""
 "Go to :menuselection:`Configuration --> Banks` and click :guilabel:`New`. "
 "Fill in the following fields:"
@@ -21946,15 +21958,15 @@ msgstr ""
 "Перейдіть до :menuselection:`Налаштування --> Банки` та "
 "натисніть :guilabel:`Створити`. Заповніть наступні поля:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:155
+#: ../../content/applications/finance/accounting/payments/batch.rst:156
 msgid ":guilabel:`Name`: The name of the bank."
 msgstr ":guilabel:`Назва`: Назва банку."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:156
+#: ../../content/applications/finance/accounting/payments/batch.rst:157
 msgid ":guilabel:`Bank Identifier Code`: The bank's SWIFT or BIC code."
 msgstr ":guilabel:`Ідентифікаційний код банку`: Код SWIFT або BIC банку."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:157
+#: ../../content/applications/finance/accounting/payments/batch.rst:158
 msgid ""
 ":guilabel:`Bank Address`: Enter the :guilabel:`Country`. "
 "The :guilabel:`Street`, :guilabel:`City`, :guilabel:`State`, "
@@ -21964,13 +21976,13 @@ msgstr ""
 "Поля :guilabel:`Вулиця`, :guilabel:`Місто`, :guilabel:`Область` "
 "та :guilabel:`Індекс` є необов'язковими."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:159
+#: ../../content/applications/finance/accounting/payments/batch.rst:160
 msgid ":guilabel:`Phone` and :guilabel:`Email`: Optional contact details."
 msgstr ""
 ":guilabel:`Телефон` та :guilabel:`Електронна пошта`: Необов'язкові контактні "
 "дані."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:167
+#: ../../content/applications/finance/accounting/payments/batch.rst:168
 msgid ""
 "**Prerequisite:** A bank account must be linked to a specific bank record. "
 "Ensure you have created the required bank using the steps above before "
@@ -21980,7 +21992,7 @@ msgstr ""
 "записом банку. Переконайтеся, що ви створили потрібний банк, виконавши "
 "наведені вище кроки, перш ніж налаштовувати банківський рахунок."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:170
+#: ../../content/applications/finance/accounting/payments/batch.rst:171
 msgid ""
 "Go to :menuselection:`Configuration --> Bank Accounts` and "
 "click :guilabel:`New`. Enter the following details:"
@@ -21988,7 +22000,7 @@ msgstr ""
 "Перейдіть до :menuselection:`Налаштування --> Банківські рахунки` та "
 "натисніть :guilabel:`Створити`. Введіть наступні дані:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:173
+#: ../../content/applications/finance/accounting/payments/batch.rst:174
 msgid ""
 ":guilabel:`Account Number`: The unique identification number for the bank "
 "account."
@@ -21996,11 +22008,11 @@ msgstr ""
 ":guilabel:`Номер рахунку`: Унікальний ідентифікаційний номер банківського "
 "рахунку."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:174
+#: ../../content/applications/finance/accounting/payments/batch.rst:175
 msgid ":guilabel:`Bank`: Select the associated bank from the drop-down menu."
 msgstr ":guilabel:`Банк`: Виберіть відповідний банк зі спадного меню."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:175
+#: ../../content/applications/finance/accounting/payments/batch.rst:176
 msgid ""
 ":guilabel:`ABA/Routing`: The American Bankers Association routing number (if "
 "applicable)."
@@ -22008,11 +22020,11 @@ msgstr ""
 ":guilabel:`ABA/Routing`: Номер маршрутизації Американської асоціації "
 "банкірів (якщо застосовно)."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:176
+#: ../../content/applications/finance/accounting/payments/batch.rst:177
 msgid ":guilabel:`Account Holder Name`: The full name of the account holder."
 msgstr ":guilabel:`Ім'я власника рахунку`: Повне ім'я власника рахунку."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:177
+#: ../../content/applications/finance/accounting/payments/batch.rst:178
 msgid ""
 ":guilabel:`Account Holder`: Select the holder's :doc:`contact <../../../"
 "essentials/contacts>` from the drop-down menu. If the contact does not exist "
@@ -22022,7 +22034,7 @@ msgstr ""
 "contacts>` власника зі спадного меню. Якщо контакт ще не існує, ви можете "
 "пов'язати його пізніше, виконавши наступні кроки."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:180
+#: ../../content/applications/finance/accounting/payments/batch.rst:181
 msgid ""
 "Toggle :guilabel:`Send Money` to mark the account as :guilabel:`Trusted`. "
 "Marking the account as :guilabel:`Trusted` will enable you to send money to "
@@ -22036,26 +22048,26 @@ msgstr ""
 "ви впевнені, що інформація введена правильно і не була надана в "
 "результаті :ref:`фішингової атаки <accounting/batch/phishing>`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:188
+#: ../../content/applications/finance/accounting/payments/batch.rst:189
 msgid "Link a bank account to a contact"
 msgstr "Прив'язати банківський рахунок до контакту"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:190
+#: ../../content/applications/finance/accounting/payments/batch.rst:191
 msgid "If you need to link an existing bank account to a contact:"
 msgstr "Якщо вам потрібно прив'язати існуючий банківський рахунок до контакту:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:192
+#: ../../content/applications/finance/accounting/payments/batch.rst:193
 msgid ""
 "Open an app with contact access (such as **Accounting** or **Contacts**)."
 msgstr ""
 "Відкрийте додаток з доступом до контактів (наприклад, **Бухгалтерія** або "
 "**Контакти**)."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:193
+#: ../../content/applications/finance/accounting/payments/batch.rst:194
 msgid "Select a contact and open the :guilabel:`Accounting` tab."
 msgstr "Виберіть контакт і відкрийте вкладку :guilabel:`Бухгалтерія`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:194
+#: ../../content/applications/finance/accounting/payments/batch.rst:195
 msgid ""
 "Click the :guilabel:`Bank accounts` field and select a bank account from the "
 "drop-down menu, or if no bank account is provided, "
@@ -22065,50 +22077,50 @@ msgstr ""
 "рахунок зі спадного меню або, якщо банківський рахунок не вказано, "
 "натисніть :guilabel:`Створити...`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:197
+#: ../../content/applications/finance/accounting/payments/batch.rst:198
 msgid "If creating a new bank account, fill out the fields:"
 msgstr "У разі створення нового банківського рахунку заповніть поля:"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:199
+#: ../../content/applications/finance/accounting/payments/batch.rst:200
 msgid ":guilabel:`Account Number`,"
 msgstr ":guilabel:`Номер рахунку`,"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:200
+#: ../../content/applications/finance/accounting/payments/batch.rst:201
 msgid ":guilabel:`Clearing Number`,"
 msgstr ":guilabel:`Кліринговий номер`,"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:201
+#: ../../content/applications/finance/accounting/payments/batch.rst:202
 msgid ":guilabel:`Account Holder`,"
 msgstr ":guilabel:`Власник рахунку`,"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:202
+#: ../../content/applications/finance/accounting/payments/batch.rst:203
 msgid ":guilabel:`Account Holder Name`,"
 msgstr ":guilabel:`Ім'я власника рахунку`,"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:203
+#: ../../content/applications/finance/accounting/payments/batch.rst:204
 msgid ":guilabel:`Bank`,"
 msgstr ":guilabel:`Банк`,"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:204
+#: ../../content/applications/finance/accounting/payments/batch.rst:205
 msgid ""
 ":guilabel:`Send Money`: Toggle to mark the account as :guilabel:`Trusted`,"
 msgstr ""
 ":guilabel:`Надіслати гроші`: увімкніть, щоб позначити рахунок "
 "як :guilabel:`Довірений`,"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:205
+#: ../../content/applications/finance/accounting/payments/batch.rst:206
 msgid ":guilabel:`Company` and :guilabel:`Currency` (if applicable)."
 msgstr ":guilabel:`Компанія` та :guilabel:`Валюта` (якщо застосовно)."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:207
+#: ../../content/applications/finance/accounting/payments/batch.rst:208
 msgid "And :guilabel:`Save`."
 msgstr "Та :guilabel:`Зберегти`."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:212
+#: ../../content/applications/finance/accounting/payments/batch.rst:213
 msgid "Phishing attacks"
 msgstr "Фішингові атаки"
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:214
+#: ../../content/applications/finance/accounting/payments/batch.rst:215
 msgid ""
 "A **phishing attack** is an online scam designed to trick individuals or "
 "companies into giving away sensitive information or money by sending out "
@@ -22121,7 +22133,7 @@ msgstr ""
 "компанії і можуть використовувати часткову інформацію, щоб надати "
 "достовірності своїм запитам."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:218
+#: ../../content/applications/finance/accounting/payments/batch.rst:219
 msgid ""
 "There are several types of phishing attacks, including **invoice fraud**. In "
 "this case, the fraudster pretends to be a genuine supplier following up on "
@@ -22134,7 +22146,7 @@ msgstr ""
 "з іншою платіжною інформацією, ніж зазвичай, і з фальшивими контактними "
 "даними."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:222
+#: ../../content/applications/finance/accounting/payments/batch.rst:223
 msgid ""
 "To protect yourself from these types of phishing attacks, remain vigilant "
 "when you receive unexpected invoices or payment requests."
@@ -22142,7 +22154,7 @@ msgstr ""
 "Щоб захистити себе від цих типів фішингових атак, будьте пильні, коли "
 "отримуєте несподівані рахунки-фактури або запити на оплату."
 
-#: ../../content/applications/finance/accounting/payments/batch.rst:226
+#: ../../content/applications/finance/accounting/payments/batch.rst:227
 msgid ""
 "In case of doubt, **we recommend contacting the vendor by phone**. Make sure "
 "to call an official phone number by searching yourself, as the URLs, email "
@@ -22413,7 +22425,7 @@ msgstr ""
 
 #: ../../content/applications/finance/accounting/payments/follow_up.rst:100
 #: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:19
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:188
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:186
 msgid ":doc:`/applications/essentials/in_app_purchase`"
 msgstr ":doc:`/applications/essentials/in_app_purchase`"
 
@@ -22463,7 +22475,7 @@ msgstr ""
 "follow_up/follow-up-report>`."
 
 #: ../../content/applications/finance/accounting/payments/follow_up.rst:125
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:144
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:147
 #: ../../content/applications/finance/accounting/taxes/eu_distance_selling.rst:52
 #: ../../content/applications/finance/fiscal_localizations/australia.rst:237
 #: ../../content/applications/finance/fiscal_localizations/belgium.rst:192
@@ -22822,6 +22834,7 @@ msgstr ""
 
 #: ../../content/applications/finance/accounting/payments/sepa_payments.rst:34
 #: ../../content/applications/finance/accounting/payments/sepa_payments.rst:151
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:298
 msgid ":doc:`batch`"
 msgstr ":doc:`batch`"
 
@@ -23395,31 +23408,87 @@ msgid "Export XML files"
 msgstr "Експорт XML-файлів"
 
 #: ../../content/applications/finance/accounting/payments/sepa_payments.rst:273
-#: ../../content/applications/finance/fiscal_localizations/switzerland.rst:99
 msgid ""
-"To generate the daily XML payment files required by your online banking "
-"portal, :ref:`create a batch payment <accounting/batch/creation>`. Odoo "
-"attaches the generated XML file directly to the chatter, where you can "
-"download it for submission to your bank."
+"To generate the XML payment file required by your online banking portal to "
+"process your vendor payments, follow the steps below. These steps are the "
+"same for every XML format available in Odoo, whether :ref:`SEPA <accounting/"
+"sepa_payments/sct>`, :ref:`ISO 20022 <accounting/sepa_payments/iso20022>`, "
+"or a country-specific :ref:`PAIN version <accounting/sepa_payments/pain>`:"
 msgstr ""
-"Щоб створити щоденні файли платежів XML, необхідні для вашого порталу онлайн-"
-"банкінгу, :ref:`створіть пакетний платіж <accounting/batch/creation>`. Odoo "
-"прикріплює згенерований XML-файл безпосередньо до чату, звідки ви можете "
-"завантажити його для подання до вашого банку."
+"Виконайте наведені нижче дії, щоб створити XML-файл платежу, необхідний "
+"вашому порталу онлайн-банкінгу для обробки платежів постачальникам. Ці кроки "
+"однакові для кожного формату XML, доступного в Odoo, — чи то :ref:`SEPA "
+"<accounting/sepa_payments/sct>`, :ref:`ISO 20022 <accounting/sepa_payments/"
+"iso20022>`, чи специфічна для країни :ref:`версія PAIN <accounting/"
+"sepa_payments/pain>`:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:277
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:279
+msgid "Go to :menuselection:`Accounting --> Vendors --> Payments`."
+msgstr "Перейдіть у :menuselection:`Бухоблік --> Постачальники --> Платежі`."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:280
+msgid "Select all payments made by SEPA during the period you want to export."
+msgstr ""
+"Виберіть усі платежі, здійснені через SEPA протягом періоду, який ви хочете "
+"експортувати."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:281
+msgid ""
+"Click :guilabel:`Create Batch` to add the selected payments to a new batch "
+"payment."
+msgstr ""
+"Натисніть :guilabel:`Створити пакет`, щоб додати вибрані платежі до нового "
+"пакетного платежу."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:282
+msgid ""
+"Review the payments included in the batch, then click :guilabel:`Validate` "
+"to confirm it."
+msgstr ""
+"Перегляньте платежі, включені до пакета, а потім натисніть "
+":guilabel:`Підтвердити`, щоб його затвердити."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:283
+msgid ""
+"The XML file is generated and attached to the batch's chatter. Download the "
+"file and upload it to your online banking portal to process the payments."
+msgstr ""
+"XML-файл буде згенеровано та прикріплено до чатера пакета. Завантажте файл і "
+"додайте його на портал онлайн-банкінгу для проведення платежів."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:287
+msgid ""
+"All payments in a batch must use the same bank journal and payment method. "
+"If you use several SEPA or ISO 20022 payment methods, create one batch per "
+"payment method."
+msgstr ""
+"Усі платежі в пакеті повинні використовувати один і той самий банківський "
+"журнал і спосіб оплати. Якщо ви використовуєте кілька способів оплати SEPA "
+"або ISO 20022, створіть окремий пакет для кожного способу оплати."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:289
 msgid ""
 "By default, the :ref:`SEPA-compliant XML files <accounting/sepa_payments/"
-"XML>` generated by Odoo use the **PAIN.001.001.09** format. If your "
-"workflows require a different format, refer to the :ref:`PAIN <accounting/"
+"XML>` generated by Odoo use the **PAIN.001.001.09** format. If your bank "
+"requires a different format, refer to the :ref:`PAIN <accounting/"
 "sepa_payments/pain>` section above."
 msgstr ""
 "За замовчуванням :ref:`XML-файли, сумісні з SEPA <accounting/sepa_payments/"
-"XML>`, створені Odoo, використовують формат **PAIN.001.001.09**. Якщо ваші "
-"робочі процеси вимагають іншого формату, зверніться до розділу :ref:`PAIN "
-"<accounting/sepa_payments/pain>` вище."
+"XML>`, які генерує Odoo, використовують формат **PAIN.001.001.09**. Якщо ваш "
+"банк вимагає інший формат, зверніться до розділу :ref:`PAIN <accounting/"
+"sepa_payments/pain>` вище."
 
-#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:282
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:294
+msgid ""
+"If you need to create the XML file again, for example after changing the "
+"PAIN version, open the batch payment and click :guilabel:`Re-generate Export "
+"File`."
+msgstr ""
+"Якщо вам потрібно створити XML-файл повторно, наприклад після зміни версії "
+"PAIN, відкрийте пакетний платіж і натисніть :guilabel:`Повторно згенерувати "
+"файл експорту`."
+
+#: ../../content/applications/finance/accounting/payments/sepa_payments.rst:299
 msgid ":doc:`../bank/bank_synchronization`"
 msgstr ":doc:`../bank/bank_synchronization`"
 
@@ -31430,7 +31499,7 @@ msgid ":doc:`avatax/avalara_portal`"
 msgstr ":doc:`avatax/avalara_portal`"
 
 #: ../../content/applications/finance/accounting/taxes/avatax.rst:439
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:258
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:266
 #: ../../content/applications/finance/accounting/taxes/avatax/avatax_use.rst:165
 msgid ""
 "`US Tax Compliance: Avatax elearning video <https://www.odoo.com/slides/"
@@ -31569,14 +31638,18 @@ msgstr ""
 
 #: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:64
 msgid ""
-":guilabel:`Customer/Vendor Code`: the customer/vendor code in Odoo (e.g. "
-"`Contact18`)."
+":guilabel:`Customer/Vendor Code`: found on the customer's :doc:`contact </"
+"applications/essentials/contacts>` form in Odoo, in the :guilabel:`Sales & "
+"Purchase` tab. The :guilabel:`Avalara Code` field (e.g., `Contact 18`) "
+"corresponds to the :guilabel:`Customer/Vendor Code`."
 msgstr ""
-":guilabel:`Customer/Vendor Code`: код клієнта/постачальника в Odoo "
-"(наприклад, `Contact18`)."
+":guilabel:`Код клієнта/постачальника`: міститься у формі :doc:`контакту </"
+"applications/essentials/contacts>` клієнта в Odoo на вкладці "
+":guilabel:`Продажі та закупівлі`. Поле :guilabel:`Код Avalara` (наприклад, "
+"`Contact 18`) відповідає значенню :guilabel:`Код клієнта/постачальника`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:65
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:108
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:68
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:111
 msgid ""
 ":guilabel:`Country`: the country this tax was calculated in; this is a text "
 "field."
@@ -31584,7 +31657,7 @@ msgstr ""
 ":guilabel:`Country`: країна, в якій було розраховано цей податок; це "
 "текстове поле."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:66
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:69
 msgid ""
 ":guilabel:`Region`: the region of the country, which varies based on "
 "the :guilabel:`Country` selection."
@@ -31592,7 +31665,7 @@ msgstr ""
 ":guilabel:`Region`: регіон країни, який змінюється залежно від "
 "вибору :guilabel:`Country`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:69
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:72
 msgid ""
 "Click :icon:`fa-plus` :guilabel:`Filters` to access the following filter "
 "conditions:"
@@ -31600,7 +31673,7 @@ msgstr ""
 "Натисніть :icon:`fa-plus` :guilabel:`Filters`, щоб отримати доступ до "
 "наступних умов фільтрації:"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:71
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:74
 msgid ""
 ":guilabel:`Document Type`: any of the following "
 "selections, :guilabel:`All`, :guilabel:`Sales Invoice`, :guilabel:`Purchase "
@@ -31614,16 +31687,16 @@ msgstr ""
 "Invoice`, :guilabel:`Inventory Transfer Outbound Invoice` "
 "або :guilabel:`Customs Invoice`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:75
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:118
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:78
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:121
 msgid ":guilabel:`Import ID`: represents the import ID of the document."
 msgstr ":guilabel:`Import ID`: представляє ідентифікатор імпорту документа."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:78
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:81
 msgid "Sort by"
 msgstr "Сортувати за"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:80
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:83
 msgid ""
 "On the :guilabel:`Transactions` page, transactions will be listed below, "
 "according to the set :ref:`avalara/portal-filter`, located in the top half "
@@ -31635,7 +31708,7 @@ msgstr ""
 "верхній половині сторінки. Наступні стовпці доступні за замовчуванням для "
 "сортування за зростанням або спаданням:"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:84
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:87
 msgid ""
 ":guilabel:`Doc Code`: either of the following options, :guilabel:`Exactly "
 "match`, :guilabel:`Starts with`, or :guilabel:`Contains`."
@@ -31643,7 +31716,7 @@ msgstr ""
 ":guilabel:`Doc Code`: будь-який з наступних варіантів: :guilabel:`Exactly "
 "match`, :guilabel:`Starts with` або :guilabel:`Contains`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:86
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:89
 msgid ""
 ":guilabel:`Doc Status`: either of the following "
 "options, :guilabel:`All`, :guilabel:`Voided`, :guilabel:`Committed`, :guilabel:`Uncommitted`, "
@@ -31653,7 +31726,7 @@ msgstr ""
 "варіантів: :guilabel:`All`, :guilabel:`Voided`, :guilabel:`Committed`, :guilabel:`Uncommitted` "
 "або :guilabel:`Locked`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:88
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:91
 msgid ""
 ":guilabel:`Cust/Vendor Code` : this is the customer/vendor code in Odoo "
 "(e.g. Contact18)."
@@ -31661,7 +31734,7 @@ msgstr ""
 ":guilabel:`Cust/Vendor Code`: це код клієнта/постачальника в Odoo "
 "(наприклад, Contact18)."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:89
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:92
 msgid ""
 ":guilabel:`Region`: this is the region of the country, this will vary based "
 "on the :guilabel:`Country` selection."
@@ -31669,13 +31742,13 @@ msgstr ""
 ":guilabel:`Region`: регіон країни, який змінюється залежно від "
 "вибору :guilabel:`Country`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:91
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:94
 msgid ""
 ":guilabel:`Amount`: the numeric amount of the total amount on the Odoo "
 "document."
 msgstr ":guilabel:`Amount`: числове значення загальної суми в документі Odoo."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:92
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:95
 msgid ":guilabel:`Tax`: the numeric amount of the tax applied to the total."
 msgstr ""
 ":guilabel:`Tax`: числове значення податку, застосованого до загальної суми."
@@ -31688,11 +31761,11 @@ msgstr ""
 "Сторінка транзакцій на порталі Avalara з виділеними параметрами фільтра та "
 "сортування."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:99
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:102
 msgid "Customize columns"
 msgstr "Налаштувати стовпці"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:101
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:104
 msgid ""
 "Additional columns can be added by clicking the :icon:`fa-"
 "cog` :guilabel:`Customize columns`. On the resulting popover window, click "
@@ -31702,21 +31775,21 @@ msgstr ""
 "cog` :guilabel:`Customize columns`. У спливаючому вікні натисніть розкривне "
 "меню для :guilabel:`column`, який потрібно змінити."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:105
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:108
 msgid ""
 "The following columns can be added for additional transactional information:"
 msgstr ""
 "Для відображення додаткової інформації про транзакції можна додати такі "
 "стовпці:"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:107
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:110
 msgid ""
 ":guilabel:`AvaTax calculated`: the amount of tax calculated by *AvaTax*."
 msgstr ""
 ":guilabel:`AvaTax calculated`: сума податку, розрахована за допомогою "
 "*AvaTax*."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:109
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:112
 msgid ""
 ":guilabel:`Cust/vendor code`: the customer/vendor code in Odoo (e.g. "
 "`Contact18`)."
@@ -31724,7 +31797,7 @@ msgstr ""
 ":guilabel:`Cust/vendor code`: код клієнта/постачальника в Odoo (наприклад, "
 "`Contact18`)."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:110
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:113
 msgid ""
 ":guilabel:`Currency`: the standardized abbreviation for the currency the "
 "amount total is in."
@@ -31732,11 +31805,11 @@ msgstr ""
 ":guilabel:`Currency`: стандартизоване скорочення валюти, в якій зазначена "
 "загальна сума."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:111
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:114
 msgid ":guilabel:`Doc date`: the document's date of creation."
 msgstr ":guilabel:`Doc date`: дата створення документа."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:112
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:115
 msgid ""
 ":guilabel:`Doc status`: any of the following "
 "options, :guilabel:`All`, :guilabel:`Voided`, :guilabel:`Committed`, :guilabel:`Uncommitted`, "
@@ -31746,7 +31819,7 @@ msgstr ""
 "варіантів: :guilabel:`All`, :guilabel:`Voided`, :guilabel:`Committed`, :guilabel:`Uncommitted` "
 "або :guilabel:`Locked`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:114
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:117
 msgid ""
 ":guilabel:`Doc type`: any of the following "
 "selections, :guilabel:`All`, :guilabel:`Sales Invoice`, :guilabel:`Purchase "
@@ -31760,13 +31833,13 @@ msgstr ""
 "Invoice`, :guilabel:`Inventory Transfer Outbound Invoice` "
 "або :guilabel:`Customs Invoice`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:119
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:122
 msgid ""
 ":guilabel:`Last modified`: timestamp of the last time the document was "
 "modified."
 msgstr ":guilabel:`Last modified`: позначка часу останньої зміни документа."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:120
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:123
 msgid ""
 ":guilabel:`Location code`: the location code used to calculate the tax, "
 "based on the delivery address."
@@ -31774,17 +31847,17 @@ msgstr ""
 ":guilabel:`Location code`: код місцезнаходження, який використовується для "
 "розрахунку податку на основі адреси доставки."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:122
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:125
 msgid ":guilabel:`PO number`: the purchase order number."
 msgstr ":guilabel:`PO number`: номер замовлення на закупівлю."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:123
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:126
 msgid ""
 ":guilabel:`Reference code`: the Odoo reference code (e.g. NV/2024/00003)"
 msgstr ""
 ":guilabel:`Reference code`: довідковий код Odoo (наприклад, NV/2024/00003)"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:124
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:127
 msgid ""
 ":guilabel:`Region`: the region of the country,which varies based on "
 "the :guilabel:`Country` selection."
@@ -31792,7 +31865,7 @@ msgstr ""
 ":guilabel:`Region`: регіон країни, який змінюється залежно від "
 "вибору :guilabel:`Country`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:126
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:129
 msgid ""
 ":guilabel:`Salesperson code`: the numeric ID of the user assigned to the "
 "sales order in Odoo."
@@ -31800,11 +31873,11 @@ msgstr ""
 ":guilabel:`Salesperson code`: числовий ідентифікатор користувача, "
 "призначеного до замовлення на продаж в Odoo."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:127
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:130
 msgid ":guilabel:`Tax date`: the month/day/year of the tax calculation."
 msgstr ":guilabel:`Tax date`: місяць/день/рік розрахунку податку."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:128
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:131
 msgid ""
 ":guilabel:`Tax override type`: where an exemption would appear, should there "
 "be none, the field populates with :guilabel:`None`."
@@ -31812,12 +31885,12 @@ msgstr ""
 ":guilabel:`Тип перевизначення податку`: у випадку відсутності пільги поле "
 "заповнюється значенням :guilabel:`Немає`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:131
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:134
 msgid "To add a new column click the :icon:`fa-plus` :guilabel:`Column`."
 msgstr ""
 "Щоб додати новий стовпець, натисніть :icon:`fa-plus` :guilabel:`Стовпець`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:134
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:137
 msgid ""
 "For more information on *AvaTax* transactions, refer to this Avalara "
 "documentation: `Transactions <https://community.avalara.com/support/s/"
@@ -31829,11 +31902,11 @@ msgstr ""
 "support/s/document-item?"
 "language=en_US&bundleId=qvv1656594440497&topicId=transactions.html&_LANG=enus>`_."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:138
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:141
 msgid "Import-export"
 msgstr "Імпорт-експорт"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:140
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:143
 msgid ""
 "While on the :ref:`avalara/portal-transactions`, click :icon:`fa-"
 "download` :guilabel:`Import transactions` or :icon:`fa-"
@@ -31844,7 +31917,7 @@ msgstr ""
 "upload` :guilabel:`Експортувати транзакції`, щоб імпортувати або "
 "експортувати транзакції."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:146
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:149
 msgid ""
 "To access reporting, navigate to the :menuselection:`Reports` link in the "
 "top menu of the Avalara management console. Next, select from one of the "
@@ -31858,7 +31931,7 @@ msgstr ""
 "транзакції`, :guilabel:`Звіти про зобов'язання та податкові декларації` "
 "або :guilabel:`Звіти про пільги`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:151
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:154
 msgid ""
 "Additionally, there is a :guilabel:`Favorites` tab and :guilabel:`Downloads` "
 "tab. The :guilabel:`Favorites` tab contains any favorited report "
@@ -31871,7 +31944,7 @@ msgstr ""
 "Avalara. Вкладка :guilabel:`Завантаження` містить список, де користувач може "
 "завантажити звіти про великі обсяги транзакцій, створені за останні 30 днів."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:156
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:159
 msgid ""
 "Make a selection for the :guilabel:`Report Category`, and "
 "the :guilabel:`Report Name`, under the :guilabel:`Select a report` section."
@@ -31879,7 +31952,7 @@ msgstr ""
 "Зробіть вибір для :guilabel:`Категорія звіту` та :guilabel:`Назва звіту` у "
 "розділі :guilabel:`Виберіть звіт`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:159
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:162
 msgid ""
 "Next, fill out the :guilabel:`Select report details` section. These options "
 "will vary based on the tab selected above."
@@ -31887,7 +31960,7 @@ msgstr ""
 "Далі заповніть розділ :guilabel:`Виберіть деталі звіту`. Ці параметри "
 "відрізнятимуться залежно від вибраної вище вкладки."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:162
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:165
 msgid ""
 "Depending on the report size, the following two options are available in the "
 "section labeled, :guilabel:`Select the approximate number of transactions "
@@ -31903,7 +31976,7 @@ msgstr ""
 "більших звітів). Виберіть один або інший залежно від обсягу транзакцій у "
 "цьому звіті."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:168
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:171
 msgid ""
 "Finally, under the section labeled, :guilabel:`Report preview and export` "
 "make a selection of the file type to download. Either a :guilabel:`.PDF` "
@@ -31915,7 +31988,7 @@ msgstr ""
 "або :guilabel:`.XLS`. Також файл можна переглянути, вибравши "
 "параметр :guilabel:`Попередній перегляд`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:172
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:175
 msgid ""
 "After making all the configurations, click :guilabel:`Create report` to "
 "download the report. Click :icon:`fa-star-o` :guilabel:`Make this report a "
@@ -31925,7 +31998,7 @@ msgstr ""
 "завантажити звіт. Натисніть :icon:`fa-star-o` :guilabel:`Додати цей звіт до "
 "обраного`, щоб зберегти конфігурацію звіту в обране користувача."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:176
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:179
 msgid ""
 "After the report is created, click :icon:`fa-download` :guilabel:`Download` "
 "to download the file to the device."
@@ -31933,7 +32006,7 @@ msgstr ""
 "Після створення звіту натисніть :icon:`fa-download` :guilabel:`Завантажити`, "
 "щоб завантажити файл на пристрій."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:180
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:183
 msgid ""
 "Select a pre-configured report from the :guilabel:`Frequently used reports` "
 "section of the reporting dashboard."
@@ -31941,7 +32014,7 @@ msgstr ""
 "Виберіть попередньо налаштований звіт із розділу :guilabel:`Часто "
 "використовувані звіти` дашборду звітності."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:183
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:186
 msgid ""
 "Access this list by clicking on the :guilabel:`Reports` option in the top "
 "menu of the Avalara management console, and scroll to the bottom of the page."
@@ -31949,7 +32022,7 @@ msgstr ""
 "Отримайте доступ до цього списку, натиснувши опцію :guilabel:`Звіти` у "
 "верхньому меню консолі керування Avalara та прокрутіть до кінця сторінки."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:187
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:190
 msgid ""
 "`See Avalara's documentation: Reports in AvaTax <https://"
 "community.avalara.com/support/s/document-item?"
@@ -31959,11 +32032,11 @@ msgstr ""
 "community.avalara.com/support/s/document-item?"
 "language=en_US&bundleId=rjq1671176624730&topicId=Reports_in_AvaTax.html&_LANG=enus>`_."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:191
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:194
 msgid "Add more jurisdictions"
 msgstr "Додавання додаткових юрисдикцій"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:193
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:196
 msgid ""
 "Additional jurisdictions (tax locations) can be added in the Avalara "
 "management console. Navigate to either Avalara's `sandbox <https://"
@@ -31977,7 +32050,7 @@ msgstr ""
 "залежатиме від типу облікового запису, встановленого в :doc:`інтеграції <../"
 "avatax>`."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:198
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:201
 msgid ""
 "Next, navigate to :menuselection:`Settings --> Where you collect tax`. "
 "Choose between the three different tabs, depending on the business need. The "
@@ -31993,7 +32066,7 @@ msgstr ""
 "plus` :guilabel:`Додати місце збору податку з продажів та використання`, щоб "
 "додати ще одне місце, де компанія збирає податок з продажів та використання."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:203
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:206
 msgid ""
 "The second option, is the :guilabel:`VAT/GST` tab where the :icon:`fa-"
 "plus` :guilabel:`Add a country or territory where you collect VAT/GST` can "
@@ -32004,7 +32077,7 @@ msgstr ""
 "plus` :guilabel:`Додати країну або територію, де ви збираєте ПДВ/GST`, щоб "
 "додати ще одну країну або територію, де компанія збирає ПДВ/GST."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:207
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:210
 msgid ""
 "Finally, on the far-right, is the :guilabel:`Customs duty` tab, where a "
 "country can be added where the company collects customs duty. Simply click "
@@ -32026,7 +32099,7 @@ msgstr ""
 "кнопкою додавання та\n"
 "вкладкою податку з продажів та використання."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:217
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:220
 msgid ""
 "`See Avalara's documentation: Add local jurisdiction taxes <https://"
 "community.avalara.com/support/s/document-item?"
@@ -32035,27 +32108,39 @@ msgstr ""
 "<https://community.avalara.com/support/s/document-item?"
 "language=en_US&bundleId=bla1700809896571_bla1700809896571&topicId=nbw1698727575499.html&_LANG=enus>`_."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:221
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:224
 msgid "Tax exemption certificate"
 msgstr "Сертифікат про звільнення від сплати податку"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:223
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:226
 msgid ""
 "Tax exemption certificates for customers can be added into the Avalara "
 "management console, so that *AvaTax* is aware of which customers may be "
-"exempt from paying certain taxes. To add an *exception certificate* navigate "
+"exempt from paying certain taxes. To add an *exemption certificate* navigate "
 "to :menuselection:`Exemptions --> Customer certificates`. From there, click "
 "on the :icon:`fa-plus` :guilabel:`Add a certificate` to configure an "
 "exemption."
 msgstr ""
-"Сертифікати звільнення від сплати податку для клієнтів можна додати до "
+"Сертифікати звільнення від сплати податків для клієнтів можна додати в "
 "консолі керування Avalara, щоб *AvaTax* знав, які клієнти можуть бути "
-"звільнені від сплати певних податків. Щоб додати *сертифікат винятку*, "
-"перейдіть до :menuselection:`Звільнення --> Сертифікати клієнтів`. Звідти "
+"звільнені від сплати певних податків. Щоб додати *сертифікат звільнення*, "
+"перейдіть до :menuselection:`Звільнення --> Сертифікати клієнтів`. Потім "
 "натисніть :icon:`fa-plus` :guilabel:`Додати сертифікат`, щоб налаштувати "
-"звільнення."
+"звільнення від сплати податку."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:229
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:232
+msgid ""
+"For *AvaTax* to recognize the delivery address of a *subsidiary company* as "
+"tax exempt, the :guilabel:`Customer Code` in *AvaTax* must match "
+"the :guilabel:`Avalara Code` recorded for the subsidiary's *parent company* "
+"in Odoo."
+msgstr ""
+"Щоб *AvaTax* розпізнав адресу доставки *дочірньої компанії* як звільнену від "
+"оподаткування, :guilabel:`Код клієнта` в *AvaTax* має збігатися зі значенням "
+":guilabel:`Код Avalara`, вказаним для *материнської компанії* цієї дочірньої "
+"компанії в Odoo."
+
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:237
 msgid ""
 "An Avalara subscription to Exemption Certificate Management (ECM) is "
 "required in order to attach certificate images, and to be ready for an "
@@ -32069,11 +32154,11 @@ msgstr ""
 "community.avalara.com/support/s/document-item?"
 "language=en_US&bundleId=hff1682048150115_hff1682048150115&topicId=fol1682356576230.html&_LANG=enus>`_."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:235
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:243
 msgid "End-of-year operations"
 msgstr "Операції на кінець року"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:237
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:245
 msgid ""
 "Avalara's services include tax return services, for when it is time to file "
 "taxes at the end of the year. To access Avalara's tax services log, into the "
@@ -32093,7 +32178,7 @@ msgstr ""
 msgid "Avalara portal with the returns shortcut highlighted."
 msgstr "Портал Avalara з виділеним ярликом декларацій."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:247
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:255
 msgid ""
 "Click :guilabel:`Get started` to begin the tax return process. For more "
 "information, refer to this Avalara documentation: `About Managed Returns "
@@ -32106,7 +32191,7 @@ msgstr ""
 "item?"
 "language=en_US&bundleId=hps1656397152776_hps1656397152776&topicId=Learn_about_Managed_Returns.html&_LANG=enus>`_."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:252
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:260
 msgid ""
 "Alternatively, click on the :menuselection:`Returns` button in the top menu "
 "of the Avalara management console."
@@ -32114,12 +32199,12 @@ msgstr ""
 "Крім того, натисніть кнопку :menuselection:`Декларації` у верхньому меню "
 "консолі керування Avalara."
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:256
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:264
 #: ../../content/applications/finance/accounting/taxes/avatax/avatax_use.rst:163
 msgid ":doc:`../avatax`"
 msgstr ":doc:`../avatax`"
 
-#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:257
+#: ../../content/applications/finance/accounting/taxes/avatax/avalara_portal.rst:265
 msgid ":doc:`avatax_use`"
 msgstr ":doc:`avatax_use`"
 
@@ -33993,6 +34078,477 @@ msgstr ""
 "випадків, коли вони мають тип :guilabel:`Fixed` :ref:`обчислення податку "
 "<taxes/computation>`."
 
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:3
+msgid "Tax on margin"
+msgstr "Податок на маржу"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:5
+msgid ""
+"In some industries, particularly those that involve buying and selling "
+"secondhand goods, it is common to pay taxes based on the profit margin of "
+"the goods that are sold."
+msgstr ""
+"У деяких галузях, зокрема пов'язаних із купівлею та продажем вживаних "
+"товарів, податки зазвичай сплачуються з маржі прибутку від проданих товарів."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "A used phone is purchased for €100."
+msgstr "Вживаний телефон придбано за 100 €."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "The used phone is then refurbished and sold for €150."
+msgstr "Потім уживаний телефон відновлюють і продають за 150 €."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "The profit is €150 - €100 = €50"
+msgstr "Прибуток становить €150 - €100 = €50"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "In a tax-on-margin scheme, the tax rate applies to this €50 margin."
+msgstr ""
+"У схемі оподаткування маржі податкова ставка застосовується до цієї маржі в "
+"розмірі 50 €."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:14
+msgid ""
+"Most companies do not want to display the tax calculation on their customer "
+"invoices because it would allow the end customer to calculate the markup "
+"they are paying and the price that the company originally paid for the "
+"item(s). It is possible to hide the tax amount on customer invoices using a "
+"custom tax record, and filtering the product margin report simplifies "
+"calculating the net VAT due for products that use a tax-on-margin scheme."
+msgstr ""
+"Більшість компаній не хочуть відображати розрахунок податку в рахунках "
+"клієнтів, оскільки це дозволило б кінцевому клієнту вирахувати націнку, яку "
+"він сплачує, та початкову ціну, за якою компанія придбала товар(и). Суму "
+"податку в рахунках клієнтів можна приховати за допомогою власного запису "
+"податку. Крім того, фільтрація звіту про маржу товарів спрощує розрахунок "
+"чистого ПДВ до сплати для товарів, до яких застосовується схема "
+"оподаткування маржі."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:21
+msgid ""
+"Some countries may have specific requirements that are not met by this "
+"simplified configuration but are still possible to fulfill with Odoo. "
+"Personalized support is available via `Success Packs <https://www.odoo.com/"
+"pricing-packs>`_ to ensure specific requirements are met."
+msgstr ""
+"У деяких країнах можуть діяти особливі вимоги, які не покриває ця спрощена "
+"конфігурація, проте їх усе одно можна виконати в Odoo. Щоб забезпечити "
+"відповідність особливим вимогам, ви можете скористатися персоналізованою "
+"підтримкою за допомогою `Success Packs <https://www.odoo.com/pricing-packs>"
+"`_."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:30
+msgid ""
+"To create the custom tax record necessary for the tax-on-margin scheme, "
+"follow these steps:"
+msgstr ""
+"Щоб створити власний запис податку, необхідний для схеми оподаткування "
+"маржі, виконайте такі дії:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:32
+msgid "Go to :menuselection:`Accounting --> Configuration --> Taxes`."
+msgstr "Перейдіть до :menuselection:`Бухгалтерія --> Налаштування --> Податки`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:33
+msgid ""
+"Create a new tax record with an appropriate name (e.g., `Margin Scheme`)."
+msgstr ""
+"Створіть новий запис податку з відповідною назвою (наприклад, `Схема маржі`)."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:34
+msgid "Set the :guilabel:`Tax Computation` to :guilabel:`Group of Taxes`."
+msgstr ""
+"Установіть для параметра :guilabel:`Розрахунок податку` значення "
+":guilabel:`Група податків`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:35
+msgid "Set the :guilabel:`Tax Type` to :guilabel:`Sales`."
+msgstr ""
+"Установіть для параметра :guilabel:`Тип податку` значення "
+":guilabel:`Продажі`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:36
+msgid "Leave the :guilabel:`Definition` tab blank."
+msgstr "Залиште вкладку :guilabel:`Визначення` порожньою."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:37
+msgid "In the :guilabel:`Advanced Options` tab:"
+msgstr "На вкладці :guilabel:`Додаткові параметри`:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:39
+msgid "Set the :guilabel:`Label on Invoices` (e.g., `VAT Margin Scheme`)."
+msgstr ""
+"Укажіть :guilabel:`Підпис у рахунках-фактурах` (наприклад, `Схема маржі ПДВ`)"
+"."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:40
+msgid ""
+"Set the :guilabel:`Legal Note` (e.g., `VAT Margin Scheme: Supply subject to "
+"the special margin scheme. VAT not deductible.`)."
+msgstr ""
+"Задайте :guilabel:`Юридична примітка` (наприклад, `Схема оподаткування маржі "
+"ПДВ: постачання підпадає під спеціальну схему оподаткування маржі. ПДВ не "
+"підлягає вирахуванню.`)."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:43
+msgid ""
+"Create an identical tax record with the :guilabel:`Tax Type` set "
+"to :guilabel:`Purchases`."
+msgstr ""
+"Створіть ідентичний запис податку, встановивши для параметра :guilabel:`Тип "
+"податку` значення :guilabel:`Закупівлі`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:46
+msgid ""
+"While taxes can be manually applied on specific sales and purchase orders, "
+"it is important to set them in the :guilabel:`Sales Taxes` "
+"and :guilabel:`Purchase Taxes` fields of the products that use a tax-on-"
+"margin scheme as it facilitates the :ref:`product margins reporting filter "
+"<margin/report>`. Sales and purchases of products without the margin scheme "
+"tax set on the product record will not appear in the filtered product margin "
+"report, which could lead to inaccurate calculations of the net VAT due."
+msgstr ""
+"Податки можна застосовувати вручну в окремих замовленнях на продаж і "
+"купівлю. Проте важливо вказати їх у полях :guilabel:`Податки з продажу` та "
+":guilabel:`Податки з купівлі` для товарів, які використовують схему "
+"оподаткування маржі, оскільки це полегшує використання :ref:`фільтра звіту "
+"про маржу товарів <margin/report>`. Продажі та закупівлі товарів без "
+"установленого в картці товару податку за схемою маржі не відображатимуться у "
+"відфільтрованому звіті про маржу товарів. Це може призвести до неточних "
+"розрахунків суми чистого ПДВ до сплати."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:54
+msgid ""
+"Because the product margins report includes all instances of these products "
+"being purchased and sold, using both a margin scheme tax and a regular VAT "
+"tax on different purchases/sales of the same product would lead to "
+"inaccurate calculations of the net VAT due."
+msgstr ""
+"Оскільки звіт про маржу товарів враховує всі випадки закупівлі та продажу "
+"цих товарів, застосування як податку за схемою оподаткування маржі, так і "
+"звичайного ПДВ до різних закупівель чи продажів одного товару призведе до "
+"неточного розрахунку суми чистого ПДВ до сплати."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:58
+msgid "Instead, create two copies of the product record:"
+msgstr "Натомість створіть дві копії картки товару:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:60
+msgid "One for margin scheme transactions"
+msgstr "Один для операцій за схемою оподаткування маржі"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:61
+msgid "One for regular VAT transactions"
+msgstr "Один для звичайних операцій із ПДВ"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:63
+msgid ""
+"To simplify tracking income and expenses related to products using the tax-"
+"on-margin scheme, :ref:`create additional income and expense accounts <chart-"
+"of-account/create>`, and set them as the income and expense accounts on "
+"those products. It is also possible to use separate sales and purchase "
+"journals to help track these transactions, but using specific accounts "
+"provides more granular detail, especially in cases where a single invoice or "
+"bill contains both products that use a regular VAT scheme and products that "
+"use a tax-on-margin scheme."
+msgstr ""
+"Щоб спростити відстеження доходів і витрат, пов'язаних із товарами за схемою "
+"оподаткування маржі, :ref:`створіть додаткові рахунки доходів і витрат "
+"<chart-of-account/create>` та вкажіть їх як рахунки доходів і витрат для цих "
+"товарів. Також для відстеження таких операцій можна використовувати окремі "
+"журнали продажів і закупівель, однак використання окремих рахунків "
+"забезпечує вищу деталізацію, особливо якщо в одному рахунку-фактурі чи "
+"рахунку постачальника поєднуються товари зі звичайною схемою ПДВ і товари зі "
+"схемою оподаткування маржі."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:73
+msgid "Purchase and sell products"
+msgstr "Купівля та продаж товарів"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:75
+msgid ""
+"Once the products have their sales/purchases taxes set to the tax-on-margin "
+"scheme, they can be purchased and sold like any other product. Their lines "
+"on quotations, sales orders, and invoices will display the "
+"tax's :guilabel:`Label on Invoices` instead of any tax amount, and the "
+"tax's :guilabel:`Legal Note` will be displayed on relevant invoices."
+msgstr ""
+"Коли для товарів установлено податки з продажу/купівлі за схемою "
+"оподаткування маржі, їх можна купувати й продавати, як будь-які інші товари. "
+"У рядках комерційних пропозицій, замовлень на продаж і рахунків-фактур "
+"замість суми податку відображатиметься :guilabel:`Позначка в рахунках` "
+"податку, а на відповідних рахунках-фактурах відображатиметься "
+":guilabel:`Юридична примітка` податку."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:85
+msgid ""
+"The :guilabel:`Product Margins` report can calculate the net margin of all "
+"sales and purchases of products that use the margin scheme tax with a simple "
+"custom filter:"
+msgstr ""
+"Звіт :guilabel:`Маржа товарів` може розрахувати чисту маржу всіх продажів і "
+"закупівель товарів, до яких застосовується податок за схемою оподаткування "
+"маржі, за допомогою простого користувацького фільтра:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:88
+msgid ""
+"Go to :menuselection:`Accounting --> Configuration --> Settings` and make "
+"sure the :guilabel:`Margin Analysis` option is enabled in "
+"the :guilabel:`Analytics` section."
+msgstr ""
+"Перейдіть до :menuselection:`Бухгалтерія --> Налаштування --> Налаштування` "
+"і переконайтеся, що параметр :guilabel:`Аналіз маржі` увімкнено в розділі "
+":guilabel:`Аналітика`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:90
+msgid "Go to :menuselection:`Accounting --> Reporting --> Product Margins`."
+msgstr ""
+"Перейдіть до :menuselection:`Бухгалтерія --> Звітність --> Маржа товарів`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:91
+msgid ""
+"Set the :guilabel:`From` and :guilabel:`To` dates to define the desired "
+"period."
+msgstr ""
+"Укажіть дати :guilabel:`З` та :guilabel:`По`, щоб визначити потрібний період."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:94
+msgid ""
+"These dates should include both the purchases and the sales of the relevant "
+"products in order to correctly display the margin."
+msgstr ""
+"Ці дати мають охоплювати як закупівлі, так і продажі відповідних товарів, "
+"щоб маржа відображалася коректно."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:97
+msgid ""
+"Set the :guilabel:`Invoice State` to determine which invoices' lines should "
+"be included in the report."
+msgstr ""
+"Укажіть :guilabel:`Стан рахунку`, щоб визначити, рядки яких рахунків "
+"потрібно включити до звіту."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:99
+msgid "Click :guilabel:`Open Margins`."
+msgstr "Натисніть :guilabel:`Відкрити маржу`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:100
+msgid ""
+"Click the :icon:`oi-search` :guilabel:`Search` bar, then "
+"select :guilabel:`Add Custom Filter` and create the following custom filter:"
+msgstr ""
+"Натисніть панель :icon:`oi-search` :guilabel:`Пошук`, виберіть "
+":guilabel:`Додати власний фільтр` і створіть такий власний фільтр:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:103
+msgid ":guilabel:`Sales Taxes = Margin Scheme`"
+msgstr ":guilabel:`Податки з продажу = Схема оподаткування маржі`"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:104
+msgid ":guilabel:`Purchase Taxes = Margin Scheme`"
+msgstr ":guilabel:`Податки на закупівлю = Схема маржі`"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:105
+msgid "Verify that the filter matches :guilabel:`any` of the rules."
+msgstr "Переконайтеся, що фільтр відповідає :guilabel:`будь-якому` з правил."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:107
+msgid "Click :guilabel:`Add` to apply the filter."
+msgstr "Натисніть :guilabel:`Додати`, щоб застосувати фільтр."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:108
+msgid ""
+"Optionally, save this search to avoid having to create the filter again:"
+msgstr "За потреби збережіть цей пошук, щоб не створювати фільтр повторно:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:110
+msgid ""
+"Click the :icon:`oi-search` :guilabel:`Search` bar, then "
+"click :guilabel:`Save current search`, enter a name, and select if the "
+"filter should be applied by default and/or shared with other users, then "
+"click :guilabel:`Save`."
+msgstr ""
+"Натисніть панель :icon:`oi-search` :guilabel:`Пошук`, а потім натисніть "
+":guilabel:`Зберегти поточний пошук`, введіть назву, виберіть, чи потрібно "
+"застосовувати фільтр за замовчуванням та/або ділитися ним з іншими "
+"користувачами, і натисніть :guilabel:`Зберегти`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:114
+msgid ""
+"Each line displays the net margin for the line's product, and the total net "
+"margin for all products is displayed at the bottom of the report."
+msgstr ""
+"У кожному рядку відображається чиста маржа для товару в цьому рядку, а "
+"загальна чиста маржа для всіх товарів відображається внизу звіту."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:118
+msgid ""
+"Because the product margins report sums all margins for the determined "
+"period, no adjustments are needed to account for purchasing a component that "
+"is used in the bill of materials of a finished product that is then sold."
+msgstr ""
+"Оскільки звіт про маржинальність товарів підсумовує всю маржу за визначений "
+"період, не потрібно вносити жодних коригувань для врахування купівлі "
+"компонента, який використовується у специфікації готового товару, що потім "
+"продається."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:125
+msgid "Register VAT amount due"
+msgstr "Зареєструвати суму ПДВ до сплати"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:127
+msgid ""
+"To apply a tax on margin requires a journal entry with the VAT rate that "
+"should be applied. Create a miscellaneous journal entry at the end of each "
+"period to record the VAT obligations. The details of this journal entry vary "
+"based on the fiscal localization and the details of the situation."
+msgstr ""
+"Для застосування податку на маржу потрібен запис журналу зі ставкою ПДВ, яка "
+"має застосовуватися. Створіть інший запис журналу наприкінці кожного "
+"періоду, щоб зафіксувати зобов'язання з ПДВ. Деталі цього запису журналу "
+"залежать від фіскальної локалізації та особливостей ситуації."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:131
+msgid ""
+"Generally, the entry should debit the income account that was used when "
+"selling these products since the amounts on the invoices included tax, but "
+"tax amounts should not be recorded in income accounts. The entry should then "
+"balance that debit amount with credits that record the tax payable, net "
+"income, and cost."
+msgstr ""
+"Зазвичай запис має дебетувати рахунок доходів, який використовувався під час "
+"продажу цих товарів, оскільки суми в рахунках-фактурах містили податок, але "
+"суми податку не повинні відображатися на рахунках доходів. Потім запис має "
+"збалансувати цю дебетову суму кредитами, які фіксують податок до сплати, "
+"чистий дохід і собівартість."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:136
+msgid ""
+"Go to :menuselection:`Accounting --> Accounting --> Journal Entries`, and "
+"click :guilabel:`New`."
+msgstr ""
+"Перейдіть у :menuselection:`Бухоблік --> Бухоблік --> Записи журналу` і "
+"натисніть :guilabel:`Створити`."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:137
+msgid ""
+"Add the following lines using amounts from the :ref:`product margins report "
+"<margin/report>`:"
+msgstr ""
+"Додайте наведені нижче рядки, використовуючи суми зі :ref:`звіту про маржу "
+"товарів <margin/report>`:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:146
+msgid "Total :guilabel:`Turnover`"
+msgstr "Загальний :guilabel:`Оборот`"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:148
+msgid "Tax/VAT payable"
+msgstr "Податок/ПДВ до сплати"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:150
+msgid ""
+":guilabel:`Total Margin` multiplied by the tax rate *included*, for "
+"example, :math:`\\frac{21}{121}` for a 21% tax rate"
+msgstr ""
+":guilabel:`Загальна маржа`, помножена на *включену* ставку податку, "
+"наприклад, :math:`\\frac{21}{121}` для ставки податку 21%"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:152
+msgid "Net income"
+msgstr "Чистий дохід"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:154
+msgid ":guilabel:`Total Margin` minus the previous line"
+msgstr ":guilabel:`Загальна маржа` мінус попередній рядок"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:155
+msgid "VAT-exempt sales margin"
+msgstr "Маржа з продажів, звільнена від ПДВ"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:157
+msgid ":guilabel:`Total Cost`"
+msgstr ":guilabel:`Загальна вартість`"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:159
+msgid ""
+"If your fiscal localization uses tax grids, manually add the appropriate tax "
+"grids to each line."
+msgstr ""
+"Якщо у вашій фіскальній локалізації використовуються податкові сітки, вручну "
+"додайте відповідні податкові сітки до кожного рядка."
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:162
+msgid ""
+"The following journal entry is an example of a journal entry in a Belgian "
+"company that has the following data from its product margins report:"
+msgstr ""
+"Нижче наведено приклад запису журналу для бельгійської компанії з такими "
+"даними зі звіту про маржу товарів:"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "Turnover: €150"
+msgstr "Оборот: €150"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "Total Cost: €100"
+msgstr "Загальна вартість: 100 €"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:0
+msgid "Total Margin: €50"
+msgstr "Загальна маржа: €50"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:176
+msgid "Tax grid"
+msgstr "Податкова сітка"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:177
+msgid "700000 Sales"
+msgstr "700000 Продажі"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:178
+msgid "€150"
+msgstr "€150"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:181
+msgid "451000 VAT Payable"
+msgstr "451000 ПДВ до сплати"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:183
+msgid ":math:`50 \\times \\frac{21}{121} = \\text{€} 8.68`"
+msgstr ":math:`50 \\times \\frac{21}{121} = \\text{€} 8.68`"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:184
+#: ../../content/applications/finance/fiscal_localizations/france.rst:492
+msgid "03"
+msgstr "03"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:185
+msgid "700010 Net Sales"
+msgstr "700010 Чистий обсяг продажів"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:187
+msgid ":math:`50 - 8.68 = \\text{€} 41.32`"
+msgstr ":math:`50 - 8.68 = \\text{€} 41.32`"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:188
+msgid "54"
+msgstr "54"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:189
+msgid "700020 VAT-Exempt Sales Margin"
+msgstr "700020 Маржа з продажів, звільнена від ПДВ"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:191
+msgid "€100"
+msgstr "100 €"
+
+#: ../../content/applications/finance/accounting/taxes/tax_on_margin.rst:192
+msgid "00"
+msgstr "00"
+
 #: ../../content/applications/finance/accounting/taxes/vat_verification.rst:3
 msgid "VAT numbers verification (VIES)"
 msgstr "Перевірка номерів ПДВ (VIES)"
@@ -34370,7 +34926,7 @@ msgstr ""
 "однаковий :guilabel:`Номер рахунку`."
 
 #: ../../content/applications/finance/accounting/vendor_bills.rst:108
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:155
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:153
 msgid "Purchase order matching"
 msgstr "Зіставлення замовлення на покупку"
 
@@ -36176,18 +36732,17 @@ msgstr "Потім натисніть :guilabel:`Підтвердити`, щоб
 
 #: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:134
 msgid ""
-"Once a document has been digitized, the :guilabel:`Vendor` field remains "
-"empty if the vendor doesn't exist in the database. To add it, click "
-"the :icon:`fa-caret-down` :guilabel:`(down arrow)` in the :guilabel:`Vendor` "
-"field; the vendor name appears highlighted in the document preview on the "
-"right. Click it to open a new vendor form with the name pre-filled."
+"Once a document has been digitized, if the vendor does not yet exist in the "
+"database but the OCR identified a VAT number in the document, the vendor can "
+"be created using the :doc:`partner autocomplete feature </applications/sales/"
+"crm/optimize/partner_autocomplete>`, which requires :doc:`IAP credits </"
+"applications/essentials/in_app_purchase>`."
 msgstr ""
-"Після цифровізації документа поле :guilabel:`Постачальник` залишається "
-"порожнім, якщо постачальник не існує в базі даних. Щоб додати його, "
-"натисніть :icon:`fa-caret-down` :guilabel:`(стрілка вниз)` у "
-"полі :guilabel:`Постачальник`; назва постачальника з'явиться виділеною в "
-"попередньому перегляді документа праворуч. Натисніть її, щоб відкрити нову "
-"форму постачальника з попередньо заповненою назвою."
+"Після оцифрування документа, якщо постачальника ще немає в базі даних, але "
+"система OCR розпізнала номер ПДВ у документі, постачальника можна створити "
+"за допомогою :doc:`функції автозаповнення партнера </applications/sales/crm/"
+"optimize/partner_autocomplete>`, для якої потрібні :doc:`кредити IAP </"
+"applications/essentials/in_app_purchase>`."
 
 #: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:140
 msgid "The following vendor bill fields are recognized by OCR:"
@@ -36209,21 +36764,17 @@ msgstr ""
 
 #: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:146
 msgid ""
-"From the :guilabel:`Invoices Lines` tab: :guilabel:`Product` description/"
+"From the :guilabel:`Invoice Lines` tab: :guilabel:`Product` description/"
 "label, :guilabel:`Quantity`, unit :guilabel:`Price`, :guilabel:`Taxes` (if "
-"the :ref:`tax is activated <taxes/list_activation>`; this field is not "
-"recognized by OCR for the :doc:`Indian localization <../../"
-"fiscal_localizations/india>`), :guilabel:`Untaxed Amount`, "
-"and :guilabel:`Total`."
+"the :ref:`tax is activated <taxes/list_activation>`), :guilabel:`Untaxed "
+"Amount`, and :guilabel:`Total`."
 msgstr ""
-"З вкладки :guilabel:`Рядки рахунків`: опис/"
-"назва :guilabel:`Товару`, :guilabel:`Кількість`, "
-"одинична :guilabel:`Ціна`, :guilabel:`Податки` (якщо :ref:`податок "
-"активовано <taxes/list_activation>`; це поле не розпізнається OCR "
-"для :doc:`індійської локалізації <../../fiscal_localizations/"
-"india>`), :guilabel:`Сума без податку` та :guilabel:`Усього`."
+"На вкладці :guilabel:`Рядки рахунка`: опис/мітка поля :guilabel:`Товар`, "
+":guilabel:`Кількість`, :guilabel:`Ціна` за одиницю, :guilabel:`Податки` "
+"(якщо :ref:`податок активовано <taxes/list_activation>`), :guilabel:`Сума "
+"без податків` та :guilabel:`Усього`."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:157
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:155
 msgid ""
 "When a digitized vendor bill is recognized by :abbr:`OCR (optical character "
 "recognition)`, Odoo searches the database for a matching purchase order. If "
@@ -36236,7 +36787,7 @@ msgstr ""
 "постачальника можна вручну :ref:`зіставити з наявними відкритими рядками "
 "замовлення на купівлю <accounting/vendor_bills/vendor-bills-matching-po>`."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:163
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:161
 msgid ""
 "Electronic vendor bills with embedded XML ensure more accurate and efficient "
 "processing."
@@ -36244,7 +36795,7 @@ msgstr ""
 "Електронні рахунки постачальників із вбудованим XML забезпечують точнішу та "
 "ефективнішу обробку."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:164
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:162
 msgid ""
 "Alternatively, the :ref:`Auto-complete <accounting/vendor_bills/bill-"
 "completion>` feature can transfer information from the purchase order to the "
@@ -36254,7 +36805,7 @@ msgstr ""
 "completion>` може передавати інформацію із замовлення на закупівлю до "
 "рахунка постачальника без використання OCR."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:172
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:170
 msgid ""
 "The document digitization feature is an In-App Purchase (IAP) service "
 "requiring prepaid credits. Digitizing one document uses one credit."
@@ -36263,7 +36814,7 @@ msgstr ""
 "(IAP), яка потребує передплачених кредитів. Цифровізація одного документа "
 "використовує один credit."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:175
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:173
 msgid ""
 "To buy credits, :ref:`go to the Settings app <iap/buying_credits>` "
 "or :menuselection:`Accounting --> Configuration --> Settings`, navigate to "
@@ -36274,7 +36825,7 @@ msgstr ""
 "Налаштування`, перейдіть до розділу :guilabel:`Цифровізація` і "
 "натисніть :guilabel:`Придбати кредити`."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:180
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:178
 msgid ""
 "Odoo Enterprise users with a valid subscription get free credits to test IAP "
 "features before purchasing more credits for the database. This includes demo/"
@@ -36285,7 +36836,7 @@ msgstr ""
 "даних. Це включає демонстраційні/навчальні бази даних, освітні бази даних та "
 "бази даних з одним безплатним застосунком."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:183
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:181
 msgid ""
 "XML files don't require OCR credits because they contain structured data "
 "that can be processed directly, without OCR."
@@ -36293,7 +36844,7 @@ msgstr ""
 "XML-файли не потребують кредитів OCR, оскільки містять структуровані дані, "
 "які можна обробляти безпосередньо, без OCR."
 
-#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:187
+#: ../../content/applications/finance/accounting/vendor_bills/invoice_digitization.rst:185
 msgid ""
 "`Odoo In-App Purchase Privacy Policy <https://iap.odoo.com/"
 "privacy#header_6>`_"
@@ -46089,35 +46640,62 @@ msgstr ""
 msgid ":ref:`Vehicle models <fleet/models>`"
 msgstr ":ref:`Моделі транспортних засобів <fleet/models>`"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:194
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:195
+msgid ""
+":doc:`Install <../../general/apps_modules>` the :guilabel:`Belgian Standard "
+"Audit File for Tax` (l10n_be_saft) module to enable **SAF-T** reporting. "
+"Then, go to :menuselection:`Accounting --> Reporting --> General Ledger`, "
+"click the :icon:`fa-cog` :guilabel:`(cog)` button, and select :guilabel:`SAF-"
+"T` to export the XML file."
+msgstr ""
+":doc:`Встановіть <../../general/apps_modules>` модуль "
+":guilabel:`Бельгійський стандартний аудиторський файл для податкової "
+"звітності` (l10n_be_saft), щоб увімкнути звітність **SAF-T**. Потім "
+"перейдіть до :menuselection:`Бухгалтерія --> Звітність --> Головна книга`, "
+"натисніть кнопку :icon:`fa-cog` :guilabel:`(шестірня)` і виберіть "
+":guilabel:`SAF-T`, щоб експортувати файл XML."
+
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:199
+msgid ""
+"Odoo does not submit SAF-T reports automatically. You must download and send "
+"the file to the Belgian authorities upon request."
+msgstr ""
+"Odoo не надсилає звіти SAF-T автоматично. Ви маєте завантажити файл і "
+"надіслати його до бельгійських органів влади на їхній запит."
+
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:202
 msgid "Here is the list of Belgian-specific reports available:"
 msgstr "Ось список доступних специфічних для Бельгії звітів:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:196
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:204
 msgid "Balance sheet;"
 msgstr "Баланс;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:197
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:205
 msgid "Profit & loss;"
 msgstr "Прибутки та збитки;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:198
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:206
 msgid "Tax report;"
 msgstr "Податковий звіт;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:199
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:207
 msgid "Partner VAT Listing;"
 msgstr "Перелік ПДВ партнерів;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:200
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:208
 msgid "EC Sales List;"
 msgstr "Перелік продажів ЄС;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:201
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:209
+msgid "SAF-T;"
+msgstr "SAF-T;"
+
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:210
 msgid "Intrastat."
 msgstr "Intrastat."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:203
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:212
 msgid ""
 "You can access Belgian-specific versions of reports by clicking on the "
 "**book** icon when on a report and selecting its Belgian version: **(BE)**."
@@ -46129,12 +46707,12 @@ msgstr ""
 msgid "Belgian version of reports"
 msgstr "Бельгійська версія звітів"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:210
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:219
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:116
 msgid ":doc:`../accounting/reporting`"
 msgstr ":doc:`../accounting/reporting`"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:217
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:226
 msgid ""
 "Disallowed expenses are business costs that are not fully tax-deductible. "
 "While they count as business expenses in your accounting, tax laws do not "
@@ -46145,7 +46723,7 @@ msgstr ""
 "податкове законодавство не дозволяє використовувати їх для зменшення "
 "оподатковуваного доходу."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:221
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:230
 msgid ""
 "The **Fiscal Report** tracks disallowed expenses and is available by opening "
 "the **Accounting** app and going to :menuselection:`Reporting --> Fiscal "
@@ -46157,7 +46735,7 @@ msgstr ""
 "--> Фіскальний звіт`. Цей звіт надає фінансові результати в режимі реального "
 "часу та дозволяє періодичні коригування."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:225
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:234
 msgid ""
 "The report is generated based on **fiscal categories**, which can be managed "
 "by opening the **Accounting** app, activating the :ref:`developer mode "
@@ -46175,7 +46753,7 @@ msgstr ""
 "містять ставок. Натомість категорії пов'язані з рахунками через "
 "поле :guilabel:`Пов'язані рахунки`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:232
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:241
 msgid ""
 "If the **Fleet** app is installed, check the :guilabel:`Requires a Vehicle` "
 "box where applicable. This makes selecting a vehicle mandatory when logging "
@@ -46186,7 +46764,7 @@ msgstr ""
 "вибір транспортного засобу обов'язковим під час реєстрації рахунка-фактури "
 "постачальника."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:234
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:243
 msgid ""
 "In a multi-company environment, you can restrict the category to a specific "
 "company by selecting it from the :guilabel:`Company` dropdown menu."
@@ -46194,7 +46772,7 @@ msgstr ""
 "У середовищі з кількома компаніями ви можете обмежити категорію певною "
 "компанією, вибравши її зі спадного меню :guilabel:`Компанія`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:239
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:248
 msgid ""
 "To set a rate on an account, open the **Accounting** app and go "
 "to :menuselection:`Configuration --> Chart of Accounts` and open the account "
@@ -46208,7 +46786,7 @@ msgstr ""
 "ставки` натисніть :guilabel:`Додати рядок` та введіть :guilabel:`Дата "
 "початку` і :guilabel:`Фіскальна ставка (%)`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:244
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:253
 msgid ""
 "Thereafter, whenever an expense is recorded using this account, the "
 "disallowed expense amount is automatically calculated based on the rate "
@@ -46218,7 +46796,7 @@ msgstr ""
 "неприпустимих витрат автоматично обчислюється на основі ставки, зазначеної "
 "на вкладці :guilabel:`Фіскальні ставки`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:248
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:257
 msgid ""
 "You can add multiple rates for different dates. The system will "
 "automatically apply the correct rate based on the date the expense is "
@@ -46227,11 +46805,11 @@ msgstr ""
 "Ви можете додати кілька ставок для різних дат. Система автоматично застосує "
 "правильну ставку на основі дати реєстрації витрати."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:254
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:263
 msgid "Restaurant expenses"
 msgstr "Витрати на ресторани"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:256
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:265
 msgid ""
 "**Restaurant** expenses are 69% deductible. To configure this, create a "
 "new :guilabel:`Fiscal Category`, specify its :guilabel:`Related Account(s)`, "
@@ -46243,11 +46821,11 @@ msgstr ""
 "рахунки`, а потім встановіть відповідні :ref:`фіскальні ставки <belgium/set-"
 "fiscal-rate>` на відповідних пов'язаних рахунках."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:263
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:272
 msgid "Vehicle expenses: vehicle split"
 msgstr "Витрати на транспортні засоби: розподіл за транспортними засобами"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:265
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:274
 msgid ""
 "The :ref:`deductibility percentage <belgium/vehicle-tax-deductibility>` "
 "varies and must be defined individually for each vehicle in Odoo. To do "
@@ -46270,7 +46848,7 @@ msgstr ""
 "від відсотка відрахування для кожного транспортного засобу, витрати на всі "
 "автомобілі реєструються під одним і тим самим рахунком в Odoo."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:273
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:282
 msgid ""
 "When creating a vendor bill for vehicle expenses, you can link each expense "
 "line to a specific vehicle by filling in the :guilabel:`Vehicle` column "
@@ -46289,7 +46867,7 @@ msgstr ""
 msgid "Disallowed expenses of car bill"
 msgstr "Неприпустимі витрати рахунка за автомобіль"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:281
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:290
 msgid ""
 "To view the specific rates and disallowed amounts calculated for each "
 "vehicle in the **Fiscal Report**, enable the :guilabel:`Vehicle Split` "
@@ -46304,15 +46882,15 @@ msgstr ""
 msgid "Disallowed expenses for vehicles in fiscal report"
 msgstr "Неприпустимі витрати на транспортні засоби у фіскальному звіті"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:291
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:300
 msgid "Fee form 281.50 and form 325"
 msgstr "Форма комісії 281.50 та форма 325"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:296
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:305
 msgid "Fee form 281.50"
 msgstr "Форма комісії 281.50"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:298
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:307
 msgid ""
 "Annually, a **281.50 fee form** must be reported to the fiscal authorities. "
 "To do so, the tag `281.50` must be added on the **contact form** of the "
@@ -46332,7 +46910,7 @@ msgstr ""
 msgid "add the tag 281.50 on a contact form"
 msgstr "додайте тег 281.50 у формі контакту"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:307
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:316
 msgid ""
 "Make sure the **street, zip code, country**, and **VAT number** are also "
 "informed on the **Contact form**."
@@ -46340,7 +46918,7 @@ msgstr ""
 "Переконайтеся, що **вулиця, поштовий індекс, країна** та **номер ПДВ** також "
 "вказані у **формі контакту**."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:310
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:319
 msgid ""
 "Then, depending on the nature of the expense, add the corresponding `281.50` "
 "tag on the impact accounts. To do so, go to :menuselection:`Accounting --> "
@@ -46356,11 +46934,11 @@ msgstr ""
 "відповідні рахунки, наприклад, :guilabel:`281.50 - Комісії`, залежно від "
 "характеру витрат."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:318
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:327
 msgid "Form 325"
 msgstr "Форма 325"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:320
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:329
 msgid ""
 "You can create a **325 form** by going to :menuselection:`Accounting --> "
 "Reporting --> Belgium: Create 325 form`. A new page pops up: select the "
@@ -46378,15 +46956,15 @@ msgstr ""
 msgid "Add the tag 281-50 on a contact form"
 msgstr "Додайте тег 281-50 у формі контакту"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:331
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:340
 msgid "CODA and SODA statements"
 msgstr "Виписки CODA та SODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:336
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:345
 msgid "CODA"
 msgstr "CODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:338
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:347
 msgid ""
 "**CODA** is an electronic XML format used to import Belgian bank statements. "
 "You can download CODA files from your bank and import them directly into "
@@ -46403,15 +46981,15 @@ msgstr ""
 msgid "Import CODA files"
 msgstr "Імпорт файлів CODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:346
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:355
 msgid ":ref:`Import bank files <accounting/transactions/import>`"
 msgstr ":ref:`Імпорт банківських файлів <accounting/transactions/import>`"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:351
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:360
 msgid "SODA"
 msgstr "SODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:353
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:362
 msgid ""
 "**SODA** is an electronic XML format used to import accounting entries "
 "related to salaries. SODA files can be imported into the journal you use to "
@@ -46424,7 +47002,7 @@ msgstr ""
 "перейшовши на **дашборд** бухгалтерії та натиснувши :guilabel:`Завантажити` "
 "у відповідній картці журналу."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:357
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:366
 msgid ""
 "Once your **SODA** files are imported, the entries are created automatically "
 "in your salary journal."
@@ -46436,11 +47014,11 @@ msgstr ""
 msgid "Import SODA files"
 msgstr "Імпорт файлів SODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:365
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:374
 msgid "CodaBox"
 msgstr "CodaBox"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:367
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:376
 msgid ""
 "**CodaBox** is a service that allows Belgian companies and accounting firms "
 "to access bank information and statements. Odoo provides a way to import "
@@ -46450,7 +47028,7 @@ msgstr ""
 "бухгалтерським фірмам отримувати доступ до банківської інформації та "
 "виписок. Odoo надає можливість імпортувати такі виписки автоматично."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:375
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:384
 msgid ""
 "To configure and use Codabox, first :ref:`install <general/install>` "
 "the :guilabel:`CodaBox` module."
@@ -46458,15 +47036,15 @@ msgstr ""
 "Щоб налаштувати та використовувати Codabox, спочатку :ref:`встановіть "
 "<general/install>` модуль :guilabel:`CodaBox`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:380
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:389
 msgid "Configure the Connection"
 msgstr "Налаштування підключення"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:384
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:393
 msgid "For companies"
 msgstr "Для компаній"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:387
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:396
 msgid ""
 "Make sure the :doc:`company settings </applications/general/companies>` are "
 "correctly configured, i.e., the country is set to :guilabel:`Belgium` and "
@@ -46477,8 +47055,8 @@ msgstr ""
 "як :guilabel:`Бельгія`, а поле :guilabel:`Податковий номер` "
 "або :guilabel:`Ідентифікатор компанії` заповнено."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:391
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:420
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:400
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:429
 msgid ""
 "Go to :menuselection:`Accounting --> Configuration --> Settings`, then go to "
 "the :guilabel:`CodaBox & SODA` section."
@@ -46486,7 +47064,7 @@ msgstr ""
 "Перейдіть до :menuselection:`Облік --> Налаштування --> Параметри`, потім "
 "перейдіть до розділу :guilabel:`CodaBox і SODA`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:393
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:402
 msgid ""
 "Click on :guilabel:`Manage Connection` to open the connection wizard, which "
 "shows the :guilabel:`Company VAT/ID` number that will be used for the "
@@ -46496,7 +47074,7 @@ msgstr ""
 "який показує номер :guilabel:`ПДВ/ідентифікатор компанії`, що буде "
 "використано для з'єднання."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:395
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:404
 msgid ""
 "If this is your **first connection**, click on :guilabel:`Create "
 "connection`. The wizard confirms that the connection has been created on "
@@ -46508,7 +47086,7 @@ msgstr ""
 "Odoo**. Виконайте кроки для підтвердження з'єднання також **на стороні "
 "CodaBox**."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:399
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:408
 msgid ""
 "If this is **not your first connection**, the :guilabel:`Password` provided "
 "by Odoo during the first connection will be requested to create a new "
@@ -46517,7 +47095,7 @@ msgstr ""
 "Якщо це **не ваше перше підключення**, буде потрібен :guilabel:`Пароль`, "
 "наданий Odoo під час першого підключення, щоб створити нове з'єднання."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:403
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:412
 msgid ""
 "This :guilabel:`Password` is unique to Odoo and must be stored securely on "
 "your side."
@@ -46525,11 +47103,11 @@ msgstr ""
 "Цей :guilabel:`Пароль` є унікальним для Odoo і має бути збережений безпечно "
 "з вашого боку."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:406
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:415
 msgid "For accounting firms"
 msgstr "Для бухгалтерських фірм"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:408
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:417
 msgid ""
 "Accounting firms must manage their clients on separate databases and "
 "configure them individually to avoid mixing up their data. The connection "
@@ -46544,7 +47122,7 @@ msgstr ""
 "вашого клієнта *Компанією*, а вашу бухгалтерську фірму — *Бухгалтерською "
 "фірмою*."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:415
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:424
 msgid ""
 "Make sure the :doc:`company settings </applications/general/companies>` are "
 "correctly configured, i.e., the country is set to :guilabel:`Belgium`, "
@@ -46559,7 +47137,7 @@ msgstr ""
 "заповнені, а також :guilabel:`Податковий номер` :guilabel:`Бухгалтерської "
 "фірми`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:422
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:431
 msgid ""
 "Click on :guilabel:`Manage Connection` to open the connection wizard, which "
 "shows the :guilabel:`Accounting Firm VAT` number and the :guilabel:`Company "
@@ -46570,7 +47148,7 @@ msgstr ""
 "номер :guilabel:`ПДВ/ідентифікатор компанії`, що будуть використані для "
 "з'єднання."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:425
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:434
 msgid ""
 "If this is your **first connection**, click on :guilabel:`Create "
 "connection`. The wizard confirms that the connection has been created on "
@@ -46582,7 +47160,7 @@ msgstr ""
 "Odoo**. Виконайте кроки для підтвердження з'єднання також **на стороні "
 "CodaBox**."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:429
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:438
 msgid ""
 "If this is **not your first connection**, the :guilabel:`Accounting Firm "
 "Password` provided by Odoo during the first connection will be requested to "
@@ -46592,7 +47170,7 @@ msgstr ""
 "бухгалтерської фірми`, наданий Odoo під час першого підключення, щоб "
 "створити нове з'єднання."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:433
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:442
 msgid ""
 "This :guilabel:`Accounting Firm Password` is unique to Odoo and must be "
 "stored securely on your side."
@@ -46600,29 +47178,29 @@ msgstr ""
 "Цей :guilabel:`Пароль бухгалтерської фірми` є унікальним для Odoo і має бути "
 "збережений безпечно з вашого боку."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:436
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:445
 msgid ""
 "The :guilabel:`Status` should have now switched to :guilabel:`Connected`."
 msgstr ":guilabel:`Статус` тепер має змінитися на :guilabel:`Підключено`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:441
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:450
 msgid "Configure the journals"
 msgstr "Налаштувати журнали"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:445
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:479
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:454
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:488
 msgid "For CODA files"
 msgstr "Для файлів CODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:447
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:456
 msgid ":doc:`Create a new bank journal <../accounting/bank>`."
 msgstr ":doc:`Створіть новий банківський журнал <../accounting/bank>`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:448
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:457
 msgid "Set the right IBAN in the :guilabel:`Account Number` field."
 msgstr "Встановіть правильний IBAN у полі :guilabel:`Номер рахунку`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:449
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:458
 msgid ""
 "Select :guilabel:`CodaBox synchronization` as the :guilabel:`Bank Feed`."
 msgstr ""
@@ -46632,7 +47210,7 @@ msgstr ""
 msgid "Configuration of a CODA journal."
 msgstr "Налаштування журналу CODA."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:456
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:465
 msgid ""
 "When working with bank transactions that use different currencies, it is "
 "recommended to create multiple journals with the same bank account but "
@@ -46642,16 +47220,16 @@ msgstr ""
 "рекомендується створити кілька журналів з однаковим банківським рахунком, "
 "але різними валютами."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:459
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:485
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:468
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:494
 msgid "For SODA files"
 msgstr "Для файлів SODA"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:461
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:470
 msgid "Create a new miscellaneous journal."
 msgstr "Створіть новий журнал різних операцій."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:462
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:471
 msgid ""
 "Go to :menuselection:`Accounting --> Configuration --> Settings`, then go to "
 "the :guilabel:`CodaBox` section."
@@ -46659,7 +47237,7 @@ msgstr ""
 "Перейдіть до :menuselection:`Облік --> Налаштування --> Параметри`, потім "
 "перейдіть до розділу :guilabel:`CodaBox`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:464
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:473
 msgid "Select the journal you just created in the SODA journal field."
 msgstr "Виберіть щойно створений журнал у полі журналу SODA."
 
@@ -46667,17 +47245,17 @@ msgstr "Виберіть щойно створений журнал у полі 
 msgid "Configuration of a SODA journal."
 msgstr "Налаштування журналу SODA."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:473
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:618
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:482
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:627
 msgid "Synchronization"
 msgstr "Синхронізація"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:475
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:484
 msgid ""
 "Once the connection is established, Odoo can be synchronized with CodaBox."
 msgstr "Після встановлення з'єднання Odoo можна синхронізувати з CodaBox."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:481
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:490
 msgid ""
 "CODA files are automatically imported from CodaBox every 12 hours. You do "
 "not have to do anything. However, if you wish, it can also be done manually, "
@@ -46687,7 +47265,7 @@ msgstr ""
 "потрібно нічого робити. Однак, за бажання, це також можна зробити вручну, "
 "натиснувши :guilabel:`Отримати з CodaBox` на дашборді обліку."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:487
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:496
 msgid ""
 "SODA files are automatically imported from CodaBox once a day as a draft. "
 "You do not have to do anything. However, if you wish, it can also be done "
@@ -46698,7 +47276,7 @@ msgstr ""
 "Вам не потрібно нічого робити. Однак, за бажання, це також можна зробити "
 "вручну, натиснувши :guilabel:`Отримати з CodaBox` на дашборді обліку."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:491
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:500
 msgid ""
 "By default, if an account in the SODA file is not mapped to an account in "
 "Odoo, the Suspense Account (499000) is used, and a note is added to the "
@@ -46708,7 +47286,7 @@ msgstr ""
 "використовується транзитний рахунок (499000), і до створеного запису журналу "
 "додається примітка."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:495
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:504
 msgid ""
 "You can access the mapping between the SODA and Odoo accounts by going "
 "to :menuselection:`Accounting --> Configuration --> Settings` and clicking "
@@ -46720,15 +47298,15 @@ msgstr ""
 "натиснувши кнопку :guilabel:`Відкрити зіставлення SODA` у "
 "розділі :guilabel:`CodaBox`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:502
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:511
 msgid "Potential issues"
 msgstr "Можливі проблеми"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:504
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:513
 msgid "**CodaBox is not configured. Please check your configuration.**"
 msgstr "**CodaBox не налаштовано. Будь ласка, перевірте ваші налаштування.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:506
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:515
 msgid ""
 "Either the :guilabel:`Company VAT` or the :guilabel:`Accounting Firm VAT` is "
 "not set."
@@ -46736,7 +47314,7 @@ msgstr ""
 "Не встановлено :guilabel:`ПДВ компанії` або :guilabel:`ПДВ бухгалтерської "
 "фірми`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:508
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:517
 msgid ""
 "**No connection exists with these accounting firms and company VAT "
 "numbers.** **Please check your configuration.**"
@@ -46744,7 +47322,7 @@ msgstr ""
 "**Не існує з'єднання з цими бухгалтерськими фірмами та номерами ПДВ "
 "компанії.** **Будь ласка, перевірте ваші налаштування.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:511
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:520
 msgid ""
 "This can happen when checking the connection status, and "
 "the :guilabel:`Accounting Firm VAT` and :guilabel:`Company VAT` combination "
@@ -46760,7 +47338,7 @@ msgstr ""
 "потрібно :ref:`створити нове з'єднання <belgium/codabox-configuration-"
 "connection>` для цього :guilabel:`ПДВ компанії`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:517
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:526
 msgid ""
 "**It seems that your CodaBox connection is not valid anymore. Please connect "
 "again.**"
@@ -46768,7 +47346,7 @@ msgstr ""
 "**Схоже, що ваше з'єднання з CodaBox більше не є дійсним. Будь ласка, "
 "підключіться знову.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:519
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:528
 msgid ""
 "This can happen if you revoke Odoo's access to your CodaBox account or still "
 "need to complete the configuration process. In this case, you must revoke "
@@ -46778,7 +47356,7 @@ msgstr ""
 "CodaBox або ще не завершили процес налаштування. У цьому випадку вам "
 "потрібно відкликати з'єднання та створити нове."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:522
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:531
 msgid ""
 "**The provided password is not valid for this accounting firm.** **You must "
 "reuse the password you received from Odoo during your first connection.**"
@@ -46787,7 +47365,7 @@ msgstr ""
 "повторно використати пароль, який ви отримали від Odoo під час вашого "
 "першого підключення.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:525
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:534
 msgid ""
 "The password you provided is different from the one you received from Odoo "
 "during your first connection. You must use the password you received from "
@@ -46805,7 +47383,7 @@ msgstr ""
 "порталі myCodaBox). Потім ви можете відкликати з'єднання на стороні Odoo "
 "та :ref:`створити нове <belgium/codabox-configuration-connection>`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:532
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:541
 msgid ""
 "**It seems that the company or accounting firm VAT number you provided is "
 "not valid.** **Please check your configuration.**"
@@ -46813,7 +47391,7 @@ msgstr ""
 "**Здається, що номер ПДВ компанії або бухгалтерської фірми, який ви вказали, "
 "недійсний.** **Будь ласка, перевірте налаштування.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:535
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:544
 msgid ""
 "Either the :guilabel:`Company VAT` or the :guilabel:`Accounting Firm VAT` is "
 "not in a valid Belgian format."
@@ -46821,7 +47399,7 @@ msgstr ""
 "Або :guilabel:`ПДВ компанії`, або :guilabel:`ПДВ бухгалтерської фірми` не "
 "відповідає дійсному бельгійському формату."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:538
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:547
 msgid ""
 "**It seems that the accounting firm VAT number you provided does not exist "
 "in CodaBox.** **Please check your configuration.**"
@@ -46829,7 +47407,7 @@ msgstr ""
 "**Здається, що номер ПДВ бухгалтерської фірми, який ви вказали, не існує в "
 "CodaBox.** **Будь ласка, перевірте налаштування.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:541
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:550
 msgid ""
 "The :guilabel:`Accounting Firm VAT` number you provided is not registered in "
 "CodaBox. You may not have a valid CodaBox license linked to this VAT number."
@@ -46838,7 +47416,7 @@ msgstr ""
 "CodaBox. Можливо, у вас немає дійсної ліцензії CodaBox, пов'язаної з цим "
 "номером ПДВ."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:544
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:553
 msgid ""
 "**It seems you have already created a connection to CodaBox with this "
 "accounting firm.** **To create a new connection, you must first revoke the "
@@ -46848,7 +47426,7 @@ msgstr ""
 "фірми.** **Щоб створити нове з'єднання, спочатку необхідно відкликати старе "
 "на порталі myCodaBox.**"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:547
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:556
 msgid ""
 "You must go to your myCodaBox portal and revoke Odoo's access to your "
 "CodaBox account. Then, you can :ref:`create a new connection <belgium/"
@@ -46858,7 +47436,7 @@ msgstr ""
 "облікового запису CodaBox. Після цього ви можете :ref:`створити нове "
 "з'єднання <belgium/codabox-configuration-connection>` на стороні Odoo."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:552
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:561
 msgid ""
 "To revoke the connection between Odoo and CodaBox, go "
 "to :menuselection:`Accounting --> Configuration --> Settings`, scroll down "
@@ -46870,11 +47448,11 @@ msgstr ""
 "вниз до розділу :guilabel:`CodaBox`, натисніть :guilabel:`Керувати "
 "з'єднанням`, а потім натисніть :guilabel:`Відкликати`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:560
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:569
 msgid "Codaclean"
 msgstr "Codaclean"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:562
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:571
 msgid ""
 "**Codaclean** is a service that allows Belgian companies and accounting "
 "firms to access bank information and statements. Odoo provides a way to "
@@ -46885,7 +47463,7 @@ msgstr ""
 "виписок. Odoo надає можливість автоматичного імпорту таких виписок та їхніх "
 "транзакцій."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:572
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:581
 msgid ""
 "Make sure to :ref:`install <general/install>` the :guilabel:`Codaclean` "
 "(`l10n_be_codaclean`) module."
@@ -46893,11 +47471,11 @@ msgstr ""
 "Переконайтеся, що :ref:`встановлено <general/install>` "
 "модуль :guilabel:`Codaclean` (`l10n_be_codaclean`)."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:581
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:590
 msgid "To connect Odoo with Codaclean, follow these steps:"
 msgstr "Щоб з'єднати Odoo з Codaclean, виконайте такі кроки:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:583
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:592
 msgid ""
 "Open the Settings app, navigate to the :ref:`Companies <general/companies/"
 "company>` section, and click :icon:`oi-arrow-right` :guilabel:`Manage "
@@ -46909,7 +47487,7 @@ msgstr ""
 "right` :guilabel:`Керувати компаніями`, щоб переконатися, "
 "що :guilabel:`Країна` компанії встановлена як :guilabel:`Бельгія`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:586
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:595
 msgid ""
 "Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll "
 "to the :guilabel:`Codaclean` section."
@@ -46917,7 +47495,7 @@ msgstr ""
 "Перейдіть до :menuselection:`Бухгалтерія --> Налаштування --> Параметри` та "
 "прокрутіть до розділу :guilabel:`Codaclean`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:588
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:597
 msgid ""
 "Click :guilabel:`Manage Connection` to open the connection wizard, enter the "
 "Codaclean :guilabel:`Username` and :guilabel:`Password` and "
@@ -46927,11 +47505,11 @@ msgstr ""
 "введіть :guilabel:`Ім'я користувача` та :guilabel:`Пароль` Codaclean і "
 "натисніть :guilabel:`З'єднатися`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:591
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:600
 msgid "The :guilabel:`Status` is updated to :guilabel:`Connected`."
 msgstr ":guilabel:`Статус` оновлено на :guilabel:`З'єднано`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:594
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:603
 msgid ""
 "Once the connection is established, the :guilabel:`Manage Connection` wizard "
 "provides two options:"
@@ -46939,7 +47517,7 @@ msgstr ""
 "Після встановлення з'єднання майстер :guilabel:`Керування з'єднанням` надає "
 "два варіанти:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:596
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:605
 msgid ""
 "Update Codaclean credentials: Enter the new :guilabel:`Username` "
 "and :guilabel:`Password`, then click :guilabel:`Change Credentials`."
@@ -46947,7 +47525,7 @@ msgstr ""
 "Оновити облікові дані Codaclean: введіть нове :guilabel:`Ім'я користувача` "
 "та :guilabel:`Пароль`, потім натисніть :guilabel:`Змінити облікові дані`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:598
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:607
 msgid ""
 "Remove Codaclean connection: Click :guilabel:`Disconnect`; "
 "no :guilabel:`Username` or :guilabel:`Password` is required."
@@ -46956,11 +47534,11 @@ msgstr ""
 "натисніть :guilabel:`Від'єднатися`; :guilabel:`Ім'я користувача` "
 "чи :guilabel:`Пароль` не потрібні."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:604
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:613
 msgid "Journal creation"
 msgstr "Створення журналу"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:606
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:615
 msgid ""
 "A specific bank journal must be created for Codaclean synchronization. To do "
 "so, :doc:`create a new bank journal <../accounting/bank>`, make sure to "
@@ -46974,7 +47552,7 @@ msgstr ""
 "банківського рахунку`, і виберіть :guilabel:`Синхронізація Codaclean` у "
 "полі :guilabel:`Банківські канали`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:612
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:621
 msgid ""
 "For bank transactions in different currencies, it is recommended to create a "
 "separate journal for each currency, using the same bank account."
@@ -46982,7 +47560,7 @@ msgstr ""
 "Для банківських транзакцій у різних валютах рекомендується створити окремий "
 "журнал для кожної валюти, використовуючи той самий банківський рахунок."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:620
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:629
 msgid ""
 "Once the connection is established, Odoo is synchronized with Codaclean, and "
 "new CODA files received via Codaclean are checked every twelve hours."
@@ -46990,7 +47568,7 @@ msgstr ""
 "Після встановлення з'єднання Odoo синхронізується з Codaclean, і нові файли "
 "CODA, отримані через Codaclean, перевіряються кожні дванадцять годин."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:624
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:633
 msgid ""
 "To manually check for new CODA files, go to the Accounting Dashboard and "
 "click :guilabel:`Fetch from Codaclean` on the relevant :ref:`journal "
@@ -47000,12 +47578,12 @@ msgstr ""
 "обліку та натисніть :guilabel:`Отримати з Codaclean` у "
 "відповідному :ref:`журналі <belgium/codaclean-configuration-journal>`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:630
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:639
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:77
 msgid "Electronic invoicing with Peppol"
 msgstr "Електронне виставлення рахунків через Peppol"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:632
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:641
 msgid ""
 "As of 1 January 2026, all Belgian companies must be registered on the Peppol "
 "network to send and receive electronic invoices."
@@ -47013,7 +47591,7 @@ msgstr ""
 "З 1 січня 2026 року всі бельгійські компанії повинні бути зареєстровані в "
 "мережі Peppol для надсилання та отримання електронних рахунків."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:635
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:644
 msgid ""
 "To activate Peppol, refer to the :ref:`Peppol documentation <accounting/e-"
 "invoicing/peppol>`, ensuring during :ref:`registration <accounting/e-"
@@ -47023,7 +47601,7 @@ msgstr ""
 "invoicing/peppol>`, переконавшись під час :ref:`реєстрації <accounting/e-"
 "invoicing/peppol-registration>`, що:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:638
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:647
 msgid ""
 "The :guilabel:`Peppol EAS` field is set to :guilabel:`0208 - Numero "
 "d'entreprise / ondernemingsnummer / Unternehmensnummer`."
@@ -47031,13 +47609,13 @@ msgstr ""
 "Поле :guilabel:`Peppol EAS` встановлено на :guilabel:`0208 - Numero "
 "d'entreprise / ondernemingsnummer / Unternehmensnummer`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:640
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:649
 msgid ""
 "the :guilabel:`Peppol Endpoint` field is set to the company registry number."
 msgstr ""
 "поле :guilabel:`Peppol Endpoint` встановлено на реєстраційний номер компанії."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:642
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:651
 msgid ""
 "In addition, when veryfing that a customer is :ref:`registered as a Peppol "
 "participant <accounting/e-invoicing/contact-verification>`, ensure "
@@ -47047,17 +47625,17 @@ msgstr ""
 "<accounting/e-invoicing/contact-verification>`, переконайтеся, що "
 "поле :guilabel:`Формат` встановлено на :guilabel:`BIS Billing 3.0`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:647
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:656
 msgid ":ref:`Peppol documentation <accounting/e-invoicing/peppol>`"
 msgstr ":ref:`Документація Peppol <accounting/e-invoicing/peppol>`"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:652
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:661
 #: ../../content/applications/finance/fiscal_localizations/canada.rst:282
 #: ../../content/applications/finance/fiscal_localizations/united_states.rst:395
 msgid "Cash discount"
 msgstr "Знижка при достроковій оплаті"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:654
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:663
 msgid ""
 "In Belgium, if an early payment discount is offered on an invoice, the tax "
 "is calculated based on the discounted total amount, whether the customer "
@@ -47067,7 +47645,7 @@ msgstr ""
 "оплаті, податок розраховується на основі суми зі знижкою, незалежно від "
 "того, чи скористається клієнт знижкою, чи ні."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:657
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:666
 msgid ""
 "To apply the right tax amount and report it correctly in your VAT return, "
 "set the tax reduction as :guilabel:`Always (upon invoice)`."
@@ -47076,17 +47654,17 @@ msgstr ""
 "декларації з ПДВ, встановіть зменшення податку як :guilabel:`Завжди (при "
 "виставленні рахунку-фактури)`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:661
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:670
 #: ../../content/applications/finance/fiscal_localizations/canada.rst:288
 #: ../../content/applications/finance/fiscal_localizations/united_states.rst:401
 msgid ":doc:`../accounting/customer_invoices/cash_discounts`"
 msgstr ":doc:`../accounting/customer_invoices/cash_discounts`"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:666
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:675
 msgid "Fiscal certification: POS restaurant"
 msgstr "Фіскальна сертифікація: ресторанна точка продажу"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:668
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:677
 msgid ""
 "In Belgium, the owner of a cooking business such as a restaurant or food "
 "truck is required by law to use a government-certified **Cash Register "
@@ -47099,7 +47677,7 @@ msgstr ""
 "річний дохід (без урахування ПДВ, напоїв та їжі на винос) перевищує 25 000 "
 "євро."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:672
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:681
 msgid ""
 "This government-certified system entails the use of a :ref:`certified POS "
 "system <belgium/certified-pos>`, along with a device called a :ref:`Fiscal "
@@ -47111,7 +47689,7 @@ msgstr ""
 "назвою :ref:`Фіскальний модуль даних <belgium/fdm>` (або **чорна скринька**) "
 "та :ref:`Карткою підпису ПДВ <belgium/vat>`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:677
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:686
 msgid ""
 "Do not forget to register as *foodservice industry manager* on the `Federal "
 "Public Service Finance registration form <https://"
@@ -47121,11 +47699,11 @@ msgstr ""
 "`реєстраційній формі Федеральної державної служби фінансів <https://"
 "www.systemedecaisseenregistreuse.be/fr/enregistrement>`_."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:683
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:692
 msgid "Certified POS system"
 msgstr "Сертифікована система POS"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:685
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:694
 msgid ""
 "The Odoo POS system is certified for databases hosted on **Odoo Online**, "
 "**Odoo.sh**, and **On-Premise**."
@@ -47133,11 +47711,11 @@ msgstr ""
 "Система POS Odoo сертифікована для баз даних, розміщених на **Odoo Online**, "
 "**Odoo.sh** та **On-Premise**."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:689
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:698
 msgid ":doc:`/administration/standard_extended_support`"
 msgstr ":doc:`/administration/standard_extended_support`"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:691
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:700
 msgid ""
 "A `certified POS system <https://www.systemedecaisseenregistreuse.be/"
 "systemes-certifies>`_ must adhere to rigorous government regulations, which "
@@ -47147,11 +47725,11 @@ msgstr ""
 "systemes-certifies>`_ має відповідати суворим державним нормам, що означає, "
 "що вона працює інакше, ніж несертифікована POS."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:695
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:704
 msgid "On a certified POS, you cannot:"
 msgstr "У сертифікованій POS не можна:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:697
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:706
 msgid ""
 "Set up and use the **global discounts** feature (the `pos_discount` module "
 "is blacklisted and cannot be activated)."
@@ -47159,7 +47737,7 @@ msgstr ""
 "Налаштувати та використовувати функцію **глобальних знижок** (модуль "
 "`pos_discount` внесено до чорного списку і його не можна активувати)."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:699
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:708
 msgid ""
 "Set up and use the **loyalty programs** feature (the `pos_loyalty` module is "
 "blacklisted and cannot be activated)."
@@ -47167,7 +47745,7 @@ msgstr ""
 "Налаштувати та використовувати функцію **програм лояльності** (модуль "
 "`pos_loyalty` внесено до чорного списку і його не можна активувати)."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:701
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:710
 msgid ""
 "Reprint receipts (the `pos_reprint` module is blacklisted and cannot be "
 "activated)."
@@ -47175,23 +47753,23 @@ msgstr ""
 "Передруковувати чеки (модуль `pos_reprint` внесено до чорного списку і його "
 "не можна активувати)."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:702
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:711
 msgid "Modify prices in order lines."
 msgstr "Змінювати ціни в рядках замовлення."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:703
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:712
 msgid "Modify or delete order lines in POS orders."
 msgstr "Змінювати або видаляти рядки замовлення в замовленнях Точки продажу."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:704
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:713
 msgid "Sell products without a valid VAT number."
 msgstr "Продавати товари без дійсного номера ПДВ."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:705
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:714
 msgid "Use a POS that is not connected to an IoT box."
 msgstr "Використовувати Точку продажу, яка не підключена до IoT-боксу."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:707
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:716
 msgid ""
 "The :ref:`cash rounding <pos/pricing/rounding>` feature must be activated "
 "and set to a :guilabel:`Rounding Precision` of `0,05` and "
@@ -47201,7 +47779,7 @@ msgstr ""
 "та встановлена на :guilabel:`Точність округлення` `0,05` і :guilabel:`Метод "
 "округлення`, встановлений як :guilabel:`Найближче`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:710
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:719
 msgid ""
 "Taxes must be set as included in the price. To set it up, go "
 "to :menuselection:`Point of Sale --> Configuration --> Settings`, and from "
@@ -47216,7 +47794,7 @@ msgstr ""
 "замовчуванням. Там натисніть :guilabel:`Розширені параметри` і "
 "ввімкніть :guilabel:`Включено в ціну`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:714
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:723
 msgid ""
 "At the opening of the POS register, users must click :guilabel:`Work in` to "
 "clock in. Doing so allows the registration of POS orders. If users are not "
@@ -47230,7 +47808,7 @@ msgstr ""
 "вони повинні натиснути :guilabel:`Завершити роботу`, щоб відмітити час "
 "виходу в кінці сесії."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:719
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:728
 msgid ""
 "If you configure a POS to work with a :abbr:`FDM (Fiscal Data Module)`, you "
 "cannot use it again without it."
@@ -47238,11 +47816,11 @@ msgstr ""
 "Якщо ви налаштовуєте Точку продажу для роботи з :abbr:`МФД (модуль "
 "фіскальних даних)`, ви не зможете використовувати її знову без нього."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:725
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:734
 msgid "Fiscal Data Module (FDM)"
 msgstr "Модуль фіскальних даних (МФД)"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:727
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:736
 msgid ""
 "An FDM, or **black box**, is a government-certified device that works "
 "together with the Point of Sale application and saves your POS orders "
@@ -47256,7 +47834,7 @@ msgstr ""
 "генерується **хеш** (:dfn:`унікальний код`) і додається до його чека. Це "
 "дозволяє уряду перевіряти, що весь дохід задекларовано."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:733
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:742
 msgid ""
 "Only the FDM from **Boîtenoire.be** with the `FDM certificate number BMC04 "
 "<https://www.systemedecaisseenregistreuse.be/fr/systemes-"
@@ -47268,7 +47846,7 @@ msgstr ""
 "certifies#FDM%20certifiés>`_. `Зв'яжіться з виробником (GCV BMC) <https://"
 "www.boîtenoire.be/contact>`_, щоб замовити його."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:741
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:750
 msgid ""
 "Before setting up your database to work with an FDM, ensure you have the "
 "following hardware:"
@@ -47276,31 +47854,31 @@ msgstr ""
 "Перед налаштуванням бази даних для роботи з МФД переконайтеся, що у вас є "
 "таке обладнання:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:743
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:752
 msgid "a **Boîtenoire.be** (certificate number BMC04) FDM;"
 msgstr "**Boîtenoire.be** (сертифікаційний номер BMC04) МФД;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:744
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:753
 msgid "an RS-232 serial null modem cable per FDM;"
 msgstr "нульовий модемний кабель RS-232 на кожен МФД;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:745
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:754
 msgid "an RS-232 serial-to-USB adapter per FDM;"
 msgstr "адаптер RS-232 serial-to-USB на кожен МФД;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:746
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:755
 msgid "an :ref:`IoT Box <belgium/iotbox>` (one IoT box per FDM); and"
 msgstr ":ref:`IoT-бокс <belgium/iotbox>` (один IoT-бокс на МФД); і"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:747
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:756
 msgid "a receipt printer."
 msgstr "принтер чеків."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:752
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:761
 msgid "Black box module"
 msgstr "Модуль чорної скриньки"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:754
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:763
 msgid ""
 "As a pre-requisite, :ref:`activate <general/install>` the `Belgian "
 "Registered Cash Register` module (technical name: `pos_blackbox_be`)."
@@ -47312,7 +47890,7 @@ msgstr ""
 msgid "black box modules for belgian fiscal certification"
 msgstr "модулі чорної скриньки для бельгійської фіскальної сертифікації"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:760
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:769
 msgid ""
 "Once the module is activated, add your VAT number to your company "
 "information. To set it up, go to :menuselection:`Settings --> Companies --> "
@@ -47335,7 +47913,7 @@ msgstr ""
 msgid "ISNZ or BIS number field on employee form"
 msgstr "Поле номера INSZ або BIS на формі співробітника"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:770
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:779
 msgid ""
 "To input your information, click on your avatar, go to :menuselection:`My "
 "Profile --> Preference tab`, and enter your INSZ or BIS number in the "
@@ -47345,7 +47923,7 @@ msgstr ""
 "до :menuselection:`Мій профіль --> вкладка Налаштування` та введіть свій "
 "номер INSZ або BIS у призначене поле."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:774
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:783
 msgid ""
 "You must configure the :abbr:`FDM (Fiscal Data Module)` directly in the "
 "production database. Utilizing it in a testing environment may result in "
@@ -47355,11 +47933,11 @@ msgstr ""
 "продуктивній базі даних. Використання його в тестовому середовищі може "
 "призвести до збереження некоректних даних у FDM."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:780
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:789
 msgid "IoT Box"
 msgstr "IoT Box"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:782
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:791
 msgid ""
 "In order to use an :abbr:`FDM (Fiscal Data Module)`, you need a registered "
 "IoT Box. To register your IoT box, you must contact us through our `support "
@@ -47371,19 +47949,19 @@ msgstr ""
 "зв'язатися з нами через нашу `форму звернення до підтримки <https://"
 "www.odoo.com/help>`_ та надати таку інформацію:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:786
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:795
 msgid "your VAT number;"
 msgstr "ваш номер ПДВ;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:787
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:796
 msgid "your company's name, address, and legal structure;"
 msgstr "назва, адреса та організаційно-правова форма вашої компанії;"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:788
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:797
 msgid "the identifier of your IoT Box."
 msgstr "ідентифікатор вашого IoT Box."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:790
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:799
 msgid ""
 "Once your IoT box is certified, :doc:`connect <../../general/iot/connect>` "
 "it to your database. To verify that the IoT Box recognizes the FDM, go to "
@@ -47399,7 +47977,7 @@ msgstr ""
 msgid "Hardware status page on a registered IoT Box"
 msgstr "Сторінка стану обладнання на зареєстрованому IoT Box"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:797
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:806
 msgid ""
 "Then, add the IoT to your POS. To do so, go to :menuselection:`Point of Sale "
 "--> Configuration --> Point of Sale`, select your POS, scroll down to "
@@ -47412,7 +47990,7 @@ msgstr ""
 "пристрої` та увімкніть :guilabel:`IoT Box`. Нарешті, додайте FDM у "
 "поле :guilabel:`Модуль фіскальних даних`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:802
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:811
 msgid ""
 "To be able to use an FDM, you must at least connect one :guilabel:`Receipt "
 "Printer`."
@@ -47420,11 +47998,11 @@ msgstr ""
 "Щоб мати змогу використовувати FDM, ви повинні підключити принаймні "
 "один :guilabel:`Принтер чеків`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:807
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:816
 msgid "VAT signing card"
 msgstr "Картка підпису ПДВ"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:809
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:818
 msgid ""
 "When you open the POS register and make your initial transaction, you are "
 "prompted to enter the PIN provided with your :abbr:`VSC (VAT signing card)`. "
@@ -47438,11 +48016,11 @@ msgstr ""
 "після `реєстрації <https://www.systemedecaisseenregistreuse.be/fr/"
 "enregistrement>`_."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:814
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:823
 msgid "WinBooks import"
 msgstr "Імпорт WinBooks"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:816
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:825
 msgid ""
 "Before importing your data in Odoo, you must prepare the data to be "
 "exported. Open **WinBooks** and navigate to :menuselection:`Maintenance --> "
@@ -47453,36 +48031,36 @@ msgstr ""
 "обслуговування --> Резервне копіювання`. Потім виберіть експорт таких даних "
 "у форматі `.zip`:"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:820
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:829
 msgid "Chart of accounts,"
 msgstr "План рахунків"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:821
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:830
 msgid "Contacts,"
 msgstr "Контакти"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:822
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:831
 msgid "Taxes,"
 msgstr "Податки"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:823
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:832
 msgid "History of journal entries,"
 msgstr "Історія записів журналу,"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:824
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:833
 msgid "Documents."
 msgstr "Документи"
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:827
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:836
 msgid ""
 "The following WinBooks Desktop versions are supported: 5.50, 6, 7, and 8."
 msgstr "Підтримуються такі версії WinBooks Desktop: 5.50, 6, 7 та 8."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:828
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:837
 msgid "File sizes beyond 396 MB may not work during the import."
 msgstr "Файли розміром понад 396 МБ можуть не оброблятися під час імпорту."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:830
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:839
 msgid ""
 "To import your data into Odoo, :doc:`install <../../general/apps_modules>` "
 "the module :guilabel:`Account Winbooks Import` (`account_winbooks_import`). "
@@ -47499,7 +48077,7 @@ msgstr ""
 "right` :guilabel:`Імпорт`. Насамкінець натисніть :guilabel:`Імпорт WBK` і "
 "завантажте попередньо підготовлений файл `.zip`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:836
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:845
 msgid ""
 "Check :guilabel:`Import only open years` if you wish to import only open "
 "years. Years closed in WinBooks are likely to have incomplete data. The "
@@ -47510,7 +48088,7 @@ msgstr ""
 "неповні дані. Кореспондуючі суми для неповних записів буде віднесено на "
 "транзитний рахунок."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:840
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:849
 msgid ""
 "If you choose to import years closed in WinBooks, enter the code of the "
 "suspense account used to balance incomplete entries in "
@@ -47520,7 +48098,7 @@ msgstr ""
 "транзитного рахунку, який використовується для балансування неповних "
 "записів, у полі :guilabel:`Код транзитного рахунку`."
 
-#: ../../content/applications/finance/fiscal_localizations/belgium.rst:843
+#: ../../content/applications/finance/fiscal_localizations/belgium.rst:852
 msgid ""
 "Once configured, click :guilabel:`Import` to import your data into Odoo."
 msgstr ""
@@ -59624,10 +60202,6 @@ msgstr "Мітка журналу"
 #: ../../content/applications/finance/fiscal_localizations/france.rst:490
 msgid "`journal.name`"
 msgstr "`journal.name`"
-
-#: ../../content/applications/finance/fiscal_localizations/france.rst:492
-msgid "03"
-msgstr "03"
 
 #: ../../content/applications/finance/fiscal_localizations/france.rst:492
 msgid "EcritureNum"
@@ -82048,9 +82622,9 @@ msgid ""
 "complete with the Slovak chart of accounts, taxes, tax report, and fiscal "
 "positions."
 msgstr ""
-"Словацький :ref:`пакет фіскальної локалізації <fiscal_localizations/packages>"
-"`, у комплекті зі словацьким планом рахунків, податками, податковим звітом "
-"та схемами оподаткування."
+"Словацький :ref:`пакет фіскальної локалізації <fiscal_localizations/"
+"packages>`, у комплекті зі словацьким планом рахунків, податками, податковим "
+"звітом та схемами оподаткування."
 
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:23
 msgid ":guilabel:`Slovak - E-Invoicing (Peppol)`"
@@ -82173,8 +82747,8 @@ msgstr ""
 "Щоб активувати Peppol, перейдіть до :menuselection:`Бухоблік --> "
 "Налаштування --> Налаштування`, прокрутіть до розділу :guilabel:`Електронне "
 "виставлення рахунків PEPPOL`, поставте прапорець :guilabel:`Увімкнути "
-"PEPPOL` та збережіть зміни. Потім у тому самому розділі натисніть "
-":guilabel:`Активувати електронне виставлення рахунків`."
+"PEPPOL` та збережіть зміни. Потім у тому самому розділі "
+"натисніть :guilabel:`Активувати електронне виставлення рахунків`."
 
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:83
 msgid ""
@@ -82197,8 +82771,12 @@ msgstr ""
 "призначте Odoo своїм постачальником послуг (точкою доступу)."
 
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:91
-msgid "Retrieve the validation token sent to you by email."
-msgstr "Отримайте токен перевірки, надісланий вам на електронну пошту."
+msgid ""
+"Retrieve the validation token sent by email to your **Slovak governmental "
+"inbox**."
+msgstr ""
+"Отримайте токен перевірки, надісланий електронною поштою на вашу **словацьку "
+"урядову поштову скриньку**."
 
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:94
 msgid "The token will also be sent to Odoo to confirm your identity."
@@ -82214,11 +82792,11 @@ msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:98
 msgid ""
-"In Odoo, enter the token received by email in the :guilabel:`Enter the "
-"verification token below` field."
+"In Odoo, enter the token emailed to your **Slovak governmental inbox** in "
+"the :guilabel:`Enter the verification token below` field."
 msgstr ""
-"В Odoo введіть токен, отриманий електронною поштою, у поле "
-":guilabel:`Введіть токен підтвердження нижче`."
+"В Odoo введіть токен, надісланий на вашу **словацьку державну електронну "
+"скриньку**, у поле :guilabel:`Введіть токен підтвердження нижче`."
 
 #: ../../content/applications/finance/fiscal_localizations/slovakia.rst:100
 msgid "Finally, click :guilabel:`Activate Peppol`."
@@ -82252,10 +82830,10 @@ msgid ""
 "documents`. Open it and click :guilabel:`Run Manually`."
 msgstr ""
 "Щоб вручну отримати документи податкових даних, увімкніть :doc:`/"
-"applications/general/developer_mode`, перейдіть до "
-":menuselection:`Налаштування --> Технічні --> Заплановані дії` та знайдіть "
-"`PEPPOL: retrieve new tax data documents`. Відкрийте запис і натисніть "
-":guilabel:`Запустити вручну`."
+"applications/general/developer_mode`, перейдіть "
+"до :menuselection:`Налаштування --> Технічні --> Заплановані дії` та "
+"знайдіть `PEPPOL: retrieve new tax data documents`. Відкрийте запис і "
+"натисніть :guilabel:`Запустити вручну`."
 
 #: ../../content/applications/finance/fiscal_localizations/spain.rst:10
 msgid ""
@@ -83347,6 +83925,18 @@ msgstr ""
 "Щоб встановити версію **PAIN**, яка використовується для експорту XML, "
 "зверніться до цього :ref:`розділу <switzerland/iso20022>`."
 
+#: ../../content/applications/finance/fiscal_localizations/switzerland.rst:99
+msgid ""
+"To generate the daily XML payment files required by your online banking "
+"portal, :ref:`create a batch payment <accounting/batch/creation>`. Odoo "
+"attaches the generated XML file directly to the chatter, where you can "
+"download it for submission to your bank."
+msgstr ""
+"Щоб створити щоденні файли платежів XML, необхідні для вашого порталу онлайн-"
+"банкінгу, :ref:`створіть пакетний платіж <accounting/batch/creation>`. Odoo "
+"прикріплює згенерований XML-файл безпосередньо до чату, звідки ви можете "
+"завантажити його для подання до вашого банку."
+
 #: ../../content/applications/finance/fiscal_localizations/switzerland.rst:103
 msgid ""
 "On the **batch payment creation** screen, before "
@@ -83360,6 +83950,27 @@ msgstr ""
 #: ../../content/applications/finance/fiscal_localizations/switzerland.rst:107
 msgid ":doc:`../accounting/bank/bank_synchronization`"
 msgstr ":doc:`../accounting/bank/bank_synchronization`"
+
+#: ../../content/applications/finance/fiscal_localizations/switzerland.rst:110
+msgid "Vendor bill digitization using OCR"
+msgstr "Оцифрування рахунків постачальників за допомогою OCR"
+
+#: ../../content/applications/finance/fiscal_localizations/switzerland.rst:112
+msgid ""
+"When scanning a Swiss QR-bill using :ref:`AI-powered document digitization "
+"<accounting/bill-digitization/digitization>`, the vendor can be created "
+"using details from the QR code and the :doc:`partner autocomplete </"
+"applications/sales/crm/optimize/partner_autocomplete>` feature. Note that "
+"the partner autocomplete feature requires :doc:`IAP credits </applications/"
+"essentials/in_app_purchase>`."
+msgstr ""
+"Під час сканування швейцарського QR-рахунка за допомогою функції "
+":ref:`оцифрування документів на основі ШІ <accounting/bill-digitization/"
+"digitization>` постачальника можна створити, використовуючи дані з QR-коду "
+"та функцію :doc:`автозаповнення партнера </applications/sales/crm/optimize/"
+"partner_autocomplete>`. Зверніть увагу, що для функції автозаповнення "
+"партнера потрібні :doc:`кредити IAP </applications/essentials/"
+"in_app_purchase>`."
 
 #: ../../content/applications/finance/fiscal_localizations/taiwan.rst:3
 msgid "Taiwan"
@@ -85061,8 +85672,8 @@ msgid ""
 msgstr ""
 "Після підтвердження та надсилання електронного рахунку через Nilvera ви "
 "можете скасувати його: відкрийте рахунок і натисніть :guilabel:`Запитати "
-"скасування в Nilvera`. Статус зміниться з :guilabel:`Опубліковано` на "
-":guilabel:`Скасовано`."
+"скасування в Nilvera`. Статус зміниться з :guilabel:`Опубліковано` "
+"на :guilabel:`Скасовано`."
 
 #: ../../content/applications/finance/fiscal_localizations/turkiye.rst:348
 msgid "e-Dispatch files"
@@ -85269,8 +85880,8 @@ msgid ""
 "the :guilabel:`Address`, :guilabel:`City`, :guilabel:`State`, :guilabel:`Country`, :guilabel:`Tax "
 "ID`, and :guilabel:`eInvoice format` are configured."
 msgstr ""
-"Для кожного контакту переконайтеся, що налаштовано поля :guilabel:`Адреса`, "
-":guilabel:`Місто`, :guilabel:`Область`, :guilabel:`Країна`, :guilabel:`ІПН` "
+"Для кожного контакту переконайтеся, що налаштовано "
+"поля :guilabel:`Адреса`, :guilabel:`Місто`, :guilabel:`Область`, :guilabel:`Країна`, :guilabel:`ІПН` "
 "та :guilabel:`Формат електронного рахунку`."
 
 #: ../../content/applications/finance/fiscal_localizations/turkiye.rst:429
@@ -95603,6 +96214,79 @@ msgstr ""
 "Заповніть поля :guilabel:`Секретний ключ` та :guilabel:`Токен вебхука` "
 "інформацією, збереженою на кроці :ref:`payment_providers/xendit/"
 "configure_dashboard`."
+
+#~ msgid ""
+#~ "By default, the :ref:`SEPA-compliant XML files <accounting/sepa_payments/"
+#~ "XML>` generated by Odoo use the **PAIN.001.001.09** format. If your "
+#~ "workflows require a different format, refer to the :ref:`PAIN <accounting/"
+#~ "sepa_payments/pain>` section above."
+#~ msgstr ""
+#~ "За замовчуванням :ref:`XML-файли, сумісні з SEPA <accounting/"
+#~ "sepa_payments/XML>`, створені Odoo, використовують формат "
+#~ "**PAIN.001.001.09**. Якщо ваші робочі процеси вимагають іншого формату, "
+#~ "зверніться до розділу :ref:`PAIN <accounting/sepa_payments/pain>` вище."
+
+#~ msgid ""
+#~ ":guilabel:`Customer/Vendor Code`: the customer/vendor code in Odoo (e.g. "
+#~ "`Contact18`)."
+#~ msgstr ""
+#~ ":guilabel:`Customer/Vendor Code`: код клієнта/постачальника в Odoo "
+#~ "(наприклад, `Contact18`)."
+
+#~ msgid ""
+#~ "Tax exemption certificates for customers can be added into the Avalara "
+#~ "management console, so that *AvaTax* is aware of which customers may be "
+#~ "exempt from paying certain taxes. To add an *exception certificate* "
+#~ "navigate to :menuselection:`Exemptions --> Customer certificates`. From "
+#~ "there, click on the :icon:`fa-plus` :guilabel:`Add a certificate` to "
+#~ "configure an exemption."
+#~ msgstr ""
+#~ "Сертифікати звільнення від сплати податку для клієнтів можна додати до "
+#~ "консолі керування Avalara, щоб *AvaTax* знав, які клієнти можуть бути "
+#~ "звільнені від сплати певних податків. Щоб додати *сертифікат винятку*, "
+#~ "перейдіть до :menuselection:`Звільнення --> Сертифікати клієнтів`. Звідти "
+#~ "натисніть :icon:`fa-plus` :guilabel:`Додати сертифікат`, щоб налаштувати "
+#~ "звільнення."
+
+#~ msgid ""
+#~ "Once a document has been digitized, the :guilabel:`Vendor` field remains "
+#~ "empty if the vendor doesn't exist in the database. To add it, click "
+#~ "the :icon:`fa-caret-down` :guilabel:`(down arrow)` in "
+#~ "the :guilabel:`Vendor` field; the vendor name appears highlighted in the "
+#~ "document preview on the right. Click it to open a new vendor form with "
+#~ "the name pre-filled."
+#~ msgstr ""
+#~ "Після цифровізації документа поле :guilabel:`Постачальник` залишається "
+#~ "порожнім, якщо постачальник не існує в базі даних. Щоб додати його, "
+#~ "натисніть :icon:`fa-caret-down` :guilabel:`(стрілка вниз)` у "
+#~ "полі :guilabel:`Постачальник`; назва постачальника з'явиться виділеною в "
+#~ "попередньому перегляді документа праворуч. Натисніть її, щоб відкрити "
+#~ "нову форму постачальника з попередньо заповненою назвою."
+
+#~ msgid ""
+#~ "From the :guilabel:`Invoices Lines` tab: :guilabel:`Product` description/"
+#~ "label, :guilabel:`Quantity`, unit :guilabel:`Price`, :guilabel:`Taxes` "
+#~ "(if the :ref:`tax is activated <taxes/list_activation>`; this field is "
+#~ "not recognized by OCR for the :doc:`Indian localization <../../"
+#~ "fiscal_localizations/india>`), :guilabel:`Untaxed Amount`, "
+#~ "and :guilabel:`Total`."
+#~ msgstr ""
+#~ "З вкладки :guilabel:`Рядки рахунків`: опис/"
+#~ "назва :guilabel:`Товару`, :guilabel:`Кількість`, "
+#~ "одинична :guilabel:`Ціна`, :guilabel:`Податки` (якщо :ref:`податок "
+#~ "активовано <taxes/list_activation>`; це поле не розпізнається OCR "
+#~ "для :doc:`індійської локалізації <../../fiscal_localizations/"
+#~ "india>`), :guilabel:`Сума без податку` та :guilabel:`Усього`."
+
+#~ msgid "Retrieve the validation token sent to you by email."
+#~ msgstr "Отримайте токен перевірки, надісланий вам на електронну пошту."
+
+#~ msgid ""
+#~ "In Odoo, enter the token received by email in the :guilabel:`Enter the "
+#~ "verification token below` field."
+#~ msgstr ""
+#~ "В Odoo введіть токен, отриманий електронною поштою, у "
+#~ "поле :guilabel:`Введіть токен підтвердження нижче`."
 
 #~ msgid ""
 #~ "Base Turkish :ref:`fiscal localization package <fiscal_localizations/"
