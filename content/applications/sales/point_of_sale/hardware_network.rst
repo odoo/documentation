@@ -31,6 +31,12 @@ terminals <payment_methods/terminals>`, cash drawers, :doc:`customer displays
       Configure directly supported printers and identify which models require an IoT system for
       connection.
 
+   .. card:: Odoo Station
+      :target: hardware_network/odoo_station
+
+      Use Android devices, such as Sunmi POS terminals, as dedicated Odoo devices, in kiosk mode
+      or not.
+
    .. card:: Electronic shelf labels
       :target: hardware_network/electronic_labels
 
@@ -59,6 +65,7 @@ terminals <payment_methods/terminals>`, cash drawers, :doc:`customer displays
    hardware_network/pos_lna
    hardware_network/pos_iot
    hardware_network/receipt_printers
+   hardware_network/odoo_station
    hardware_network/electronic_labels
    hardware_network/customer_display
    hardware_network/scale
