@@ -78,8 +78,13 @@ quotation.
 Create a quotation
 ==================
 
-To create a quotation, open the :menuselection:`Sales app`, and click the :guilabel:`New` button,
-located in the upper-left corner of the main :guilabel:`Quotations` dashboard.
+To create a quotation, open the :menuselection:`Sales app`, and click the :guilabel:`New` button, in
+the upper-left corner of the main :guilabel:`Quotations` dashboard.
+
+If :doc:`quotation templates <quote_template>` exist, the :guilabel:`New` button becomes a drop-down
+menu that lists them. Select or edit an existing template from the :guilabel:`New` drop-down menu to
+apply it. Templates are listed in the same order as on the *Templates* page. To change a template,
+click the :icon:`fa-pencil` :guilabel:`(Edit)` icon.
 
 .. important::
    The :guilabel:`New` button is **only** present if the :guilabel:`Quotations` dashboard is in list
@@ -109,10 +114,6 @@ selected in the :guilabel:`Referrer` field.
 Next, if they have not already been auto-populated with the customer's information, enter the
 appropriate addresses in the :guilabel:`Invoice Address` and :guilabel:`Delivery Address` fields.
 Both of these fields are **required**.
-
-Then, if desired, choose a :guilabel:`Quotation Template` from the drop-down field to apply to this
-quotation. It should be noted that some additional fields may appear, depending on the template
-selected.
 
 The default date that appears in the :guilabel:`Expiration` field is based on the number configured
 in the :ref:`Default Quotation Validity setting <sales/create_quotations/quotation-settings>` (in
@@ -162,35 +163,28 @@ Quotation` button in the upper-left corner to return to the quotation, where the
 catalog items can be found in the *Order Lines* tab.
 
 If multiple items should be presented in a more organized way on the quotation, click :guilabel:`Add
-a section`, enter a name for the section, and drag-and-drop that section heading in the desired
+Section`, enter a name for the section, and drag-and-drop that section heading in the desired
 location amongst the items in the :guilabel:`Order Lines` tab. The section heading appears in bold
-and a sub-total for all products in a section is displayed. Then, if desired, :ref:`add a Section
-Template <sales/quote_template/section-templates>` to this quotation.
+and a sub-total for all products in a section is displayed. If section templates exist, click
+:guilabel:`Add Section` and select an existing template from the drop-down menu.
 
-If needed, click :guilabel:`Add a note` beneath a certain product line to add a custom note about
-that specific product. The note appears in italics. Then, if needed, proceed to drag-and-drop the
-note beneath the desired product line.
+To present related products alongside the core product to the customer, create an :ref:`optional
+product section <sales/optional_products/sections>`. For example, if the customer wants to buy a
+car, an optional product that could be offered is a *Trailer Hitch*.
+
+If needed, click :guilabel:`Add Note` beneath a certain product line to add a custom note about that
+specific product. The note appears in italics. Then, if needed, proceed to drag-and-drop the note
+beneath the desired product line.
 
 Beneath the product lines, there are buttons that can be clicked to apply any of the following:
 :guilabel:`Coupon Code`, :guilabel:`Promotions`, :guilabel:`Discount`, and :guilabel:`Add shipping`.
 
 .. seealso::
+   - :doc:`optional_products`
    - :doc:`../products_prices/ewallets_giftcards`
    - :doc:`../products_prices/loyalty_discount`
    - :doc:`../products_prices/prices/pricing`
    - :doc:`../../../essentials/product_catalog`
-
-Optional Products tab
----------------------
-
-Open the *Optional Products* tab to select related products that can be presented to the customer,
-which may result in an increased sale.
-
-For example, if the customer wants to buy a car, an optional product that could be offered is a
-*Trailer Hitch*.
-
-.. seealso::
-   :doc:`optional_products`
 
 Other Info tab
 --------------
@@ -323,8 +317,9 @@ At the top of the form, there is a series of buttons:
 - :guilabel:`Confirm`: When clicked, the quotation is confirmed, and the status changes to
   :guilabel:`Sales Order`.
 - :guilabel:`Preview`: When clicked, Odoo reveals a preview of the quotation the customer sees when
-  they log into their customer portal. Click the :icon:`fa-arrow-right` :guilabel:`Back to edit
-  mode` link at the top of the preview page, in the blue banner, to return to the quotation form.
+  they log into their customer portal. To go back to the quotation, click the
+  :icon:`oi-chevron-left` :guilabel:`Home menu` icon to open the Odoo home page. Go to
+  :menuselection:`Sales app --> Orders --> Quotations` and select the desired quotation.
 - :guilabel:`Cancel`: When clicked, the quotation is canceled.
 
 .. note::
@@ -336,6 +331,33 @@ invoiced and paid for.
 
 For more information about invoicing, refer to :doc:`Invoice based on delivered or ordered
 quantities <../invoicing/invoicing_policy>`.
+
+.. _sales/quote_templates/mass-cancel:
+
+Bulk cancel quotations or sales orders
+======================================
+
+To cancel multiple quotations or sales orders, select them in the *Quotations* list view and
+navigate to :menuselection:`Actions --> Cancel`. Quotations can be canceled at any stage, including
+after they are confirmed as sales orders:
+
+1. Go to the :menuselection:`Sales app --> Orders --> Quotations`. The dashboard opens in list view
+   by default.
+#. In the search bar, remove the :guilabel:`My Quotations` filter.
+#. Click the search bar and select the :guilabel:`Quotations` filter, the :guilabel:`Sales Orders`
+   filter, or both.
+#. Check the checkbox on the left side of each record to cancel. To select every record in the
+   table, select the checkbox in the column header. The number of selected records appears at the
+   top of the page.
+#. Click the :icon:`fa-cog` :guilabel:`Actions` button, then select :guilabel:`Cancel`.
+
+   .. image:: create_quotations/cancel-quotations.png
+      :alt: The Cancel option on the Actions drop-down menu in the Sales application.
+
+#. In the *Cancel* confirmation pop-up window, click :guilabel:`Cancel`.
+
+Cancellation fails for an order that belongs to an ongoing subscription with an invoice. In that
+case, Odoo displays an error pop-up message.
 
 .. seealso::
    - :doc:`quote_template`
