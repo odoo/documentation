@@ -232,17 +232,16 @@ the product form relate to accounting as well, including:
 
 .. _accounting/get_started/contact-bank:
 
-Contact banks and bank accounts
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Contact bank accounts
+~~~~~~~~~~~~~~~~~~~~~
 
 To send payments to vendors (such as with :ref:`SEPA credit transfer <accounting/sepa_payments/sct>`
 or :doc:`NACHA <../fiscal_localizations/united_states>` files) and collect payments from customers
 via :ref:`SEPA direct debit <accounting/sepa_payments/sdd>`, the customer's or vendor's bank account
 must be set on their contact record.
 
-:ref:`Import <essentials/export_import_data/import-data>` your contacts' :ref:`banks
-<accounting/batch/create-bank>` and :ref:`bank accounts <accounting/batch/create-bank-account>` or
-create them manually.
+:ref:`Import <essentials/export_import_data/import-data>` your contacts' :ref:`bank accounts
+<accounting/batch/bank-accounts>` or create them manually.
 
 .. _accounting/get_started/contacts:
 
@@ -262,7 +261,7 @@ the contact's accounting records, such as invoices and bills, including:
 - :guilabel:`eInvoice format`
 - Peppol e-address (EAS)
 - e-invoicing endpoint
-- :ref:`Bank accounts <accounting/batch/create-bank-account>`
+- :ref:`Bank accounts <accounting/batch/bank-accounts>`
 - Additional e-invoicing fields may be available depending on the :doc:`fiscal localization
   <../fiscal_localizations>`
 
