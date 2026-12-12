@@ -47,6 +47,11 @@ To clone a Git repository, choose between cloning with HTTPS or SSH. In most cas
 is HTTPS. However, choose SSH to contribute to Odoo source code or when following the :doc:`Getting
 Started developer tutorial </developer/tutorials/server_framework_101>`.
 
+.. note::
+   The Enterprise repository is private and requires a GitHub account with access to it. Without
+   the required permissions, cloning the repository may result in a "Repository not found" error.
+   For a Community-only installation, clone only the Community repository.
+
 .. tabs::
 
    .. group-tab:: Linux
