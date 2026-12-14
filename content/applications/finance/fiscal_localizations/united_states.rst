@@ -101,7 +101,7 @@ localization:
    * - :guilabel:`United States - Payroll with Accounting`
      - `l10n_us_hr_payroll_account`
      - Contains the necessary accounting data for the United States payroll rules.
-   * - :ref:`United States - Payroll - Export to ADP <payroll/united_states/adp>`
+   * - :guilabel:`United States - Payroll - Export to ADP`
      - `l10n_us_hr_payroll_adp`
      - Export Work Entries to the ADP payroll software.
 
