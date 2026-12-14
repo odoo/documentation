@@ -923,3 +923,132 @@ landed cost record is generated to allocate the customs duty across the selected
 
    .. image:: india/boe-wizard.png
       :alt: Bill of Entry wizard with an assessable value of ₹5,80,000 and customs duty of ₹76,560.
+
+.. _india/itc-04:
+
+ITC-04 Return
+=============
+
+Form GST ITC-04 is a return in which a principal (manufacturer) reports the inputs and capital
+goods sent to job workers, as well as those received back or supplied from the job workers'
+premises. It is filed half-yearly by taxpayers with an annual aggregate turnover above ₹5 crore and
+annually by others.
+
+The ITC-04 return is divided into the following tables:
+
+- **Table 4**: Goods sent to job workers.
+- **Table 5A**: Goods received back from the job worker to whom they were sent.
+- **Table 5B**: Goods received back from a job worker other than the one to whom they were sent.
+- **Table 5C**: Goods sent to job workers and supplied to customers directly from the job workers'
+  premises.
+
+.. note::
+   - Make sure the :guilabel:`India - ITC 04 Report` (`l10n_in_itc04_report`) module is
+     :ref:`installed <general/install>`.
+   - Complete the :ref:`E-Way bill setup <india/e-waybill-setup>` and the :ref:`GST return filing
+     setup <india/gstr_configuration>`.
+   - Job workers must have their :guilabel:`Country` set to `India`, and a :guilabel:`GSTIN` or a
+     :guilabel:`State` if they are unregistered.
+
+.. _india/itc-04-workflow:
+
+ITC-04 workflow in Odoo
+-----------------------
+
+In Odoo, job work is managed with
+:doc:`subcontracting </applications/inventory_and_mrp/manufacturing/subcontracting>`, where the
+job worker is the subcontractor of the product's subcontracting :abbr:`BoM (Bill of Materials)`.
+The ITC-04 return is built from the E-Way bills and challans of the transfers to and from the
+job workers.
+
+.. _india/itc-04-table-4:
+
+Goods sent to job workers (Table 4)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. Confirm a purchase order for a product using :doc:`resupply subcontracting
+   </applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply>`, and
+   validate the delivery sending the components to the job worker.
+#. On the delivery, click :guilabel:`Create e-Waybill / Challan`. The :guilabel:`Delivery Challan
+   (Sub-Type: Job Work)` :guilabel:`Document Type` is selected by default.
+#. Click :guilabel:`Generate` to send the E-Way bill to the NIC portal.
+
+.. note::
+   Only generated E-Way bills are reported in Table 4.
+
+.. _india/itc-04-table-5ab:
+
+Goods received back from job workers (Tables 5A and 5B)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. Validate the receipt of the finished product from the job worker, or the return of unused
+   components.
+#. On the receipt, click :guilabel:`Create e-Waybill / Challan`. The :guilabel:`Delivery Challan
+   (Sub-Type: Job Work Returns)` :guilabel:`Document Type` is selected by default.
+#. Select how the goods are received back:
+
+   - :guilabel:`e-Waybill`: Click :guilabel:`Generate` to send the E-Way bill to the NIC portal.
+   - :guilabel:`Challan by Us`: The goods are moved under a challan issued by the company. Click
+     :guilabel:`Confirm`.
+   - :guilabel:`Received from Other Party`: Enter the number and the :guilabel:`Challan Date` of the
+     challan issued by the job worker, and click :guilabel:`Confirm`.
+
+The goods are reported in **Table 5A** when the :guilabel:`Dispatch From` address of the E-Way bill
+belongs to the job worker to whom the goods were sent, and in **Table 5B** otherwise. To report
+goods received back from another job worker, select that job worker in the :guilabel:`Dispatch
+From` field.
+
+.. note::
+   - The original challan under which the goods were sent is retrieved from the related Table 4
+     E-Way bill.
+   - The quantities scrapped from the receipt are reported as losses and wastes.
+
+.. _india/itc-04-table-5c:
+
+Goods supplied from the job worker's premises (Table 5C)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. Enable the :guilabel:`Dropship` route on the subcontracted product, so that the job worker
+   delivers the finished product directly to the customer.
+#. Confirm a sales order for the product, then confirm the purchase order created for the job
+   worker. The components are sent to the job worker as for :ref:`Table 4 <india/itc-04-table-4>`.
+#. Validate the dropship once the job worker delivers the goods to the customer.
+#. Create and confirm the invoice from the sales order. The invoice is automatically set as the
+   :guilabel:`Related Invoice` in the :guilabel:`Additional Info` tab of the dropship.
+
+.. note::
+   The goods are reported in the period of the invoice date.
+
+.. _india/itc-04-filing:
+
+File the ITC-04 return
+----------------------
+
+To file the ITC-04 return, follow these steps:
+
+#. Go to :menuselection:`Accounting --> Accounting --> Tax Returns`, click :guilabel:`New`, select
+   the :guilabel:`ITC-04` return type and the period, and click :guilabel:`Generate Return`.
+#. Open the return to review its validation checks. They flag the data missing from the return,
+   such as transfers to or from job workers without an E-Way bill or challan, receipts without the
+   job worker's challan number or date, dropships without a posted invoice, and job workers without
+   a country, GSTIN, or state. Click a check to open the related records and correct them, then
+   click :guilabel:`Validate`.
+#. Click :guilabel:`Submit`, then :guilabel:`Push Data` to send the data to the GST portal. The
+   data is sent in the background, and the JSON file sent is attached in the chatter. If the data
+   cannot be sent, the :guilabel:`Sent` stage turns red and the error is logged in the chatter.
+#. Click :guilabel:`Check Status` to retrieve the processing status from the GST portal. Once the
+   data is processed, the :guilabel:`Submitted` stage turns green. If the GST portal reports errors
+   in the data, the stage turns red and the errors are attached in the chatter. Correct the data,
+   then click the :icon:`fa-ellipsis-v` :guilabel:`(ellipsis)` icon and select :guilabel:`Reset` to
+   submit the return again.
+#. File the return on the GST portal, then click :guilabel:`Mark as Filed` to complete it in Odoo.
+
+.. important::
+   Once a return is marked as filed, it cannot be reset or submitted again.
+
+.. tip::
+   - The ITC-04 return is semi-annual by default. To file it annually, go to
+     :menuselection:`Accounting --> Configuration --> Return Types`, open :guilabel:`ITC-04`, and
+     set its :guilabel:`Frequency` to :guilabel:`Fiscal Year`.
+   - Click the :icon:`fa-ellipsis-v` :guilabel:`(ellipsis)` icon on the ITC-04 return to
+     :guilabel:`Generate XLSX` or to view the transfers reported in each table.
