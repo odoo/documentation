@@ -166,8 +166,9 @@ These accounts are used to pay the employee, via an automation through a NACHA p
 <employees/private-contact>`. If no trusted bank account is set, a warning appears on the
 **Payroll** dashboard and an error occurs when attempting to run payroll.
 
-Ensure there is a valid :guilabel:`SSN No` entered in the :guilabel:`Citizenship` section . The last
-four digits of the :abbr:`SSN (Social Security Number)` number appears on the employee's payslips.
+Ensure there is a valid :guilabel:`US: Social Security Number` entered in the
+:guilabel:`Citizenship` section . The last four digits of the :abbr:`SSN (Social Security Number)`
+number appear on the employee's payslips.
 
 .. image:: united_states/bank.png
    :alt: Where bank account information is located on the employee profile.
@@ -181,8 +182,10 @@ Contract overview section
 This section holds information that drives salary calculations. Ensure the following fields are
 configured:
 
-- :guilabel:`Contract`: The Validity of the compensation conditions can be updated depending on the
-  needs.
+- :guilabel:`Employee Type`: Determines how the employee is paid and classified, such as
+  :guilabel:`Employee`, :guilabel:`Student`, :guilabel:`Intern`, etc..
+- :guilabel:`Contract`: The validity dates for the contract. For contracts with no end date, leave
+  the second field blank.
 - :guilabel:`Wage Type`: Select how the employee is paid.
 
   - Select :guilabel:`Fixed Wage` for salaried employees who receive the same amount each pay
@@ -194,13 +197,10 @@ configured:
      <payroll/salaries/structure-types>` to configure employees in bulk. If needed, the default can
      be overridden on individual employee records.
 
-- :guilabel:`Contract Type`: Determines how the employee is paid and classified, such as
-  :guilabel:`Salary-exempt`, :guilabel:`Salary-nonexempt`, :guilabel:`Hourly`.
-
-  .. important::
-     This field is visible on payslips. Some states require payslips to state if the employee is
-     exempt or non-exempt from overtime. Ensure the selection follows the state laws.
-
+- :guilabel:`Hourly Wage`: The compensation per hour, if :guilabel:`Hourly Wage` is selected for the
+  :guilabel:`Wage Type`.
+- :guilabel:`Wage`: The compensation per the selected time period.
+- :guilabel:`Employer Cost`: The cost to the emoployer.
 - :guilabel:`Pay Category`: Select :guilabel:`United States: Employee` for this field. This defines
   when the employee is paid, their default working schedule, and the work entry type it applies to.
 
@@ -210,21 +210,16 @@ configured:
 Schedule section
 ~~~~~~~~~~~~~~~~
 
-- :guilabel:`Work Entry Source`: Defines how :doc:`work entries <../work_entries>` are generated for
-  payroll during the specified pay period. The options are:
-
-  - :guilabel:`Working Schedule`: Based on the employee's assigned :ref:`working schedule
-    <employees/schedule>` (e.g., 40 hours per week).
-  - :guilabel:`Attendances`: Based on :doc:`approved checked-in hours
-    <../../attendances/management>` in the **Attendances** app.
-  - :guilabel:`Planning`: Based on :ref:`scheduled shifts <planning/shifts>` in the **Planning**
-    app.
-
-- :guilabel:`Extra Hours`: Tick the checkbox to allow the **Attendances** app to add any extra work
-  entries logged by the employee.
 - :guilabel:`Working Hours`: Using the drop-down menu, select the default work schedule. This is
   particularly important for employees available to receive overtime pay (typically hourly
   employees, not salaried).
+- :guilabel:`Attendance Based`: Check this box to create :doc:`work entries <../work_entries>` based
+  on :doc:`approved checked-in hours <../../attendances/management>` in the **Attendances** app. If
+  unchecked, work entries are based on the employee's assigned :ref:`working hours
+  <employees/schedule>` (e.g., 40 hours per week).
+
+  .. seealso::
+     :doc:`../../employees/working_hours`
 
 W-2 form section
 ~~~~~~~~~~~~~~~~
@@ -351,7 +346,7 @@ dollar amount per payslip ($/slip) being deducted from the employee's pay, and d
 Payroll configuration
 =====================
 
-Several sections within the **Payroll** app installs a Salary Structure, Structure Type, Rules, and
+Several sections within the **Payroll** app install a Salary Structure, Structure Type, Rules, and
 Parameters specific to the United States.
 
 Salary structures & structure types
@@ -384,7 +379,7 @@ Each rule defines how pay is calculated, taking into account factors such as com
 taxes, and insurance. The *logic* behind the :guilabel:`United States: Regular Pay` rules is as
 follows:
 
-- The first four rules listed reflects all sources of income, including the basic wage listed on the
+- The first four rules listed reflect all sources of income, including the basic wage listed on the
   contract (:guilabel:`Basic Salary`), plus any allowances, such as :guilabel:`Commissions`,
   :guilabel:`Tips`, and :guilabel:`Bonuses`.
 
@@ -417,12 +412,6 @@ follows:
 
   .. image:: united_states/post-tax.png
      :alt: The post-tax rules for the US localization.
-
-- The *Other Inputs* tab contains anything else affecting payroll. This includes items to be added
-  to the payslip, such as :guilabel:`Tips`, and other deductions, such as :guilabel:`Child Support`.
-
-  .. image:: united_states/other-inputs.png
-     :alt: The other inputs for the US localization.
 
 - The employee's net salary is the amount the employee receives from the employer. The formula to
   calculate the net salary is:
@@ -483,7 +472,7 @@ off is approved and any overtime is appropriate.
 Work entries sync based on the employee's :doc:`contract <../contracts>` configuration. Odoo pulls
 from the assigned working schedule, attendance records, planning schedule, and approved time off.
 
-Any :ref:`discrepencies or conflicts <payroll/conflicts>` must be resolved, then the work entries
+Any :ref:`discrepancies or conflicts <payroll/conflicts>` must be resolved, then the work entries
 can be :ref:`regenerated <payroll/regenerate-work-entries>`.
 
 Once everything is correct, draft payslips can be :ref:`created individually
@@ -576,7 +565,7 @@ Register Payments
 After the :ref:`journal entries <payroll/journal>` are validated, Odoo can generate payments.
 
 .. important::
-   To generate payments from payslips,employee's **must** have a *trusted* bank account. If the
+   To generate payments from payslips, employees **must** have a *trusted* bank account. If the
    employee's bank account is *not* marked as `trusted`, NACHA files **cannot** be generated through
    Odoo.
 
@@ -660,78 +649,3 @@ third party for e-filing.
 
 .. image:: united_states/940.png
    :alt: The 940 report screen, with the file to download in the top half.
-
-.. _payroll/united_states/adp:
-
-Export data to ADP
-------------------
-
-The *ADP Export* report generates a CSV file that can be submitted to ADP, which then makes payments
-to the employees.
-
-The CSV file summarizes the employee's worked hours during a specified time period, correlating to
-their salary or hourly wage. The report is generated from :doc:`work entry <../work_entries>`
-*after* any time off is confirmed.
-
-The export format is meant to match with the ADP format. Since companies can customize their portal
-and may require some changes, the data is there to be fed to ADP to run payroll in it.
-
-.. important::
-   To access the ADP Export report, the `United States - Payroll - Export to ADP` module **must** be
-   :ref:`installed <general/install>`.
-
-Setup
-~~~~~
-
-To export data to ADP, the company **must** have an ADP code configured in the company settings.
-Navigate to :menuselection:`Payroll app --> Configuration --> Settings`. In the *US Localization*
-section, enter the :guilabel:`ADP Code` in the corresponding field.
-
-Next, work entry types **must** have the correct ADP code listed in the :ref:`External Code field
-<payroll/new-work-entry-type>` for each work entry type that is being referenced.
-
-Lastly, every employee **must** have an ADP code entered on their employee form. To add this code,
-open the :menuselection:`Employees` app, click an employee record, and click into the *Payroll* tab.
-In the *ADP Information* section, enter the :guilabel:`ADP Code` in the corresponding field.
-
-The :guilabel:`ADP Code` is how ADP identifies that particular employee, and is typically a
-six-digit number.
-
-Export data
-~~~~~~~~~~~
-
-Once :doc:`work entries <../work_entries>` have been verified, the information is exported to a CSV
-file, which is uploaded into ADP.
-
-To export the data, navigate to :menuselection:`Payroll app --> Reporting --> ADP Export`, then
-click :guilabel:`New`. Next, enter the :guilabel:`Start Date` and :guilabel:`End Date` for the work
-entries using the calendar pop-over.
-
-Then, enter a :guilabel:`Batch ID` in the corresponding field. The recommendation for this field is
-to enter the date in a `YY-MM-DD` format, followed by any other characters to distinguish that
-specific pay run, such as a department name.
-
-Enter a :guilabel:`Batch Description` in the corresponding field. This should be short and
-descriptive, but distinct from the name of the pay run.
-
-Ensure the correct company populates the :guilabel:`Company` field. Change the selected company with
-the drop-down menu, if needed.
-
-Lastly, add the employee's work entry information to the list. Click :guilabel:`Add a line` and an
-*Add: Employee* pop-up window loads. The list can be :doc:`filtered <../../../essentials/search>` to
-find the employees to add to the list.
-
-.. tip::
-   Process the data export in multiple groups instead of in one large group that contains all
-   employees. This helps to meaningfully differentiate the batches and makes processing more
-   tenable, overall. The most common ways to group employees is by department, or by wage type
-   (hourly or salaried).
-
-Select the employees to add to the list by clicking the box to the left of their name. Once all
-desired employees have been selected, click the :guilabel:`Select` button in the corner, and the
-employees appear in the list.
-
-To create the CSV file, click the :guilabel:`Generate` button.
-
-.. seealso::
-   :ref:`ACH - electronic transfers <l10n_us/ach-electronic-transfers>`
