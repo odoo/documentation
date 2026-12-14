@@ -42,6 +42,8 @@ The states included in this localization are:
      - (NC)
    * - Oregon
      - (OR)
+   * - Tennessee
+     - (TN)
    * - Texas
      - (TX)
    * - Vermont
