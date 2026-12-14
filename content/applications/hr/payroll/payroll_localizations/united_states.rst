@@ -52,6 +52,8 @@ The states included in this localization are:
      - (OR)
    * - South Carolina
      - (SC)
+   * - Tennessee
+     - (TN)
    * - Texas
      - (TX)
    * - Utah
