@@ -353,6 +353,15 @@ that informs the **Payroll** app how to calculate employee payslips.
 .. image:: united_states/structure-types.png
    :alt: The United States salary structure in the salary structures list.
 
+.. important::
+   Odoo version 19.0 **only** supports *one salary structure* per calendar year.
+
+   Each salary rule can be linked to only **one** salary structure. Since :abbr:`YTD (Year-to-Date)`
+   calculations are tied to the salary structure, changing an employee's salary structure during the
+   year **resets the YTD balances** associated with the new structure. If an employee changes salary
+   structures mid-year, their YTD figures may not carry over automatically from the previous
+   structure. Additional adjustments may be required to ensure YTD balances remain accurate.
+
 .. _payroll/usa_rules:
 
 Salary rules
