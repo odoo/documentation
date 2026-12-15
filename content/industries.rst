@@ -13,6 +13,7 @@ Industries
    industries/food
    industries/health
    industries/hospitality
+   industries/manufacturing
    industries/real_estate
    industries/retail
    industries/trades

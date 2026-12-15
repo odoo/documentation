@@ -7,8 +7,8 @@ Bowling
 
 A bowling venue brings :ref:`lane bookings <industries/bowling/configure-lane-bookings>`, walk-in
 customers, shoe rentals, and food orders together throughout the day. This package connects the
-booking website and reception desk, allowing staff to track lane availability and serve customers
-from a single system.
+booking website and reception desk so staff can follow lane availability and serve customers from
+one system.
 
 Customers can reserve and pay for a session online, while staff manage bookings and sell lane
 time, refreshments, and rental shoes through the **Point of Sale** app. Booking resources define
@@ -22,10 +22,10 @@ Basics
 
 The main dashboard provides access to every installed app in the database.
 
-* **Website**: Present the venue and collect inquiries about parties and business events.
-* **Appointments**: Accept prepaid lane bookings for different session lengths.
-* **Calendar**: Review scheduled bookings.
-* **Point of Sale**: Sell walk-in sessions, refreshments, and shoe rentals at the venue.
+* The **Website** app: Present the venue and collect inquiries about parties and business events.
+* The **Appointments** app: Accept prepaid lane bookings for different session lengths.
+* The **Calendar** app: Review scheduled bookings.
+* The **Point of Sale** app: Sell walk-in sessions, refreshments, and shoe rentals at the venue.
 
 .. _industries/bowling/configure-lane-bookings:
 
@@ -57,7 +57,7 @@ Sell shoe rentals and verify if they have been returned before closing a custome
 Self-service ordering
 ---------------------
 
-Enable the self-ordering kiosk in the point-of-sale settings so customers can place their own
+Enable the self-ordering kiosk in the point-of-sale settings to let customers place their own
 orders. Include the products available for self-service in the kiosk's catalog.
 
 .. _industries/bowling/present-the-venue-online:
@@ -75,14 +75,18 @@ Keep the website's branding and booking reminders consistent with the venue.
 Additional apps
 ===============
 
-- **Social Marketing** and **Email Marketing**: Announce special sessions, offers, and events.
-- **Employees** and **Time Off**: Manage staff records and leave requests.
-- **Expenses**: Record staff expenses related to venue operations.
-- **Accounting**: Reconcile venue payments and review financial reporting.
+Group events, customer campaigns, and staff administration can complement lane bookings:
 
-Explore the :doc:`Odoo documentation <../../index>` and `Odoo tutorials
-<https://www.odoo.com/slides/tag/odoo-tutorials-9?prevent_redirect=True>`_ for more guidance.
+* Use the **Social Marketing** and **Email Marketing** apps to announce special sessions, offers, and
+  events.
+* Use the **Employees** and **Time Off** apps to manage staff records and leave requests.
+* Use the **Expenses** app to record staff expenses related to venue operations.
+* Use the **Accounting** app to reconcile venue payments and review financial reporting.
+
+Explore the :doc:`Odoo documentation <../../index>` and
+`Odoo Tutorials <https://www.odoo.com/slides/tag/odoo-tutorials-9?prevent_redirect=True>`__ for more
+guidance.
 
 .. note::
-   `Contact Odoo <https://www.odoo.com/contactus>`_ to discuss the setup or request a
+   `Contact Odoo <https://www.odoo.com/contactus>`__ to discuss the setup or request a
    demonstration.
