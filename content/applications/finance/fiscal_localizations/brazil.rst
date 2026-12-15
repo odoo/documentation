@@ -2,7 +2,6 @@
 Brazil
 ======
 
-.. |IAP| replace:: :abbr:`IAP (In-app-purchase)`
 .. |API| replace:: :abbr:`API (Application programming interface)`
 .. |SO| replace:: :abbr:`SO (Sales order)`
 
@@ -23,7 +22,7 @@ Brazil
 Modules
 =======
 
-The following modules related to the Brazilian localization are available:
+The following modules are installed automatically with the Brazilian localization:
 
 .. list-table::
    :header-rows: 1
@@ -34,44 +33,65 @@ The following modules related to the Brazilian localization are available:
      - Description
    * - :guilabel:`Brazilian - Accounting`
      - `l10n_br`
-     - Brazilian :ref:`fiscal localization package <fiscal_localizations/packages>`, complete with
-       the Brazilian chart of accounts, taxes, tax report, fiscal positions, and document and
-       identification types.
+     - Accounting module for Brazil.
    * - :guilabel:`Brazil - Accounting Reports`
      - `l10n_br_reports`
      - Accounting reports for Brazil.
-   * - :guilabel:`AvaTax Brazil`, :guilabel:`Avatax Brazil Sale` & :guilabel:`Test SOs for the
-       Brazilian Avatax`
-     - `l10n_br_avatax`, `l10n_br_avatax_sale` & `l10n_br_test_avatax_sale`
+
+Additionally, the following modules are available but must be manually :ref:`installed
+<general/install>`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Name
+     - Technical name
+     - Description
+   * - :guilabel:`Avatax Brazil` and :guilabel:`Avatax Brazil Sale`
+     - `l10n_br_avatax` and `l10n_br_avatax_sale`
      - Goods and Services tax computation through Avalara.
+   * - :guilabel:`Avatax Brazil Fiscal Reform`
+     - `l10n_br_edi_fiscal_reform`
+     - Avatax modifications for the 2026 tax reform.
+   * - :guilabel:`Avatax Brazil eCommerce Fiscal Reform`
+     - `l10n_br_website_sale_fiscal_reform`
+     - eCommerce Avatax modifications for the 2026 tax reform.
+   * - :guilabel:`Avatax Brazil POS Fiscal Reform`
+     - `l10n_br_edi_pos_fiscal_reform`
+     - Point of Sale Avatax modifications for the 2026 tax reform.
+   * - :guilabel:`Avatax Brazil Sale Fiscal Reform`
+     - `l10n_br_edi_sale_fiscal_reform`
+     - Sales Avatax modifications for the 2026 tax reform.
+   * - :guilabel:`Brazil - Sale`
+     - `l10n_br_sales`
+     - Sale modifications for Brazil.
+   * - :guilabel:`Brazil - Sale Subscription`
+     - `l10n_br_sale_subscription`
+     - Subscriptions modifications for Brazil.
+   * - :guilabel:`Brazil - Website Sale`
+     - `l10n_br_website_sale`
+     - Allows tax calculation and EDI for :doc:`eCommerce <../../websites/ecommerce>`.
    * - :guilabel:`Brazilian Accounting EDI`
      - `l10n_br_edi`
      - Provides electronic invoicing through Avatax.
-   * - :guilabel:`Brazilian Accounting EDI For Sale`
-     - `l10n_br_edi_sale`
-     - Adds some fields to sale orders that are carried over the invoice.
-   * - :guilabel:`Brazilian Accounting EDI for POS`
-     - `l10n_br_edi_pos`
-     - Provides electronic invoicing through Avatax in the POS.
    * - :guilabel:`Brazilian Accounting EDI for eCommerce`
      - `l10n_br_edi_website_sale`
-     - Allows tax calculation and EDI for eCommerce users.
+     - Allows tax calculation and EDI for :doc:`eCommerce <../../websites/ecommerce>`.
+   * - :guilabel:`Brazilian Accounting EDI for POS`
+     - `l10n_br_edi_pos`
+     - Provides electronic invoicing through Avatax in Point of Sale.
+   * - :guilabel:`Brazilian Accounting EDI For Sale`
+     - `l10n_br_edi_sale`
+     - Adds fields to sales orders that are carried over to the invoice.
    * - :guilabel:`Brazilian Accounting EDI for stock`
      - `l10n_br_edi_stock`
      - Adds delivery-related information to the NF-e.
-   * - :guilabel:`Brazil - Website Sale`
-     - `l10n_br_website_sale`
-     - Allows tax calculation and EDI for eCommerce users.
-   * - :guilabel:`Brazil - Sale`
-     - `l10n_br_sales`
-     - Sale modifications for Brazil
-   * - :guilabel:`Brazil - Sale Subscription`
-     - `l10n_br_sale_subscription`
-     - Sale subscription modifications for Brazil
 
 .. note::
-   The localization's core modules are installed automatically with the localization. The rest can
-   be manually :doc:`installed </applications/general/apps_modules>`.
+   In some cases, such as when upgrading to a version with additional modules, it is possible that
+   modules may not be installed automatically. Any missing modules can be manually :doc:`installed
+   <../../general/apps_modules>`.
 
 .. _localizations/brazil/loc-review:
 
@@ -186,15 +206,26 @@ AvaTax integration
 ==================
 
 .. note::
-   - Make sure to :ref:`install <general/install>` the :guilabel:`AvaTax Brazil` (`l10n_br_avatax`)
+   - Make sure to :ref:`install <general/install>` the :guilabel:`Avatax Brazil` (`l10n_br_avatax`)
      module.
    - Odoo is a certified partner of Avalara Brazil.
+<<<<<<< 090bea3a45b0361c603d3b8304670452c59d8409
    - The :doc:`Avalara AvaTax integration <../accounting/taxes/avalara>` uses :doc:`In-App-Purchases
      (IAPs) <../../essentials/in_app_purchase>` to compute taxes and handle electronic documents
      (e.g., :ref:`NF-e <localizations/brazil/e-invoice-goods>`, :ref:`NFS-e
      <localizations/brazil/e-invoice-services>`). Each action consumes credits from the `IAP credit
      balance <https://iap.odoo.com/iap/in-app-services/819>`_. On creation, new databases receive
      500 free credits.
+||||||| a161b65a1ee6a9d095c642d98b452bd3d1850ae0
+   - The :doc:`Avalara AvaTax integration <../accounting/taxes/avatax>` uses :doc:`In-App-Purchases
+     (IAPs) <../../essentials/in_app_purchase>` to compute taxes and handle electronic documents
+     (e.g., :ref:`NF-e <localizations/brazil/e-invoice-goods>`, :ref:`NFS-e
+     <localizations/brazil/e-invoice-services>`). Each action consumes credits from the `IAP credit
+     balance <https://iap.odoo.com/iap/in-app-services/819>`_. On creation, new databases receive
+     500 free credits.
+=======
+   - Avalara Brazil usage is free of charge with Odoo.
+>>>>>>> 8f808c43d5288ed13dd2db791a088df5a914eafb
 
 To compute the goods and services tax and process electronic invoices, the following configurations
 are needed:
@@ -252,9 +283,29 @@ After the account is created from Odoo, go to the Avalara Portal to set up the p
    AvaTax is needed, and the :ref:`certificate must be uploaded
    <localizations/brazil/certificate-upload>`.
 
+.. _localizations/brazil/avatax-tax-reform:
+
+2026 tax reform
+~~~~~~~~~~~~~~~
+
+To enable the sending of the new attributes of the 2026 tax reform, go to :menuselection:`Accounting
+--> Configuration --> Settings`, scroll to the :guilabel:`Taxes` section, and enable
+:guilabel:`Enable Brazilian fiscal reform` under :guilabel:`AvaTax Brazil`.
+
 .. note::
-   |API| credentials can be transferred. This option should be used only when an account has already
-   been created in another Odoo instance and must be reused.
+   The :guilabel:`Enable Brazilian fiscal reform` option is only visible when the
+   :ref:`developer mode <developer-mode>` is activated.
+
+.. tip::
+   If inconsistencies occur when submitting invoices under the 2026 tax reform rules, disable the
+   :guilabel:`Enable Brazilian fiscal reform` option to revert invoice transmission to the previous
+   communication model.
+
+.. seealso::
+   2026 tax reform configurations:
+
+   - :ref:`Company and contacts <localizations/brazil/company-and-contacts>`
+   - :ref:`Products <localizations/brazil/products>`
 
 .. _localizations/brazil/certificate-upload:
 
@@ -301,42 +352,6 @@ how the product will be used.
 E-invoices for goods (NF-e)
 ***************************
 
-.. important::
-   The :ref:`Avalara integration <localizations/brazil/avatax-account>` works on a credit-based
-   system, where each interaction with Avalara consumes one credit. Below are the main
-   credit-consuming operations:
-
-   **Sales application**
-
-   - Tax calculation on quotations and sales orders.
-
-   **Accounting application**
-
-   - Tax calculation on invoices.
-   - Electronic invoice submission (NF-e or NFS-e).
-
-   **Occasional operations**: (each step is billed separately)
-
-   - :ref:`Correction letter (Carta de Correção) <localizations/brazil/correction-letter>`
-   - :ref:`Invoice cancellation <localizations/brazil/invoice-cancellation>`
-   - :ref:`Sales refund via credit note <localizations/brazil/credit-notes>`
-   - :ref:`Sales complementary invoice via debit note <localizations/brazil/debit-notes>`
-   - :ref:`Invoice number range invalidation <localizations/brazil/invoice-number-invalidation>`
-   - Other tax validations.
-
-.. note::
-   If taxes are calculated in the **Sales** app, and the invoice is later issued in the
-   **Accounting** app, the calculation happens twice, consuming two credits.
-
-.. example::
-   | **Sales order confirmed**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice created**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice confirmed and submitted**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation) + 1 credit (submit invoice)
-   | **Total: 4 credits**
-
 - :guilabel:`CEST Code`: tax classification code identifying goods and products subject to tax
   substitution under ICMS regulations, and helps determine the applicable tax treatment and
   procedures for specific items. The product's applicability to this requirement can be verified at
@@ -360,43 +375,6 @@ E-invoices for goods (NF-e)
 
 E-invoices for services (NFS-e)
 *******************************
-
-.. important::
-   The :ref:`Avalara integration <localizations/brazil/avatax-account>` works on a credit-based
-   system, where each interaction with Avalara consumes one credit. Below are the main
-   credit-consuming operations:
-
-   **Sales application**
-
-   - Tax calculation on quotations and sales orders.
-
-   **Accounting application**
-
-   - Tax calculation on invoices.
-   - Electronic invoice submission (NF-e or NFS-e).
-   - Invoice status check (1 credit is consumed each time the invoice status is checked).
-
-   **Occasional operations**: (each step is billed separately)
-
-   - :ref:`Correction letter (Carta de Correção) <localizations/brazil/correction-letter>`
-   - :ref:`Invoice cancellation <localizations/brazil/invoice-cancellation>`
-   - :ref:`Sales refund via credit note <localizations/brazil/credit-notes>`
-   - :ref:`Sales complementary invoice via debit note <localizations/brazil/debit-notes>`
-   - :ref:`Invoice number range invalidation <localizations/brazil/invoice-number-invalidation>`
-   - Other tax validations.
-
-.. note::
-   If taxes are calculated in the **Sales** app and the invoice is later issued in the
-   **Accounting** app, the calculation happens twice, consuming two credits.
-
-.. example::
-   | **Sales order confirmed**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice created**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice confirmed and submitted**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation) + 1 credit (submit invoice)
-   | **Total: 4 credits**
 
 - :guilabel:`Mercosul NCM Code`: Mercosur Common Nomenclature Product Code
 - :guilabel:`Purpose of Use`: intended purpose of use for this product
@@ -569,7 +547,7 @@ customer via email, enable the :guilabel:`E-mail` checkbox.
 
 .. note::
    This is an electronic cancellation, which means that Odoo will send a request to the government
-   to cancel the NF-e. It will then consume one |IAP| credit, as an |API| call occurs.
+   to cancel the NF-e.
 
 .. _localizations/brazil/e-invoice-services-nf-e:
 
@@ -643,19 +621,6 @@ electronic document can be issued through **Odoo Point of Sale**.
 Its legal validity is guaranteed by the digital signature and by each Brazilian state's SEFAZ
 (Secretaria da Fazenda).
 
-.. important::
-   The :ref:`Avalara integration <localizations/brazil/avatax-account>` operates on a credit-based
-   system. Each operation that involves communication with Avalara consumes one credit. The
-   following operations within the **Point of Sale** (POS) application are subject to credit
-   consumption:
-
-   - Tax calculation at the time of sale
-   - Electronic invoice issuance (NFC-e)
-
-.. note::
-   Each step is billed separately. For example, calculating taxes and issuing an invoice for the
-   same POS transaction consumes two credits.
-
 .. seealso::
    :doc:`Point of Sale <../../sales/point_of_sale>`
 
@@ -664,8 +629,16 @@ Its legal validity is guaranteed by the digital signature and by each Brazilian 
 Configuration
 -------------
 
+<<<<<<< 090bea3a45b0361c603d3b8304670452c59d8409
 :ref:`Install <general/install>` the :guilabel:`Brazilian Accounting EDI for POS` (`l10nbr_edi_pos`)
 module and make sure to activate :doc:`AvaTax <../accounting/taxes/avalara>`.
+||||||| a161b65a1ee6a9d095c642d98b452bd3d1850ae0
+:ref:`Install <general/install>` the :guilabel:`Brazilian Accounting EDI for POS` (`l10nbr_edi_pos`)
+module and make sure to activate :doc:`AvaTax <../accounting/taxes/avatax>`.
+=======
+:ref:`Install <general/install>` the :guilabel:`Brazilian Accounting EDI for POS`
+(`l10n_br_edi_pos`) module and make sure to activate :doc:`AvaTax <../accounting/taxes/avatax>`.
+>>>>>>> 8f808c43d5288ed13dd2db791a088df5a914eafb
 
 .. _localizations/brazil/pos-csc-details:
 
