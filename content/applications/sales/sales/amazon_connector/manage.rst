@@ -40,6 +40,17 @@ synchronize and save. This will ensure synchronization occurs correctly.
    <developer-mode>`, head to the Amazon account in Odoo, and click :guilabel:`Sync Orders`. The
    same can be done with pickings by clicking :guilabel:`Sync Pickings`.
 
+Get notified of synchronization errors
+======================================
+
+When a synchronization with Amazon fails, whether it concerns an order, the deliveries, or the
+available quantities, Odoo posts a message on the Amazon account and notifies its followers.
+
+The salesperson of the Amazon account follows it by default. To notify other users, add them as
+followers of the account, and make sure :guilabel:`Synchronization Failures` is ticked in their
+subscription. If no internal user follows these messages, the database administrator is notified
+instead.
+
 Manage deliveries in FBM
 ========================
 
@@ -75,8 +86,9 @@ Manage errors when synchronizing deliveries
 -------------------------------------------
 
 Sometimes, Amazon can fail to correctly process all the information sent by Odoo. In this case, Odoo
-sends an email listing all the shipments that failed and the errors Amazon sent with them. In
-addition, these shipments are flagged with a :guilabel:`Synchronization with Amazon failed` tag.
+posts a message on the Amazon account listing all the shipments that failed and the errors Amazon
+sent with them. In addition, these shipments are flagged with a :guilabel:`Synchronization with
+Amazon failed` tag.
 
 Usually, the error can be corrected directly in the Amazon backend or in Odoo. If the problem is
 corrected in Odoo, synchronize the shipment again using the :guilabel:`Retry Amazon Sync` button.
