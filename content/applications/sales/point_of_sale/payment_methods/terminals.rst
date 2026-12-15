@@ -41,6 +41,7 @@ To activate a payment terminal and allow payments to be processed through it, fo
       - :doc:`Pine Labs <terminals/pine_labs>`
       - :doc:`QFPay <terminals/qfpay>`
       - :doc:`Razorpay <terminals/razorpay>`
+      - :doc:`Safaricom <terminals/safaricom>`
       - :doc:`SIX <terminals/six>`
       - :doc:`Stripe <terminals/stripe>`
       - :doc:`Tyro <terminals/tyro>`
@@ -77,6 +78,7 @@ Once the transaction is successful, the payment is automatically validated in th
    terminals/pine_labs
    terminals/qfpay
    terminals/razorpay
+   terminals/safaricom
    terminals/six
    terminals/stripe
    terminals/tyro
