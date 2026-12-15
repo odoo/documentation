@@ -2,7 +2,6 @@
 Brazil
 ======
 
-.. |IAP| replace:: :abbr:`IAP (In-app-purchase)`
 .. |API| replace:: :abbr:`API (Application programming interface)`
 .. |SO| replace:: :abbr:`SO (Sales order)`
 
@@ -25,7 +24,7 @@ The following modules are installed automatically with the Brazilian localizatio
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 30 50
+   :widths: 25 25 50
 
    * - Name
      - Technical name
@@ -48,18 +47,19 @@ The following modules are installed automatically with the Brazilian localizatio
      - `l10n_br_website_sale`
      - Allows tax calculation and EDI for :doc:`eCommerce <../../websites/ecommerce>`.
 
-Additionally, the following modules must be manually :ref:`installed <general/install>`:
+Additionally, the following modules are available but must be manually :ref:`installed
+<general/install>`:
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 30 50
+   :widths: 25 25 50
 
    * - Name
      - Technical name
      - Description
-   * - :guilabel:`Avatax Brazil`, :guilabel:`Avatax Brazil Sale` & :guilabel:`Test SOs for the
+   * - :guilabel:`Avatax Brazil`, :guilabel:`Avatax Brazil Sale` and :guilabel:`Test SOs for the
        Brazilian Avatax`
-     - `l10n_br_avatax`, `l10n_br_avatax_sale` & `l10n_br_test_avatax_sale`
+     - `l10n_br_avatax`, `l10n_br_avatax_sale` and `l10n_br_test_avatax_sale`
      - Goods and Services tax computation through Avalara.
    * - :guilabel:`Avatax Brazil Fiscal Reform`
      - `l10n_br_edi_fiscal_reform`
@@ -238,12 +238,7 @@ AvaTax integration
    - Make sure to :ref:`install <general/install>` the :guilabel:`AvaTax Brazil` (`l10n_br_avatax`)
      module.
    - Odoo is a certified partner of Avalara Brazil.
-   - The :doc:`Avalara AvaTax integration <../accounting/taxes/avatax>` uses :doc:`In-App-Purchases
-     (IAPs) <../../essentials/in_app_purchase>` to compute taxes and handle electronic documents
-     (e.g., :ref:`NF-e <localizations/brazil/e-invoice-goods>`, :ref:`NFS-e
-     <localizations/brazil/e-invoice-services>`). Each action consumes credits from the `IAP credit
-     balance <https://iap.odoo.com/iap/in-app-services/819>`_. On creation, new databases receive
-     500 free credits.
+   - Avalara Brazil usage is free of charge with Odoo.
 
 To compute the goods and services tax and process electronic invoices, the following configurations
 are needed:
@@ -302,10 +297,6 @@ After the account is created from Odoo, go to the Avalara Portal to set up the p
    Avalara portal is unnecessary. However, to use the electronic invoice service, access to
    AvaTax is needed, and the :ref:`certificate must be uploaded
    <localizations/brazil/certificate-upload>`.
-
-.. note::
-   |API| credentials can be transferred. This option should be used only when an account has already
-   been created in another Odoo instance and must be reused.
 
 .. _localizations/brazil/avatax-tax-reform:
 
@@ -398,42 +389,6 @@ how the product will be used:
 E-invoices for goods (NF-e)
 ***************************
 
-.. important::
-   The :ref:`Avalara integration <localizations/brazil/avatax-account>` works on a credit-based
-   system, where each interaction with Avalara consumes one credit. Below are the main
-   credit-consuming operations:
-
-   **Sales application**
-
-   - Tax calculation on quotations and sales orders.
-
-   **Accounting application**
-
-   - Tax calculation on invoices.
-   - Electronic invoice submission (NF-e or NFS-e).
-
-   **Occasional operations**: (each step is billed separately)
-
-   - :ref:`Correction letter (Carta de Correção) <localizations/brazil/correction-letter>`
-   - :ref:`Invoice cancellation <localizations/brazil/invoice-cancellation>`
-   - :ref:`Sales refund via credit note <localizations/brazil/credit-notes>`
-   - :ref:`Sales complementary invoice via debit note <localizations/brazil/debit-notes>`
-   - :ref:`Invoice number range invalidation <localizations/brazil/invoice-number-invalidation>`
-   - Other tax validations.
-
-.. note::
-   If taxes are calculated in the **Sales** app, and the invoice is later issued in the
-   **Accounting** app, the calculation happens twice, consuming two credits.
-
-.. example::
-   | **Sales order confirmed**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice created**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice confirmed and submitted**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation) + 1 credit (submit invoice)
-   | **Total: 4 credits**
-
 - :guilabel:`CEST Code`: tax classification code identifying goods and products subject to tax
   substitution under ICMS regulations, and helps determine the applicable tax treatment and
   procedures for specific items. The product's applicability to this requirement can be verified on
@@ -457,43 +412,6 @@ E-invoices for goods (NF-e)
 
 E-invoices for services (NFS-e)
 *******************************
-
-.. important::
-   The :ref:`Avalara integration <localizations/brazil/avatax-account>` works on a credit-based
-   system, where each interaction with Avalara consumes one credit. Below are the main
-   credit-consuming operations:
-
-   **Sales application**
-
-   - Tax calculation on quotations and sales orders.
-
-   **Accounting application**
-
-   - Tax calculation on invoices.
-   - Electronic invoice submission (NF-e or NFS-e).
-   - Invoice status check (1 credit is consumed each time the invoice status is checked).
-
-   **Occasional operations**: (each step is billed separately)
-
-   - :ref:`Correction letter (Carta de Correção) <localizations/brazil/correction-letter>`
-   - :ref:`Invoice cancellation <localizations/brazil/invoice-cancellation>`
-   - :ref:`Sales refund via credit note <localizations/brazil/credit-notes>`
-   - :ref:`Sales complementary invoice via debit note <localizations/brazil/debit-notes>`
-   - :ref:`Invoice number range invalidation <localizations/brazil/invoice-number-invalidation>`
-   - Other tax validations.
-
-.. note::
-   If taxes are calculated in the **Sales** app and the invoice is later issued in the
-   **Accounting** app, the calculation happens twice, consuming two credits.
-
-.. example::
-   | **Sales order confirmed**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice created**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation)
-   | **Invoice confirmed and submitted**
-   | :icon:`fa-arrow-down` 1 credit (tax calculation) + 1 credit (submit invoice)
-   | **Total: 4 credits**
 
 - :guilabel:`Mercosul NCM Code`: Mercosur Common Nomenclature Product Code
 - :guilabel:`Purpose of Use`: intended purpose of use for this product
@@ -687,7 +605,7 @@ customer via email, enable the :guilabel:`E-mail` checkbox.
 
 .. note::
    This is an electronic cancellation, which means that Odoo will send a request to the government
-   to cancel the NF-e. It will then consume one |IAP| credit, as an |API| call occurs.
+   to cancel the NF-e.
 
 .. _localizations/brazil/e-invoice-services-nf-e:
 
