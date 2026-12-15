@@ -8,3 +8,5 @@ Education and training
 
    education/elearning_platform
    education/student_organization
+   education/diy_workshops
+   education/driving_school
