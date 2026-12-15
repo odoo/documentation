@@ -1361,9 +1361,8 @@ Generate synthetic data from a blueprint stored in ``populate.blueprint``.
 
 .. program:: odoo-bin cloc
 
-Odoo Cloc is a tool to count the number of relevant lines of code written in
-Python, Javascript, CSS, SCSS, or XML. This can be used as a rough metric for pricing
-maintenance of extra modules.
+Odoo Cloc is a tool to count the number of relevant lines of code written in Python or Javascript.
+This can be used as a rough metric for pricing maintenance of extra modules.
 
 .. code-block:: console
 
@@ -1439,8 +1438,7 @@ With the :option:`--database` option
 Odoo Cloc counts the lines in each file of extra installed modules in a
 given database. In addition, it counts the Python lines of server actions and
 custom computed fields that have been directly created in the database or
-imported. Finally, it counts the lines of code of Javascript, CSS, and SCSS files,
-and of QWeb views from imported modules.
+imported. Finally, it counts the lines of code of Javascript from imported modules.
 
 Some files are excluded from the count by default:
 
@@ -1448,7 +1446,7 @@ Some files are excluded from the count by default:
 - The contents of the folder :file:`static/lib`
 - The tests defined in the folder :file:`tests` and :file:`static/tests`
 - The migrations scripts defined in the folder :file:`migrations` and `upgrades`
-- The XML files declared in the ``demo`` or ``demo_xml`` sections of the manifest
+- All the XML, css, scss files.
 
 For special cases, a list of files that should be ignored by Odoo Cloc can be defined
 per module. This is specified by the ``cloc_exclude`` entry of the manifest:
@@ -1457,9 +1455,9 @@ per module. This is specified by the ``cloc_exclude`` entry of the manifest:
 
     "cloc_exclude": [
         "lib/common.py", # exclude a single file
-        "data/*.xml",    # exclude all XML files in a specific folder
+        "data/*.js",     # exclude all js files in a specific folder
         "example/**/*",  # exclude all files in a folder hierarchy recursively
-        "**/*.scss",     # exclude all scss file from the module
+        "**/*.js",       # exclude all js files from the module
     ]
 
 | The pattern ``**/*`` can be used to ignore an entire module. This can be useful
@@ -1496,10 +1494,8 @@ Max file size exceeded
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Odoo Cloc rejects any file larger than 25MB. Usually, source files are smaller
-than 1 MB. If a file is rejected, it may be:
-
-- A generated XML file that contains lots of data. It should be excluded in the manifest.
-- A JavaScript library that should be placed in the :file:`static/lib` folder.
+than 1 MB. If a file is rejected, it may be a JavaScript library that should be
+placed in the :file:`static/lib` folder, for instance.
 
 Syntax Error
 ~~~~~~~~~~~~
