@@ -183,6 +183,7 @@ When creating or editing an asset, complete the following fields across the rele
         (optional).
       - :guilabel:`Computation`:  The computation method to calculate the depreciation rate.
 
+<<<<<<< 56ebef5be26b253d5c37b8af6d536d9f98780e10
         - :guilabel:`No Prorata`: The start date is implicitly set to the first day of the fiscal
           year, recognizing a full year of depreciation regardless of the actual acquisition date.
         - :guilabel:`Constant Periods`: Time is divided into equal, standardized intervals (such as
@@ -193,12 +194,53 @@ When creating or editing an asset, complete the following fields across the rele
 
         - :guilabel:`Prorata Date`: Starting date of the period used in the prorata calculation of
           the first depreciation.
+||||||| 4168d566ab447845893758b2ae6d80cc61e8a62d
+        - :guilabel:`No Prorata`: The start date is implicitly set to the first day of the fiscal
+          year, recognizing a full year of depreciation regardless of the actual acquisition date.
+        - :guilabel:`Constant Periods`: Time is divided into equal, standardized intervals (such as
+          12 months of 30 days each), ensuring identical depreciation amounts per period.
+        - :guilabel:`Based on days per period`: Depreciation is computed using the exact calendar
+          days elapsed in each period, accounting for month-length variations (e.g., 28, 30, or 31
+          days) and leap years.
+        - :guilabel:`Prorata Date`: Starting date of the period used in the prorata calculation of
+          the first depreciation.
+=======
+        - :guilabel:`Straight Line`: Spreads the asset's depreciable value evenly across its entire
+          duration, applying the exact same depreciation amount to every period (monthly or yearly,
+          depending on the chosen periodicity), unless it is a prorated first or last period.
+>>>>>>> 6afe3d027539a137eb30e01d33e5d58f46c75fc2
 
-          .. tip::
-             :guilabel:`Constant Periods` and :guilabel:`Based on days per period` computations
-             allow specifying a :guilabel:`Prorata Date` when necessary. A specific computation is
-             conveyed by default in specific localizations (e.g., Germany, where the asset
-             deprecates from the first day of the month of its acquisition).
+        - :guilabel:`Declining`: Accelerates depreciation in the early years. At the start of each
+          fiscal year, Odoo takes the asset's remaining depreciable value and computes two amounts:
+
+          - the declining amount: the remaining depreciable value multiplied by the
+            :guilabel:`Declining Factor`;
+          - the linear amount: the remaining depreciable value spread evenly over the asset's
+            **remaining** duration.
+
+            The higher of the two becomes the annual depreciation. It is split across the periods of
+            the fiscal year, for example twelve monthly entries or one yearly entry.
+
+            .. note::
+               The linear amount acts as a safeguard. Applying a fixed rate to a value that keeps
+               shrinking would make the depreciation smaller and smaller, approaching zero without
+               ever reaching it. Comparing it with the linear amount ensures the asset is fully
+               depreciated, down to its salvage value, by the end of its duration. The linear amount
+               only takes over in the last few years, so the schedule looks mostly declining.
+
+          - :guilabel:`Declining then Straight Line`: Starts with the same calculation as
+            :guilabel:`Declining`, so depreciation is faster at the beginning. At the start of each
+            fiscal year, Odoo also computes the :guilabel:`Straight Line` amount over the asset's
+            **original** duration, not just its remaining years. As soon as the
+            :guilabel:`Straight Line` amount is higher than the declining amount, the method
+            switches permanently to :guilabel:`Straight Line`. From then on, each fiscal year's
+            amount is split across its periods until the asset reaches its salvage value.
+
+      - :guilabel:`Duration`: Set lifespan frequency in :guilabel:`Months` or :guilabel:`Years`.
+      - :guilabel:`Computation`: Select timing logic (:guilabel:`No Prorata`,
+        :guilabel:`Constant Periods`, or :guilabel:`Based on days per period`).
+      - :guilabel:`Prorata Date`: The starting date used when calculating pro-rata depreciation
+        for partial first periods.
 
       **Accounting**
 
@@ -245,7 +287,8 @@ To create an depreciation model, go to :menuselection:`Accounting --> Configurat
 Models`. Then, click :guilabel:`New`, and fill out the following fields:
 
 - :guilabel:`Depreciation Model name`: The name of the depreciation model.
-- :guilabel:`Method`: Choose the method to use to compute the amount of depreciation lines.
+- :guilabel:`Method`: Choose the :ref:`method to compute <accounting/assets/creation-settings>` the
+  amount of depreciation lines.
 
   - :guilabel:`Straight Line`: Divides the depreciable value equally over the lifespan.
 
