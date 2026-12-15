@@ -22,13 +22,18 @@ Basics
 
 The main dashboard provides access to every installed app in the database.
 
-* **Website**: Present camp options and link to registration and meeting booking.
-* **Events**: Configure camp sessions, tickets, registration questions, and attendance.
-* **Project**: Organize materials, staffing tasks, and preparation deadlines.
-* **Appointments**: Offer information calls or meetings with families.
-* **CRM**: Follow family inquiries and school or group booking requests.
-* **Sales**: Prepare quotations for group or other customized camp offers.
-* **Sign**: Collect signatures on the camp’s parental authorization forms.
+* The **Website** app: Present camp options and link to registration and meeting booking.
+* The **Events** app: Configure camp sessions, tickets, registration questions, and attendance.
+* The **Project** app: Organize materials, staffing tasks, and preparation deadlines.
+* The **Appointments** app: Offer information calls or meetings with families.
+* The **CRM** app: Follow family inquiries and school or group booking requests.
+* The **Sales** app: Prepare quotations for group or other customized camp offers.
+* The **Sign** app: Collect signatures on the camp’s parental authorization forms.
+
+.. note::
+   The Odoo mobile app provides access to the database from a phone.
+
+Use a separate `Odoo trial database <https://www.odoo.com/trial>`__ for the sample camp workflows.
 
 .. _industries/summer_camps/present-camp-options-and-follow-inquiries:
 
@@ -105,7 +110,7 @@ Open the camp event's communication settings to edit its confirmation email temp
    :alt: Camp event communications and link to the confirmation email template.
 
 Add that link to the confirmation email so a parent or guardian can complete the form before
-arrival. In the email editor, type `/` to choose formatting options, or use `/buttons` to add a
+arrival. In the email editor, type ``/`` to choose formatting options, or use ``/buttons`` to add a
 button linked to the shared Sign form.
 
 .. image:: summer_camps/confirmation-email.png
@@ -113,6 +118,9 @@ button linked to the shared Sign form.
 
 Use the template's :guilabel:`Attachments` section for the packing list and other files sent with
 the message. Create separate templates and associate them with the relevant event communications.
+
+.. image:: summer_camps/email-template-attachments-for-camp-b2f02f5ece.png
+   :alt: Email template attachments for camp preparation information.
 
 Follow completed signature requests in Sign. To export the recorded form answers, open the Sign
 template's gear menu and select :guilabel:`Export Answers`.
@@ -138,18 +146,29 @@ Create a project in the **Project** app for each session or preparation period. 
 materials, equipment logistics, staff assignments, and pre-camp checklists. Set their owners and
 deadlines, then follow task progress through preparation and on-site activity coordination.
 
+.. image:: summer_camps/project-tasks-for-camp-2915919522.png
+   :alt: Project tasks for camp preparation.
+
+Reuse project and event templates for the next session. On Odoo Online, manage demonstration copies
+from `Odoo.com <https://www.odoo.com>`__ using :guilabel:`My Databases`: open the database's gear menu
+and select :guilabel:`Duplicate`.
+
+.. _industries/summer_camps/go-further:
 .. _industries/summer_camps/additional-apps:
 
 Additional apps
 ===============
 
-- **Email Marketing**: Announce upcoming camps and send selected post-camp messages.
-- **Social Marketing** Schedule camp updates on connected social accounts.
-- **Surveys**: Collect feedback from families and participants.
-- **Accounting**: Follow camp invoices, payments, and financial reporting.
+Camp promotion, post-session feedback, and financial reporting can continue alongside the
+registration and preparation work:
 
-Explore the :doc:`Odoo documentation <../../index>` and `Odoo tutorials
-<https://www.odoo.com/slides/tag/odoo-tutorials-9?prevent_redirect=True>`_ for more guidance.
+* Use the **Email Marketing** app to announce upcoming camps and send selected post-camp messages.
+* Use the **Social Marketing** app to schedule camp updates on connected social accounts.
+* Use the **Surveys** app to collect feedback from families and participants.
+* Use the **Accounting** app to follow camp invoices, payments, and financial reporting.
+
+For further training, explore `Odoo Tutorials
+<https://www.odoo.com/slides/tag/odoo-tutorials-9?prevent_redirect=True>`__.
 
 .. note::
    `Contact Odoo <https://www.odoo.com/contactus>`__ to discuss the setup or request a
