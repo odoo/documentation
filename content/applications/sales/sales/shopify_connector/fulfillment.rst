@@ -1,6 +1,9 @@
 :orphan:
 :nosearch:
 
+.. meta::
+   :robots: noindex
+
 .. _shopify-delivery-flow: https://youtu.be/PYTLui2GWjY?si=_u30sfcHXzQnBD7m
 
 ======================================
