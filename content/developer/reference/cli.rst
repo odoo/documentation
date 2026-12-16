@@ -1162,12 +1162,12 @@ This command upgrades all selected modules straight away.
    If ``all`` is used as ``modules`` argument, this applies to all installed modules.
 
 
-.. _reference/cmdline/module`u/forcedemo:
+.. _reference/cmdline/module`u/force-demo:
 
-`module forcedemo` - Force demo data install
---------------------------------------------
+`module force-demo` - Force demo data install
+---------------------------------------------
 
-.. program:: odoo-bin module forcedemo
+.. program:: odoo-bin module force-demo
 
 This command forces the installation of :ref:`Demo Data <tutorials/define_module_data/demo_data>`
 
