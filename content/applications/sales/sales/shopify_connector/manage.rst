@@ -1,6 +1,9 @@
 :orphan:
 :nosearch:
 
+.. meta::
+   :robots: noindex
+
 .. _shopify-account-form-overview: https://youtu.be/xkinWzs6zA0?si=pxJ-wAU07yoMi58B
 .. _shopify-export-products: https://help.shopify.com/en/manual/products/import-export/export-products
 .. _create-location: https://youtu.be/SM0NBkX_V2s?si=3X-egnF9PQ-u5cww

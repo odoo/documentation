@@ -1,6 +1,9 @@
 :nosearch:
 :orphan:
 
+.. meta::
+   :robots: noindex
+
 =================
 Shopify Connector
 =================

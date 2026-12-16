@@ -1,6 +1,9 @@
 :orphan:
 :nosearch:
 
+.. meta::
+   :robots: noindex
+
 .. _Odoo-SH: http://odoo.sh/
 .. _access-tokens: https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/generate-app-access-tokens-admin
 .. _shopify-account-configuration: https://youtu.be/n0_MO0CWo6s?si=nZMuNXrLjqS248S1
