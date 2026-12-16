@@ -336,6 +336,7 @@ function initChartOfAccounts() {
         .map(paragraph => {
             const operationClass = Array.from(paragraph.classList).find(name => name.startsWith('operation-'));
             const label = document.createElement('label');
+            label.className = 'd-block';
             const input = document.createElement('input');
             input.type = 'checkbox';
             label.append(input, document.createTextNode(' '), ...paragraph.childNodes);
@@ -408,6 +409,7 @@ const initJournalEntries = () => {
     const controls = panels.map((panel, index) => {
         const title = panel.querySelector('.entry-title');
         const label = document.createElement('label');
+        label.className = 'd-block';
         const input = document.createElement('input');
         input.type = 'radio';
         input.name = 'entries-control';
@@ -567,7 +569,7 @@ const initChecksHandling = () => {
         item.textContent = '';
 
         const label = document.createElement('label');
-        label.style.display = 'block';
+        label.className = 'd-block';
 
         const input = document.createElement('input');
         input.type = 'radio';

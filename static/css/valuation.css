@@ -3,32 +3,13 @@
 /* Prevent titles from wrapping upwards */
 h3 { clear: both !important; }
 
-.full-width { width: 100% !important; }
-
-/* Boxes holding the examples */
-.alternatives, .accounting-entries, .journal-entries {
-    border: 1px solid #d5d5d5;
-    background-color: #f8f8f8;
-    padding: 0 !important;
-    font-size: 14px;
-}
-
-/* Costing methods table - see valuation-cheat-sheet.js */
-.alternatives-controls {
-    padding-bottom: 24px;
-}
+/* Costing methods, one per box */
 dl.alternatives > dd {
-    margin-left: 0;
+    margin-bottom: 0;
 }
 
 /* Controls of the accounting and journal entries */
 .valuation-controls {
-    .control-heading {
-        font-weight: 700;
-    }
-    .control-heading:not(:first-child), .control-group {
-        margin-top: 1rem;
-    }
     .is-relevant {
         font-weight: 700;
     }
@@ -44,9 +25,7 @@ dl.alternatives > dd {
 /* Static tables */
 .feature-table, .config-table {
     table {
-        /* width: unset; */
         margin: auto;
-        white-space: nowrap;
         text-align: center;
     }
     tbody td:first-child {
@@ -54,12 +33,9 @@ dl.alternatives > dd {
     }
 }
 .config-table {
-    font-size: 90%;
-}
+    --bs-table-color: var(--bs-body-color);
 
-.feature-table {
-    font-size: 14px;
-    overflow-x: auto;
+    font-size: 90%;
 }
 
 .accounting-app-paragraph:hover ~ .feature-table tr > td:first-child:has(+ td .good),
@@ -67,21 +43,27 @@ dl.alternatives > dd {
 { font-weight: bold; }
 
 .feature-table {
-    td { width: 32px; }
-    td:has(.good) { background-color: #d9ead3 !important; }
-    td:has(.meh)  { background-color: #fce5cd !important; }
-    td:has(.bad)  { background-color: #f4cccc !important; }
+    .table > :not(caption) > * > :last-child { padding-right: .5rem; }
+    td:has(.good) { background-color: var(--bs-success-bg-subtle) !important; }
+    td:has(.meh)  { background-color: var(--bs-warning-bg-subtle) !important; }
+    td:has(.bad)  { background-color: var(--bs-danger-bg-subtle) !important; }
 }
 .config-table {
-    th, td {
+    tbody :is(th, td) {
         padding-top: 0px !important;
         padding-bottom: 0px !important;
     }
-    td:has(.washed) { color: var(--bs-gray); }
+    /* The page background over the colors, so that the text stays readable */
+    .faded, td:has(.faded) { background-image: linear-gradient(rgba(var(--bs-body-bg-rgb), .6) 0 0); }
 }
 
-.yellow,   td:has(.yellow),   th:has(.yellow)   { background-color: #fff2cc !important; }
-.green,    td:has(.green),    th:has(.green)    { background-color: #d9ead3 !important; }
-.blue,     td:has(.blue),     th:has(.blue)     { background-color: #cfe2f3 !important; }
-.darkblue, td:has(.darkblue), th:has(.darkblue) { background-color: #6d9eeb !important; }
-.purple,   td:has(.purple),   th:has(.purple)   { background-color: #d9d2e9 !important; }
+[data-bs-theme="dark"] {
+    --valuation-blue: var(--bs-info-bg-subtle);
+    --valuation-darkblue: var(--bs-info-border-subtle);
+}
+
+.yellow,   td:has(.yellow),   th:has(.yellow)   { background-color: var(--bs-warning-border-subtle) !important; }
+.green,    td:has(.green),    th:has(.green)    { background-color: var(--bs-success-border-subtle) !important; }
+.blue,     td:has(.blue),     th:has(.blue)     { background-color: var(--valuation-blue, var(--bs-info-border-subtle)) !important; }
+.darkblue, td:has(.darkblue), th:has(.darkblue) { background-color: var(--valuation-darkblue, var(--bs-blue)) !important; }
+.purple,   td:has(.purple),   th:has(.purple)   { background-color: var(--bs-primary-border-subtle) !important; }
