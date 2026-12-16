@@ -451,6 +451,7 @@ const buildControls = (root, namePrefix, operationType) => {
     const controls = { standards: [], methods: [], operations: [] };
     const addInput = (paragraph, type, name, id, group) => {
         const label = document.createElement('label');
+        label.className = 'd-block';
         const input = document.createElement('input');
         input.type = type;
         if (name) {
@@ -483,10 +484,11 @@ const initAlternatives = () => {
         const terms = Array.from(list.children).filter(child => child.matches('dt'));
         const contents = Array.from(list.children).filter(child => child.matches('dd'));
         const controls = document.createElement('div');
-        controls.className = 'alternatives-controls';
+        controls.className = 'pb-4';
 
         const inputs = terms.map((term, termIndex) => {
             const label = document.createElement('label');
+            label.className = 'd-block';
             const input = document.createElement('input');
             input.type = 'radio';
             input.name = `alternatives-${index}`;
