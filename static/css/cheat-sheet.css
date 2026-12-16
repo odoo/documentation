@@ -1,30 +1,50 @@
 /* Styles shared by the accounting and valuation cheat sheets */
 
+/* Boxes holding the examples */
+.doc-aside, .accounts-table-container {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+    overflow: clip;
+}
+.doc-aside {
+    padding: 0 !important;
+    font-size: 14px;
+}
+.doc-aside > p {
+    padding: .5rem 1.25rem;
+}
+/* Rows padded by .5rem, the outer cells in line with the paragraphs */
+.doc-aside .table > :not(caption) > * > * {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+}
+.doc-aside .table > :not(caption) > * > :first-child {
+    padding-left: 1.25rem;
+}
+.doc-aside .table > :not(caption) > * > :last-child {
+    padding-right: 1.25rem;
+}
+/* A table that ends its box ends on its last row, as do the charts shown in turn in one box */
+:is(.doc-aside .table-responsive:last-child, .chart-of-accounts > .table-responsive) .table {
+    margin-bottom: 0;
+}
+:is(.doc-aside .table-responsive:last-child, .chart-of-accounts > .table-responsive) tbody > :last-child > * {
+    border-bottom-width: 0;
+}
+
 /* Highlighting of the selected options and of the related cells */
 label:hover {
-    background-color: hsl(0, 0%, 94%);
+    background-color: var(--bs-secondary-bg);
     cursor: pointer;
 }
-.related {
-    background-color: hsl(317deg 16% 90%) !important;
-    border: 1px solid #000000 !important;
-    transition: background-color .3s, border-color .3s, color .3s;
-}
-.secondary {
-    background-color: hsl(180deg 67% 94%) !important;
-    transition: .3s;
-}
 .highlight-op {
-    background-color: hsl(317deg 16% 90%) !important;
+    background-color: var(--o-surface-active) !important;
     transition: .3s;
 }
 
-/* Controls of the dynamic examples */
-.chart-controls label,
-.entries-control label,
-.valuation-controls label,
-.alternatives-controls label {
-    display: block;
+/* Controls of the dynamic examples, in the selection color of the theme */
+input {
+    accent-color: var(--bs-link-color);
 }
 
 /* Tables of values: first column left-aligned, the others right-aligned */
@@ -37,9 +57,6 @@ label:hover {
 
 /* 3-column (thing, debit, credit) tables */
 /* Amount columns right-aligned and only as wide as their content, the 1st one takes the rest */
-.d-c-table {
-    width: 100%;
-}
 .d-c-table tr > :nth-child(n + 2) {
     width: 1%;
     white-space: nowrap;
@@ -47,19 +64,8 @@ label:hover {
 }
 
 /* Charts of accounts (accounting and valuation): categories in bold, accounts indented */
-.chart-of-accounts.container, .chart-of-accounts.doc-aside {
-    padding: 0 !important;
-    overflow-x: auto;
-}
-.chart-of-accounts table {
-    width: 100%;
-}
 .chart-of-accounts td:not(:first-child) {
     white-space: nowrap;
-}
-.chart-of-accounts p {
-    margin: 0;
-    padding: 0;
 }
 .chart-of-accounts :is(.account-1, .account-2, .account-3, .account-4, .account-5, .category) {
     font-weight: 700;
@@ -69,23 +75,16 @@ label:hover {
 }
 @media (min-width: 992px) {
     .chart-of-accounts .highlight-op {
-        background-color: #030035;
-        border-bottom: 1px solid #000000 !important;
+        border-bottom: 1px solid var(--bs-link-color) !important;
     }
 }
 
 /* Journal entries: explanation and configuration listings */
-.entries-listing {
-    padding: .5rem;
-}
-.journal-entries :is(th, td, li) p {
-    margin: 0;
-    padding: 0;
+.doc-aside.journal-entries .entries-listing {
+    padding: .5rem 1.25rem;
 }
 .journal-entries .entries-listing > .rubric {
     margin: 0 0 .5rem;
-    padding: 0;
-    font-style: normal;
 }
 .journal-entries .entries-listing > p:not(.rubric) {
     font-style: italic;
