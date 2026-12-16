@@ -181,11 +181,11 @@ income, and cost.
       * - 451000 VAT Payable
         -
         - :math:`50 \times \frac{21}{121} = \text{€} 8.68`
-        - 03
+        - 54
       * - 700010 Net Sales
         -
         - :math:`50 - 8.68 = \text{€} 41.32`
-        - 54
+        - 03
       * - 700020 VAT-Exempt Sales Margin
         -
         - €100
