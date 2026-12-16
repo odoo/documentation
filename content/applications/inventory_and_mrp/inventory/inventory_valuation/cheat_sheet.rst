@@ -6,7 +6,7 @@
 Valuation cheat sheet
 =====================
 
-.. rst-class:: full-width
+.. rst-class:: w-100
 
    .. important::
       This documentation is for Odoo 19 or later.
@@ -24,7 +24,7 @@ category.
 
 **Standard Cost:** fixed unit cost, updated manually
   .. list-table::
-    :widths: 28 18 18 18 18
+    :widths: 32 16 15 17 20
     :header-rows: 1
     :stub-columns: 1
     :class: values-table
@@ -63,7 +63,7 @@ category.
 
 **Average Cost:** weighted average of all units
   .. list-table::
-    :widths: 28 18 18 18 18
+    :widths: 32 16 15 17 20
     :header-rows: 1
     :stub-columns: 1
     :class: values-table
@@ -102,7 +102,7 @@ category.
 
 **FIFO:** first in, first out
   .. list-table::
-    :widths: 28 18 18 18 18
+    :widths: 32 16 15 17 20
     :header-rows: 1
     :stub-columns: 1
     :class: values-table
@@ -171,6 +171,8 @@ Inventory vs Accounting
 
 .. h:div:: feature-table doc-aside
 
+  .. rst-class:: align-middle
+
   +------------------+------------+-----------+
   |                  | Accounting | Inventory |
   +==================+============+===========+
@@ -211,12 +213,13 @@ like the USA and India.
 .. role:: darkblue
 .. role:: purple
 .. role:: washed
+  :class: text-body-secondary
 .. role:: washed-green
-  :class: washed green
+  :class: faded green
 .. role:: washed-darkblue
-  :class: washed darkblue
+  :class: faded darkblue
 .. role:: washed-purple
-  :class: washed purple
+  :class: faded purple
 
 * :purple:`Stock Account` on the product's category
 * :yellow:`Stock Variation` on the stock account
@@ -324,6 +327,8 @@ like the USA and India.
       -
       -
 
+  .. rst-class:: ms-2 me-3
+
   1. Inventory valuation - Accounting valuation
   2. Inventory valuation lost,
      only if an account is set on the loss location
@@ -336,9 +341,9 @@ like the USA and India.
 Accounting Entries
 ==================
 
-.. h:div:: valuation-controls accounting-controls
+.. h:div:: valuation-controls accounting-controls mb-4
 
-   .. rst-class:: control-heading
+   .. rst-class:: fw-bold
 
    Choose a standard:
 
@@ -350,7 +355,7 @@ Accounting Entries
 
    Anglo-Saxon (Expenses = Cost of Goods Sold)
 
-   .. rst-class:: control-heading
+   .. rst-class:: mt-3 fw-bold
 
    Choose an accounting method:
 
@@ -362,7 +367,7 @@ Accounting Entries
 
    Perpetual: focuses on inventory value
 
-   .. rst-class:: control-heading
+   .. rst-class:: mt-3 fw-bold
 
    Activate operations to see the impact:
 
@@ -402,7 +407,7 @@ Accounting Entries
 
    Inventory Loss (Scrap $30)
 
-   .. rst-class:: control-group
+   .. rst-class:: mt-3
 
    Closing
 
@@ -427,7 +432,7 @@ Accounting Entries
    Inventory Valuation
 
 
-.. h:div:: accounting-entries chart-of-accounts doc-aside
+.. h:div:: accounting-entries chart-of-accounts doc-aside overflow-x-auto
 
    .. list-table::
       :header-rows: 1
@@ -780,9 +785,9 @@ Journal Entries Configuration
 =============================
 
 
-.. h:div:: valuation-controls journal-controls
+.. h:div:: valuation-controls journal-controls mb-4
 
-   .. rst-class:: control-heading
+   .. rst-class:: fw-bold
 
    Choose a standard:
 
@@ -794,7 +799,7 @@ Journal Entries Configuration
 
    Anglo-Saxon (Expenses = Cost of Goods Sold)
 
-   .. rst-class:: control-heading
+   .. rst-class:: mt-3 fw-bold
 
    Choose an accounting method:
 
@@ -806,7 +811,7 @@ Journal Entries Configuration
 
    Perpetual: focuses on inventory value
 
-   .. rst-class:: control-heading
+   .. rst-class:: mt-3 fw-bold
 
    Activate operations to see the impact:
 
@@ -846,7 +851,7 @@ Journal Entries Configuration
 
    Inventory Loss (Scrap $30)
 
-   .. rst-class:: control-group
+   .. rst-class:: mt-3
 
    Closing
 
@@ -2323,7 +2328,7 @@ In Inventory
 Open :menuselection:`Inventory --> Reporting --> Stock` to view your current inventory level and
 valuation for each product, or to review historical data as of a previous date.
 
-.. h:div:: doc-aside
+.. h:div:: doc-aside border-0 rounded-0
 
   .. image:: cheat_sheet/valuation-stock.png
 
@@ -2335,7 +2340,7 @@ To check a product's existing unit price updates and their origins, click on the
 :guilabel:`Unit Cost`. In :abbr:`AVCO (average cost)` this allows you to understand how the
 currently used value was calculated.
 
-.. h:div:: doc-aside
+.. h:div:: doc-aside border-0 rounded-0
 
   .. image:: cheat_sheet/unit-cost.png
 
@@ -2354,7 +2359,7 @@ necessary: Select the incoming moves to be adjusted, click :icon:`fa-cog` :guila
 then click :guilabel:`Adjust Valuation`. Enter the new :guilabel:`Value` and, optionally, a
 :guilabel:`Description`.
 
-.. h:div:: doc-aside
+.. h:div:: doc-aside border-0 rounded-0
 
   .. image:: cheat_sheet/total-value.png
 
@@ -2368,7 +2373,7 @@ thanks to the incoming moves with a remaining quantity, go to :menuselection:`Ac
 
 To generate a new accounting entry to review and post, click :guilabel:`Generate Entry`.
 
-.. h:div:: doc-aside
+.. h:div:: doc-aside border-0 rounded-0
 
   .. image:: cheat_sheet/valuation-accounting.png
 
@@ -2382,7 +2387,7 @@ variations to accounts such as Bills to Receive/:abbr:`GRNI (goods received not 
 :abbr:`COGS (cost of goods sold)` as shown in the :ref:`Accounting Entries <accounting-entries>` and
 :ref:`Journal Entries Configuration <journal-entries>` sections.
 
-.. h:div:: doc-aside
+.. h:div:: doc-aside border-0 rounded-0
 
   .. image:: cheat_sheet/accrual.png
   .. image:: cheat_sheet/accrual1.png
@@ -2404,6 +2409,8 @@ closing entry is then used to manage bills to receive, invoices to issue, deferr
 expenses, and other gaps between inventory values and accounting ones.
 
 .. h:div:: feature-table doc-aside
+
+  .. rst-class:: align-middle
 
   +-----------------------+--------------------------------+--------------------------------+
   |                       | Odoo 18                        | Odoo 19                        |
