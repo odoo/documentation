@@ -4287,6 +4287,19 @@ view architecture is:
         are displayed in the columns headers). As a reminder, when no data are present and when this
         attribute is no set, the help content is displayed instead of the grid.
 
+    * optional ``collapsible_sections`` attribute
+
+      ``collapsible_sections``
+        set to ``true`` to allow collapsing the sections of the grid, i.e., the groups of the
+        ``row`` field with the ``section="1"`` attribute (default false). It only applies when the
+        sections are displayed. A caret is displayed on each section title, and clicking the title
+        collapses or expands the section: its rows are hidden, but its title with its totals stays
+        displayed. The :icon:`arrow_drop_down` (:guilabel:`Collapse rows`) or :icon:`arrow_right`
+        (:guilabel:`Expand rows`) button, next to the period navigation buttons, collapses or
+        expands all the sections at once; after collapsing all the sections, the sections loaded
+        afterwards (e.g., in another period) are collapsed as well. The sections are always expanded
+        when the view is opened.
+
 ``<button>`` (0+)
     Regular Odoo action buttons, displayed in the view header
 
