@@ -102,6 +102,7 @@ exposed by the database.
 
    ai/apikeys
    ai/agents
+   ai/credits
    ai/default_prompts
    ai/document_sort
    ai/fields
