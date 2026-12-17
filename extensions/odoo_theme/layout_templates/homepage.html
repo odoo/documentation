@@ -32,6 +32,23 @@
         _("Start contributing"),
     ),
 } %}
+{%- set popular_pages = [
+    (
+        pathto('administration/odoo_sh'),
+        'cloud',
+        _("Odoo.sh"),
+        _("The official cloud platform for hosting and managing Odoo."),
+    ),
+    (
+        pathto(
+            'legal/terms/i18n/enterprise_' ~ language_code
+            if language_code in legal_translations else 'legal/terms/enterprise'
+        ),
+        'contract',
+        _("Enterprise Subscription Agreement"),
+        _("The terms of the Odoo Enterprise services, on the Cloud or self-hosted."),
+    ),
+] %}
 {%- set resources = [
     (
         'https://www.odoo.com/page/release-notes',
@@ -57,6 +74,10 @@
         _("Support"),
         _("Contact Odoo's support team."),
     ),
+] %}
+{%- set bands = [
+    (_("Popular pages"), _("The pages readers open the most."), popular_pages),
+    (_("Resources"), _("More ways to learn and get help."), resources),
 ] %}
 <div id="o_content">
     <h1>{{ _("Odoo Documentation") }}</h1>
@@ -115,32 +136,34 @@
             {%- endfor %}
         </div>
     </section>
-    <section class="o_overview_resources mt-5 border-top pt-5">
-        <div class="row g-3">
-            <hgroup class="col-lg-4">
-                <h2 class="h3 mb-1">{{ _("Resources") }}</h2>
-                <p class="mb-0 text-body-secondary">{{ _("More ways to learn and get help.") }}</p>
-            </hgroup>
-            <div class="col-lg-8">
-                <div class="row row-cols-1 row-cols-sm-2 g-3">
-                    {%- for url, icon, title, description in resources %}
-                        <div class="col">
-                            <a
-                                href="{{ url }}"
-                                class="d-block text-body-secondary text-decoration-none"
-                            >
-                                <span class="d-flex align-items-center gap-1 mb-1">
-                                    <i class="o_icon" data-icon="{{ icon }}" aria-hidden="true"></i>
-                                    <span class="o_overview_resource_title o_link_title text-body-emphasis fw-bold">{{ title }}</span>
-                                </span>
-                                {{- description }}
-                            </a>
-                        </div>
-                    {%- endfor %}
+    {%- for band_title, band_description, links in bands %}
+        <section class="o_overview_band mt-5 border-top pt-5">
+            <div class="row g-3">
+                <hgroup class="col-lg-4">
+                    <h2 class="h3 mb-1">{{ band_title }}</h2>
+                    <p class="mb-0 text-body-secondary">{{ band_description }}</p>
+                </hgroup>
+                <div class="col-lg-8">
+                    <div class="row row-cols-1 row-cols-sm-2 g-3">
+                        {%- for url, icon, title, description in links %}
+                            <div class="col">
+                                <a
+                                    href="{{ url }}"
+                                    class="d-block text-body-secondary text-decoration-none"
+                                >
+                                    <span class="d-flex align-items-center gap-1 mb-1">
+                                        <i class="o_icon" data-icon="{{ icon }}" aria-hidden="true"></i>
+                                        <span class="{{ 'o_overview_external ' if url.startswith('http') else '' }}o_link_title text-body-emphasis fw-bold">{{ title }}</span>
+                                    </span>
+                                    {{- description }}
+                                </a>
+                            </div>
+                        {%- endfor %}
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    {%- endfor %}
     {# If changelog exists import it here}
         {% include "layout_templates/changelog.html" %}
     {#}
