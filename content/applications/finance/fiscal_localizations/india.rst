@@ -38,6 +38,10 @@ localization:
      - :ref:`Bill of Entry (BOE) <india/bill-of-entry>` support for imports and customs duty landed
        costs.
 
+.. tip::
+   The accounting data of a company can be imported from Tally (TallyPrime or Tally.ERP 9) into
+   Odoo. For more information, refer to the :ref:`Tally import <india/tally-import>` section.
+
 .. seealso::
    :doc:`Indian Payroll localization documentation <../../hr/payroll/payroll_localizations/india>`
 
@@ -819,6 +823,8 @@ The :guilabel:`GSTR-3B` report contains different sections:
    .. image:: india/gst-gstr-3b-report.png
       :alt: GSTR-3B Report
 
+.. _india/pl-report:
+
 Profit and Loss (IN) report
 ---------------------------
 
@@ -923,3 +929,181 @@ landed cost record is generated to allocate the customs duty across the selected
 
    .. image:: india/boe-wizard.png
       :alt: Bill of Entry wizard with an assessable value of ₹5,80,000 and customs duty of ₹76,560.
+
+.. _india/tally-import:
+
+Tally import
+============
+
+.. seealso::
+   `Video: Tally to Odoo migration <https://youtu.be/gguFDb210yU>`_
+
+Companies moving from Tally (TallyPrime or Tally.ERP 9) can import their accounting history into
+Odoo from the XML exports of Tally. The import creates the chart of accounts, the partners, the
+journals, the products, the opening balances, and one journal entry per accounting voucher. Sales,
+purchases, credit notes, and debit notes are imported as invoices and bills with the GST taxes of
+the Indian localization, so that they are included in the GST returns.
+
+.. note::
+   - Make sure the :guilabel:`India - Tally Import` (`l10n_in_tally_import`) module is
+     :ref:`installed <general/install>`.
+   - The company must use the Indian :ref:`fiscal localization package
+     <fiscal_localizations/packages>`.
+
+.. _india/tally-import-export:
+
+Export the data from Tally
+--------------------------
+
+In Tally, export the following data of the company in XML format:
+
+- **Masters**: the groups, ledgers, voucher types, units, stock groups, stock items, cost
+  categories, cost centres, and currencies, with the opening balances of the ledgers.
+- **Transactions**: the vouchers.
+
+.. _india/tally-import-import:
+
+Import the data into Odoo
+-------------------------
+
+To import the Tally data, follow these steps:
+
+#. Go to :menuselection:`Accounting --> Configuration --> Settings`. In the :guilabel:`Accounting
+   import` section, click :icon:`oi-arrow-right` :guilabel:`Import`.
+#. In the :guilabel:`Tally` section of the :guilabel:`Accounting Import Guide`, click
+   :guilabel:`Import from Tally`.
+#. Click :guilabel:`Upload` and select the XML files of the masters and the transactions. Several
+   files can be selected at once.
+#. Set the :guilabel:`Import From` date if needed. The vouchers dated before it are added to the
+   opening balances instead of being imported as separate journal entries. Leave it empty to import
+   all the vouchers.
+#. Click :guilabel:`Import`.
+
+Odoo reads the files, imports all the masters, then the vouchers. The journal entries are created in
+draft and posted by date once all the vouchers are imported, after which the bills are reconciled.
+When the import is complete, a summary shows the number of accounts, journals, journal entries,
+partners, and taxes imported.
+
+.. tip::
+   - The files are read and split in the browser, so they can be larger than the upload limit of
+     the server. The import of a large company can take a long time, and it can be stopped at any
+     time from the progress bar.
+   - Importing a file again, or a later export of the same Tally company, only adds the records that
+     are missing. Use it to resume a stopped import, or to import the vouchers recorded in Tally
+     since the last import.
+
+.. _india/tally-import-data:
+
+Imported data
+-------------
+
+The Tally data is imported into Odoo as follows:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Tally
+     - Odoo
+   * - Groups
+     - Parent accounts of the accounts of their ledgers, with the account type of their predefined
+       group (e.g., :guilabel:`Sundry Debtors` becomes :guilabel:`Receivable`, :guilabel:`Duties &
+       Taxes` becomes :guilabel:`Current Liabilities`). The groups of the parties get no account.
+   * - Ledgers
+     - Accounts. The ledgers under :guilabel:`Sundry Debtors` and :guilabel:`Sundry Creditors` are
+       imported as partners on the receivable and payable accounts, with their address, GSTIN,
+       state, and GST treatment. The cash and bank ledgers get a journal, with their bank account.
+   * - Opening balances
+     - One opening entry with the opening balances of the ledgers, with their bills and due dates,
+       and the opening value of the stock items.
+   * - Voucher types
+     - One journal per voucher type, with the abbreviation of the voucher type as its short code.
+   * - Vouchers
+     - One journal entry per voucher, named after its fiscal year and number (e.g.,
+       `2024-2025/12`), as Tally numbers the vouchers by fiscal year. The sales, purchases, credit
+       notes, and debit notes with one party are imported as invoices and bills. The date of a bill
+       is the date of the supplier's invoice.
+   * - Units, stock groups, and stock items
+     - Units of measure (matched by their :abbr:`UQC (Unique Quantity Code)`), product categories,
+       and products with their HSN/SAC code, price, cost, and GST taxes.
+   * - Cost categories and cost centres
+     - Analytic plans and analytic accounts. The cost centre allocations of the vouchers become
+       analytic distributions.
+   * - Currencies
+     - Currencies, matched by ISO code, formal name, or symbol. The amounts in a foreign currency
+       keep their currency.
+   * - GST registrations
+     - The vouchers are imported into the company or the :ref:`branch <general/companies/branches>`
+       with the GSTIN of their GST registration. The missing branches are created.
+
+The orders, delivery notes, memorandum vouchers, and other vouchers that do not impact the books
+are not imported, nor are the cancelled, optional, and empty vouchers.
+
+.. _india/tally-import-differences:
+
+Differences between Tally and Odoo
+----------------------------------
+
+The import handles the differences between Tally and Odoo as follows:
+
+- **Bills**: The bill-wise details of Tally are imported as journal items reconciled together. An
+  :guilabel:`Agst Ref` amount settles the latest bill with the same name. The due dates come from
+  the credit period or the due date of the bills.
+- **Bills on both receivable and payable accounts**: In Tally, a bill is on the ledger of its party,
+  while Odoo keeps the sales on the receivable account and the purchases on the payable account
+  (e.g., a sales credit note settling a purchase bill, or a supplier paying for a sale). An entry of
+  the :guilabel:`Tally Import` journal transfers such a bill to the account of its first invoice,
+  with an explanation in its notes, so that it can be reconciled there.
+- **GST amounts**: The GST amounts of Tally are kept on the tax lines of the invoices. Rounding
+  differences of up to ₹1 are spread on the tax lines. Larger differences are kept too, and the
+  invoice is marked to review with both amounts.
+- **Vouchers that cannot be invoices**: Vouchers with cess, several parties, rates that do not
+  match the GST taxes of Odoo, or a GST nature of the opposite side are imported as journal entries
+  to review. So are the vouchers whose GST Tally marks as uncertain, which Tally leaves out of its
+  GST returns.
+- **GST natures**: The supplies to :abbr:`SEZ (Special Economic Zone)` and the exports are
+  reported by their nature in Tally, whatever the party. The ones under :abbr:`LUT (Letter of
+  Undertaking)` or bond get the LUT taxes of their IGST rate. GST treatments that require a GSTIN
+  are downgraded for parties without a GSTIN, as Odoo cannot post their invoices.
+- **E-invoices**: The :abbr:`IRN (Invoice Reference Number)` and the acknowledgement of the
+  invoices registered on the Invoice Registration Portal from Tally are kept, so that the
+  e-invoices are not sent again.
+- **Stock on ledgers**: When the accounts of Tally are not integrated with the inventory, the stock
+  is kept on ledgers under :guilabel:`Stock-in-Hand`. Once all the entries are posted, entries of
+  the :guilabel:`Tally Import` journal book this stock on the :guilabel:`Opening Stock` and
+  :guilabel:`Closing Stock` accounts, so that the :ref:`Profit and Loss (IN) report
+  <india/pl-report>` of each fiscal year shows the opening and closing stock of Tally.
+- **Bank reconciliation**: The bank amounts without a bank date in Tally are on the outstanding
+  accounts, to be :doc:`reconciled <../accounting/bank/reconciliation>` with the bank statements.
+- **Opening balances**: The opening balances are dated the day before the :guilabel:`Import From`
+  date or, without it, the day before the first voucher. Like the difference in opening balances in
+  Tally, they are balanced on the :guilabel:`Current Year Earnings` account. With an
+  :guilabel:`Import From` date, the vouchers before it are added to the opening balances, with
+  their bills still open, and the income and expenses of earlier fiscal years are moved to the
+  earnings.
+- **Sequences**: The voucher numbers of Tally are kept even when they do not follow the date rules
+  of the Odoo sequences (e.g., `CN/24-25/102` dated in the 2025-2026 fiscal year).
+- **Countries**: The country names that differ between Tally and Odoo are mapped. The partners in
+  an unknown country are imported as overseas partners.
+
+.. _india/tally-import-review:
+
+Review the imported entries
+---------------------------
+
+The vouchers that need attention (e.g., vouchers imported as journal entries instead of invoices,
+GST differences, or uncertain GST in Tally) are marked as :guilabel:`To Review`, with the reason
+logged in the chatter. To review them, click :guilabel:`To Review` on the card of their journal in
+the :guilabel:`Accounting Dashboard`. Once corrected, click :guilabel:`Review` on the entry.
+
+.. note::
+   The following data is not imported:
+
+   - The closing stock of the accounts integrated with the inventory, as Tally values it from the
+     stock items and no export includes it. To import it, either export the masters with the
+     closing balances as opening balances on the opening date and import the vouchers after it
+     without :guilabel:`Import From` date, or book the variation of the stock at the end of each
+     fiscal year on the :guilabel:`Closing Stock` account.
+   - The stock quantities and the edit log.
+   - The reverse charge, TDS, and ineligible input credit as such. These amounts are imported as
+     accounted in Tally.
