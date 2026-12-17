@@ -394,6 +394,11 @@ Data that changes over time
               groups="hr.group_hr_user",
           )
 
+   A redeclared field replaces the inherited one. When a module changes an attribute (e.g. `groups`)
+   of a version field that another module already redeclared on the employee, both models must be
+   changed. For example, `hr` redefines `departure_id` on the employee, so `hr_payroll` sets its
+   `groups` on both `hr.version` and `hr.employee`.
+
 Data that does not change over time
    Define the field on `hr.employee`, with `groups="hr.group_hr_user"` (or stricter) unless it is
    also declared on `hr.employee.public`. See :ref:`reference/hr/hr_employee/public`.
