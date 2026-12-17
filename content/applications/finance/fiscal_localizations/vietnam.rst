@@ -355,9 +355,15 @@ The table below shows:
 +-------------------+-------------------------------+-----------+-----------------------------------------+
 
 .. note::
-   Odoo currently sends ``TM/CK`` (cash and bank transfer) as the default SInvoice payment method.
-   For other payment methods SInvoice supports: ``TM`` (cash), ``CK`` (bank transfer), ``DTCN``
-   (international card), and ``KHAC`` (other), a field must be added using Studio.
+   By default, Odoo sends `TM/CK` (cash or bank transfer) as the SInvoice payment method. To
+   send a different one, add the `SInvoice Payment Method Name` field using Studio, then
+   enter one of the following values on the invoice to define the payment method:
+
+   - `TM` or `Tiền mặt`: cash
+   - `CK` or `Chuyển khoản`: bank transfer
+   - `Thẻ quốc tế`: international card
+   - `DTCN`: debt offsetting
+   - `KHAC`: other
 
 To add a new field to the invoice form view or invoice line list view, as relevant, follow these
 steps:
