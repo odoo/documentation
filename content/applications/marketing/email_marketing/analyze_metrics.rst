@@ -40,20 +40,20 @@ buttons display the following metrics:
        for blacklisted, opted-out, or duplicate entries.
    * - :guilabel:`Opened`
      - The percentage of delivered emails opened by recipients.
-     - A high rate indicates a timely, compelling subject line, while a low rate indicates an
-       ineffective subject line or the email landed in a spam or junk folder.
+     - A high rate indicates a timely or relevant subject line, while a low rate indicates an
+       irrelevant subject line or the email landed in a spam or junk folder.
    * - :guilabel:`Replied`
      - The percentage of delivered emails that recipients replied to.
-     - A high rate indicates the email resonated with recipients and prompted them to act or give
-       feedback. A low rate suggests the message lacked relevance or a clear call to action.
+     - A high reply rate indicates a clear or effective call-to-action, while a low rate suggests a
+       lack of relevance or an unclear call-to-action.
    * - :guilabel:`Clicked`
      - The |CTR|: the percentage of delivered emails in which recipients clicked at least one link.
-     - A high rate indicates relevant, well-targeted content. A low rate indicates weak calls to
-       action, or a message sent to the wrong audience.
+     - A high click rate indicates relevant, well-targeted content, while a low rate indicates a
+       weak call to action, or a wrong target audience.
    * - :guilabel:`Bounced`
      - The percentage of sent emails rejected by the recipient's email server.
-     - A high rate indicates outdated or malformed addresses, or sender authentication issues. See
-       :ref:`email_marketing/analyze_metrics/deliverability-issues`.
+     - A high bounce rate indicates outdated or malformed addresses, or sender authentication
+       issues. See :ref:`email_marketing/analyze_metrics/deliverability-issues`.
 
 .. note::
    - If the **CRM** or **Sales** app is installed, additional smart buttons show the
