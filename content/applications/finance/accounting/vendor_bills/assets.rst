@@ -163,30 +163,41 @@ When creating or editing an asset, complete the following fields across the rele
 
       - :guilabel:`Method`: Select the computation logic:
 
-        - :guilabel:`Straight Line`: Divides the depreciable value equally over the lifespan.
-        - :guilabel:`Declining`: Multiplies remaining value by a declining factor until reaching
-          salvage value.
-        - :guilabel:`Declining Then Straight Line`: Uses declining depreciation until straight-line
-          yields a higher amount, ensuring faster initial depreciation.
+        - :guilabel:`Straight Line`: Spreads the asset's depreciable value evenly across its entire
+          duration, applying the exact same depreciation amount to every period (monthly or yearly,
+          depending on the chosen periodicity), unless it is a prorated first or last period.
+
+        - :guilabel:`Declining`: Accelerates depreciation in the early years. At the start of each
+          fiscal year, Odoo takes the asset's remaining depreciable value and computes two amounts:
+
+          - the declining amount: the remaining depreciable value multiplied by the
+            :guilabel:`Declining Factor`;
+          - the linear amount: the remaining depreciable value spread evenly over the asset's
+            **remaining** duration.
+
+            The higher of the two becomes the annual depreciation. It is split across the periods of
+            the fiscal year, for example twelve monthly entries or one yearly entry.
+
+            .. note::
+               The linear amount acts as a safeguard. Applying a fixed rate to a value that keeps
+               shrinking would make the depreciation smaller and smaller, approaching zero without
+               ever reaching it. Comparing it with the linear amount ensures the asset is fully
+               depreciated, down to its salvage value, by the end of its duration. The linear amount
+               only takes over in the last few years, so the schedule looks mostly declining.
+
+          - :guilabel:`Declining then Straight Line`: Starts with the same calculation as
+            :guilabel:`Declining`, so depreciation is faster at the beginning. At the start of each
+            fiscal year, Odoo also computes the :guilabel:`Straight Line` amount over the asset's
+            **original** duration, not just its remaining years. As soon as the
+            :guilabel:`Straight Line` amount is higher than the declining amount, the method
+            switches permanently to :guilabel:`Straight Line`. From then on, each fiscal year's
+            amount is split across its periods until the asset reaches its salvage value.
+
       - :guilabel:`Duration`: Set lifespan frequency in :guilabel:`Months` or :guilabel:`Years`.
       - :guilabel:`Computation`: Select timing logic (:guilabel:`No Prorata`,
         :guilabel:`Constant Periods`, or :guilabel:`Based on days per period`).
       - :guilabel:`Prorata Date`: The starting date used when calculating pro-rata depreciation
         for partial first periods.
-
-      - The :guilabel:`Straight Line` depreciation method divides the initial depreciable value by
-        the number of depreciations planned. All depreciation entries have the same amount.
-
-      - The :guilabel:`Declining` depreciation method multiplies the depreciable value by the
-        :guilabel:`Declining Factor` for each entry. Each depreciation entry has a lower amount than
-        the previous entry. The last depreciation entry doesn't use the declining factor but has an
-        amount corresponding to the remaining depreciable value, ensuring it reaches zero by the end
-        of the specified duration.
-
-      - The :guilabel:`Declining Then Straight Line` depreciation method starts with the
-        :guilabel:`Declining` method, but sets the minimum depreciation equal to match the
-        :guilabel:`Straight Line` method. This method ensures a fast depreciation initially,
-        followed by a constant depreciation afterward.
 
       **Accounting**
 
