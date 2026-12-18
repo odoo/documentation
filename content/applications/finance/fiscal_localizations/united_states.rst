@@ -490,6 +490,69 @@ Finally, once all necessary items are included in the 1099 report, click on the 
 button. Doing so downloads a CSV file that groups transactions by the partner that received the
 payments.
 
+Access rights matrix
+--------------------
+
+The access rights matrix is a spreadsheet that shows what each internal user can do on each database
+model. Use the spreadsheet to review user access during an audit without opening each user and group
+separately.
+
+.. image:: united_states/access-rights-matrix.png
+   :alt: Spreadsheet in the Documents app displaying users in the columns and app and model access
+         in the rows.
+
+To open the access rights matrix:
+
+#. Download the :download:`access rights matrix <united_states/access-rights-matrix.osheet.json>`.
+#. In the **Documents** app, click :menuselection:`New -->` :icon:`upload` :menuselection:`Upload`
+   and upload the file.
+#. Click the uploaded spreadsheet to open it.
+
+The access rights matrix spreadsheet contains two sheets:
+
+- :guilabel:`By Model`: the operations each user can perform on each model.
+- :guilabel:`Access Lines`: the groups that grant that access.
+
+Both sheets update automatically when user access rights change.
+
+Each cell on the :guilabel:`By Model` sheet shows the operations the user can perform on the model:
+C (create), R (read), U (update), and D (delete), or *CRUD* for all four. An uppercase letter means
+the user can perform the operation on all records of the model. A lowercase letter means the user
+can perform it on some records only, because every access line that grants it has a :ref:`domain
+<access-rights/groups>`. An empty cell means the user has no access to the model.
+
+A user often gets the same operation from several groups, including groups that the user's
+:ref:`role <access-rights/roles>` adds automatically. The cell shows the broadest access: if one
+group grants an operation on all records, the letter is uppercase, even when other groups grant it
+on some records only. Groups added by a role do not appear on the user form, so use the
+:guilabel:`Access Lines` sheet to trace a cell back to the groups that grant it.
+
+.. note::
+   The matrix shows the access that each user's groups grant. It does not include *restrictions*,
+   which are access lines without a group that apply to all users and limit their access further.
+
+.. example::
+   On the :guilabel:`By Model` sheet, Mitchell Admin has :abbr:`CRUD (create, read, update, delete)`
+   on the :guilabel:`Contact` model. The :guilabel:`Access Lines` sheet shows where this access
+   comes from. The read access comes from the :guilabel:`Role / User` group, and create, update, and
+   delete access from the :guilabel:`Contact / Creation` group.
+
+   .. figure:: united_states/access-rights-by-model.png
+      :alt: By Model sheet showing CRUD access for Mitchell Admin on the Contact model.
+
+      By Model sheet showing :abbr:`CRUD (create, read, update, delete)` access for Mitchell Admin
+      on the Contact model.
+
+   .. figure:: united_states/access-rights-access-lines.png
+      :alt: Access Lines sheet showing the groups that grant access to the Contact model.
+
+      Access Lines sheet showing the groups that grant access to the Contact model.
+
+To review access, look for patterns on the :guilabel:`By Model` sheet. For example, *CRUD* on many
+models in a user's column can mean that the user has more access than needed. For further analysis,
+add sheets, pivot tables, or apply groupings to the :doc:`spreadsheet
+<../../productivity/spreadsheet>`.
+
 .. _l10n_us/cash-discount:
 
 Cash discount
