@@ -347,17 +347,23 @@ The table below shows:
 +-------------------+-------------------------------+-----------+-----------------------------------------+
 |                   | SInvoice technical name       | Data type | Studio field label                      |
 +===================+===============================+===========+=========================================+
-| **Main invoice**  | paymentMethodName             | Text      | `SInvoice Payment Method Name`          |
+| **Main invoice**  | paymentMethodName             | Text      | ``SInvoice Payment Method Name``        |
 +-------------------+-------------------------------+-----------+-----------------------------------------+
-| **Invoice lines** | batchNo                       | Text      | `SInvoice Batch No`                     |
+| **Invoice lines** | batchNo                       | Text      | ``SInvoice Batch No``                   |
 |                   +-------------------------------+-----------+-----------------------------------------+
-|                   | expDate                       | Date      | `SInvoice Exp Date`                     |
+|                   | expDate                       | Date      | ``SInvoice Exp Date``                   |
 +-------------------+-------------------------------+-----------+-----------------------------------------+
 
 .. note::
-   Odoo currently sends ``TM/CK`` (cash and bank transfer) as the default SInvoice payment method.
-   For other payment methods SInvoice supports: ``TM`` (cash), ``CK`` (bank transfer), ``DTCN``
-   (international card), and ``KHAC`` (other), a field must be added using Studio.
+   By default, Odoo sends ``TM/CK`` (cash or bank transfer) as the SInvoice payment method. To
+   send a different one, add the ``SInvoice Payment Method Name`` field using Studio, then enter
+   one of these values on the invoice:
+
+   - ``TM`` or ``Tiền mặt``: cash
+   - ``CK`` or ``Chuyển khoản``: bank transfer
+   - ``Thẻ quốc tế``: international card
+   - ``DTCN``: debt offsetting
+   - ``KHAC``: other
 
 To add a new field to the invoice form view or invoice line list view, as relevant, follow these
 steps:
