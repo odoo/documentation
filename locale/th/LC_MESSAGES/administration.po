@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-27 18:28+0000\n"
-"PO-Revision-Date: 2026-11-28 11:34+0000\n"
+"PO-Revision-Date: 2026-12-19 11:35+0000\n"
 "Last-Translator: OpenAI <noreply-mt-openai@weblate.org>\n"
 "Language-Team: Thai <https://translate.odoo.com/projects/odoo-19-doc/"
 "administration/th/>\n"
@@ -9508,6 +9508,10 @@ msgid ""
 "patches. Using a :doc:`supported version <standard_extended_support>` is "
 "strongly recommended. Each major version is supported for three years."
 msgstr ""
+"การอัปเกรดคือการย้ายฐานข้อมูลจากเวอร์ชั่นเก่าไปยังเวอร์ชั่นที่ใหม่กว่าซึ่งยังคงรองรับ (เช่น จาก "
+"Odoo 18.0 ไปยัง Odoo 20.0) การอัปเกรดอย่างสม่ำเสมอมีความสำคัญอย่างยิ่ง เนื่องจากแต่ละเวอร์"
+"ชั่นมาพร้อมฟีเจอร์ใหม่ การแก้ไขบั๊ก และแพตช์ความปลอดภัย ขอแนะนำอย่างยิ่งให้ใช้ :doc:`เวอร์ชั่นที่ร"
+"องรับ <standard_extended_support>` โดยแต่ละเวอร์ชั่นหลักจะได้รับการรองรับเป็นเวลาสามปี"
 
 #: ../../content/administration/upgrade.rst:12
 msgid ""
@@ -9520,6 +9524,7 @@ msgid ""
 "If a database is on a **major version** (e.g., 18.0, 19.0, 20.0), an upgrade "
 "is mandatory every two years."
 msgstr ""
+"หากฐานข้อมูลใช้ **เวอร์ชั่นหลัก** (เช่น 18.0, 19.0, 20.0) จำเป็นต้องทำการอัปเกรดทุกๆ สองปี"
 
 #: ../../content/administration/upgrade.rst:20
 msgid ""
@@ -9527,6 +9532,8 @@ msgid ""
 "is mandatory a few weeks after the next version is released. Minor versions "
 "are usually released every two months."
 msgstr ""
+"หากฐานข้อมูลใช้ **เวอร์ชั่นย่อย** (เช่น 19.1, 19.2, 19.4) จะต้องอัปเกรดภายในไม่กี่สัปดาห์หลัง"
+"จากเวอร์ชั่นถัดไปเปิดตัว โดยปกติเวอร์ชั่นย่อยจะเปิดตัวทุกๆ สองเดือน"
 
 #: ../../content/administration/upgrade.rst:26
 msgid ""
@@ -9698,6 +9705,9 @@ msgid ""
 "`Support page and select \"Upgrade issue(production)\" <https://www.odoo.com/"
 "help?stage=post_upgrade>`_."
 msgstr ""
+"รายงานปัญหาใดๆ ที่พบระหว่างการอัปเกรดให้ Odoo ทราบโดยไปที่ `หน้าการสนับสนุนและเลือก "
+"\"Upgrade issue(production)\" <https://www.odoo.com/help?stage=post_upgrade>"
+"`_"
 
 #: ../../content/administration/upgrade.rst:95
 msgid "Obtaining an upgraded test database"
@@ -9817,6 +9827,12 @@ msgid ""
 "copy of the upgraded database. The upgrade log file can be found in your "
 "newly upgraded staging build at :file:`~/logs/upgrade.log`."
 msgstr ""
+"เมื่อแพลตฟอร์มอัปเกรดของ Odoo ประมวลผลและส่งข้อมูลกลับมายัง Odoo.sh แล้ว Branch จะเปลี่ยน"
+"เป็นโหมดพิเศษ **\"Update on commit\"** กล่าวคือ ทุกครั้งที่มีการ **พุชคอมมิต** ไปยัง "
+"Branch ระบบจะดำเนินการ **กู้คืน** ข้อมูลสำรองที่อัปเกรดแล้วและ **อัปเดตโมดูลที่กำหนดเองทั้งหม"
+"ด** ซึ่งช่วยให้คุณทดสอบโมดูลที่กำหนดเองบนสำเนาฐานข้อมูลที่อัปเกรดแล้วได้อย่างสมบูรณ์ คุณสามารถดูไ"
+"ฟล์บันทึกการอัปเกรดได้ที่ไฟล์ :file:`~/logs/upgrade.log` ใน Staging build ที่อัปเกรดใหม่ข"
+"องคุณ"
 
 #: ../../content/administration/upgrade.rst:149
 msgid ""
@@ -9960,6 +9976,8 @@ msgid ""
 "been running for a while, because the standard upgrade scripts and your "
 "production data both keep evolving."
 msgstr ""
+"โปรดขอรับสำเนาใหม่ก่อนการอัปเกรดใช้งานจริงหากโปรเจกต์ของคุณทำงานมาเป็นระยะเวลาหนึ่งแล้ว เ"
+"นื่องจากสคริปต์อัปเกรดมาตรฐานและข้อมูลใช้งานจริงของคุณมีการเปลี่ยนแปลงอยู่ตลอดเวลา"
 
 #: ../../content/administration/upgrade.rst:217
 msgid ""
@@ -10325,6 +10343,10 @@ msgid ""
 "results with the previous version or check data, without any impact on "
 "production."
 msgstr ""
+"ทันทีที่กระบวนการอัปเกรดเริ่มต้นขึ้น ระบบจะสร้างข้อมูลสำรองจากฐานข้อมูลใช้งานจริงและส่งไปยังแพลต"
+"ฟอร์มอัปเกรด คุณสามารถดูข้อมูลสำรองนี้ได้ในแท็บ :guilabel:`การสำรองข้อมูล` และสามารถกู้คืนบ"
+"น Staging branch ได้หากต้องการสำเนาของฐานข้อมูลใช้งานจริงก่อนการอัปเกรดเพื่อเปรียบเทียบผล"
+"ลัพธ์กับเวอร์ชั่นก่อนหน้าหรือตรวจสอบข้อมูล โดยไม่ส่งผลกระทบต่อการใช้งานจริง"
 
 #: ../../content/administration/upgrade.rst:0
 msgid "View from the backup tab"
@@ -10332,7 +10354,7 @@ msgstr ""
 
 #: ../../content/administration/upgrade.rst:367
 msgid "The database is **unavailable** throughout the process."
-msgstr ""
+msgstr "ฐานข้อมูลจะ **ไม่สามารถใช้งานได้** ตลอดกระบวนการนี้"
 
 #: ../../content/administration/upgrade.rst:369
 msgid ""
@@ -10537,6 +10559,8 @@ msgid ""
 "For **Odoo Online** databases, uninstall the custom module using "
 "the :menuselection:`Apps` app."
 msgstr ""
+"สำหรับฐานข้อมูล **Odoo Online** ให้ใช้ :menuselection:`แอป` เพื่อถอนการติดตั้งโมดูลที่กำหน"
+"ดเอง"
 
 #: ../../content/administration/upgrade.rst:484
 #: ../../content/administration/upgrade.rst:497
@@ -10643,6 +10667,9 @@ msgid ""
 "process takes a fresh copy of your live production database and runs the "
 "automated upgrade scripts on it from scratch."
 msgstr ""
+"ฐานข้อมูลทดสอบที่อัปเกรดแล้วมีไว้เพื่อวัตถุประสงค์ในการประเมินและตรวจสอบความถูกต้องเท่านั้น เมื่อคุ"
+"ณส่งคำขออัปเกรดฐานข้อมูลใช้งานจริงในภายหลัง กระบวนการอัปเกรดของ Odoo จะนำสำเนาใหม่ของฐ"
+"านข้อมูลใช้งานจริงปัจจุบันมาประมวลผลด้วยสคริปต์อัปเกรดอัตโนมัติตั้งแต่ต้น"
 
 #: ../../content/administration/upgrade.rst:559
 msgid ""
@@ -10652,7 +10679,7 @@ msgstr ""
 
 #: ../../content/administration/upgrade.rst:563
 msgid "Odoo.sh questions"
-msgstr ""
+msgstr "คำถามเกี่ยวกับ Odoo.sh"
 
 #: ../../content/administration/upgrade.rst:569
 msgid ""
@@ -10667,6 +10694,8 @@ msgid ""
 "upgrade, wait until the new daily automatic backup is generated before "
 "requesting it."
 msgstr ""
+"หากจำเป็นต้องรวมการแก้ไขของฐานข้อมูลใช้งานจริงไว้ในการอัปเกรดทดสอบ โปรดรอจนกว่าจะมีการสร้"
+"างข้อมูลสำรองอัตโนมัติรายวันชุดใหม่ก่อนส่งคำขอ"
 
 #: ../../content/administration/upgrade.rst:576
 msgid ""
@@ -10676,6 +10705,10 @@ msgid ""
 "command line to request the test-upgraded database. The obtained database "
 "can then be imported into the staging branch for further testing."
 msgstr ""
+"ในทางกลับกัน หากจำเป็นต้องแก้ไขฐานข้อมูลก่อนส่งไปยังแพลตฟอร์มอัปเกรด ให้ดำเนินการบนสำเนาฐาน"
+"ข้อมูลแยกต่างหาก (ในเครื่องหรือบน Staging branch) แล้วใช้แบบฟอร์มอัปโหลดหรือบรรทัดคำสั่งเพื่อ"
+"ขอฐานข้อมูลทดสอบที่อัปเกรดแล้ว จากนั้นสามารถนำเข้าฐานข้อมูลที่ได้ไปยัง Staging branch เพื่อทดส"
+"อบเพิ่มเติมได้"
 
 #: ../../content/administration/upgrade.rst:581
 msgid ""
@@ -10693,6 +10726,9 @@ msgid ""
 "fails to restore, errors occur when updating custom modules, etc.), the "
 "server automatically **reverts to the previous successful build**."
 msgstr ""
+"เช่นเดียวกับกรณีที่บิลด์ไม่สามารถโหลดหรืออัปเดตฐานข้อมูลใช้งานจริงได้ หากการอัปเกรดล้มเหลวด้วยเห"
+"ตุผลใดก็ตาม (การอัปเกรดมาตรฐานล้มเหลว การกู้คืนฐานข้อมูลล้มเหลว เกิดข้อผิดพลาดขณะอัปเดตโมดูล"
+"ที่กำหนดเอง ฯลฯ) เซิร์ฟเวอร์จะ **ย้อนกลับไปยังบิลด์ที่สำเร็จก่อนหน้า** โดยอัตโนมัติ"
 
 #: ../../content/administration/upgrade.rst:592
 msgid ""
@@ -10701,6 +10737,9 @@ msgid ""
 "The code pushed to the production branch to trigger the upgrade is not used "
 "when restoring the previous successful build."
 msgstr ""
+"ในกรณีของการอัปเกรด แพลตฟอร์มจะกู้คืนฐานข้อมูลกลับไปยังสถานะก่อนการอัปเกรดพร้อมกับรีวิชันของโค้"
+"ดที่เกี่ยวข้อง โดยโค้ดที่พุชไปยัง Production branch เพื่อเริ่มการอัปเกรดจะไม่ถูกนำมาใช้เมื่อกู้คืนบิล"
+"ด์ที่สำเร็จก่อนหน้า"
 
 #: ../../content/administration/upgrade.rst:596
 msgid ""
@@ -10709,6 +10748,9 @@ msgid ""
 "requesting a new test-upgraded database), and make sure the staging build "
 "does not fail before attempting the production upgrade again."
 msgstr ""
+"หากเกิดกรณีนี้ขึ้น ให้ตรวจสอบบันทึกของบิลด์ที่ล้มเหลวเพื่อหาสาเหตุของข้อผิดพลาด ทดสอบการแก้ไขและก"
+"ารเปลี่ยนแปลงใน Staging branch (รวมถึงการขอฐานข้อมูลทดสอบที่อัปเกรดใหม่) และตรวจสอบให้แ"
+"น่ใจว่า Staging build ไม่ล้มเหลวก่อนลองอัปเกรดฐานข้อมูลใช้งานจริงอีกครั้ง"
 
 #: ../../content/administration/upgrade.rst:600
 msgid ""
@@ -10756,7 +10798,7 @@ msgstr ""
 msgid ""
 "No, it is not possible to roll back a database once the upgrade has been "
 "completed."
-msgstr ""
+msgstr "ไม่ได้ ไม่สามารถย้อนกลับฐานข้อมูลได้เมื่อการอัปเกรดเสร็จสมบูรณ์แล้ว"
 
 #: ../../content/administration/upgrade.rst:629
 msgid ""
@@ -10766,6 +10808,10 @@ msgid ""
 "explicitly excluded under the :doc:`Odoo Enterprise Subscription Agreement "
 "<../legal/terms/enterprise>`."
 msgstr ""
+"การอัปเกรดฐานข้อมูลเป็นการประมวลผลข้อมูลอย่างถาวรซึ่งเปลี่ยนแปลงโครงสร้างและเนื้อหาของฐานข้อ"
+"มูลเพื่อให้เข้ากันได้กับเวอร์ชั่นใหม่ ด้วยเหตุนี้ การดาวน์เกรดกลับไปยัง Odoo เวอร์ชั่นก่อนหน้าจึงถูกยกเ"
+"ว้นไว้ภายใต้ :doc:`ข้อตกลงการสมัครใช้งาน Odoo Enterprise <../legal/terms/"
+"enterprise>` อย่างชัดเจน"
 
 #: ../../content/administration/upgrade.rst:634
 msgid ""
@@ -10774,6 +10820,9 @@ msgid ""
 "assistance by going to the `Support page and select \"Upgrade issue "
 "(production)\" <https://www.odoo.com/help?stage=post_upgrade>`_."
 msgstr ""
+"หากคุณพบปัญหาหรือความคลาดเคลื่อนในฐานข้อมูลใช้งานจริงหลังจากการอัปเกรดอัตโนมัติหรือการบังคับอัป"
+"เกรด โปรดติดต่อ Odoo เพื่อขอความช่วยเหลือโดยไปที่ `หน้าการสนับสนุนและเลือก \"Upgrade "
+"issue (production)\" <https://www.odoo.com/help?stage=post_upgrade>`_"
 
 #: ../../content/administration/upgrade.rst:639
 msgid ""
@@ -10803,7 +10852,7 @@ msgstr ""
 msgid ""
 "When this is the case, a message is displayed on the upgrade widget of the "
 "database:"
-msgstr ""
+msgstr "ในกรณีนี้ ระบบจะแสดงข้อความบนวิดเจ็ตการอัปเกรดของฐานข้อมูล:"
 
 #: ../../content/administration/upgrade.rst:0
 msgid "The large filestore \"Upgrade\" popup on Odoo Online."
