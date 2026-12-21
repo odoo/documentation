@@ -152,10 +152,9 @@ the outside world with a web browser, but you can, for example:
 
   .. code-block:: bash
 
-     odoo-bin -i sale --without-demo=all --stop-after-init
+     odoo-bin -i sale --stop-after-init
 
   .. tip::
-     - The argument `--without-demo=all` prevents demo data from being loaded for all modules.
      - The argument `--stop-after-init` immediately shutdowns the server instance after the
        operation is completed.
 
