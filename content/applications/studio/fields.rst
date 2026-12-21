@@ -105,8 +105,8 @@ text lines are displayed on the UI when filling out the field.
 Integer (`integer`)
 ~~~~~~~~~~~~~~~~~~~
 
-The :guilabel:`Integer` field is used for all integer numbers (:dfn:`positive, negative, or zero,
-without a decimal`).
+The :guilabel:`Integer` field is used for all :dfn:`integer numbers (positive, negative, or zero,
+without a decimal)`.
 
 - :guilabel:`Percentage Pie`: displays the value inside a percentage circle, usually for a computed
   value. The value cannot be edited on the UI, but a default value can be set.
@@ -125,8 +125,8 @@ without a decimal`).
 Decimal (`float`)
 ~~~~~~~~~~~~~~~~~
 
-The :guilabel:`Decimal` field is used for all decimal numbers (:dfn:`positive, negative, or zero,
-with a decimal`).
+The :guilabel:`Decimal` field is used for all :dfn:`decimal numbers (positive, negative, or zero,
+with a decimal)`.
 
 .. note::
    Decimal numbers are displayed with two decimals after the decimal point on the UI, but they are
