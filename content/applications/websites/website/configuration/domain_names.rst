@@ -280,8 +280,8 @@ Redirect a naked domain
 .. note::
    Although optional, completing this step is advised.
 
-To let visitors use your naked domain name :dfn:`(a domain name without any subdomains or prefixes)`
-(`yourdomain.com`), creating a 301 redirect :dfn:`(a permanent redirect from one URL to another)`
+To let visitors use your :dfn:`naked domain name (a domain name without any subdomains or prefixes)`
+(`yourdomain.com`), creating a :dfn:`301 redirect (a permanent redirect from one URL to another)`
 to `www.yourdomain.com` is required:
 
 - from `http://yourdomain.com` to `https://www.yourdomain.com`, and
@@ -420,7 +420,7 @@ Let's Encrypt <https://letsencrypt.org/docs/caa/>`_, otherwise certificate gener
    - If you use another service, you can keep using it or change to Odoo's.
 
 .. important::
-   No SSL certificate is generated for naked domains :dfn:`(domain names without any subdomains
+   No SSL certificate is generated for :dfn:`naked domains (domain names without any subdomains
    or prefixes)`.
 
 .. _domain-name/existing/db-map/web-base-url:
@@ -436,7 +436,7 @@ The *web base URL* or root URL of a database affects your main website address a
 sent to your customers (e.g., quotations, portal links, etc.).
 
 To make your custom domain name the *web base URL* of your database, access your database using your
-custom domain name and log in as an administrator :dfn:`(a user part of the Settings access right
+custom domain name and log in as an :dfn:`administrator (a user part of the Settings access right
 group under Administration)`.
 
 .. important::
