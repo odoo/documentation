@@ -257,7 +257,7 @@ arguments to a `.sh` script.
 .. example::
    .. code-block:: xml
 
-      ./odoo-bin --addons-path=../enterprise,addons --db-filter=<database> -d <database> -i website --dev=xml --without-demo=True
+      ./odoo-bin --addons-path=../enterprise,addons --db-filter=<database> -d <database> -i website --dev=xml
 
 .. list-table::
    :header-rows: 1
@@ -289,8 +289,6 @@ arguments to a `.sh` script.
    * - :option:`--dev <odoo-bin --dev>`
      - Comma-separated list of features. For development purposes only. :ref:`More info
        <reference/cmdline/dev>`
-   * - :option:`--without-demo <odoo-bin --without-demo>`
-     - Prevents server from loading demo data.
 
 .. _website_themes/setup/getting_started/signin :
 
