@@ -190,17 +190,18 @@ To write a technical term or a specific value to insert. The text is rendered in
 Definitions
 -----------
 
-Use the `dfn` markup to define a term.
+Use the `dfn` markup to define a term. Its definition, written in parentheses, is displayed as a
+tooltip.
 
 .. list-table::
    :class: o-showcase-table
 
-   * - The documentation is written in RST and needs to be built (:dfn:`converted to HTML`) to
+   * - The documentation is written in RST and needs to be :dfn:`built (converted to HTML)` to
        display nicely.
 
    * - .. code-block:: text
 
-          The documentation is written in RST and needs to be built (:dfn:`converted to HTML`) to
+          The documentation is written in RST and needs to be :dfn:`built (converted to HTML)` to
           display nicely.
 
 .. _contributing/rst/abbreviations:
