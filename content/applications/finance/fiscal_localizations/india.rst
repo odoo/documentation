@@ -104,6 +104,24 @@ Configuration --> Settings` and scroll down to the :guilabel:`Indian Integration
    production environment. If you want to use the testing environment then keep the checkbox
    unchecked.
 
+.. _india/self-invoice:
+
+Self-invoices
+=============
+
+Under the :abbr:`RCM (Reverse Charge Mechanism)`, the recipient must issue a **self-invoice** for
+supplies received from an **unregistered** supplier or for **import of services** from an
+**overseas** supplier.
+
+To create a self-invoice, create a vendor bill and select :guilabel:`Self Invoice` as journal. Apply
+the related **reverse charge** GST tax(es), and :guilabel:`Confirm`. Click :guilabel:`Print Self
+Invoice` to print the invoice.
+
+.. note::
+   The :guilabel:`Self Invoice` journal is created by default with the Indian localization. To use
+   another purchase journal, enable the :guilabel:`Self Invoice` option in the :guilabel:`Advanced
+   Settings` tab of that journal.
+
 .. _india/e-invoicing:
 
 e-Invoice system
@@ -280,6 +298,15 @@ In the :guilabel:`Other Info` tab of the credit or debit note, select the approp
      quantity and unit price as zero, with a taxable value of ₹500 and GST of ₹90. The HSN quantity
      in GSTR-1 is not affected, and the sales order still shows 10 units invoiced.
 
+.. _india/e-invoice-self-invoice:
+
+Electronic self-invoice
+~~~~~~~~~~~~~~~~~~~~~~~
+
+To send :ref:`Self invoices <india/self-invoice>` and their related credit/debit notes to the
+governmental e-Invoice portal, once **posted**, click :guilabel:`Send`, select
+:guilabel:`E-Invoicing`, and click :guilabel:`Generate`.
+
 .. _india/verify-e-invoice:
 
 GST e-Invoice verification
@@ -360,17 +387,21 @@ Workflow
 
 .. _india/generate-e-waybill:
 
-Generate E-Way bill
-~~~~~~~~~~~~~~~~~~~
+Create E-waybill from invoice
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 To generate an E-Way bill, confirm the customer invoice/vendor bill and click :guilabel:`Create
 e-Waybill`. Enter the necessary details and click :guilabel:`Generate e-Waybill` to proceed.
 
+If the :ref:`e-Invoice <india/generate-e-invoice>` of the invoice is already generated, the E-Way
+bill is generated from its :abbr:`IRN (Invoice Reference Number)`. In this case, only the
+transportation details are required, as the document details are taken from the e-Invoice.
+
 .. note::
    - You can find the JSON-signed file in the attached files in the chatter.
-
-Invoice PDF report
-~~~~~~~~~~~~~~~~~~
+   - E-Way bills cannot be created from credit notes and vendor debit notes, including those of
+     :ref:`self invoices <india/self-invoice>`. Instead, create the E-Way bill from the related
+     :ref:`stock transfer <india/e-waybill-stock>`, such as a sales return.
 
 You can print the invoice PDF report once you have submitted the E-Way bill. The report includes the
 **E-Way bill number** and the **E-Way bill validity date**.
@@ -378,30 +409,10 @@ You can print the invoice PDF report once you have submitted the E-Way bill. The
 .. image:: india/e-waybill-invoice-report.png
    :alt: E-way bill acknowledgment number and date
 
-.. _india/e-waybill-cancellation:
-
-E-Way bill cancellation
-~~~~~~~~~~~~~~~~~~~~~~~
-
-To cancel an E-Way bill, click :guilabel:`e-Waybill` on the related invoice/bill, then
-:guilabel:`Cancel e-Waybill`. In the :guilabel:`Cancel Ewaybill` window, fill out the
-:guilabel:`Cancel Reason` and :guilabel:`Cancel Remarks`.
-
-.. image:: india/e-waybill-cancellation.png
-   :alt: Cancel reason and remarks
-
-.. note::
-   - Once you request to cancel the E-Way bill, Odoo automatically submits the JSON-signed file to
-     the government portal. You can check the JSON file in the chatter.
-
 .. _india/e-waybill-stock:
 
-E-waybill creation from receipts and delivery orders
-----------------------------------------------------
-
-.. note::
-   Make sure the **E-Way bill Stock** module is :ref:`installed <general/install>` and
-   the :ref:`E-Way bill setup <india/e-waybill-setup>` is complete.
+Create from inventory
+~~~~~~~~~~~~~~~~~~~~~
 
 To create E-Way bills from :doc:`receipts and deliveries
 </applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations>` in the Inventory
@@ -410,7 +421,7 @@ app, follow these steps:
 #. Go to :menuselection:`Inventory --> Operations --> Deliveries` or :menuselection:`Inventory -->
    Operations --> Receipts` and select an existing delivery order/receipt or create a new one.
 
-#. Click :guilabel:`Create E-waybill/Challan`.
+#. Click :guilabel:`Create e-Waybill / Challan`.
 
    .. note::
       To create an E-way bill:
@@ -427,6 +438,23 @@ app, follow these steps:
 
 To print the E-waybill or the challan, click the :icon:`fa-cog` :guilabel:`(gear)` icon and select
 :icon:`fa-print` :guilabel:`Ewaybill / Delivery Challan`.
+
+.. _india/e-waybill-cancellation:
+
+E-Way bill cancellation
+~~~~~~~~~~~~~~~~~~~~~~~
+
+To cancel an E-Way bill, click the :guilabel:`e-Waybill` smart button on the related invoice/bill,
+or :guilabel:`e-Waybill / Challan` on the related transfer, and then :guilabel:`Cancel e-Waybill`.
+In the :guilabel:`Cancel Ewaybill` window, fill out the :guilabel:`Cancel Reason` and
+:guilabel:`Cancel Remarks` fields.
+
+.. image:: india/e-waybill-cancellation.png
+   :alt: Cancel reason and remarks.
+
+.. note::
+   - Once the E-Way bill cancellation requested, the JSON-signed file is submitted to the government
+     portal. You can check the JSON file in the chatter.
 
 .. _india/gstin_status:
 
