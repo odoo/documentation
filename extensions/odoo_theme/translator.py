@@ -138,6 +138,17 @@ class BootstrapTranslator(HTML5Translator):
         else:
             super().depart_title(node)
 
+    def visit_abbreviation(self, node):
+        """ Override to show the explanation in a popover, see layout.js, rather than in the
+        browser's tooltip. In a link, such as the navigation's titles, the tooltip stays: a popover
+        would compete with the link. """
+        parent = node.parent
+        while parent and not isinstance(parent, nodes.reference):
+            parent = parent.parent
+        if parent or not node.get('explanation'):
+            return super().visit_abbreviation(node)
+        self.body.append(self.starttag(node, 'abbr', '', **{'data-bs-content': node['explanation']}))
+
     def visit_literal(self, node):
         """ Override to add the class `o_code` to all `literal`, `code`, and `file` roles. """
         node['classes'].append('o_code')
