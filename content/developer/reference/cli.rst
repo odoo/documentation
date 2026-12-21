@@ -172,12 +172,12 @@ This command is the default one: you can omit it, and it will be chosen anyway.
 
 .. option:: --with-demo
 
-    install demo data in new databases.
+    install demo data in new databases; ignored on existing databases.
 
 .. option:: --without-demo
 
-    don't install demo data nor in new databases nor when installing new
-    modules in a database that uses demo data, this is the default.
+    don't install demo data in new databases, this is the default;
+    ignored on existing databases.
 
 .. option:: --skip-auto-install
 
@@ -1704,4 +1704,3 @@ and some helper methods:
           for fileno, file in enumerate(files, start=1):
               file.content = file.content.replace(..., ...)
               file_manager.print_progress(fileno, len(files))
-
