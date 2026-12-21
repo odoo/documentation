@@ -319,10 +319,10 @@ rate.
   a :guilabel:`Measure Field`.
 - To choose which time interval is used by default to group results, select :guilabel:`Day`,
   :guilabel:`Week`, :guilabel:`Month`, or :guilabel:`Year` under :guilabel:`Interval`.
-- To change the cohort :guilabel:`Mode`, select either :guilabel:`Retention` :dfn:`the percentage
-  of records staying over a period of time, it starts at 100% and decreases with time` or
-  :guilabel:`Churn` :dfn:`the percentage of records moving out over a period of time - it starts at
-  0% and increases with time`.
+- To change the cohort :guilabel:`Mode`, select either :guilabel:`Retention` (the percentage
+  of records staying over a period of time, it starts at 100% and decreases with time) or
+  :guilabel:`Churn` (the percentage of records moving out over a period of time - it starts at
+  0% and increases with time).
 - To change the way the :guilabel:`Timeline` (i.e., the columns) progresses, select either
   :guilabel:`Forward` (from 0 to +15) or :guilabel:`Backward` (from -15 to 0). For most purposes,
   the :guilabel:`Forward` timeline is used.

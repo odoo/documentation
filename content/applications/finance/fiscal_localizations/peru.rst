@@ -1043,7 +1043,7 @@ Several configurations related to the product or product category are necessary 
   :guilabel:`Accounting` tab and select the :guilabel:`Type of Existence` according to |SUNAT|'s
   table 5 for inventory reporting.
 
-- **Automatic inventory valuation**: For storable goods (:dfn:`products with tracked inventory`),
+- **Automatic inventory valuation**: For :dfn:`storable goods (products with tracked inventory)`,
   use :doc:`automatic inventory valuation
   <../../inventory_and_mrp/inventory/inventory_valuation/cheat_sheet>`. Once automatic inventory
   valuation is enabled, this valuation method can be enabled for a product's product category.

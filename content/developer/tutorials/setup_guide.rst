@@ -3,8 +3,8 @@ Setup guide
 ===========
 
 Depending on the intended use case, there are multiple ways to install Odoo. For developers of the
-Odoo community and Odoo employees alike, the preferred way is to perform a source install
-(:dfn:`running Odoo from the source code`).
+Odoo community and Odoo employees alike, the preferred way is to perform a :dfn:`source install
+(running Odoo from the source code)`.
 
 .. important::
    Follow the :ref:`contributing/development/setup` section of the contributing guide to prepare
