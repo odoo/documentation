@@ -305,7 +305,7 @@ The smart buttons include:
   sent to, and paid by, customers. These values are recorded in either the *Invoicing* or
   *Accounting* application, depending on which app is installed in the database.
 - :guilabel:`Received`: percentage of recipients that received the email.
-- :guilabel:`Bounced`: percentage of emails that bounced (:dfn:`not delivered`).
+- :guilabel:`Bounced`: percentage of emails that :dfn:`bounced (not delivered)`.
 - :guilabel:`Ignored`: the number of recipients that received the email, but have not interacted
   with it in a meaningful way (i.e. opened, clicked, etc.).
 

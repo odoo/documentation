@@ -8,7 +8,7 @@ Services
 Services are long lived pieces of code that provide a feature. They may be
 imported by components (with ``useService``) or by other services. Also, they
 can declare a set of dependencies. In that sense, services are basically a
-DI :dfn:`dependency injection` system. For example, the ``notification`` service
+:dfn:`DI (dependency injection)` system. For example, the ``notification`` service
 provides a way to display a notification, or the ``rpc`` service is the proper
 way to perform a request to the Odoo server.
 
