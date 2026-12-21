@@ -739,7 +739,7 @@ Fiscal Data Module (FDM)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 An FDM, or **black box**, is a government-certified device that works together with the Point of
-Sale application and saves your POS orders information. Concretely, a **hash** (:dfn:`unique code`)
+Sale application and saves your POS orders information. Concretely, a :dfn:`hash (unique code)`
 is generated for each POS order and added to its receipt. This allows the government to verify that
 all revenue is declared.
 

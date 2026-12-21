@@ -200,8 +200,8 @@ The |MO| deadline, which is the :guilabel:`Scheduled Date` field on the |MO|, is
 This ensures the manufacturing process begins on time, in order to meet the delivery date.
 
 However, it is important to note that lead times are based on calendar days. Lead times do **not**
-consider weekends, holidays, or *work center capacity* (:dfn:`the number of operations that can be
-performed at the work center simultaneously`).
+consider weekends, holidays, or :dfn:`work center capacity (the number of operations that can be
+performed at the work center simultaneously)`.
 
 .. seealso::
    - :doc:`Manufacturing planning <../../../manufacturing/workflows/use_mps>`
