@@ -120,6 +120,19 @@
         document.addEventListener('scroll', updateFooterOverlap, { passive: true });
         window.addEventListener('resize', updateFooterOverlap);
         updateFooterOverlap();
+
+        // The terms and abbreviations show their definition in a popover on hover, click and
+        // keyboard focus. Escape hides it. This comes last, as it fails without Bootstrap's script.
+        const terms = content.querySelectorAll('abbr[data-bs-content], dfn[data-bs-content]');
+        terms.forEach(term => {
+            term.tabIndex = 0;
+            new bootstrap.Popover(term, { placement: 'top', trigger: 'hover focus' });
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                terms.forEach(term => bootstrap.Popover.getInstance(term).hide());
+            }
+        });
     });
 
 })();

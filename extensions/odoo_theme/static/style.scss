@@ -1237,29 +1237,18 @@ ol ol {
     }
 }
 
-// Definitions
-.dfn{
-    @include o-font-size($font-size-sm, 1);
-    color: var(--#{$prefix}info-text-emphasis);
-    font-weight: $font-weight-bold;
-
-    &:before {
-        content:'?';
-        display: inline-block;
-        width: 15px;
-        height: 15px;
-        margin: 0 .1rem;
-        border: 2px solid currentColor;
-        border-radius: 20px;
-        text-align: center;
-        font-size: 12px;
-        font-weight: $font-weight-bolder;
-        font-style: normal;
-    }
+// The terms and abbreviations that show their definition in a popover, see layout.js
+:is(abbr, dfn)[data-bs-content] {
+    text-decoration: underline dotted var(--#{$prefix}secondary-color);
+    text-decoration-skip-ink: none;
+    cursor: help;
 }
 
-//Abbreviations
-abbr[title="Pull Request"] {
+dfn {
+    font-style: normal;
+}
+
+abbr[data-bs-content="Pull Request"] {
     @include o-easter-egg();
 }
 

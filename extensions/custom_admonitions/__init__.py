@@ -3,6 +3,7 @@
 from docutils import nodes
 from docutils.parsers.rst.directives import admonitions
 from sphinx.locale import admonitionlabels
+from sphinx.roles import Abbreviation
 from sphinx.util.docutils import SphinxRole
 
 
@@ -22,33 +23,32 @@ class Exercise(admonitions.BaseAdmonition):
     node_class = exercise
 
 
+class dfn(nodes.Inline, nodes.TextElement):
+    pass
+
+
 class Dfn(SphinxRole):
-    """ Overwrite the `dfn` role to use custom HTML. """
+    """ Overwrite the `dfn` role to write the term, then its definition in parentheses, as `abbr`.
+
+    The theme shows the definition in a popover. A text without a term, as the role was written
+    before (the definition alone), is kept as it is.
+    """
 
     def run(self):
-        """ Process the content of the role.
-
-        We use custom node classes to represent the `span`s rather than the corresponding
-        sphinx.nodes.* class to prevent automatically setting the name of the node as class (e.g.,
-        "container") on the element.
-        """
-        outer_span = DfnSpan(classes=['dfn'])
-        inner_span = DfnSpan()
-        outer_span.append(inner_span)
-        text = nodes.Text(self.text)
-        inner_span.append(text)
-        return [outer_span], []
+        matched = Abbreviation.abbr_re.search(self.text)
+        term = matched and self.text[:matched.start()].strip()
+        if not term:
+            return [dfn(self.rawtext, self.text)], []
+        return [dfn(self.rawtext, term, explanation=matched.group(1))], []
 
 
-class DfnSpan(nodes.General, nodes.Element):
+def visit_dfn(translator, node):
+    attributes = {'data-bs-content': node['explanation']} if node.get('explanation') else {}
+    translator.body.append(translator.starttag(node, 'dfn', '', **attributes))
 
-    @staticmethod
-    def visit(translator, node):
-        translator.body.append(translator.starttag(node, 'span').rstrip())
 
-    @staticmethod
-    def depart(translator, node):
-        translator.body.append('</span>')
+def depart_dfn(translator, node):
+    translator.body.append('</dfn>')
 
 
 def setup(app):
@@ -63,7 +63,7 @@ def setup(app):
         lambda self, node: self.depart_admonition(node),
     ))
     app.add_role('dfn', Dfn(), override=True)
-    app.add_node(DfnSpan, html=(DfnSpan.visit, DfnSpan.depart))
+    app.add_node(dfn, html=(visit_dfn, depart_dfn))
 
     return {
         'parallel_read_safe': True,
