@@ -34,10 +34,11 @@ and then push them to GitHub. Skip this section and go to
 #. `Generate a new SSH key and register it on your GitHub account
    <https://docs.github.com/en/authentication/connecting-to-github-with-ssh>`_.
 #. Go to `github.com/odoo/odoo <https://github.com/odoo/odoo>`_ and click on the :guilabel:`Fork`
-   button in the top right corner to create a fork (:dfn:`your own copy`) of the repository on your
-   account. Do the same with `github.com/odoo/enterprise <https://github.com/odoo/enterprise>`_ if
-   you have access to it. This creates a copy of the codebase to which you can make changes without
-   affecting the main codebase. Skip this step if you work at Odoo.
+   button in the top right corner to create a :dfn:`fork (your own copy of the repository)` of the
+   repository on your account. Do the same with `github.com/odoo/enterprise
+   <https://github.com/odoo/enterprise>`_ if you have access to it. This creates a copy of the
+   codebase to which you can make changes without affecting the main codebase. Skip this step if you
+   work at Odoo.
 #. .. include:: install_git.rst
 #. Configure Git to identify yourself as the author of your future contributions. Enter the same
    email address you used to register on GitHub.

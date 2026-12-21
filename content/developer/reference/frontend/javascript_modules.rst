@@ -26,7 +26,7 @@ Plain Javascript files
 ======================
 
 Plain javascript files can contain arbitrary content. It is advised to use the
-*iife* :dfn:`immediately invoked function execution` style when writing such a file:
+:dfn:`iife (immediately invoked function execution)` style when writing such a file:
 
 .. code-block:: javascript
 

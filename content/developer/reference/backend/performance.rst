@@ -20,7 +20,7 @@ in finding performance issues and identifying which part of the program is respo
 Odoo provides an integrated profiling tool that allows recording all executed queries and stack
 traces during execution. It can be used to profile either a set of requests of a user session, or a
 specific portion of code. Profiling results can be either inspected with the integrated `speedscope
-<https://github.com/jlfwong/speedscope>`_ :dfn:`open source app allowing to visualize a flamegraph`
+<https://github.com/jlfwong/speedscope>`_ (open source app allowing to visualize a flamegraph)
 view or analyzed with custom tools by first saving them in a JSON file or in the database.
 
 .. _performance/profiling/enable:

@@ -99,7 +99,7 @@ data per quarter, and the totals of the year.
 Social balance sheet
 ====================
 
-The *social balance sheet* (:dfn:`bilan social / sociale balans`) is a part of the annual accounts
+The :dfn:`social balance sheet (bilan social / sociale balans)` is a part of the annual accounts
 of a company. It describes the workforce, its turnover, and its training during the fiscal year.
 
 Companies that file annual accounts with the :abbr:`NBB (National Bank of Belgium)` include it in

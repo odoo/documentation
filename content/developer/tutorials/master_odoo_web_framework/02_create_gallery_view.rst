@@ -293,8 +293,8 @@ Let's add a pager on the control panel and manage all the pagination like in a n
 We have a nice and useful view so far. But in real life, we may have issue with users incorrectly
 encoding the `arch` of their Gallery view: it is currently only an unstructured piece of XML.
 
-Let us add some validation! In Odoo, XML documents can be described with an RN file
-:dfn:`(Relax NG file)`, and then validated.
+Let us add some validation! In Odoo, XML documents can be described with an :dfn:`RN file
+(Relax NG file)`, and then validated.
 
 #. Add an RNG file that describes the current grammar:
 

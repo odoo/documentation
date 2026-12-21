@@ -58,9 +58,9 @@ to make changes from the GitHub interface.
 #. `Generate a new SSH key and register it on your GitHub account
    <https://docs.github.com/en/authentication/connecting-to-github-with-ssh>`_.
 #. Go to `github.com/odoo/documentation <https://github.com/odoo/documentation>`_ and click on the
-   :guilabel:`Fork` button in the top right corner to create a fork (:dfn:`your own copy`) of the
-   repository on your account. This creates a copy of the codebase to which you can make changes
-   without affecting the main codebase. Skip this step if you work at Odoo.
+   :guilabel:`Fork` button in the top right corner to create a :dfn:`fork (your own copy of the
+   repository)` of the repository on your account. This creates a copy of the codebase to which you
+   can make changes without affecting the main codebase. Skip this step if you work at Odoo.
 #. .. include:: install_git.rst
 #. Configure Git to identify yourself as the author of your future contributions. Enter the same
    email address you used to register on GitHub.
@@ -166,9 +166,10 @@ Contributing to the documentation
          The version can be selected from the dropdown in the top menu.
       #. Head to the page that you want to change and click on the :guilabel:`Edit on GitHub` button
          in the top right corner of the page.
-      #. Click on the :guilabel:`Fork this repository` button to create a fork (:dfn:`your own
-         copy`) of the repository on your account. This creates a copy of the codebase to which you
-         can make changes without affecting the main codebase. Skip this step if you work at Odoo.
+      #. Click on the :guilabel:`Fork this repository` button to create a :dfn:`fork (your own copy
+         of the repository)` of the repository on your account. This creates a copy of the codebase
+         to which you can make changes without affecting the main codebase. Skip this step if you
+         work at Odoo.
 
          .. image:: documentation/fork-repository.png
             :scale: 60%
