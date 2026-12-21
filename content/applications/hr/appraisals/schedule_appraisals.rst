@@ -51,8 +51,8 @@ Plans` setting (:guilabel:`(#) months after recruitment`, :guilabel:`then after 
 :guilabel:`then every (#) months.`), then click :guilabel:`Save`.
 
 .. important::
-   Changing the :guilabel:`Appraisals Plans` field updates every employee record whose
-   :guilabel:`Next Appraisal Date` is empty.
+   Changing the :guilabel:`Appraisals Plans` fields updates the :guilabel:`Next Appraisal Date` of
+   every employee who does not have a :guilabel:`Draft` or :guilabel:`Ongoing` appraisal.
 
 .. _appraisals/automation:
 
@@ -68,8 +68,8 @@ When the :guilabel:`Appraisals Automation` option is enabled, Odoo uses the conf
 an ongoing appraisal.
 
 When enabled, Odoo automatically creates an appraisal using the employee's manager as the appraiser,
-its :guilabel:`Appraisal Date` is set eight days after the :guilabel:`Next Appraisal Date`, and the
-manager receives a scheduled activity to fill out the appraisal.
+its :guilabel:`Appraisal Date` is set eight days after the :guilabel:`Next Appraisal Date`, and both
+the employee and the manager receive a scheduled activity to fill out the appraisal.
 
 This option is enabled by default. If this option is disabled, appraisals are not created
 automatically, and must be :ref:`launched in a campaign <appraisals/campaign>` or :ref:`created
