@@ -22,7 +22,6 @@ checkbox next to the :guilabel:`Blacklist Option when Unsubscribing` feature. Th
 :guilabel:`Save` in the upper-left corner of the :guilabel:`Settings` page.
 
 .. image:: unsubscriptions/blacklist-feature.png
-   :align: center
    :alt: View of the blacklist feature in the Settings page of the Odoo Email Marketing app.
 
 Unsubscribe
@@ -42,7 +41,6 @@ manage their subscriptions, and informs them that they've been :guilabel:`Succes
 Unsubscribed`.
 
 .. image:: unsubscriptions/mailing-subscriptions-page.png
-   :align: center
    :alt: The Mailng Subscriptions page that appears when 'Unsubscribe' link in mailing is clicked.
 
 Beneath that, Odoo asks the former subscriber to :guilabel:`Please let us know why you updated your
@@ -68,7 +66,6 @@ Upon clicking :guilabel:`Exclude Me`, Odoo informs the recipient they have been 
 blacklisted, with a message reading: :guilabel:`✔️ Email added to our blocklist`.
 
 .. image:: unsubscriptions/mailing-subscriptions-blocklist-question.png
-   :align: center
    :alt: The blocklist question on the Mailing Subscriptions page that recipients see.
 
 Beneath that, Odoo asks the former subscriber to :guilabel:`Please let us know why you want to be
@@ -86,7 +83,6 @@ To view a complete list of all blacklisted email addresses, navigate to :menusel
 Marketing app --> Configuration --> Blacklisted Email Addresses`.
 
 .. image:: unsubscriptions/blacklisted-email-addresses.png
-   :align: center
    :alt: View of the blacklisted email addresses page in Odoo Email Marketing.
 
 When a blacklisted record is selected from this list, Odoo reveals a separate page with the
@@ -94,7 +90,6 @@ recipient's contact information, along with the provided :guilabel:`Reason` why 
 blacklist themselves.
 
 .. image:: unsubscriptions/blacklisted-contact-form.png
-   :align: center
    :alt: View of a blacklisted contact detail form in Odoo Email Marketing.
 
 In the *chatter* of the blacklisted record page, there's a time-stamped message, informing the user
@@ -119,7 +114,6 @@ In this pop-up window, the email address of the selected blacklisted record is s
 was removed from the blacklist.
 
 .. image:: unsubscriptions/unblacklist-popup.png
-   :align: center
    :alt: View of the unblacklist pop-up window in the Odoo Email Marketing application.
 
 After filling in the fields, click :guilabel:`Confirm` to officially remove that particular contact
