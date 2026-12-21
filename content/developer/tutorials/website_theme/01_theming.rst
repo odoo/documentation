@@ -99,7 +99,7 @@ color palette includes your specified colors.
    .. code-block:: xml
 
       ./odoo-bin --addons-path=../enterprise,addons,../myprojects --db-filter=theming -d theming
-      --without-demo=True -i website_airproof --dev=xml
+      -i website_airproof --dev=xml
 
 .. _tutorials/website_theme/theming/bootstrap_variables:
 
