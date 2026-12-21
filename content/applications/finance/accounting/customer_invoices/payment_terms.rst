@@ -58,8 +58,8 @@ To create new payment terms, follow these steps:
    <cash_discounts>`, if desired.
 #. In the :guilabel:`Due Terms` section, add a set of rules (terms) to define what needs to be paid
    and by which due date(s). Defining terms automatically calculates the payments' due date(s). This
-   is particularly helpful for managing **installment plans** (:dfn:`payment terms with multiple
-   terms`).
+   is particularly helpful for managing :dfn:`installment plans (payment terms with multiple
+   terms)`.
 
    To add a term, click on :guilabel:`Add a line`, define the discount's value and type in the
    :guilabel:`Due` fields, then fill out the :guilabel:`After` fields to determine the due date.

@@ -88,8 +88,8 @@ Most taxes and tax grids are assigned to a line of :guilabel:`Schedule 1 - Sales
 automatically. The tables below show the schedule line for each tax.
 
 Each tax name follows a pattern that identifies the tax rate or treatment, the type of supply or
-purchase, and the supporting document: a **fapiao**
-(:dfn:`official invoice issued through the Electronic Tax Bureau`) or a receipt. Understanding
+purchase, and the supporting document: a :dfn:`fapiao
+(official invoice issued through the Electronic Tax Bureau)` or a receipt. Understanding
 this pattern simplifies the search for the right tax.
 
 .. tip::

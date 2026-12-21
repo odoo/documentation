@@ -4,8 +4,8 @@
 Command-line interface (CLI)
 ============================
 
-The CLI :dfn:`command-line interface` offers several functionalities related to Odoo. You can use it
-to :ref:`run the server <reference/cmdline/server>`, :ref:`launch Odoo as a Python console
+The :dfn:`CLI (command-line interface)` offers several functionalities related to Odoo. You can use
+it to :ref:`run the server <reference/cmdline/server>`, :ref:`launch Odoo as a Python console
 environment <reference/cmdline/shell>`, :ref:`scaffold an Odoo module <reference/cmdline/scaffold>`,
 :ref:`duplicate records <reference/cmdline/duplicate>`,
 :ref:`populate a database <reference/cmdline/populate>`, or

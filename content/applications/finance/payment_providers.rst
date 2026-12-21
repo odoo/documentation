@@ -261,7 +261,7 @@ proceed as follows:
      information.
    - Once the payment provider has been enabled the payment provider, it is automatically published
      on the website. To unpublish it, click the :guilabel:`Published` button. Customers cannot make
-     payments through an unpublished provider, but they can still manage :dfn:`(delete and assign to
+     payments through an unpublished provider, but they can still :dfn:`manage (delete and assign to
      a subscription)` their existing tokens linked to such a provider.
 
 .. _payment_providers/test-mode:
