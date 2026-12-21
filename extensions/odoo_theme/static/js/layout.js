@@ -10,6 +10,9 @@
         _fitStickyColumns();
     });
 
+    // In its own listener, as it fails without Bootstrap's script.
+    document.addEventListener('DOMContentLoaded', () => _prepareDefinitions());
+
     /**
      * Style the images, and open them in a modal when clicked.
      */
@@ -158,6 +161,24 @@
         document.addEventListener('scroll', updateFooterOverlap, { passive: true });
         window.addEventListener('resize', updateFooterOverlap);
         updateFooterOverlap();
+    };
+
+    /**
+     * Show the definition of the terms and abbreviations in a popover on hover, click and keyboard
+     * focus. Escape hides it.
+     */
+    const _prepareDefinitions = () => {
+        const content = document.getElementById('o_content');
+        const terms = content.querySelectorAll('abbr[data-bs-content], dfn[data-bs-content]');
+        terms.forEach(term => {
+            term.tabIndex = 0;
+            new bootstrap.Popover(term, { placement: 'top', trigger: 'hover focus' });
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                terms.forEach(term => bootstrap.Popover.getInstance(term).hide());
+            }
+        });
     };
 
 })();
