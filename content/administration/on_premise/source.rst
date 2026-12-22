@@ -39,9 +39,11 @@ Enterprise edition:
 Git
 ~~~
 
-.. note::
-   It is required to have `Git <https://git-scm.com/>`_ installed, and it is recommended to have a
-   basic knowledge of Git commands to proceed.
+.. important::
+   - It is required to have `Git <https://git-scm.com/>`_ installed, and it is recommended to have a
+     basic knowledge of Git commands to proceed.
+   - The Enterprise repository (`odoo/enterprise`) is private. To install Odoo Community, clone only
+     the Community repository (`odoo/odoo`).
 
 To clone a Git repository, choose between cloning with HTTPS or SSH. In most cases, the best option
 is HTTPS. However, choose SSH to contribute to Odoo source code or when following the :doc:`Getting
