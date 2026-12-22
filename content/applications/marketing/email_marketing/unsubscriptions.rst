@@ -2,30 +2,27 @@
 Manage unsubscriptions (blacklist)
 ==================================
 
-Providing recipients with the power to unsubscribe from mailing lists is not only a smart business
-practice, it's often a legal requirement. Allowing recipients to unsubscribe from a mailing list
-establishes a sense of trust and control with an audience. It also helps companies appear more
-genuine, and less *spammy*.
+In many countries, allowing recipients to unsubscribe from mailing lists is a legal requirement that
+protects recipients from spam and data privacy violations. The **Email Marketing** app allows
+recipients to unsubscribe from specific mailing lists. Additionally, they can also blacklist their
+email addresses from all future mailings.
 
-Unsubscribe and blacklist
-=========================
+Configuration
+=============
 
-In addition to having the option to unsubscribe from specific mailing lists, the recipient can also
-*blacklist* themselves during the unsubscription process, meaning they will not receive *any* more
-marketing emails from the Odoo database.
+By default, when unsubscribing from a mailing list, recipients receive the option to blacklist their
+email addresses from all future mailings. This means they will not receive *any* future mailings
+from the Odoo database.
 
-In order to provide recipients with the ability to blacklist themselves, a specific feature **must**
-be enabled in the *Email Marketing* application.
-
-Navigate to :menuselection:`Email Marketing app --> Configuration --> Settings`, and tick the
-checkbox next to the :guilabel:`Blacklist Option when Unsubscribing` feature. Then, click
-:guilabel:`Save` in the upper-left corner of the :guilabel:`Settings` page.
+To disable this feature, navigate to :menuselection:`Email Marketing app --> Configuration -->
+Settings` and deselect the :guilabel:`Blacklist Option when Unsubscribing` feature. Finally, click
+:guilabel:`Save`.
 
 .. image:: unsubscriptions/blacklist-feature.png
    :alt: View of the blacklist feature in the Settings page of the Odoo Email Marketing app.
 
-Unsubscribe
------------
+Unsubscribe and blacklist
+=========================
 
 By default, an *Unsubscribe* link appears at the bottom of all mailing templates.
 
@@ -41,7 +38,7 @@ manage their subscriptions, and informs them that they've been :guilabel:`Succes
 Unsubscribed`.
 
 .. image:: unsubscriptions/mailing-subscriptions-page.png
-   :alt: The Mailng Subscriptions page that appears when 'Unsubscribe' link in mailing is clicked.
+   :alt: The Mailing Subscriptions page that appears when 'Unsubscribe' link in mailing is clicked.
 
 Beneath that, Odoo asks the former subscriber to :guilabel:`Please let us know why you updated your
 subscription`, and the user can proceed to choose the appropriate opt-out reason from a series of
