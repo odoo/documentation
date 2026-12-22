@@ -35,6 +35,12 @@ The table below shows the support status of every version. Major versions are in
      - On-premise
      - Release date
      - End of standard support
+   * - Odoo 20.1
+     - |green|
+     - N/A
+     - N/A
+     - December 2026
+     -
    * - **Odoo 20.0**
      - |green|
      - |green|
@@ -42,13 +48,13 @@ The table below shows the support status of every version. Major versions are in
      - September 2026
      - September 2029 (planned)
    * - Odoo SaaS 19.4
-     - |green|
+     - |red|
      - N/A
      - N/A
      - July 2026
      -
    * - Odoo SaaS 19.3
-     - |green|
+     - |red|
      - N/A
      - N/A
      - May 2026
@@ -58,12 +64,6 @@ The table below shows the support status of every version. Major versions are in
      - N/A
      - N/A
      - March 2026
-     -
-   * - Odoo SaaS 19.1
-     - |red|
-     - N/A
-     - N/A
-     - January 2026
      -
    * - **Odoo 19.0**
      - |green|
