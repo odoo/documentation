@@ -24,18 +24,15 @@ Settings` and deselect the :guilabel:`Blacklist Option when Unsubscribing` featu
 Unsubscribe and blacklist
 =========================
 
-By default, an *Unsubscribe* link appears at the bottom of all mailing templates.
+By default, all mailing templates (excluding the *Start from Scratch* template) include an
+*Unsubscribe* link in the footer. When a recipient clicks the link, a :guilabel:`Mailing
+Subscriptions` page opens, where they can manage their subscriptions.
 
 .. warning::
    The *Unsubscribe* link does **not** appear by default if the *Start From Scratch* template is
-   used to create a mailing. The user **must** manually add the specific unsubscribe link
-   `/unsubscribe_from_list` in the body of the email, or use a block from the *Footers* section of
-   the email builder, which includes the unsubscribe link.
-
-If a recipient clicks the *Unsubscribe* link in a mailing, Odoo instantly unsubscribes them from the
-mailing list, presents them with a :guilabel:`Mailing Subscriptions` page where they can directly
-manage their subscriptions, and informs them that they've been :guilabel:`Successfully
-Unsubscribed`.
+   used to create a mailing. The user must manually add the `/unsubscribe_from_list` link in the
+   body of the email, or click the *Footers* block in the website builder and select a footer
+   containing the link.
 
 .. image:: unsubscriptions/mailing-subscriptions-page.png
    :alt: The Mailing Subscriptions page that appears when 'Unsubscribe' link in mailing is clicked.
