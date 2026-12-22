@@ -7,7 +7,8 @@ United Arab Emirates
 Modules
 =======
 
-The following modules are automatically installed with the Emirati localization:
+The following modules are automatically installed with the :abbr:`UAE (United Arab Emirates)`
+localization:
 
 .. list-table::
    :header-rows: 1
@@ -52,12 +53,13 @@ Additionally, the following modules are available but must be manually :doc:`ins
        fields on contacts, products, taxes, invoices, and invoice lines.
    * - :guilabel:`United Arab Emirates - ClearTax`
      - `l10n_ae_cleartax`
-     - Module for the `ClearTax integration <https://www.cleartax.com/ae/lp/e-invoicing>`_ with
-       Odoo. Requires the :guilabel:`United Arab Emirates - UBL PINT` module.
+     - Module for the `ClearTax integration <https://www.cleartax.com/ae>`_ with Odoo. Requires the
+       :guilabel:`United Arab Emirates - UBL PINT` module.
    * - :guilabel:`United Arab Emirates - FTA VAT Audit`
      - `l10n_ae_faf`
      - Adds the export of the :abbr:`FTA (Federal Tax Authority)` Audit File (FAF) from the general
        ledger.
+
 
 .. seealso::
 
@@ -69,13 +71,12 @@ Additionally, the following modules are available but must be manually :doc:`ins
 Localization overview
 =====================
 
-The Emirati localization package ensures compliance with the Emirati fiscal and accounting
-regulations, as defined by the :abbr:`FTA (Federal Tax Authority)`. It includes tools for managing
-taxes, fiscal positions, reporting, and a predefined chart of accounts tailored to the United Arab
-Emirates' standards.
+The UAE localization package ensures compliance with the UAE fiscal and accounting
+regulations. It includes tools for managing taxes, fiscal positions, reporting, and a predefined
+chart of accounts tailored to the United Arab Emirates' standards.
 
 - :ref:`Chart of accounts <localizations/uae/chart-of-accounts>`: a predefined structure
-  tailored to Emirati accounting standards.
+  tailored to UAE accounting standards.
 - :ref:`Taxes <localizations/uae/taxes>`: pre-configured tax rates, including standard VAT,
   zero-rated, exempt, out of scope, and reverse charge taxes for each emirate.
 - :ref:`VAT return <localizations/uae/tax-return>`: structured according to the UAE VAT return
@@ -84,9 +85,9 @@ Emirates' standards.
   the emirate or country of the customer.
 - :ref:`Corporate tax report <localizations/uae/corporate-tax-report>`: structured according to the
   UAE Corporate Tax Report, as issued by the :abbr:`FTA (Federal Tax Authority)`.
-- :ref:`Electronic document solution <localizations/uae/edi>`: generation of PINT AE e-invoices,
-  sent to the :abbr:`FTA (Federal Tax Authority)` through the :ref:`ClearTax
-  <localizations/uae/cleartax>` integration to meet electronic document regulations.
+- :ref:`Electronic document solution <localizations/uae/edi>`: generation of PINT AE e-invoices and
+  integration with :ref:`ClearTax <localizations/uae/cleartax>` to meet electronic invoicing
+  mandate.
 
 .. _localizations/uae/chart-of-accounts:
 
@@ -102,7 +103,7 @@ receivable fields.
 
 .. important::
    It is advised to **keep the accounts below active**, as they are used as transitory accounts by
-   Odoo or are specific to the Emirati localization package.
+   Odoo or are specific to the UAE localization package.
 
    .. list-table::
       :widths: 15 20 20
@@ -302,6 +303,10 @@ tax category codes listed below, as set in the :guilabel:`Tax Category Code` fie
      additional VAT` tax category codes by default. To use these codes on customer invoices,
      :doc:`create a tax <../accounting/taxes>` and set the :guilabel:`Tax Category Code`
      accordingly.
+   - No taxes in the UAE localization are configured with the :guilabel:`O -
+     Services outside scope of tax` or :guilabel:`N - Standard rate additional VAT` tax category
+     codes by default. To use these codes, :doc:`create a tax <../accounting/taxes>` and set the
+     :guilabel:`Tax Category Code` accordingly.
    - Taxes that use the :guilabel:`E - Exempt from Tax` category (e.g., :guilabel:`0% EXT` taxes)
      must have one of the following values in the :guilabel:`Tax Exemption Reason Code` field.
      Configure them before sending e-invoices.
@@ -386,7 +391,7 @@ The UAE :ref:`VAT Return report <accounting/tax-returns/vat-report>` includes:
 Fiscal positions
 ----------------
 
-The localization includes the following Emirati :doc:`fiscal positions
+The localization includes the following UAE :doc:`fiscal positions
 <../accounting/taxes/fiscal_positions>`, which are applied automatically based on the customer's
 address:
 
@@ -500,7 +505,7 @@ The localization includes automatic synchronization of foreign :ref:`currency ra
 To :ref:`update the currency exchange rates automatically <multi-currency/automatic-update>`, go to
 :menuselection:`Accounting --> Configuration --> Settings`, scroll down to the
 :guilabel:`Currencies` section, and enable :guilabel:`Automatic Currency Rates`. Then, click the
-:icon:`fa-refresh` (:guilabel:`Update now`) icon next to the :guilabel:`Next Run` field.
+:icon:`refresh` (:guilabel:`Update now`) icon next to the :guilabel:`Next Run` field.
 
 To launch the update automatically at set intervals, change the :guilabel:`Interval` from
 :guilabel:`Manually` to the desired frequency.
@@ -515,90 +520,6 @@ To launch the update automatically at set intervals, change the :guilabel:`Inter
 When an invoice is in a foreign currency, the e-invoice also includes the exchange rate to AED, the
 total including VAT in AED, and the VAT amounts in AED. The PDF invoice shows an additional
 :guilabel:`Amount (AED)` column and the :guilabel:`Exchange Rate`.
-
-.. _localizations/uae/edi:
-
-Electronic document solution
-----------------------------
-
-.. note::
-   The :ref:`United Arab Emirates - UBL PINT <localizations/uae/modules>` (`l10n_ae_ubl_pint`)
-   module must be installed to generate FTA-compliant e-invoices.
-
-The United Arab Emirates is introducing mandatory :ref:`electronic invoicing
-<localizations/uae/e-invoicing>` for :abbr:`B2B (business-to-business)` and :abbr:`B2G
-(business-to-government)` transactions. The system uses the Peppol network and a decentralized
-five-corner model: the seller issues the invoice from their accounting software, and the seller's
-:abbr:`ASP (Accredited Service Provider)` validates the invoice and sends it to the buyer's ASP.
-Then, the buyer's ASP delivers the invoice to the buyer, and both ASPs report the tax data to the
-FTA. Only ASPs accredited by the Ministry of Finance can send and receive documents in this network.
-
-The Emirati localization ensures compliance with the FTA requirements by:
-
-- generating invoices, credit notes, and self-billed invoices as a **UBL XML** file in the **PINT
-  AE** format, which is the :abbr:`PINT (Peppol International)` billing model adapted for the
-  United Arab Emirates and required by the Ministry of Finance;
-- adding the fields required by the PINT AE format on contacts, products, taxes, invoices, and
-  invoice lines.
-
-.. important::
-   - While Odoo continues to progress through its native ASP accreditation journey in preparation
-     for the upcoming mandates, Odoo is not an ASP in the United Arab Emirates. Therefore, it does
-     not exchange documents with the Peppol network or the FTA directly. Odoo generates a PINT
-     AE-compliant document and provides it to the ASP.
-   - A connection to an ASP is required to send electronic documents. Use the :ref:`ClearTax
-     <localizations/uae/cleartax>` integration, or develop a custom integration with another ASP.
-     Custom code is subject to maintenance fees, and the charges of the ASP apply on top.
-
-.. seealso::
-   - `United Arab Emirates Ministry of Finance portal <https://mof.gov.ae/en/about-us/initiatives/einvoicing/>`_
-   - `PINT AE Billing <https://docs.peppol.eu/poac/ae/pint-ae/>`_
-
-.. _localizations/uae/cleartax:
-
-ClearTax
-~~~~~~~~
-
-ClearTax is an :abbr:`ASP (Accredited Service Provider)` that sends the PINT AE documents generated
-by Odoo on the Peppol network and reports them to the FTA. It also delivers the documents received
-from vendors.
-
-To connect Odoo to ClearTax, :ref:`install <general/install>` the :guilabel:`United Arab Emirates -
-ClearTax` (`l10n_ae_cleartax`) module, then follow these steps:
-
-#. Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll down to the
-   :guilabel:`ClearTax Electronic Invoicing` section.
-#. Enable :guilabel:`Use ClearTax`.
-#. Click :guilabel:`Get ClearTax Credentials` to create a ClearTax account, then enter the secret
-   (i.e., confidential private key) provided by ClearTax in the :guilabel:`Secret` field.
-#. In the :guilabel:`Incoming Accounting Journal` field, select the purchase journal in which the
-   documents received through ClearTax are created.
-#. Click :guilabel:`Save`, then return to the :guilabel:`ClearTax Electronic Invoicing` section and
-   click :icon:`fa-plug` :guilabel:`Test connection`.
-
-Once ClearTax is configured, the :guilabel:`by ClearTax` option is available in the :guilabel:`Send`
-window of confirmed customer invoices, credit notes, and :ref:`self-billed invoices
-<localizations/uae/self-invoice>`. :ref:`Simplified invoices <localizations/uae/simplified-invoice>`
-are *not* sent to ClearTax.
-
-The :guilabel:`ClearTax Status` of the document is displayed next to the :guilabel:`Invoice Type`
-field on the invoice form view:
-
-- the delivery status: :guilabel:`To Send`, :guilabel:`Pending`, :guilabel:`Submitted to Exchange
-  Network`, :guilabel:`Delivered to Buyer Network`, :guilabel:`Delivered to Buyer`, or
-  :guilabel:`Failed`;
-- the reporting status to the FTA, either :guilabel:`Authority Accepted` or :guilabel:`Authority
-  Rejected`.
-
-The statuses are updated automatically every 12 hours. To update them manually, click the
-:icon:`fa-refresh` (:guilabel:`Synchronize with ClearTax`) icon. Documents received from vendors are
-retrieved every 4 hours.
-
-.. note::
-   - If a sent document is reset to draft, it gets a new identifier (UUID) and is sent again as a
-     new document.
-   - :guilabel:`ClearTax Status` and :guilabel:`Authority Status` columns can be added to the
-     invoice list view, and the invoices can be grouped by these statuses.
 
 .. _localizations/uae/invoicing-language:
 
@@ -621,30 +542,105 @@ two levels:
 
   Then, enable the :guilabel:`Gulf Cooperation Council Format` option, and :guilabel:`Save`.
 
+.. _localizations/uae/edi:
+
+Electronic document solution
+============================
+
+.. note::
+   The :ref:`United Arab Emirates - UBL PINT <localizations/uae/modules>` (`l10n_ae_ubl_pint`)
+   module must be installed to generate FTA-compliant e-invoices.
+
+The United Arab Emirates is introducing mandatory :ref:`electronic invoicing
+<localizations/uae/e-invoicing>` for :abbr:`B2B (business-to-business)` and :abbr:`B2G
+(business-to-government)` transactions. The system uses the Peppol network and a decentralized
+five-corner model: the seller issues the invoice from their accounting software, and the seller's
+:abbr:`ASP (Accredited Service Provider)` validates the invoice and sends it to the buyer's ASP.
+Then, the buyer's ASP delivers the invoice to the buyer, and both ASPs report the tax data to the
+FTA. Only ASPs accredited by the Ministry of Finance can send and receive documents in this network.
+
+The UAE localization ensures compliance with the FTA requirements by:
+
+- generating invoices, credit notes, and self-billed invoices as a **UBL XML** file in the **PINT
+  AE** format, which is the :abbr:`PINT (Peppol International)` billing model adapted for the
+  United Arab Emirates and required by the Ministry of Finance;
+- adding the fields required by the PINT AE format on contacts, products, taxes, invoices, and
+  invoice lines.
+
+.. important::
+   - While Odoo continues to progress through its native ASP accreditation journey in preparation
+     for the upcoming mandates, Odoo is not an ASP in the United Arab Emirates. Therefore, it does
+     not exchange documents with the Peppol network or the FTA directly.
+   - A connection to an ASP is required to send electronic documents. Use the :ref:`ClearTax
+     <localizations/uae/cleartax>` integration, or develop a custom integration with another ASP.
+     Custom code is subject to maintenance fees, and the charges of the ASP apply on top.
+
+.. seealso::
+   - `United Arab Emirates Ministry of Finance portal <https://mof.gov.ae/en/about-us/initiatives/einvoicing/>`_
+   - `PINT AE Billing <https://docs.peppol.eu/poac/ae/pint-ae/>`_
+
+.. _localizations/uae/cleartax:
+
+ClearTax
+--------
+
+`ClearTax <https://www.cleartax.com/ae>`_ is an :abbr:`ASP (Accredited Service Provider)` in the UAE
+and is integrated with Odoo to send e-invoices.
+
+To connect Odoo to ClearTax, :ref:`install <general/install>` the :guilabel:`United Arab Emirates -
+ClearTax` (`l10n_ae_cleartax`) module, then follow these steps:
+
+#. Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll down to the
+   :guilabel:`ClearTax Electronic Invoicing` section.
+#. Enable :guilabel:`Use ClearTax`.
+#. Click :guilabel:`Get ClearTax Credentials` to create a ClearTax account, then enter the secret
+   (i.e., confidential private key) provided by ClearTax in the :guilabel:`Secret` field.
+#. In the :guilabel:`Incoming Accounting Journal` field, select the purchase journal in which the
+   documents received through ClearTax are created.
+#. Click :guilabel:`Save`, then return to the :guilabel:`ClearTax Electronic Invoicing` section and
+   click :icon:`power` :guilabel:`Test connection`.
+
+Once ClearTax is configured, the :guilabel:`by ClearTax` option is available in the :guilabel:`Send`
+window of confirmed customer invoices, credit notes, and :ref:`self-billed invoices
+<localizations/uae/self-invoice>`. :ref:`Simplified invoices <localizations/uae/simplified-invoice>`
+are *not* sent to ClearTax.
+
+The :guilabel:`ClearTax Status` of the document is displayed next to the :guilabel:`Invoice Type`
+field on the invoice form view:
+
+- the delivery status: :guilabel:`To Send`, :guilabel:`Pending`, :guilabel:`Submitted to Exchange
+  Network`, :guilabel:`Delivered to Buyer Network`, :guilabel:`Delivered to Buyer`, or
+  :guilabel:`Failed`;
+- the reporting status to the FTA:
+
+  - :guilabel:`Authority Accepted`
+  - :guilabel:`Authority Rejected`
+  - :guilabel:`Authority Processing`
+  - :guilabel:`Authority Withdrawn`
+  - :guilabel:`Authority Not Submitted`
+  - :guilabel:`Authority Failed`
+
+The statuses are updated automatically every 12 hours. To update them manually, click the
+:icon:`refresh` (:guilabel:`Synchronize with ClearTax`) icon. Documents received from vendors are
+retrieved every 4 hours.
+
+.. note::
+   - A sent document can only be reset to draft in **test** and **neutralized** databases.
+   - :guilabel:`ClearTax Status` and :guilabel:`Authority Status` columns can be added to the
+     invoice list view, and the invoices can be grouped by these statuses.
+
 .. _localizations/uae/e-invoicing:
 
 Electronic invoicing
-====================
-
-The Emirati localization adds the following to the PDF invoices of a company with a tax ID:
-
-- the title **Tax Invoice** on customer invoices, **Simplified Tax Invoice** on customer invoices
-  for individuals, and **Tax Credit Note** on credit notes;
-- a :guilabel:`VAT Amount` column for each invoice line;
-- the :guilabel:`Amount (AED)` column and the :guilabel:`Exchange Rate` for invoices in a foreign
-  currency.
-
-The :guilabel:`VAT Amount` of each line is also displayed as an optional column on the invoice
-lines.
-
-.. note::
-   The title of the PDF depends on whether the customer is a company or an individual, not on the
-   :ref:`Invoice Type <localizations/uae/invoice-types>` field.
+--------------------
 
 .. _localizations/uae/product-configuration:
 
 Product configuration
----------------------
+~~~~~~~~~~~~~~~~~~~~~
+
+.. note::
+   HS and SAC codes are **not mandatory** on an invoice, including them is strictly optional.
 
 Each invoice line sent to the FTA can optionally indicate what is being sold, using a classification
 code:
@@ -697,7 +693,7 @@ To set the codes, follow these steps:
 .. _localizations/uae/company-contacts:
 
 Company and contacts
---------------------
+~~~~~~~~~~~~~~~~~~~~
 
 The following information must be filled in for the company *and* for its customers and vendors.
 Go to :menuselection:`Settings --> Users & Companies --> Companies` for the company, and to the
@@ -706,7 +702,7 @@ Go to :menuselection:`Settings --> Users & Companies --> Companies` for the comp
 .. _localizations/uae/tax-identifiers:
 
 Tax identifiers
-~~~~~~~~~~~~~~~
+***************
 
 The UAE uses two tax identifiers:
 
@@ -719,8 +715,6 @@ The e-invoicing fields are in the :guilabel:`Accounting` tab of the contact form
 (:guilabel:`Invoicing` tab if the **Accounting** app is not installed), under the
 :guilabel:`Customer Invoices` section:
 
-- :guilabel:`eInvoice format`: select :guilabel:`United Arab Emirates (Peppol PINT AE)`. This field
-  is empty by default, including for contacts located in the UAE.
 - :guilabel:`UAE Tax Identification Number (TIN)`: the contact's 10-digit TIN, used as their Peppol
   endpoint. For contacts located in the UAE, Odoo fills it in automatically with the first 10 digits
   of the :guilabel:`VAT` field. If the contact has no TRN, enter the TIN manually.
@@ -729,8 +723,20 @@ The e-invoicing fields are in the :guilabel:`Accounting` tab of the contact form
      :guilabel:`UAE Tax Identification Number (TIN)` is the Peppol scheme. Click it to select
      another scheme, for example for a contact located outside the UAE.
 
-- :guilabel:`Peppol status`: displayed once the endpoint is filled in. Click :guilabel:`Verify` to
-  check whether the contact is registered on Peppol.
+The UAE localization adds the following to the PDF invoices of a company with a tax ID:
+
+- the title **Tax Invoice** on customer invoices, **Simplified Tax Invoice** on customer invoices
+  for individuals, and **Tax Credit Note** on credit notes;
+- a :guilabel:`VAT Amount` column for each invoice line;
+- the :guilabel:`Amount (AED)` column and the :guilabel:`Exchange Rate` for invoices in a foreign
+  currency.
+
+The :guilabel:`VAT Amount` of each line is also displayed as an optional column on the invoice
+lines.
+
+.. note::
+   The title of the PDF depends on whether the customer is a company or an individual, not on the
+   :ref:`Invoice Type <localizations/uae/invoice-types>` field.
 
 .. note::
    The :guilabel:`Accounting` tab is only displayed to users with access rights to invoicing, and
@@ -764,7 +770,7 @@ predefined endpoint, so the invoice is still reported to the FTA:
 .. _localizations/uae/legal-registration:
 
 Legal registration
-~~~~~~~~~~~~~~~~~~
+******************
 
 The legal registration fields are found under the address on the contact form, and under the
 :guilabel:`Company Registry` field on the company form.
@@ -790,7 +796,7 @@ These fields are required:
 .. _localizations/uae/invoice-types:
 
 Invoice types
--------------
+~~~~~~~~~~~~~
 
 Set the :guilabel:`Invoice Type` field (:guilabel:`Credit Note Type` on credit notes), below the
 :guilabel:`Journal` field, to define the legal nature of the invoice. By default, Odoo selects
@@ -842,7 +848,7 @@ For **commercial** invoices:
 .. _localizations/uae/transaction-types:
 
 Transaction types
-~~~~~~~~~~~~~~~~~
+*****************
 
 The field next to the :guilabel:`Invoice Type` field contains the transaction type, if applicable.
 Select one or several types describing the nature of the transaction, or leave it empty if none
@@ -894,7 +900,7 @@ Odoo builds from the selected options.
 .. _localizations/uae/tax-invoice:
 
 Tax invoice
-~~~~~~~~~~~
+^^^^^^^^^^^
 
 A tax invoice is the standard document for supplies by a VAT-registered seller to a B2B or B2G
 customer. It includes VAT details and allows the buyer to recover input VAT. It is sent as a PINT AE
@@ -914,7 +920,7 @@ The following fields are required:
 .. _localizations/uae/simplified-invoice:
 
 Simplified tax invoice
-~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^
 
 A simplified tax invoice is a short-form VAT invoice for B2C sales. It has no PINT AE document type
 and is **not sent through Peppol**, as supplies to consumers are out of the scope of UAE
@@ -938,7 +944,7 @@ the VAT amount in AED. The customer's details and a line-by-line breakdown are n
 .. _localizations/uae/commercial-invoice:
 
 Commercial invoice
-~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^
 
 A commercial invoice is the standard document when the seller is not VAT-registered, or when the
 supply falls outside the scope of UAE VAT. It does not require tax details or tax registration
@@ -962,7 +968,7 @@ types.
 .. _localizations/uae/self-invoice:
 
 Self-billed invoices
-~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^
 
 In :ref:`self-billing <accounting/vendor_bills/self-billing>`, the customer creates the invoice on
 behalf of the supplier from their own data and sends it to the supplier electronically. In the UAE,
@@ -988,7 +994,7 @@ To create a self-billed invoice, follow these steps:
 
 #. Go to :menuselection:`Accounting --> Vendors --> Bills` and click :guilabel:`New`.
 #. Select the self-billing journal in the :guilabel:`Journal` field.
-#. Select the vendor and add the invoice lines. Each line must have a tax and, depending on its
+#. Select the vendor, add the invoice lines, and a tax for each line. Optionally, depending on its
    item type, an HS code and/or a Service Accounting Code.
 #. If applicable, select the :ref:`Transaction Type <localizations/uae/transaction-types>`.
 #. Click :guilabel:`Confirm`, then :guilabel:`Send`.
@@ -1036,12 +1042,12 @@ PINT AE credit notes, including self-billed ones, require the following fields i
 .. _localizations/uae/payment-terms-methods:
 
 Payment terms and methods
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _localizations/uae/billing-frequency:
 
 Billing frequency
-~~~~~~~~~~~~~~~~~
+*****************
 
 In the UAE, an e-invoice can state how often a customer is billed (for example, monthly or
 quarterly). To configure a billing frequency, go to :menuselection:`Accounting --> Configuration -->
@@ -1061,7 +1067,7 @@ Frequency` field.
 .. _localizations/uae/payment-means:
 
 Payment means
-~~~~~~~~~~~~~
+*************
 
 The e-invoice includes a payment means code, determined by the invoice's :ref:`payment method
 <accounting/payments/payment-methods>` and bank account. PINT AE supports more `payment means codes
