@@ -290,7 +290,6 @@ versions_names = {
     'saas-19.4': "Odoo 19.4",
     'saas-19.3': "Odoo 19.3",
     'saas-19.2': "Odoo 19.2",
-    'saas-19.1': "Odoo 19.1",
     '19.0': "Odoo 19",
     '18.0': "Odoo 18",
     '17.0': "Odoo 17",
