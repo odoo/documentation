@@ -236,7 +236,6 @@ browser and computer, and delete the Google Chrome extension causing the problem
 Cannot connect to the VoIP phone number
 ---------------------------------------
 
-If the user cannot connect to their |VOIP| phone number, then their Odoo profile is missing their
-|VoIP| :guilabel:`Secret`. To add it, :menuselection:`Settings app --> Users & Companies --> Users`
-select the user, and click the *VoIP* tab. Under the *Credentials* section, enter the user's
-:guilabel:`Secret`. This is the user's password to their account for their |VOIP| service provider.
+With a third-party provider, this problem occurs when the username or password is missing from the
+user's Odoo profile. To add them, see :ref:`Add the credentials of each user
+<phone/third_party_providers/user-credentials>`.

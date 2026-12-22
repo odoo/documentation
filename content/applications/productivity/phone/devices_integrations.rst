@@ -116,10 +116,6 @@ Next, tap on :guilabel:`Select a provider`. On the screen that populates, tap :g
 in the upper-right corner, to narrow the providers down to a specific country. Choose the country
 for the provider that is being configured, then find the :guilabel:`Provider`, and select it.
 
-.. example::
-   If the provider being configured is Axivox, select :guilabel:`Belgium`. Then, choose
-   :guilabel:`Axivox` as the provider.
-
 .. image:: devices_integrations/provider-zoiper-odoo.png
    :align: center
    :alt: Zoiper account setup, choosing the provider.
@@ -128,17 +124,11 @@ Under :abbr:`SIP (Session Initiation Protocol)` options, enter the :guilabel:`Ac
 :guilabel:`Domain`, :guilabel:`Username`, and :guilabel:`Password`. All this information varies,
 based on the account.
 
-.. tip::
-   To access this information via the Axivox portal, navigate to :menuselection:`Users --> Choose
-   user --> Edit --> SIP Identifiers tab`. The :guilabel:`SIP username`, :guilabel:`Domain`,
-   :guilabel:`SIP password`, and :guilabel:`Address of the proxy server` are all present in this
-   tab.
-
 .. list-table::
    :header-rows: 1
 
-   * - Zoiper Field
-     - Axivox Field
+   * - Zoiper field
+     - Provider field
    * - Account name
      - *Can be anything*
    * - Domain
