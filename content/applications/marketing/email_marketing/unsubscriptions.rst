@@ -28,6 +28,9 @@ By default, all mailing templates (excluding the *Start from Scratch* template) 
 *Unsubscribe* link in the footer. When a recipient clicks the link, a :guilabel:`Mailing
 Subscriptions` page opens, where they can manage their subscriptions.
 
+To unsubscribe, the recipient must deselect one or more mailing lists, then click :guilabel:`Apply
+Changes`.
+
 .. warning::
    The *Unsubscribe* link does **not** appear by default if the *Start From Scratch* template is
    used to create a mailing. The user must manually add the `/unsubscribe_from_list` link in the
