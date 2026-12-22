@@ -246,11 +246,11 @@ sphinx.transforms.i18n.docname_to_domain = (
 # option. If a provided version has no label, the version string is used as label.
 versions_names = {
     'master': "Master",
+    'saas-20.1': "Odoo 20.1",
     '20.0': "Odoo 20",
     'saas-19.4': "Odoo 19.4",
     'saas-19.3': "Odoo 19.3",
     'saas-19.2': "Odoo 19.2",
-    'saas-19.1': "Odoo 19.1",
     '19.0': "Odoo 19",
     '18.0': "Odoo 18",
     '17.0': "Odoo 17",
