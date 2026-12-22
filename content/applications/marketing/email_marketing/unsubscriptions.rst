@@ -5,7 +5,7 @@ Manage unsubscriptions (blacklist)
 In many countries, allowing recipients to unsubscribe from mailing lists is a legal requirement that
 protects recipients from spam and data privacy violations. The **Email Marketing** app allows
 recipients to unsubscribe from specific mailing lists. Additionally, they can also blacklist their
-email addresses from all future mailings.
+email addresses from **all** mailing lists.
 
 Configuration
 =============
