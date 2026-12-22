@@ -21,8 +21,8 @@ Settings` and deselect the :guilabel:`Blacklist Option when Unsubscribing` featu
 .. image:: unsubscriptions/blacklist-feature.png
    :alt: View of the blacklist feature in the Settings page of the Odoo Email Marketing app.
 
-Unsubscribe and blacklist
-=========================
+Unsubscribe and blacklist addresses
+===================================
 
 By default, all mailing templates (excluding the *Start from Scratch* template) include an
 *Unsubscribe* link in the footer. When a recipient clicks the link, a :guilabel:`Mailing
@@ -38,19 +38,18 @@ Changes`.
    containing the link.
 
 .. image:: unsubscriptions/mailing-subscriptions-page.png
-   :alt: The Mailing Subscriptions page that appears when 'Unsubscribe' link in mailing is clicked.
+   :alt: The Mailing Subscriptions page that appears when clicking the unsubscribe link.
 
-Beneath that, Odoo asks the former subscriber to :guilabel:`Please let us know why you updated your
-subscription`, and the user can proceed to choose the appropriate opt-out reason from a series of
-options presented to them.
+After unsubscribing, the former subscriber can choose the appropriate reason for unsubscribing from
+the mailing list via the options below. Finally, they click :guilabel:`Send` to log their opt-out
+reasons.
+
+Database users may analyze all recorded opt-out reasons by navigating to :menuselection:`Email
+Marketing app --> Reporting --> Opt-Out Report`.
 
 .. note::
-   The opt-out answer options can be created and modified by navigating to :menuselection:`Email
+   Opt-out answer options can be created and modified by navigating to :menuselection:`Email
    Marketing app --> Configuration --> Optout Reasons`.
-
-Once they've chosen the appropriate opt-out reason from the options presented to them, they can
-click the :guilabel:`Send` button. Odoo then logs their reasoning for unsubscribing in the *Email
-Marketing* app for future analysis.
 
 Blacklist
 ---------
@@ -73,11 +72,12 @@ Once they've chosen the appropriate reason from the options presented to them, t
 :guilabel:`Send` button. Odoo then logs their reasoning for blacklisting themselves in the *Email
 Marketing* app for future analysis.
 
-Blacklisted email addresses
-===========================
+Manage blacklisted addresses
+============================
 
 To view a complete list of all blacklisted email addresses, navigate to :menuselection:`Email
-Marketing app --> Configuration --> Blacklisted Email Addresses`.
+Marketing app --> Configuration --> Blacklisted Email Addresses`. Click on a record to open its
+form.
 
 .. image:: unsubscriptions/blacklisted-email-addresses.png
    :alt: View of the blacklisted email addresses page in Odoo Email Marketing.
@@ -97,7 +97,7 @@ when the recipient blacklisted themselves (via a :guilabel:`Mail Blacklist creat
    receive transactional emails, such as order confirmations, shipping notifications, etc.
 
 Unblacklist contacts
-====================
+--------------------
 
 To *Unblacklist* contacts, click the :guilabel:`Unblacklist` button in the upper-left corner of a
 blacklisted record's page to remove the contact from the blacklist, allowing them to receive
