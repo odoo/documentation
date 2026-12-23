@@ -205,11 +205,11 @@ Feature access by stage and role
 
 .. |green| raw:: html
 
-   <span class="text-success" style="font-size: 32px; line-height: 32px; display: inline-block; vertical-align: middle;">●</span>
+   <i class="oi text-success fs-3 align-middle" data-icon="check_circle_f" aria-hidden="true"></i><span class="visually-hidden">Available</span>
 
 .. |red| raw:: html
 
-   <span class="text-danger" style="font-size: 32px; line-height: 32px; display: inline-block; vertical-align: middle;">●</span>
+   <i class="oi text-danger fs-3 align-middle" data-icon="cancel_f" aria-hidden="true"></i><span class="visually-hidden">Not available</span>
 
 .. note::
    - Only admins can access the audit logs and the project settings.
