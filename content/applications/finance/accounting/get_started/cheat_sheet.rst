@@ -67,7 +67,7 @@ A difference is made between **assets** and **expenses**:
        utilities, miscellaneous costs, insurances, and anything beyond the costs of products sold
        or the cost of sale.
 
-.. h:div:: doc-aside accounts-table
+.. h:div:: doc-aside accounts-table border-0
 
    .. container:: accounts-table-container cheat-sheet
 
@@ -157,9 +157,9 @@ A difference is made between **assets** and **expenses**:
             .. rubric:: *Plus* Retained Earnings
                :class: primary-retained
 
-.. rst-class:: doc-aside
+   .. rst-class:: mt-2 text-center
 
-.. highlights:: Assets = Liabilities + Equity
+   Assets = Liabilities + Equity
 
 Chart of accounts
 =================
@@ -216,9 +216,11 @@ Example
 
 .. h:div:: doc-aside chart-of-accounts-example
 
-   .. highlights:: Balance = Debit - Credit
+   .. rst-class:: my-2 text-center fst-italic fw-bold
 
-   .. container:: chart-of-accounts cheat-sheet
+   Balance = Debit - Credit
+
+   .. container:: chart-of-accounts cheat-sheet p-0 overflow-x-auto
 
       .. container:: chart-controls
 
@@ -437,7 +439,7 @@ credits.
 
 .. h:div:: doc-aside journal-entries
 
-   .. container:: journal-entries-cheat-sheet
+   .. container:: journal-entries-cheat-sheet p-0
 
       .. container:: entries-panel
 
@@ -848,30 +850,29 @@ Reconciliation is performed automatically by the system when:
 .. h:div:: doc-aside reconciliation-example
 
    .. rubric:: Customer Statement Example
+      :class: mt-2
 
    .. rst-class:: table-sm d-c-table
 
-   +-------------------------+-------------------------+-----------------------+
-   |Accounts Receivable      |Debit                    |Credit                 |
-   +=========================+=========================+=======================+
-   |Invoice 1                |100                      |                       |
-   +-------------------------+-------------------------+-----------------------+
-   |Partial payment 1/2      |                         |70                     |
-   +-------------------------+-------------------------+-----------------------+
-   |Invoice 2                |65                       |                       |
-   +-------------------------+-------------------------+-----------------------+
-   |Partial payment 2/2      |                         |30                     |
-   +-------------------------+-------------------------+-----------------------+
-   |Payment 2                |                         |65                     |
-   +-------------------------+-------------------------+-----------------------+
-   |Invoice 3                |50                       |                       |
-   +-------------------------+-------------------------+-----------------------+
-   |                         |                         |                       |
-   +-------------------------+-------------------------+-----------------------+
-   |Total to pay             |50                       |                       |
-   +-------------------------+-------------------------+-----------------------+
+   +--------------------------+-------------+-------------+
+   |Accounts Receivable       |Debit        |Credit       |
+   +==========================+=============+=============+
+   |Invoice 1                 |100          |             |
+   +--------------------------+-------------+-------------+
+   |Partial payment 1/2       |             |70           |
+   +--------------------------+-------------+-------------+
+   |Invoice 2                 |65           |             |
+   +--------------------------+-------------+-------------+
+   |Partial payment 2/2       |             |30           |
+   +--------------------------+-------------+-------------+
+   |Payment 2                 |             |65           |
+   +--------------------------+-------------+-------------+
+   |Invoice 3                 |50           |             |
+   +--------------------------+-------------+-------------+
+   |Total to pay              |50           |             |
+   +--------------------------+-------------+-------------+
 
-   .. container:: buttons reconciliation-controls
+   .. container:: reconciliation-controls d-flex justify-content-center gap-3 mb-3
 
       - Reconcile
       - Reconcile Next

@@ -85,8 +85,8 @@ characters. To fit long product names, or lot numbers, on a single line, adjust 
 To begin, navigate to the :ref:`ZPL code of the label <inventory/shipping_receiving/zpl-view>` in
 the :guilabel:`Architecture` tab. In the |ZPL| code for product labels, look for the `^FT` command,
 which specifies where to start placing the text, or graphic element, on the label. The two numbers
-immediately following `^FT` define the x-coordinate and y-coordinate in dots (:dfn:`similar to
-pixels for printers`) from the left and top margins.
+immediately following `^FT` define the x-coordinate and y-coordinate in :dfn:`dots (similar to
+pixels for printers)` from the left and top margins.
 
 .. important::
    When customizing lot/serial number labels, look for the `^FO` command, instead of `^FT`.
@@ -187,7 +187,7 @@ Rotate elements
 To rotate elements in |ZPL|, begin by navigating to the :ref:`ZPL code of the label
 <inventory/shipping_receiving/zpl-view>` in the :guilabel:`Architecture` tab.
 
-The `^BC` command's first parameter (:dfn:`information that affects the behavior of the command`)
+The `^BC` command's first :dfn:`parameter (information that affects the behavior of the command)`
 defines the rotation of an item, which can be:
 
 - `N`: display normally

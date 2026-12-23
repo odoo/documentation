@@ -67,8 +67,8 @@ the appropriate :guilabel:`Income Tax Type`.
 Tax reports
 -----------
 
-The relevant VAT and WHT reports can be generated and exported as `CSV` files compatible with RD
-Prep (:dfn:`Thai Revenue Department's official software used to format tax data for e-Filing.`).
+The relevant VAT and WHT reports can be generated and exported as `CSV` files compatible with
+:dfn:`RD Prep (Thai Revenue Department's official software used to format tax data for e-Filing.)`.
 
 .. _localizations/thailand/reports/pp30:
 

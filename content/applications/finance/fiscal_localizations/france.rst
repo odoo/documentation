@@ -585,7 +585,7 @@ Once the invoice is sent, the Peppol status of the invoice is updated to :guilab
 FEC - Fichier des Écritures Comptables
 --------------------------------------
 
-An FEC :dfn:`Fichier des Écritures Comptables` audit file contains all the accounting data and
+An :dfn:`FEC (Fichier des Écritures Comptables)` audit file contains all the accounting data and
 entries recorded in all the accounting journals for a financial year. The entries in the file must
 be arranged in chronological order. Since January 2014, every French company is required to produce
 and transmit this file upon request by the tax authorities for audit purposes.
@@ -605,7 +605,7 @@ the FEC file and click :guilabel:`Import`.
 
 .. note::
    Importing FEC files from different years requires no particular actions or computations. However,
-   if multiple files contain RAN :dfn:`Reports à Nouveaux` with the starting balance for the year,
+   if multiple files contain :dfn:`RAN (Reports à Nouveaux)` with the starting balance for the year,
    these entries are automatically marked as unnecessary in Odoo and may need to be deleted.
 
 .. _localizations/france/fec-file-formats:

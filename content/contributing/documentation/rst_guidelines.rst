@@ -190,17 +190,18 @@ To write a technical term or a specific value to insert. The text is rendered in
 Definitions
 -----------
 
-Use the `dfn` markup to define a term.
+Use the `dfn` markup to define a term. Its definition, written in parentheses, is displayed as a
+tooltip.
 
 .. list-table::
    :class: o-showcase-table
 
-   * - The documentation is written in RST and needs to be built (:dfn:`converted to HTML`) to
+   * - The documentation is written in RST and needs to be :dfn:`built (converted to HTML)` to
        display nicely.
 
    * - .. code-block:: text
 
-          The documentation is written in RST and needs to be built (:dfn:`converted to HTML`) to
+          The documentation is written in RST and needs to be :dfn:`built (converted to HTML)` to
           display nicely.
 
 .. _contributing/rst/abbreviations:
@@ -1388,7 +1389,15 @@ metadata markups that specify a behavior for the entire page. They must be place
 |                 | when using the `show-content` metadata markup. Use the `titlesonly` parameter  |
 |                 | for the `toctree` directive to only show the sub-pages' main headings.         |
 +-----------------+--------------------------------------------------------------------------------+
-| `hide-page-toc` | Hide the "On this page" sidebar and use full page width for the content.       |
+| `hide-page-toc` | Hide the "On this page" sidebar.                                               |
++-----------------+--------------------------------------------------------------------------------+
+| `prev`          | | Point the *Previous* link at the bottom of the page to another page than the |
+|                 |   one before it in the navigation. Give its path as for the                    |
+|                 |   :ref:`doc markup <contributing/rst/doc-hyperlinks>`.                         |
+|                 | | For example, `:prev: /applications/essentials/product_catalog`.              |
++-----------------+--------------------------------------------------------------------------------+
+| `next`          | Point the *Next* link at the bottom of the page to another page than the one   |
+|                 | after it in the navigation, as for `prev`.                                     |
 +-----------------+--------------------------------------------------------------------------------+
 | `nosearch`      | Exclude the document from search results.                                      |
 +-----------------+--------------------------------------------------------------------------------+

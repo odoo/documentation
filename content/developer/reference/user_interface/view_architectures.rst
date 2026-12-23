@@ -1962,8 +1962,8 @@ The `field` element can have the following attributes:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The `filter` element is used to create pre-defined filters that can be toggled in the search view.
-It allows adding data to the search context :dfn:`the context passed to the data view for
-searching/filtering`, or appending new sections to the search filter.
+It allows adding data to the :dfn:`search context (the context passed to the data view for
+searching/filtering)`, or appending new sections to the search filter.
 
 .. code-block:: xml
 

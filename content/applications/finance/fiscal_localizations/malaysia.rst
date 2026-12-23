@@ -145,9 +145,9 @@ portal to grant Odoo the **right to invoice** as an intermediary for your compan
 
 .. note::
    If this is the first time you log into the MyInvois portal, click :guilabel:`User Manual` on
-   MyTax_ to learn more about the registration process. Both the **pre-production** (:dfn:`testing
-   environment to try the functions before using the actual (production) environment`) and
-   **production** (:dfn:`actual environment to submit e-invoices with accurate information`)
+   MyTax_ to learn more about the registration process. Both the :dfn:`pre-production (testing
+   environment to try the functions before using the actual (production) environment)` and
+   :dfn:`production (actual environment to submit e-invoices with accurate information)`
    environments are supported.
 
 #. Log into MyTax_. Choose the :guilabel:`ID Type` and the corresponding

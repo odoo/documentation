@@ -1,0 +1,25 @@
+{%- if has_code_column %}  {# At the end of the article, in line with the previous and next links #}
+    {%- set layout_classes = 'd-none d-lg-flex justify-content-between mt-4' %}
+{%- else %}
+    {%- set layout_classes = 'd-flex flex-column align-items-start gap-2' %}
+{%- endif %}
+<div class="o_page_actions {{ layout_classes }}">
+    {%- if has_copy_button %}
+        <button
+            type="button"
+            class="o_copy_page d-inline-flex align-items-center gap-2 border-0 p-0 bg-transparent"
+        >
+            <i class="o_icon" data-icon="content_copy" aria-hidden="true"></i>
+            {{- _("Copy page content") }}
+        </button>
+    {%- endif %}
+    {%- if github_link %}
+        <a
+            href="{{ github_link(mode='edit') }}"
+            class="d-inline-flex align-items-center gap-2 text-decoration-none"
+        >
+            <i class="o_icon" data-icon="edit" aria-hidden="true"></i>
+            {%- trans %}Edit on GitHub{%- endtrans %}
+        </a>
+    {%- endif %}
+</div>

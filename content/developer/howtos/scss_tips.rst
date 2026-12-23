@@ -98,7 +98,7 @@ It may seem obvious, but the simplest and most **consistent** way of making text
 is to use a header tag (`<h1>`, `<h2>`, ...). Besides reboot rules, mostly all tags carry decorative
 styles defined by Odoo.
 
-.. rst-class:: bg-light
+.. rst-class:: bg-body-tertiary
 .. example::
 
    .. container:: alert alert-danger

@@ -48,10 +48,10 @@ Then, configure the property field in the popover:
         - Checked or unchecked status
         - Choose the :guilabel:`Default State`.
       * - :ref:`Integer <studio/fields/simple-fields-integer>`
-        - Integer numbers (:dfn:`positive, negative, or zero, without a decimal`)
+        - :dfn:`Integer numbers (positive, negative, or zero, without a decimal)`
         - Enter a :guilabel:`Default Value` if desired.
       * - :ref:`Decimal <studio/fields/simple-fields-decimal>`
-        - Decimal numbers (:dfn:`positive, negative, or zero, with a decimal`)
+        - :dfn:`Decimal numbers (positive, negative, or zero, with a decimal)`
         - Enter a :guilabel:`Default Value` if desired.
       * - :ref:`Monetary <studio/fields/simple-fields-monetary>`
         - Selection of a (cost) currency

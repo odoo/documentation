@@ -85,9 +85,9 @@ It includes the following items:
         your **Sales account** for the month **minus** the balance of your **Purchases account** for
         the month.
     - :guilabel:`Current assets to liabilities`:
-        Also referred to as the **current ratio**, this is the ratio of current assets (:dfn:`assets
-        that could be turned into cash within a year`) to the current liabilities (:dfn:`liabilities
-        that will be due in the next year`). It is typically used to measure a company's ability to
+        Also referred to as the **current ratio**, this is the ratio of :dfn:`current assets (assets
+        that could be turned into cash within a year)` to the :dfn:`current liabilities (liabilities
+        that will be due in the next year)`. It is typically used to measure a company's ability to
         service its debt.
 
 .. _accounting/reporting/general-ledger:

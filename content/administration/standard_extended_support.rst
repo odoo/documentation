@@ -114,12 +114,12 @@ The table below shows the support status of every version. Major versions are in
 
 .. |green| raw:: html
 
-   <span class="text-success" style="font-size: 32px; line-height: 32px; display: inline-block; vertical-align: middle;">●</span>
+   <i class="oi text-success fs-3 align-middle" data-icon="check_circle_f" aria-hidden="true"></i><span class="visually-hidden">Standard support</span>
 
 .. |orange| raw:: html
 
-   <span class="text-warning" style="font-size: 32px; line-height: 32px; display: inline-block; vertical-align: middle;">●</span>
+   <i class="oi text-warning fs-3 align-middle" data-icon="error_f" aria-hidden="true"></i><span class="visually-hidden">Extended support</span>
 
 .. |red| raw:: html
 
-   <span class="text-danger" style="font-size: 32px; line-height: 32px; display: inline-block; vertical-align: middle;">●</span>
+   <i class="oi text-danger fs-3 align-middle" data-icon="cancel_f" aria-hidden="true"></i><span class="visually-hidden">Not supported</span>
