@@ -2,17 +2,18 @@
 Prices
 ======
 
-Odoo offers multiple options for configuring prices in e-commerce. For example, you can apply
-:ref:`prices per unit <ecommerce/prices/price-per-unit>`, offer :ref:`discounts
-<ecommerce/prices/discounts>`, and set up :ref:`pricelists <ecommerce/prices/pricelists>`. You can
-also :ref:`prevent direct sales and hide prices <ecommerce/prices/hide-prices>`.
+Odoo offers multiple options for configuring prices in e-commerce. For example, you can define
+:ref:`taxes <ecommerce/prices/taxes>`, apply :ref:`prices per unit
+<ecommerce/prices/price-per-unit>`, offer :ref:`discounts <ecommerce/prices/discounts>`, and set up
+:ref:`pricelists <ecommerce/prices/pricelists>`. You can also :ref:`prevent direct sales and hide
+prices <ecommerce/prices/hide-prices>`.
 
 .. _ecommerce/prices/taxes:
 
 Taxes
 =====
 
-To add a tax on a product, you can either set a tax in the :guilabel:`Sales Taxes` field of the
+To add a tax to a product, you can either set a tax in the :guilabel:`Sales Taxes` field of the
 product form or use :doc:`fiscal positions
 </applications/finance/accounting/taxes/fiscal_positions>`.
 
@@ -36,12 +37,15 @@ section, and under :guilabel:`Display Product Prices` select between:
    in the database.
 
 .. tip::
-   - Switch the :ref:`Tax indication <ecommerce_design/product_page/customization>` toggle on in the
-     website editor to explicitly indicate if the price is `Tax excluded` or `Tax included` on the
+   - In the :doc:`website editor </applications/websites/website/web_design>`, switch the :ref:`Tax
+     indication <ecommerce_design/product_page/customization>` toggle on to explicitly indicate if
+     the price is `Tax excluded` or `Tax included` on the
      :doc:`../../ecommerce/ecommerce_design/product_page`.
-   - Enable specific :ref:`B2B fields <ecommerce/b2b_b2c/b2b-fields>` during checkout in the
-     :ref:`delivery step <ecommerce/checkout/delivery>` using the :doc:`website editor
-     </applications/websites/website/web_design>`.
+   - Enable :ref:`B2B-specific fields <ecommerce/b2b_b2c/b2b-fields>` during checkout in the
+     :ref:`delivery step <ecommerce/checkout/delivery>` using the website editor.
+   - You can also configure whether prices are displayed with or without taxes at the
+     :ref:`pricelist level <ecommerce/prices/pricelists>`. The pricelist-level configuration takes
+     precedence over the website-level setting.
 
 .. _ecommerce/prices/price-per-unit:
 
@@ -96,19 +100,23 @@ discounts based on currencies, time periods, purchase volumes, :ref:`customers' 
 
 To enable pricelists for eCommerce, go to :menuselection:`Website --> Configuration --> Settings`,
 scroll down to the :guilabel:`eCommerce` section, enable :guilabel:`Pricelists`, and
-:guilabel:`Save`. Then, click :icon:`fa-arrow-right` :guilabel:`Pricelists` or go to
+:guilabel:`Save`. Then, click :icon:`arrow_forward` :guilabel:`Pricelists` or go to
 :menuselection:`Website --> eCommerce --> Pricelists` and :ref:`configure
 <sales/products/pricelist-configuration>` the relevant pricelists.
 
-In the :guilabel:`Ecommerce` tab, configure options specific to online sales, such as assigning a
-:guilabel:`Website` to a pricelist, allowing customers to :ref:`select it
-<ecommerce/prices/selectable-pricelists>`, and/or adding an :ref:`E-commerce Promotional Code
-<ecommerce/prices/promotional-code>`.
+In the :guilabel:`Ecommerce` tab, configure options specific to online sales, such as:
+
+- Assigning a pricelist to a :guilabel:`Website`.
+- Defining the :ref:`Price Display <ecommerce/prices/taxes>`. If the field is left empty, prices are
+  displayed according to the configuration defined at the website level.
+- Adding an :ref:`Access Code <ecommerce/prices/promotional-code>` to restrict access to the
+  pricelist.
+- Allowing customers to :ref:`select it <ecommerce/prices/selectable-pricelists>`.
 
 .. tip::
    - If you are using several websites and want to use the same pricelist on several of them, you
      need to duplicate the pricelist for each website. If you do not assign any website, the
-     pricelist will not be used, unless it is :ref:`selectable
+     pricelist will not be used unless it is :ref:`selectable
      <ecommerce/prices/selectable-pricelists>`.
    - Pricelists can also be :ref:`assigned to a specific customer
      <sales/pricing/customer-pricelist-application>`.
@@ -118,7 +126,7 @@ In the :guilabel:`Ecommerce` tab, configure options specific to online sales, su
      app, and vice versa.
    - In the list of pricelists, order the pricelists by priority: the first takes precedence over
      the second, the second over the third, and so on.
-   - It is also possible to create specific pricelists for :ref:`variants
+   - It is also possible to define specific pricelists for :ref:`variants
      <products/variants/configure-variants>`.
 
 .. seealso::
@@ -131,13 +139,21 @@ Selectable pricelists
 
 Selectable pricelists are useful, for example, when selling products in :doc:`multiple currencies
 <../../../sales/sales/products_prices/prices/currencies>`, and allow customers to choose a pricelist
-using the pricelist selector in the catalog, located next to the :ref:`search bar
-<ecommerce/catalog/toolbar-and-filters>`.
+using the pricelist selector on the website, located in the :doc:`header and footer
+<../../website/structure/header_footer>`.
 
-.. image:: prices/pricelist-selector.png
-   :alt: Pricelist selector on the e-commerce.
+.. spoiler:: Pricelist selector in the header
 
-To make a pricelist selectable, enable :guilabel:`Selectable`.
+   .. image:: prices/pricelist-selector-header.png
+      :alt: Pricelist selector in the header.
+
+.. spoiler:: Pricelist selector in the footer
+
+   .. image:: prices/pricelist-selector-footer.png
+      :alt: Pricelist selector in the footer.
+
+To make a pricelist selectable, enable :guilabel:`Selectable` in the :guilabel:`Ecommerce` tab of
+the :ref:`pricelist form <ecommerce/prices/pricelists>`.
 
 .. note::
    - If a pricelist is designated as :guilabel:`Selectable` and not assigned to a specific website,
@@ -233,7 +249,6 @@ assigned pricelist is linked to a different country group.
    .. image:: prices/pricelists-example.png
       :alt: An example of various pricelists assigned to a website.
 
-
 .. _ecommerce/prices/discounts:
 
 Discounts
@@ -248,9 +263,10 @@ To enable :doc:`discount programs </applications/sales/sales/products_prices/loy
 your e-commerce, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the
 :guilabel:`eCommerce` section, and enable the :guilabel:`Discounts, Loyalty & Gift Card` feature.
 
-:ref:`Configure <sales/loyalty_discount/configure-programs>` the discount program, make sure the
-:guilabel:`Website` option is enabled, and add the relevant :ref:`Pricelist
-<ecommerce/prices/pricelists>` and :guilabel:`Website` on the program form, if needed.
+:ref:`Configure <sales/loyalty_discount/configure-programs>` the discount program, and add the
+relevant :ref:`Pricelist <ecommerce/prices/pricelists>` in the :guilabel:`For` field. In the
+:ref:`Settings tab <sales/loyalty_discount/settings-tab>`, make sure the :guilabel:`Website` option
+is enabled, and add the relevant :guilabel:`Website` on the program form, if needed.
 
 .. _ecommerce/prices/permanent-discounts:
 
@@ -277,7 +293,7 @@ Price` field, and the original price (strikethrough) in the :guilabel:`Compare t
 .. important::
    The :guilabel:`Compare to Price` is not displayed if discounted pricelists apply. If you want to
    use the :guilabel:`Compare to price` with another discount, configure a pricelist with a
-   :ref:`promotional code <ecommerce/prices/promotional-code>`.
+   promotional :ref:`access code <ecommerce/prices/promotional-code>`.
 
 Discounted pricelists
 ---------------------
@@ -287,7 +303,7 @@ so, :ref:`create a pricelist <sales/products/pricelist-configuration>` and :ref:
 discount <sales/products/price-rules>`.
 
 If a :ref:`pricelist <ecommerce/prices/pricelists>` contains a :ref:`Discount
-<sales/products/price-rules>` price type, the price is striked through for applicable customers,
+<sales/products/price-rules>` price type, the price is struck through for applicable customers,
 even if the :ref:`Comparison Price <ecommerce/prices/permanent-discounts>` feature has not been
 enabled.
 
@@ -297,12 +313,12 @@ enabled.
 
 .. _ecommerce/prices/promotional-code:
 
-E-commerce promotional code
----------------------------
+Promotional access code
+~~~~~~~~~~~~~~~~~~~~~~~
 
-To offer a discounted pricelist for customers with a specific discount code, access the relevant
+To offer a discounted pricelist for customers with a specific access code, navigate to the relevant
 :ref:`pricelist form <ecommerce/prices/pricelists>`, go to the :guilabel:`Ecommerce` tab, and add an
-:guilabel:`E-commerce Promotional Code`, e.g., `SUMMERSALE10%`.
+:guilabel:`Access Code`, e.g., `SUMMERSALE10%`.
 
 Then, go to the :guilabel:`Rules` tab, click :guilabel:`Add a line`, and :ref:`configure the
 discount <sales/products/price-rules>`. When a customer enters the code during :ref:`checkout
