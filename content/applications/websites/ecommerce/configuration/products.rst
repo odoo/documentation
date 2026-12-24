@@ -143,7 +143,7 @@ To add media items, such as images and videos, navigate to the :ref:`product for
 <ecommerce/products/product-form>` and go to the :guilabel:`eCommerce` tab. In the :guilabel:`Media`
 section, click :icon:`add` :guilabel:`Add Media`. In the :guilabel:`Select a media` pop-up window:
 
-- To add an image, select an image, click :guilabel:`Add URL` or :guilabel:`Upload an image` in the
+- To add an image, select an image, click :guilabel:`Add URL`, or :guilabel:`Upload an image` in the
   :guilabel:`Images` tab. You can also use :doc:`AI </applications/productivity/ai>` to create
   images.
 - To add a video, navigate to the :guilabel:`Videos` tab, paste a video URL, or :ref:`embed HTML
@@ -152,9 +152,23 @@ section, click :icon:`add` :guilabel:`Add Media`. In the :guilabel:`Select a med
 
 Once the media is selected, click :guilabel:`Add`.
 
+The order of the images determines how they are displayed on the :ref:`product page
+<ecommerce/product_page/image-customization>`.
+You can also define which images appear on the product card on the :ref:`shop page
+<ecommerce/catalog/products-design>`. To do so, click the relevant image and set its
+:guilabel:`Type` to :guilabel:`Primary` or :guilabel:`Secondary`. Only one image can be assigned to
+each type. If neither type is explicitly assigned, the images are selected automatically based on
+their display order.
+
+.. note::
+   The :ref:`Secondary Image <ecommerce/catalog/products-design>` option must be enabled.
+
 .. tip::
    :ref:`Customize product images and videos <ecommerce/product_page/image-customization>` using the
    :doc:`website editor <../../website/web_design>` from the frontend.
+
+.. seealso::
+   :ref:`Variant images <ecommerce/categories_variants/variant-images>`
 
 .. _ecommerce/products/combos:
 

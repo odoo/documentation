@@ -19,39 +19,33 @@ Product images and videos
 After :ref:`adding media items on the product form <ecommerce/products/images>` or upon
 :ref:`product creation in the frontend <ecommerce/products/product-creation>`, customize them on the
 frontend product pages. To do so, navigate to the relevant product page in the online shop, click
-:guilabel:`Edit` in the upper-right corner, and navigate to the :guilabel:`Style` tab.
+:guilabel:`Edit` in the upper-right corner, and navigate to the :icon:`edit_filled`
+:guilabel:`Style` tab.
 
 .. tip::
    To access the relevant product page from the :ref:`product form
-   <ecommerce/products/product-form>` in the backend, click the :icon:`fa-globe` :guilabel:`Go to
+   <ecommerce/products/product-form>` in the backend, click the :icon:`public` :guilabel:`Go to
    Website` smart button at the top of the form.
 
 To manage individual media items, click the item on the product page and scroll down to
 the :guilabel:`Image` section of the website editor. You can then :guilabel:`Replace` or
 :guilabel:`Remove` the image or video and :guilabel:`Re-order` the items. Use the
-:icon:`fa-angle-double-left` (:guilabel:`left double arrow`) or :icon:`fa-angle-double-right`
-(:guilabel:`right double arrow`) to move the media to the first or last position, and the
-:icon:`fa-angle-left` (:guilabel:`left arrow`) or :icon:`fa-angle-right` (:guilabel:`right arrow`)
-to move them by one position.
+:icon:`keyboard_double_arrow_left` (:guilabel:`Move to first`) or
+:icon:`keyboard_double_arrow_right` (:guilabel:`Move to last`) to move the media to the first or
+last position, and the :icon:`keyboard_arrow_left` (:guilabel:`Move to previous`) or
+:icon:`keyboard_arrow_right` (:guilabel:`Move to next`) to move them by one position.
 
-To adjust the layout of the images and videos section, go to :guilabel:`Images Area` and define the
-images' size and :guilabel:`Position`. Then, navigate to the :guilabel:`Images` section, and use
-the following options to customize this section:
+To adjust the layout of the images and videos section, go to the :guilabel:`Images Area` of the
+:guilabel:`Product Page` section and define the images' size and :guilabel:`Position`. Then,
+navigate to the :guilabel:`Images` section, and use the following options to customize this section:
 
-- :guilabel:`Main image`: Click :guilabel:`Replace` to change the main product image.
-
-  .. note::
-     It is not possible to use a video as the main media item.
-
-- :guilabel:`Extra Media`: :guilabel:`Add More` images or videos (including via URL) or
-  :guilabel:`Remove all` media items.
 - :guilabel:`Display`: Choose between the following layouts when you use more than one media item:
 
   - :guilabel:`Carousel`: This option allows visitors to navigate from one image to the next using
-    the :icon:`fa-angle-left` (:guilabel:`left arrow`) or :icon:`fa-angle-right` (:guilabel:`right
-    arrow`). Show :guilabel:`Thumbnails` on the :icon:`fa-long-arrow-left` (:guilabel:`Left`) or
-    at the :icon:`fa-long-arrow-down` (:guilabel:`Bottom`) and adapt the corner
-    :guilabel:`Roundness` of the images.
+    the :icon:`keyboard_arrow_left` (:guilabel:`Previous`) or :icon:`keyboard_arrow_right`
+    :guilabel:`Next`. Show :guilabel:`Thumbnails` on the :icon:`arrow_back` (:guilabel:`Left`) or
+    at the :icon:`arrow_downward` (:guilabel:`Bottom`) and adjust the corner :guilabel:`Roundness`
+    of the images.
 
   - :guilabel:`Grid`: This layout displays media items in a square layout. Adjust the number of
     :guilabel:`Columns` and define the :guilabel:`Spacing` between the images in the grid, if
@@ -61,14 +55,19 @@ the following options to customize this section:
   when designing the :guilabel:`Mobile` :ref:`layout <website/visibility/mobile-and-computer>`.
 - :guilabel:`Zoom on click`: Enable image zoom when visitors click an image.
 
+.. tip::
+   Define the :ref:`variant images <ecommerce/categories_variants/variant-images>` on the
+   product or variant form.
+
 .. _ecommerce_design/product_page/customization:
 
 Page layout and product information display
 ===========================================
 
 To customize the layout of the product pages, access any product page, click :guilabel:`Edit` in the
-upper-right corner, and navigate to the :guilabel:`Style` tab. Then, go to the :guilabel:`Page
-Width` setting and choose either the :guilabel:`Regular` or :guilabel:`Full-width` option.
+upper-right corner, and navigate to the :icon:`edit_filled` :guilabel:`Style` tab. Then, go to the
+:guilabel:`Page Width` setting in the :guilabel:`Product Page` section and choose either the
+:guilabel:`Regular` or :guilabel:`Full-width` option.
 
 .. tip::
    You can choose a different width for the :ref:`shop page <ecommerce/catalog/customize-layout>`.
@@ -88,8 +87,8 @@ Buttons
 Customize the buttons displayed on product pages using the following options:
 
 - :guilabel:`Purchase Style`: Define the layout of the buttons.
-- :guilabel:`Purchase Options`: (De)activate the :ref:`Buy Now <ecommerce/checkout/buy-now>` button
-  and/or the :guilabel:`Quantity` selector.
+- :guilabel:`Purchase Options`: (De)activate the :icon:`flash_on` :ref:`Buy Now
+  <ecommerce/checkout/buy-now>` button and/or the :guilabel:`Quantity` selector.
 - :guilabel:`Actions`: Enable the :ref:`wishlist <ecommerce/products/additional_features/wishlists>`
   and the :ref:`product comparison <ecommerce/products/additional_features/product-comparison>`
   features.
@@ -127,20 +126,22 @@ Toggle the following options on/off to enable or disable features across all pro
 - :guilabel:`Separators`: Organize the page and improve visual clarity.
 - :guilabel:`Tax Indication`: Indicate whether the price is :ref:`VAT included or
   excluded <ecommerce/prices/taxes>`.
-- :guilabel:`Tags`: Display the tags created in the :ref:`backend <ecommerce/catalog/filters>` on
-  product pages and enable customers to filter products by those tags.
-- :guilabel:`Terms and Conditions`: Display a link to your :doc:`terms and conditions
-  </applications/finance/accounting/customer_invoices/terms_conditions>`.
 - :guilabel:`Reviews`: Allow :doc:`logged-in portal users </applications/general/users/user_portals>`
-  to submit product reviews. To add a review, users must navigate to the :guilabel:`Customer
-  Reviews` section at the bottom of the page and click the :icon:`fa-plus` (:guilabel:`plus`) icon.
-  They can then select a rating using the :icon:`fa-star-o` (:guilabel:`star`) icons and leave a
-  comment. The :icon:`fa-star` (:guilabel:`star`) rating is displayed directly under the product
-  name.
+  to submit product reviews. To add a review, users must navigate to the :guilabel:`Reviews` section
+  at the bottom of the page and click the :guilabel:`Write a review` button. They can then select a
+  rating using the :icon:`star` (:guilabel:`star`) icons and leave a comment. The
+  :icon:`star_filled` (:guilabel:`star`) rating is displayed directly under the product name.
 - :guilabel:`Search Bar`: Display a search bar that can be shown or hidden independently from
   the :ref:`shop page <ecommerce/catalog/toolbar>`.
+
+Certain options can be configured individually for each product. To access these settings, navigate
+to the section corresponding to the product name and configure the following:
+
 - :ref:`Ribbon <ecommerce/products/additional_features/product-highlight>` (or badge): Highlight a
   specific product.
+- :ref:`Media <ecommerce/products/images>`: Quickly add additional media items.
+- :guilabel:`Tags`: Display the tags created in the :ref:`backend <ecommerce/catalog/filters>` on
+  product pages and enable customers to filter products by those tags.
 
 .. tip::
    It is possible to enable additional features and display information previously configured in the
@@ -152,11 +153,13 @@ Toggle the following options on/off to enable or disable features across all pro
    - :ref:`Description <ecommerce/products/description>`: Display an e-commerce-specific product
      description right under the product name.
    - :ref:`Packagings <ecommerce/products/stock-management/packagings>`: Offer different types of
-     packagings.
+     packaging.
    - :ref:`Documents <ecommerce/products/digital-files>`: Add relevant documents, such as
-     user manuals or other supporting materials.
-   - :ref:`Alternative products <ecommerce/products/cross_upselling>`: Suggest similar
-     products and customize the section.
+     user manuals, :doc:`terms and conditions
+     </applications/finance/accounting/customer_invoices/terms_conditions>`, or other supporting
+     materials.
+   - :ref:`Similar products <ecommerce/products/cross_upselling>`: Suggest alternative products and
+     customize the section.
    - :ref:`Show Available Quantity <ecommerce/products/stock-management>`: Display the
      available product quantity when the quantity falls below a specified threshold.
    - :ref:`Minimum Quantity <ecommerce/products/product-form>`: Define the minimum order quantity,
@@ -180,16 +183,19 @@ Building blocks
 
 Use building blocks to add content and design elements to all product pages or to a specific one.
 To do so, navigate to any or the relevant product page and click :guilabel:`Edit` in the upper-right
-corner. Then, in the :icon:`fa-plus` (:guilabel:`plus`) :guilabel:`Blocks` tab, select a building
-block, and drag and drop it:
+corner. Then, in the :icon:`add` :guilabel:`Blocks` tab, select a building block, and drag and drop
+it:
 
 - into the blue area at the top or bottom of the product page to make it available on *all* product
   pages, or
 - into the blue building block area below the product title or below the ordering options to display
   it only for the current product.
 
-.. image:: product_page/product-page-building-blocks.png
-   :alt: Drag and drop building blocks on the product page.
+.. spoiler:: Example
+
+   .. image:: product_page/product-page-building-blocks.png
+      :alt: Drag and drop building blocks on the product page.
+      :scale: 70%
 
 .. note::
    These building blocks do not appear on the :ref:`shop page <ecommerce/catalog/customize-layout>`.
