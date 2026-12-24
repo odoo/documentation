@@ -120,6 +120,7 @@ Purchase section
 Under the :guilabel:`Purchase` heading, select how Group :abbr:`RFQs (requests for quotations)` for
 this contact should be grouped together:
 
+<<<<<<< 58f07b68f96b504d732ff3d111c4a70d0ddb6513
 - :guilabel:`On Order`: Replenishment needs are grouped together except for :abbr:`MTO (made to
   order)` replenishments.
 - :guilabel:`Daily`: Replenishment needs are grouped together if their expected arrival is on the
@@ -127,6 +128,15 @@ this contact should be grouped together:
 - :guilabel:`Weekly`: Replenishment needs are grouped together if the expected arrival is the same
   week or week day.
 - :guilabel:`Always`: Replenishment needs are always grouped together.
+||||||| 23a902f80eb2746010242e0cf41587a13eab34ab
+Misc section
+~~~~~~~~~~~~
+=======
+.. _contacts/sales_purchase_tab/misc-section:
+
+Misc section
+~~~~~~~~~~~~
+>>>>>>> 6d23dae1b4a1b4aeb52abec4a6d03e3a18b617ed
 
 Select a default :guilabel:`Buyer` if the :abbr:`RFQs (requests for quotation)` should always be
 assigned to the same user.
