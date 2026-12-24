@@ -47,9 +47,10 @@ Payments` section, tick the checkbox beside the :guilabel:`QR Codes` feature. Th
 FPS bank account configuration
 ------------------------------
 
-Go to :menuselection:`Contacts app --> Configuration --> Bank Accounts section --> Bank Accounts`.
-Then select the bank account for FPS activation. Proceed to set the :guilabel:`Proxy Type` and fill
-in the :guilabel:`Proxy Value` field, depending on the type chosen.
+Open the company's contact, go to the :guilabel:`Accounting` tab, and click the bank account in the
+:guilabel:`Bank accounts` field. Then, select the bank account for FPS activation. Proceed to set
+the :guilabel:`Proxy Type` and fill in the :guilabel:`Proxy Value` field, depending on the type
+chosen.
 
 Remember to include the invoice number in the QR code, by ticking the :guilabel:`Include Reference`
 checkbox.
@@ -71,12 +72,8 @@ Bank journal configuration
 --------------------------
 
 Go to :menuselection:`Accounting app --> Configuration --> Journals` and open the bank journal.
-Then, fill out the :guilabel:`Account Number` and :guilabel:`Bank` fields, located in the
+Then, fill out the :guilabel:`Bank Account Number` and :guilabel:`BIC/SWIFT` fields, located in the
 :guilabel:`Journal Entries` tab.
-
-.. image:: hong_kong/hk-bank-account-journal-setting.png
-   :align: center
-   :alt: Bank Account's journal configuration.
 
 Issue invoices with FPS QR codes
 --------------------------------

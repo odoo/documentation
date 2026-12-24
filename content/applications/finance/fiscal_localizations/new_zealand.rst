@@ -229,10 +229,10 @@ Bank journal
 ************
 
 Go to :menuselection:`Accounting --> Configuration --> Journals` to configure the bank **journal**.
-In the :guilabel:`Journal Entries` tab, enter the :guilabel:`Account Number` and click
-:guilabel:`Create and edit...`. In the :guilabel:`Create Account Number` window, fill in the
-:guilabel:`Bank` and enable :guilabel:`Send Money` to set the bank account as trusted. The
-:guilabel:`Currency` field is optional.
+In the :guilabel:`Journal Entries` tab, enter the :guilabel:`Bank Account Number` and click
+:guilabel:`Create and edit...`. In the :guilabel:`Create Bank Account Number` window, fill in the
+:guilabel:`Clearing Number`, :guilabel:`BIC/SWIFT` and enable :guilabel:`Send Money` to set the bank
+account as trusted.
 
 .. _localizations/new_zealand/eft-contacts:
 
