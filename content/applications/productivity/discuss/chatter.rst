@@ -114,14 +114,14 @@ of the person to tag. Then, select a name from the drop-down menu. Depending on 
 settings, the user is notified by email, or through Odoo.
 
 .. important::
-   Outside contacts can also be tagged in an internal log note. The contact then receives an email
-   with the contents of the note they were tagged in, including any attachments added directly to
-   the note. If they respond to the email, their response is logged in the chatter, and they are
-   added to the record as a follower.
+   Only internal users can be tagged in a log note. To notify an outside contact, :ref:`send a
+   message <discuss/send-messages>` instead and tag them in it. The contact then receives an email
+   with the contents of the message, including any attachments added directly to it. If they reply
+   to the email, their reply is logged in the chatter.
 
    Outside contacts are **not** able to log in to view the entire chatter thread, and are only
    notified of specific updates, based on their :ref:`follower subscription settings
-   <discuss/edit-subscription>`, or when they are tagged directly.
+   <discuss/edit-subscription>`, or when they are tagged directly in a message.
 
 .. _discuss/send-messages:
 
