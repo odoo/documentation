@@ -16,13 +16,12 @@ cost), and exposes most of these fields on `hr.employee`.
 Fields on the employee and on the version
 -----------------------------------------
 
-The payroll fields of the version are also fields of the employee, declared as
-`related='version_id.<field>', inherited=True` (`hr_payroll/models/hr_employee.py`): `wage`,
-`hourly_wage`, `wage_type`, `schedule_pay`, `structure_type_id`, `structure_id`,
-`payroll_properties`, `final_yearly_costs`, `work_time_rate`, `disabled`... Reading
-`employee.wage` reads the **current version** of the employee, and writing it writes the current
-version. To read the data valid at another date (e.g. in a payslip), use the version itself:
-`payslip.version_id`, or `employee._get_version(date)`.
+The payroll fields of the version are also fields of the employee, inherited through `_inherits`
+(see :ref:`reference/hr/hr_version`): `wage`, `hourly_wage`, `wage_type`, `schedule_pay`,
+`structure_type_id`, `structure_id`, `payroll_properties`, `final_yearly_costs`,
+`work_time_rate`, `disabled`... Reading `employee.wage` reads the **current version** of the
+employee, and writing it writes the current version. To read the data valid at another date (e.g.
+in a payslip), use the version itself: `payslip.version_id`, or `employee._get_version(date)`.
 
 Most payroll fields are restricted to the payroll users (`hr_payroll.group_hr_payroll_user`).
 
