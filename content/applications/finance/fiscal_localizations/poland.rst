@@ -56,41 +56,136 @@ E-invoicing with KSeF
 `KSeF <https://ksef.podatki.gov.pl/>`_ is Poland's mandatory, centralized electronic invoicing
 system used to issue, transmit, and store electronic invoices according to national regulations.
 
-.. _localizations/poland/ksef-configuration:
+To link KSeF with your Odoo database, you must first :ref:`generate a KSeF certificate
+<localizations/poland/ksef-generate>`.
 
 .. seealso::
    `KSeF platform video tutorials of the Polish Ministry of Finance <https://www.youtube.com/watch?v=V6E1fGUFPw4&list=PLGj5OAFBHLKX0cEVGjcGplnbX6LpDFF38&index=1>`_
 
-Configuration
--------------
+.. _localizations/poland/ksef-generate:
 
-To use KSeF e-Invoicing with Odoo, first `create a KSeF account <https://ap.ksef.mf.gov.pl/web/>`_
-or log in using your company's NIP if you already have credentials. Next, request a certificate and
-ensure you save the password created during this process, as it will be required later.
+KSeF certificate
+----------------
 
-Once the certificate request is complete, download the `.pem` **certificate file** and save the
-**private key** issued by KSeF. You will need both to complete the Odoo integration.
+.. tip::
+   To test the integration before going live, generate the certificate on the `KSeF test
+   environment <https://ap-test.ksef.mf.gov.pl/web/>`_ instead, and :ref:`switch Odoo to the test
+   environment <localizations/poland/ksef-test>`.
+
+Odoo authenticates with KSeF using a certificate and its private key, both issued by the KSeF
+platform. To generate them:
+
+#. Go to the `KSeF portal <https://ap.ksef.mf.gov.pl/web/>`_, log in using your company's
+   :abbr:`NIP (Numer Identyfikacji Podatkowej)` and click :guilabel:`Przejdź dalej` (Next).
+#. Select a method of authentification to access the platform.
+#. Go to :menuselection:`Certyfikaty --> Wnioskuj o certyfikat` (Certificates --> Request a
+   certificate).
+#. In :guilabel:`Nazwa certyfikatu`, enter a certificate name that makes it easy to identify.
+#. In :guilabel:`Hasło` (Password) and :guilabel:`Powtórz hasło` (Repeat password), enter a
+   password that meets the requirements displayed on the form.
+#. For :guilabel:`Czy certyfikat ma umożliwiać działanie wyłącznie w zakresie jednego
+   identyfikatora?` (Should the certificate only allow operating within the scope of a single
+   identifier?), select:
+
+   - :guilabel:`Tak` (Yes) to restrict the certificate to the identifier (NIP or PESEL) it is issued
+     for. This option is recommended when the certificate is issued for the company and is only used
+     for that company.
+   - :guilabel:`Nie` (No) to allow using the certificate in other contexts, i.e., for other
+     companies for which the certificate owner has KSeF permissions. For example, an accountant can
+     use a single certificate for several companies.
+
+#. Click :guilabel:`Generuj` (Generate). The **private key** file is downloaded automatically
+   under the certificate name.
+
+   .. important::
+      - Make sure the private key is correctly saved on your device. For security reasons, KSeF
+        does not store the private key, which **cannot be downloaded again**. If the private key
+        or its password is lost, revoke the related certificate on the KSeF portal and request a
+        new one.
+
+#. Under :guilabel:`Przeznaczenie certyfikatu` (Certificate purpose), select
+   :guilabel:`Uwierzytelnienie w systemie KSeF` (Authentication in the KSeF system). Odoo uses this
+   certificate to authenticate with KSeF.
+
+   .. note::
+      The :guilabel:`Podpis linku do weryfikacji wystawcy` (Signature of the issuer verification
+      link) option generates a certificate used for invoices issued in offline mode, which cannot
+      be used to authenticate with KSeF. A single certificate cannot cover both purposes.
+
+#. If needed, in the :guilabel:`Certyfikat ważny od` (Certificate valid from) field, change the
+   date from which the certificate becomes valid. The date cannot be in the past. The certificate
+   is valid for two years from that date.
+#. Click :guilabel:`Wyślij wniosek o wydanie certyfikatu` (Send the certificate issuance request).
+#. Click :guilabel:`Odśwież` (Refresh). Once the message :guilabel:`Zakończono pomyślnie`
+   (Completed successfully) is displayed, click :guilabel:`Pobierz certyfikat` (Download
+   certificate) and save the **certificate** file.
+
+   .. tip::
+      If the certificate was not downloaded, click :guilabel:`Lista certyfikatów` (Certificate
+      list) to download it again. Unlike the private key, the certificate can be downloaded at any
+      time.
+
+You now have two files: the **certificate** and its **private key**. Both are required to link
+Odoo to KSeF.
 
 .. _localizations/poland/linking-ksef:
 
 Link Odoo to KSeF
 ~~~~~~~~~~~~~~~~~
 
+Before linking Odoo to KSeF, make sure the company's :guilabel:`VAT` (Tax ID) field contains the
+NIP with the `PL` prefix (e.g., `PL1234567890`). To check, go to :menuselection:`Settings --> Users
+& Companies --> Companies` and open the company.
+
+First, upload the private key:
+
+#. Open the :guilabel:`Settings` app, scroll down to the :guilabel:`Certificates and Keys` section
+   and click :guilabel:`Keys`.
+#. Enter a :guilabel:`Name`, then click :guilabel:`Upload your file` in the :guilabel:`Key file`
+   field and select the private key (`.key`) file obtained from the KSeF portal.
+#. In the :guilabel:`Private key password` field, enter the password created when generating the
+   certificate on the KSeF platform.
+#. Click :icon:`fa-cloud-upload` :guilabel:`(Save)`.
+
+Then, upload the certificate:
+
+#. Open the :guilabel:`Settings` app, scroll down to the :guilabel:`Certificates and Keys` section
+   and click :guilabel:`Certificates`.
+#. Enter a :guilabel:`Name`, then click :guilabel:`Upload your file` in the :guilabel:`Certificate`
+   field and select the certificate file downloaded from KSeF. Leave the :guilabel:`Certificate
+   Password` field empty.
+#. In the :guilabel:`Private Key` field, select the same private key previously obtained from the
+   KSeF platform.
+#. Click :guilabel:`Save`.
+
+Finally, enable the KSeF integration:
+
+#. Open the :guilabel:`Accounting` app, scroll down to the :guilabel:`Polish Localization` section,
+   and enable :guilabel:`Allow KSeF integration`.
+#. In the :guilabel:`KSeF Certificate` field, select the certificate uploaded previously.
+#. Click :guilabel:`Save`. Odoo connects to KSeF to authenticate the company using the certificate.
+
+.. _localizations/poland/ksef-test:
+
+Test environment
+~~~~~~~~~~~~~~~~
+
+By default, Odoo connects to the KSeF **production** environment, where all submitted invoices are
+legally binding. To use the KSeF test environment instead:
+
+#. :ref:`Activate the developer mode <developer-mode>`.
+#. Go to :menuselection:`Settings --> Technical --> System Parameters` and click :guilabel:`New`.
+#. Enter `l10n_pl_edi_ksef.mode` as the :guilabel:`Key` and `test` as the :guilabel:`Value`.
+#. Click :guilabel:`Save`.
+#. Use a certificate and private key generated on the `KSeF test environment
+   <https://ap-test.ksef.mf.gov.pl/web/>`_.
+
+To go back to the production environment, set the parameter's :guilabel:`Value` to `prod` (or delete
+the parameter), and replace the certificate and private key with ones generated on the KSeF
+production environment.
+
 .. seealso::
    `KSeF test and pre-production environments <https://ksef.podatki.gov.pl/aplikacja-podatnika-ksef-20/>`_
-
-#. Open the **Accounting** app and navigate to :menuselection:`Configuration --> Settings`.
-#. Scroll down to the :guilabel:`Polish Localization` section and enable :guilabel:`Allow KSeF
-   integration`.
-#. Enter a name for your KSeF certificate in the newly enabled field, then select :guilabel:`Create
-   and edit...` from the drop-down menu.
-#. In the pop-up window, click :guilabel:`Upload your file` and select your **certificate**
-   (`.pem`). In the :guilabel:`Certificate Password` field, enter the password created during the
-   certificate application on the KSeF platform.
-#. Once the certificate is uploaded, the :guilabel:`Private Key` field appears. Click the empty
-   field, select :guilabel:`Create` from the drop-down menu, and enter your **private key**. The
-   **public key** is embedded within the `.pem` file and is automatically filled in.
-#. Finally, click :guilabel:`Save`.
 
 .. _localizations/poland/company-and-contacts:
 
