@@ -50,10 +50,11 @@ To connect the DPO Pay terminal with Odoo Point of Sale, follow these steps:
      <pos/terminals/configuration>`, and click :guilabel:`Save`.
    - Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods` and click
      :guilabel:`New`.
-   - Set the :guilabel:`Journal` field to :guilabel:`Bank`.
+   - Select :guilabel:`Bank` in the :guilabel:`Type` field.
    - Set the :guilabel:`Integration` field to :guilabel:`Terminal`.
    - Set the :guilabel:`Integrate with` field to :guilabel:`DPO Pay`.
-   - Add the :ref:`credentials <pos/dpo/credentials>` to their corresponding fields.
+   - Add the :ref:`credentials <pos/dpo/credentials>` to their corresponding fields in the
+     :guilabel:`DPO Pay` tab.
 
    .. image:: dpo/create-payment-method.png
       :alt: Form to create a new payment method.
@@ -69,4 +70,4 @@ To add a **payment method** to your point of sale:
    section.
 
 .. tip::
-   Enable :guilabel:`DPO Pay Test Mode` to test transaction processes with a device.
+   Check :guilabel:`Enable Test Mode` to test transaction processes with a device.

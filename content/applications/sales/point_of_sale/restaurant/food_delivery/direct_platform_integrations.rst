@@ -179,17 +179,15 @@ An order placed via the configured delivery platform triggers a notification. To
 orders, open the orders' list view by:
 
 #. Clicking :guilabel:`Review Orders` on the notification popup.
-#. Clicking the :icon:`oi-food-delivery` (:guilabel:`delivery bag`) icon for online orders and
-   :guilabel:`New`.
+#. Clicking :guilabel:`Orders` in the POS register, then the :guilabel:`Food Platform` filter
+   button.
 
-   .. image:: direct_platform_integrations/gofood_order_receipt.png
-      :alt: Cart button
+   .. image:: direct_platform_integrations/gofood-order-receipt.png
+      :alt: GoFood orders in the orders list
 
    .. note::
-      - Clicking this icon displays the number of orders at each stage: :guilabel:`New`,
-        :guilabel:`Ongoing`, and :guilabel:`Done`.
-      - The :guilabel:`New` button indicates newly placed orders, :guilabel:`Ongoing` is for
-        accepted orders, and :guilabel:`Done` is for orders ready to be delivered.
+      The order status shows :guilabel:`New` for newly placed orders and :guilabel:`Ongoing` for
+      accepted orders.
 
 .. _pos/apac/gofood/rejection:
 

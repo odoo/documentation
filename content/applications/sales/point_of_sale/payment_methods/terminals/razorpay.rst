@@ -34,10 +34,11 @@ Configure the payment method
 #. :doc:`Create the related payment method <../../payment_methods>` by going to
    :menuselection:`Point of Sale --> Configuration --> Payment Methods`.
 
-   #. Set the :guilabel:`Journal` type as :guilabel:`Bank`.
-   #. Select :guilabel:`Razorpay` in the :guilabel:`Use a Payment Terminal` field.
-   #. Enter your username in the :guilabel:`Razorpay Username` field and your device's serial number
-      in the :guilabel:`Razorpay Device Serial No` field.
+   #. Select :guilabel:`Bank` in the :guilabel:`Type` field.
+   #. Select :guilabel:`Razorpay` in the :guilabel:`Integrate with` field. The
+      :guilabel:`Integration` field is automatically set to :guilabel:`Terminal`.
+   #. In the :guilabel:`Razorpay` tab, enter your username in the :guilabel:`Razorpay Username`
+      field and your device's serial number in the :guilabel:`Razorpay Device Serial No` field.
    #. Fill in the :guilabel:`Razorpay API Key` field with the :ref:`Razorpay API key
       <razorpay/credentials>`.
    #. Set the :guilabel:`Razorpay Allowed Payment Modes` according to your needs.

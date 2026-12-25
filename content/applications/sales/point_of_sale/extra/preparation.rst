@@ -65,7 +65,7 @@ Display`.
 
 The display card shows:
 
-- The configured stages, e.g., `To prepare`, `Ready`, `Completed`.
+- The configured stages, e.g., `To cook`, `Ready`, `Completed`.
 - The number of orders currently :guilabel:`In progress`.
 - The :guilabel:`Average time` employees usually take to complete an order.
 - The :ref:`Order Status Screen <preparation/order-status-screen>` button.
@@ -100,7 +100,7 @@ Top bar
 ~~~~~~~
 
 The top bar shows the progress of :guilabel:`All` orders across configured stages, such as
-`To prepare`/`To cook`, `Ready`, and `Completed`, along with the number of orders per stage. Click a
+`To cook`, `Ready`, and `Completed`, along with the number of orders per stage. Click a
 stage to see the related orders.
 
 .. image:: preparation/order-count.png
@@ -146,7 +146,7 @@ Order cards represent individual orders and display the following information:
 - :doc:`Presets <presets>`, if configured.
 - The selected time and date, if :ref:`orders are managed by time for the preset
   <pos/presets/create-presets>`.
-- Stages, i.e., the status such as `To prepare`, `Ready`, etc., highlighted in the defined color
+- Stages, i.e., the status such as `To cook`, `Ready`, etc., highlighted in the defined color
   (only shown when :guilabel:`All` orders are displayed).
 - Waiting time, with visual indicators, if the elapsed time exceeds the predefined alert time.
 - Added :ref:`notes <pos/use/notes>`.

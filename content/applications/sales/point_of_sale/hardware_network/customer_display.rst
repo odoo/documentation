@@ -18,12 +18,12 @@ during the checkout process. It shows the following information:
    On the customer display, the customer can review their order and all amounts, including discounts
    and taxes:
 
-   - 2 pizzas at `19.36€` each
-   - An `Extra spicy` burger at `18.76€`
+   - 2 pizzas at `$18.40` each
+   - An `Extra spicy` burger at `$17.83`
    - A 10% discount applied to the order
-   - `8.98€` in taxes
+   - `$6.41` in taxes
 
-   Finally, the customer pays `60.00€` in cash and receives `8.27€` in change.
+   Finally, the customer pays `$60.00` in cash and receives `$10.84` in change.
 
    .. image:: customer_display/customer-display-example.png
       :scale: 70%

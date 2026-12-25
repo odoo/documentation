@@ -372,9 +372,9 @@ each combo choice contains several items. When purchasing a product combo, custo
 or more items from each combo choice.
 
 .. example::
-    A burger menu is offered as a product combo including three combo choices: one burger, one
-    drink, and one portion of fries. For each combo choice, customers select one item from the
-    available options (e.g., cheese burger or bacon burger; water or soda; large or regular fries).
+    A burger menu is offered as a product combo including two combo choices: one burger and one
+    drink. For each combo choice, customers select one item from the available options (e.g.,
+    cheese burger or bacon burger; water or soda).
 
     .. image:: products/combo-selection-in-pos.png
        :alt: Combo selection in the POS register.
@@ -391,7 +391,6 @@ or more items from each combo choice.
 
          .. image:: products/auto-detect-combo.png
             :alt: Combo automatically detected in the POS register.
-            :scale: 70%
 
        - To split a combo into its individual products, select the combo, click the
          :icon:`more_vert` (:guilabel:`vertical ellipsis`) button, and select
@@ -459,14 +458,15 @@ follow the next steps:
    upsell all affect the total price.
 
    .. example::
-      The :guilabel:`Office Combo` has a :guilabel:`Sales Price` of **300** € and offers a
+      The :guilabel:`Office Combo` has a :guilabel:`Sales Price` of **$300** and offers a
       selection of chairs and desks. The combo choice for chairs includes a conference chair, an
       office chair, and an armchair, with a maximum selectable amount set to 2. For each
-      additional chair a customer selects, a :guilabel:`Combo Price` of **35** € is added. The
-      armchair has an :guilabel:`Extra Price` of **100** € because it is made of leather. Selecting
-      both the conference chair and the armchair increases the price of the :guilabel:`Office
-      Combo` to **435** €, i.e., :guilabel:`Sales Price` + **35** € (:guilabel:`Combo Price`) for
-      adding a second chair + **100** € (:guilabel:`Extra Price`) for the leather armchair.
+      additional chair a customer selects, a :guilabel:`Combo Price` of **$33** is added, i.e., the
+      price of the least expensive chair. The armchair has an :guilabel:`Extra Price` of **$100**
+      because it is made of leather. Selecting both the conference chair and the armchair increases
+      the price of the :guilabel:`Office Combo` to **$433**, i.e., :guilabel:`Sales Price` +
+      **$33** (:guilabel:`Combo Price`) for adding a second chair + **$100** (:guilabel:`Extra
+      Price`) for the leather armchair.
 
       .. image:: products/office-combo.png
          :scale: 60%

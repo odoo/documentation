@@ -154,52 +154,68 @@ UrbanPiper credentials
 
    #. Go to the :ref:`POS settings <pos/use/settings>`.
    #. Scroll down to the :guilabel:`Food Delivery Connector` section.
-   #. Click :guilabel:`Fill this form to get Username & Api key` and fill out the survey.
+   #. Enable the :guilabel:`UrbanPiper` setting and save.
+   #. Click :guilabel:`Fill this form to get Username and Api key` and fill out the survey.
 #. `Go to your Atlas account <https://atlas.urbanpiper.com>`_ and retrieve your API key and username
    by navigating to :menuselection:`Settings --> API Access`.
 
 .. image:: urban_piper/urban-piper-api.png
    :alt: Atlas API access
 
-Point of Sale
--------------
+.. _pos/urban_piper/store:
 
-#. Enable the :guilabel:`Urban Piper` setting:
+UrbanPiper store
+----------------
 
-   #. Go to the :ref:`POS settings <pos/use/settings>`.
-   #. Scroll down to the :guilabel:`Food Delivery Connector` section.
-   #. Check the :guilabel:`Urban Piper` setting.
+An UrbanPiper store links a point of sale to a location on the UrbanPiper Atlas platform. To create
+one:
 
-#. Set up UrbanPiper:
+#. Go to the :ref:`POS settings <pos/use/settings>`.
+#. Scroll down to the :guilabel:`Food Delivery Connector` section and make sure the
+   :guilabel:`UrbanPiper` setting is enabled.
+#. In the :guilabel:`Food Delivery Store` field, type the store's name and click
+   :guilabel:`Create and edit...`.
 
-   #. Fill in the :guilabel:`Username` and :guilabel:`Api Key` fields with your :ref:`UrbanPiper
-      credentials <pos/urban_piper/credentials>`.
-   #. Select the desired delivery providers in the :guilabel:`Food Delivery Platforms` field under
-      the :guilabel:`Urban Piper Location` section (i.e., Zomato, Uber Eats).
-#. Save the settings.
-#. Click the :guilabel:`+ Create Store` button. Doing so creates a new location on the UrbanPiper
-   Atlas platform.
+   .. tip::
+      Stores can also be managed from :menuselection:`Point of Sale --> Configuration -->
+      Stores` under the :guilabel:`UrbanPiper` section.
 
-.. note::
-   - The :guilabel:`Pricelist` and :guilabel:`Fiscal Position` fields are automatically selected
-     after saving.
-   - A successful store creation triggers a notification.
-   - The store creation process may take 2–3 minutes to reflect changes on the UrbanPiper Atlas
-     platform.
-   - The store is automatically named after your point of sale name.
+#. Fill in the store form:
+
+   - :guilabel:`Point of Sale`: the point of sale receiving the orders.
+   - :guilabel:`Preset`: the :doc:`preset <../../extra/presets>` applied to delivery orders, by
+     default :guilabel:`Online Delivery`.
+   - :guilabel:`Preparation Time`: the minimum time needed to prepare an order.
+   - In the :guilabel:`Credentials` tab, fill in the :guilabel:`Username` and :guilabel:`API Key`
+     fields with your :ref:`UrbanPiper credentials <pos/urban_piper/credentials>`.
+   - In the :guilabel:`Aggregators` tab, click :guilabel:`Add a line` and select a
+     :guilabel:`Delivery Aggregator` (e.g., Uber Eats, Zomato) for each delivery platform.
+     Optionally, select a :guilabel:`Pricelist` per aggregator and enable :guilabel:`Create
+     Customer` to create the delivery platform's customers in Odoo.
+
+#. Save the store.
+#. Click the :guilabel:`Create Store` button. Doing so creates a new location on the UrbanPiper
+   Atlas platform. Once the store is created, the button is replaced by :guilabel:`Update Store`.
 
 .. image:: urban_piper/create-store.png
-   :alt: Food delivery connector settings
+   :alt: UrbanPiper store form
+
+.. note::
+   - The store creation is logged in the store's chatter.
+   - The store creation process may take 2–3 minutes to reflect changes on the UrbanPiper Atlas
+     platform.
 
 Store timings
 -------------
 
-Configure the store timings to define when the delivery services are available:
+The store timings define when the delivery services are available. They are managed on the store's
+:guilabel:`Preset`:
 
-#. Navigate to :menuselection:`Point of Sale --> Configuration --> Store Timings`.
-#. Add a new timing record by clicking :guilabel:`New` to add a line, or edit an existing line.
-#. Fill in the :guilabel:`Week Day`, :guilabel:`Starting Hour`, :guilabel:`Ending Hour`,
-   and :guilabel:`Point of Sale associated with this timing` columns.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Presets` and open the
+   :guilabel:`Online Delivery` preset.
+#. Enable :guilabel:`Manage orders by time` and select the schedule in the :guilabel:`Schedule
+   based on` field.
+#. Adjust the days and hours in the :guilabel:`Schedule` tab.
 
 Products
 --------
@@ -209,9 +225,11 @@ To make products available individually,
 #. Go to :menuselection:`Point of Sale --> Products --> Products`.
 #. Select any product to open its product form.
 #. Go to the :guilabel:`Point of Sale` tab.
-#. Complete the :guilabel:`Urban Piper` section:
+#. Complete the :guilabel:`UrbanPiper` section:
 
-   - Fill in the :guilabel:`Available on Food Delivery` with the desired POS.
+   - Select the desired store(s) in the :guilabel:`UrbanPiper Stores` field.
+   - The :guilabel:`Aggregators` field is filled in with the store's delivery aggregators. Remove
+     the aggregators on which the product must not be sold.
    - Optionally, set up the :guilabel:`Meal Type` field and enable the :guilabel:`Is Recommended`
      and :guilabel:`Is Alcoholic` buttons.
 
@@ -222,8 +240,10 @@ To make multiple products available for food delivery at once,
 
 #. Go to :menuselection:`Point of Sale --> Products --> Products`.
 #. Click the list icon (:icon:`oi-view-list`) to switch to the list view.
+#. Click the :icon:`oi-settings-adjust` (:guilabel:`settings adjust`) icon and enable the
+   :guilabel:`UrbanPiper Stores` column.
 #. Select the products.
-#. Enter the desired POS in the :guilabel:`Available on Food Delivery` column.
+#. Enter the desired store in the :guilabel:`UrbanPiper Stores` column.
 
 .. image:: urban_piper/product-list.png
    :alt: Product list
@@ -238,17 +258,14 @@ Synchronization
 
 To make products available on food delivery platforms, synchronize with your UrbanPiper account:
 
-#. Go to the :ref:`POS settings <pos/use/settings>`.
-#. Scroll down the :guilabel:`Food Delivery Connector` section.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Stores` and open the store.
 #. Click the :guilabel:`Sync Menu` button.
-
-   - The :guilabel:`Last Sync on` timestamp below the :guilabel:`Create Store` and :guilabel:`Sync
-     Menu` buttons updates.
 
 .. note::
    - A successful synchronization triggers a notification.
    - The synchronization process may take 2–3 minutes to reflect changes on the UrbanPiper Atlas
      platform.
+   - Click the :guilabel:`Menu` smart button to review the store's synchronized products.
 
 Go live
 -------
@@ -293,10 +310,11 @@ orders, open the orders' list view by:
       :alt: Cart button
 
    .. note::
-      - Clicking this icon displays the number of orders at each stage: :guilabel:`New`,
-        :guilabel:`Ongoing`, and :guilabel:`Done`.
+      - Clicking this icon displays, for each delivery aggregator, the number of orders at each
+        stage: :guilabel:`New`, :guilabel:`Ongoing`, and :guilabel:`Done`.
       - The :guilabel:`New` button indicates newly placed orders, :guilabel:`Ongoing` is for
         accepted orders, and :guilabel:`Done` is for orders ready to be delivered.
+      - Use the toggle next to each aggregator to set the store online or offline on that platform.
 
 Then,
 

@@ -79,7 +79,6 @@ list by clicking :guilabel:`Customer` and search for the desired customer; the a
 deposited is displayed next to their name.
 
 .. image:: customer_credit/customer-list.png
-   :scale: 60 %
    :alt: customer list and summary of their customer accounts
 
 .. seealso::

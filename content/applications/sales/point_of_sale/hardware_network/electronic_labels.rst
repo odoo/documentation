@@ -45,11 +45,11 @@ the setup of your Odoo database.
 Odoo setup
 ----------
 
-As a pre-requisite, :ref:`activate <general/install>` the :guilabel:`POS Pricer` module *(technical
+As a pre-requisite, :ref:`activate <general/install>` the :guilabel:`PoS Pricer` module *(technical
 name: pos_pricer)* to have all the required features to use Pricer electronic tags.
 
 .. image:: electronic_labels/pricer-module.png
-   :alt: Installing POS Pricer module from Apps
+   :alt: Installing PoS Pricer module from Apps
 
 Once the module is activated, configure your :ref:`pricer stores <pricer_tags/stores>` and associate
 :ref:`Pricer tags <pricer_tags/tags>` with your products.
@@ -61,7 +61,7 @@ Pricer stores
 
 Similarly to the configuration in Pricer, you need to create one pricer store per physical location.
 To do so, go to :menuselection:`Point of Sale --> Configuration --> Pricer Stores`, click
-:guilabel:`New`, and fill in the line with the required information:
+:guilabel:`New`, and fill in the form with the required information:
 
 - :guilabel:`Store Name`: you can put any name of your liking.
 - :guilabel:`Pricer Tenant Name`: the name of your company account in Pricer, usually followed by
@@ -71,14 +71,15 @@ To do so, go to :menuselection:`Point of Sale --> Configuration --> Pricer Store
 - :guilabel:`Pricer Store ID`: the ID of the related Pricer store as defined on your Pricer
   database.
 
+Once the store is saved, the :guilabel:`Tags` tab appears to :ref:`link Pricer tags to products
+<pricer_tags/tags>`.
+
 .. image:: electronic_labels/pricer-stores-setup.png
    :alt: Configuring a Pricer Store
 
 .. note::
-   - The :guilabel:`Pricer Tags` column is updated automatically when a label is linked to a
-     product.
-   - The :guilabel:`Last Update` and :guilabel:`Last Update Status` columns are updated
-     automatically when the tags are updated.
+   The :guilabel:`Last Update` and :guilabel:`Last Update Status` columns of the stores' list view
+   are updated automatically when the tags are updated.
 
 .. _pricer_tags/tags:
 
@@ -88,24 +89,23 @@ Pricer tags
 For a label to display specific product information, the label needs to be associated with the
 product. To do so:
 
-#. Open the product form by going to :menuselection:`Point of Sale --> Products --> Products` and
-   clicking :guilabel:`New` or selecting an existing product.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Stores` and open the store.
+#. In the :guilabel:`Tags` tab, click :guilabel:`Add a line`.
+#. Fill in the :guilabel:`Pricer Tag Barcode` field by copying the label's ID from the label itself
+   or scanning its barcode.
+#. Select the product to display on the label in the :guilabel:`Associated Product` field.
 
-   .. note::
-      If you are creating a new product, configure and save it before associating any Pricer tags.
+.. note::
+   - Pricer tag IDs are composed of a letter followed by 16 digits.
+   - Tags can also be managed from :menuselection:`Point of Sale --> Configuration --> Pricer Tags`.
+   - If you are creating a new product, configure and save it before associating any Pricer tags.
 
-#. Go to the :guilabel:`Sales` tab, scroll to the :guilabel:`Pricer` section, and select the
-   corresponding :guilabel:`Pricer Store`.
+Once a tag is linked, the product variant form shows the :guilabel:`Associated Pricer Store` and
+the :guilabel:`Pricer tags ids` in the :guilabel:`Pricer` section of the :guilabel:`Sales` tab.
 
-   .. image:: electronic_labels/pricer-product.png
-      :alt: Linking Pricer tags to products
-      :scale: 75%
-
-#. Fill in the :guilabel:`Pricer tags ids` field by copying the label's ID from the label itself or
-   scanning its barcode.
-
-   .. note::
-      Pricer tag IDs are composed of a letter followed by 16 digits.
+.. image:: electronic_labels/pricer-product.png
+   :alt: Pricer tags linked to a product variant
+   :scale: 75%
 
 .. tip::
    - We recommended using a barcode scanner to speed up the encoding process.
@@ -125,28 +125,28 @@ modifications to:
    - Currency
    - Associated Pricer store or Pricer tags
 
-To force the update, activate the :ref:`developer mode <developer-mode>`. Then:
+To force the update:
 
-#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Store`.
-#. Select the desired store(s).
+#. Go to :menuselection:`Point of Sale --> Configuration --> Pricer Stores`.
+#. Switch to the list view (:icon:`oi-view-list`) and select the desired store(s).
 #. Click :guilabel:`Update tags` to update all tags affected by changes to:
 
    - Product name, price, barcode, or customer taxes
    - Currency
    - Associated Pricer store or Pricer tags
 
-Alternatively, click :guilabel:`Update all tags` to force the update of every tag, regardless of
-whether changes were made.
+.. tip::
+   The :guilabel:`Update tags` button is also available on the store's form.
 
 .. image:: electronic_labels/update-all.png
-   :alt: Update all Pricer tags
+   :alt: Update Pricer tags from the stores list
 
 If Pricer has processed and accepted the request, the status field shows :guilabel:`Update
 successfully sent to Pricer`. If there is any issue, the system displays an error message.
 
-.. warning::
-   If a request sent to Pricer fails, Odoo still considers that the product has been updated. In
-   that case, we recommend forcing the update of all tags.
+.. note::
+   If a request sent to Pricer fails, the affected products and tags are sent again with the next
+   update, whether automatic or forced.
 
 Discount labels
 ---------------
@@ -161,8 +161,9 @@ To do so, open the product variant form:
 
 Then, set the desired pricelist:
 
-#. Go to the :guilabel:`General Information` tab.
-#. Select a pricelist in the :guilabel:`Pricer Sales Pricelist` field.
+#. Go to the :guilabel:`Sales` tab.
+#. Select a pricelist in the :guilabel:`Pricer Tags Pricelist` field of the :guilabel:`Pricer`
+   section.
 
 Once a pricelist is set, the :guilabel:`On Sale Price` field appears, showing the :guilabel:`Sales
 Price` with the discount applied.

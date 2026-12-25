@@ -265,6 +265,6 @@ To view product information in the self-ordering menu or product catalog, custom
 The :ref:`product description <pos/products/configuration>` is displayed, as well as the
 :ref:`product tag and tag description <pos/products/tags>`, if relevant.
 
-.. image:: self_order/product_information_display.png
+.. image:: self_order/product-information-display.png
    :alt: Pizza Margherita information in the self-ordering menu.
    :scale: 80%

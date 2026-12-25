@@ -37,24 +37,22 @@ Configure the payment method
 
 #. Enable the payment terminal :ref:`in the application settings <pos/use/settings>` and
    :doc:`create a payment method for SIX terminals <../../payment_methods>`.
-#. Set the journal type as :guilabel:`Bank`.
+#. Select :guilabel:`Bank` in the :guilabel:`Type` field.
 #. Fill in the :guilabel:`Outstanding Account` field.
-#. Select :guilabel:`Terminal` in the :guilabel:`Integration` field.
-#. Select :guilabel:`SIX IOT` in the :guilabel:`Integrate with` field.
-#. Click :guilabel:`Setup Six Terminal`.
+#. Select :guilabel:`SIX` in the :guilabel:`Integrate with` field. The :guilabel:`Integration` field
+   is automatically set to :guilabel:`Terminal`.
 
 .. image:: six/new-payment-method.png
    :alt: Creating a new payment method for the SIX payment terminal
-   :scale: 45 %
 
-In the modal window,
+Then, in the :guilabel:`SIX` tab:
 
-#. Click the :guilabel:`IoT Box` field and select the IoT system from the dropdown menu.
-#. Enter the :guilabel:`Six Terminal ID (TID)` provided by SIX.
-#. Select the :guilabel:`Terminal Device` from dropdown menu.
-#. Finally, click :guilabel:`Add Terminal`.
+#. Select the IoT system in the :guilabel:`IoT Box` field.
+#. Enter the :guilabel:`Six Terminal ID (TID)` provided by SIX. The terminal ID is sent to the IoT
+   system automatically.
+#. Select the terminal in the :guilabel:`Payment Terminal Device` field.
 
-.. image:: six/terminal-wizard.png
+.. image:: six/six-tab.png
    :alt: Configuring the Terminal ID for the SIX payment terminal
 
 .. note::
