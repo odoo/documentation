@@ -2,212 +2,162 @@
 Analyze metrics
 ===============
 
-.. |CTR| replace:: :abbr:`CTR (Click through rate)`
+.. |CTR| replace:: :abbr:`CTR (click-through rate)`
 
-In order to properly understand the success or failure of an email marketing campaign, it is
-necessary to monitor several key metrics. The insights gained from these metrics can then be used to
-optimize future campaigns. Odoo's **Email Marketing** application tracks several :ref:`key metrics
-<email-marketing/view-metrics>`, that can be interpreted through :ref:`reports
-<email_marketing/create_reports>` to improve future campaigns.
+The **Email Marketing** app provides several :ref:`key metrics
+<email_marketing/analyze_metrics/view-metrics>` to track the success or failure of mailings.
+:ref:`Reports <email_marketing/analyze_metrics/create-reports>` can be created individually for
+specific metrics or :ref:`across mass mailings
+<email_marketing/analyze_metrics/mass-mailings-report>` over time to optimize future mailings.
 
-.. _email-marketing/view-metrics:
+.. _email_marketing/analyze_metrics/view-metrics:
 
 View metrics
 ============
 
-After a mass mail has been sent, the results for that particular mailing are displayed in multiple
-locations.
+.. image:: analyze_metrics/mailings-buttons.png
+   :alt: Smart buttons on a mailing.
 
-To access the metrics for an individual mailing, navigate to :menuselection:`Email Marketing app
---> Mailings`. Locate the specific mailing in the list view, and use the column headings to view the
-results for that mailing. Click on one of the mailings in the list to open the record.
+To view the metrics for an individual mailing, navigate to :menuselection:`Email Marketing app -->
+Mailings`. Then, select a mailing from the list.
 
-At the top of the record, detailed metrics are displayed as smart buttons.
+When the mailing is no longer in the :guilabel:`Draft` stage, smart buttons at the top of the form
+display the following engagement metrics for the record.
 
-.. image:: analyze_metrics/metric-smart-buttons.png
-   :align: center
-   :alt: The smart buttons on a mass mailing, displaying the results of the message.
+.. list-table::
+   :header-rows: 1
+   :stub-columns: 1
+   :widths: 15 40 45
 
-Opened rate
------------
-
-The percentage of emails opened by recipients, against the total number of sent emails.
-
-In cases where a reply is expected, such as cold outreach emails, high open rate may indicate the
-subject line was timely, compelling, and successfully prompted the recipients to view the message.
-
-In cases where a reply is not expected, such as promotional emails, it may indicate an issue with
-the email, such as incorrect product links or coupon codes.
-
-In cases where a reply is expected, a low open rate may indicate the subject
-line failed to capture the recipients' interest or the message ended up in a spam or junk folder. It
-could also indicate the email ended up in a spam or junk folder.
+   * - Metric
+     - Description
+     - Impact
+   * - :guilabel:`Delivered`
+     - The percentage of emails successfully :guilabel:`Delivered`, out of all emails that were not
+       canceled. The button also shows the number of :guilabel:`Failed` emails.
+     - A high rate indicates an up-to-date mailing list and sender authentication trusted by email
+       providers. A low rate indicates outdated or malformed addresses or sender authentication
+       issues. See :ref:`email_marketing/analyze_metrics/deliverability-issues`.
+   * - :guilabel:`Canceled`
+     - The percentage of emails canceled before sending, either because the recipient is
+       blacklisted, has opted out, or is a duplicate. This button **only** appears if at least one
+       email was canceled.
+     - A high rate indicates many recipients were excluded before sending. Review the recipient list
+       for blacklisted, opted-out, or duplicate entries.
+   * - :guilabel:`Opened`
+     - The percentage of delivered emails opened by recipients.
+     - A high rate indicates a timely or relevant subject line, while a low rate indicates an
+       irrelevant subject line or the email landed in a spam or junk folder.
+   * - :guilabel:`Replied`
+     - The percentage of delivered emails to which recipients replied. Emails that were replied to
+       are counted as :guilabel:`Replied`, not :guilabel:`Opened`.
+     - A high reply rate indicates a clear or effective call-to-action, while a low rate suggests a
+       lack of relevance or an unclear call-to-action.
+   * - :guilabel:`Clicked`
+     - The percentage of delivered emails in which recipients clicked at least one link.
+     - A high click rate indicates relevant, well-targeted content, while a low rate indicates a
+       weak call to action, or a wrong target audience.
+   * - :guilabel:`Bounced`
+     - The percentage of sent emails rejected by the recipient's email server.
+     - A high bounce rate indicates outdated or malformed addresses, or sender authentication
+       issues. See :ref:`email_marketing/analyze_metrics/deliverability-issues`.
 
 .. note::
-   Emails that consistently land in recipient spam folders could be due to having a poor sender
-   reputation (i.e. high unsubscribe rate, high percentage of past emails marked as spam, etc.),
-   or failing to :doc:`configure the proper DNS records
-   <../../general/email_communication/email_domain>`.
-
-Replied rate
-------------
-
-The percentage of recipients who responded to the email, against the total number of sent emails.
-
-A high replied rate may indicate the email resonated with recipients, prompting them to take
-action or provide feedback.
-
-A low replied rate may suggest the message lacked relevance or did not contain a clear
-call-to-action.
-
-Clicked rate
-------------
-
-This represents the *Clicked through rate (CTR)*, which measures the
-percentage of recipients who clicked on a link within the email, against the total number of sent
-emails.
-
-A high |CTR| may indicate the email content was relevant and appropriately targeted. Recipients
-were motivated to click the links provided, and likely found the content engaging.
-
-A low |CTR| may indicate issues with either the targeting, or the content itself. Recipients may
-have been unmotivated by the calls-to-action, if there were any, or the message itself may have
-been directed toward the wrong audience.
-
-Received rate
--------------
-
-This rate measures the percentage of emails that were **successfully** delivered, against the total
-number of sent emails.
-
-A high received rate can indicate the mailing list used is up-to-date, and the sender authentication
-is trusted by email providers.
-
-A low received rate may indicate issues, either with the mailing list used for the mailing, or with
-the sender authentication. View the :ref:`email-marketing/deliverability-issues` section for more
-information.
-
-Bounced rate
-------------
-
-This rate measures the percentage of emails that were **unsuccessfully** delivered, and did not
-enter a recipient's inbox, against the total number of sent emails.
-
-A high bounce rate could indicate issues, either with the mailing list used for the mailing, or with
-the sender authentication.
-
-A low bounce rate may indicate that the mailing list used is up-to-date, and the sender
-authentication is trusted by email providers. View the :ref:`email-marketing/deliverability-issues`
-section for more information.
+   - If the **CRM** app is installed, the :icon:`star` :guilabel:`Leads` (or :icon:`star`
+     :guilabel:`Opportunities`) smart button shows the number of leads generated by the mailing.
+   - If the **Sales** app is installed, the :icon:`shopping_cart` :guilabel:`Quotations` and
+     :icon:`edit_square` :guilabel:`Revenues` smart buttons show the number of quotations and the
+     invoiced amount generated by the mailing.
+   - Once the mailing is sent, the :icon:`link` :guilabel:`Link Trackers` smart button lists the
+     tracked links in the mailing and their number of clicks.
 
 .. tip::
-   Click on the respective smart buttons to see all the corresponding recipient records that are
-   attributed to each metric. When these filtered records are in view, multiple types of reports can
-   be run for further analysis.
+   Emails that consistently land in spam folders may be due to a poor sender reputation (e.g., high
+   unsubscribe rate, many past emails marked as spam) or to missing :doc:`DNS records
+   <../../general/email_communication/email_domain>`.
 
-.. _email_marketing/create_reports:
+.. _email_marketing/analyze_metrics/create-reports:
 
 Create metrics reports
 ======================
 
-Individual metrics can be analyzed by creating a report. To begin, click on the smart button of the
-desired metric.
-
-Next, click the :icon:`fa-caret-down` :guilabel:`(down arrow)` to the right of the search bar to see
-a drop-down menu of filtering and grouping parameters.
-
-:guilabel:`Filters`, located in the left column of the search options, can be used to keep only the
-results that fit the filter. For example, selecting the *Bounced* filter only shows emails
-that could not be delivered.
-
-:guilabel:`Group By`, found in the middle column, is used to organize the results into groups, and
-can be used with or without filters.
-
-.. note::
-   Setting multiple :guilabel:`Group By` options creates nested groups, according to which option
-   is selected first. For example, selecting :guilabel:`Sent Period`, followed by
-   :guilabel:`Add Custom Group --> Responsible`, in the :guilabel:`Group By` column, sorts all
-   results *first* by the sent period, *then* by the team member responsible. This is a useful
-   metric for analyzing who on the team is sending in volume or quantity over a set time period.
-
-   This can be verified by looking at the direction, and order, of the selections in the group tile
-   that appears in the search bar after the selections are made.
+Each smart button on a sent mailing opens a default report of that metric for the mailing. In the
+search bar, select the :ref:`filters <search/filters>` and :ref:`grouping options <search/group>` to
+customize the report.
 
 .. example::
-   A monthly newsletter has been sent out, and 6.9% of the sent emails were bounced.
+   The Demand Generation team at Stealthy Wood recently sent a newsletter to customers on December 1
+   to promote the new winter furniture catalog. To see on which days recipients opened a mailing, a
+   user does the following:
 
-   .. image:: analyze_metrics/newsletter-metrics.png
-      :align: center
-      :alt: The metrics smart buttons of the newsletter.
+   #. Navigate to :menuselection:`Email Marketing app --> Mailings`, and open a sent mailing.
+   #. Click the :guilabel:`Opened` smart button. The *Mailing Statistics* report opens in graph
+      view, grouped by :guilabel:`State` and :guilabel:`Opened On: Day`.
+   #. In the search bar, remove the :guilabel:`State` grouping.
+   #. Under :guilabel:`Group By`, ensure :guilabel:`Opened On` is selected, then select
+      :guilabel:`Day`.
 
-   To see what these bounced recipients have in common, the records are grouped using a custom group
-   targeting :guilabel:`Mailing Lists`, which groups all records by the mailing lists they are on.
-   The records are then filtered using a custom filter with the rule `Created on >= 07/01/2024
-   00:00:00`, to filter by when the mailing list was last checked. This filter only includes
-   recipients that have been created on, or after, July 1st, 2024, in the report.
+   The graph shows `36` opens on December 1 and `21` opens on December 2, then fewer than `10` opens
+   per day after that.
 
-   .. image:: analyze_metrics/metrics-filter.png
-      :align: center
-      :alt: The custom filter creation form.
+   Based on these findings, the team schedules a follow-up mailing to the recipients who did not
+   open the newsletter three days after sending it.
 
-   Using these configurations, it is evident that all the recipients with bounced emails were added
-   after the list was last checked. Looking closer at the domains, it is evident that each
-   recipient has a malformed email domain (i.e: @yaoo.com instead of @yahoo.com), likely due to a
-   manual entry error while updating the database.
-
-   .. image:: analyze_metrics/malformed-addresses.png
-      :align: center
-      :alt: A list of bounced email addresses with malformed email domains.
+   .. image:: analyze_metrics/opened-by-day.png
+      :alt: The Mailing Statistics graph showing opened emails per day, peaking on December 1.
 
 .. seealso::
-   View :doc:`../../essentials/search` for more information about making custom groups and
-   filters.
+   :doc:`../../essentials/search`
 
-.. _email-marketing/deliverability-issues:
+.. _email_marketing/analyze_metrics/mass-mailings-report:
 
 Mass mailing analysis
 =====================
 
-It is also possible to analyze the success between mailing campaigns by creating a *Mass Mailing
-Analysis* report. To begin, navigate to :menuselection:`Email Marketing app --> Reporting --> Mass
-Mailing Analysis`.
+To compare engagement metrics across many mailings over time, navigate to :menuselection:`Email
+Marketing app --> Reporting --> Mailing Analysis`.
 
-A dashboard appears displaying a bar chart containing each mailing campaign. By default,
-:guilabel:`Sent` is selected, displaying the number of sent records on the y-axis. To change the
-measure, click the :guilabel:`Measures` button, and select the desired measure from the drop-down
-menu.
+By default, the *Mailing Analysis* report opens in the :icon:`oi-view-pivot` :guilabel:`(Pivot)`
+view,  and displays the number of :guilabel:`Sent`, :guilabel:`Scheduled`, :guilabel:`Delivered`,
+:guilabel:`Opened`, :guilabel:`Replied`, and :guilabel:`Clicked` emails. The report is also
+available in the :icon:`fa-area-chart` :guilabel:`(Graph)` and :icon:`oi-view-list`
+:guilabel:`(List)` views.
+
+To add or remove measures, such as :guilabel:`Bounced` or :guilabel:`Canceled`, click
+:guilabel:`Measures`.
 
 .. example::
-   The following chart displays the number of opened emails from two different mass mailings.
+   Two campaigns were sent in the same month. When grouped by :guilabel:`Mass Mailing Campaign`, the
+   report shows `950` delivered and `380` opened emails for the first campaign (40%), and `1,200`
+   delivered and `300` opened emails for the second (25%). A low open rate often indicates an
+   ineffective subject line, so the second campaign's subject lines should be improved.
 
-   In this view, it can be seen that the first mass mailing led to a higher opened rate than the
-   second. Because a lower opened rate can sometimes be attributed to a subject line that failed to
-   capture readers' attention, the subject line of each mass mailing can be a good place to begin
-   looking.
-
-   .. image:: analyze_metrics/mma-opened.png
-      :align: center
-      :alt: A bar chart displaying the different opened rate between two mass mailing campaigns.
-
-   Comparing the two subject lines, it is clear the newsletter's subject line was less engaging,
-   which may have led to the lower opened rate, when compared to the other mass mailing.
-
-   .. image:: analyze_metrics/mailing-comparison.png
-      :align: center
-      :alt: alt text
+.. _email_marketing/analyze_metrics/deliverability-issues:
 
 Deliverability issues
 =====================
 
-The following define possible reasons for a high bounce rate or low received rate:
+Mailings with high :guilabel:`Bounced` rates or low :guilabel:`Delivered` rates are often due to one
+of the following errors:
 
-- Using a mailing list that contains outdated contact information, or malformed email addresses are
-  likely to result in a high bounce rate and/or a low received rate.
-- Mailings sent using a *From* email address that differs from the sender's domain are likely to
-  bounce with certain email providers due to failing :ref:`DMARC authentication
-  <email-domain-dmarc>`.
-- Failing to :doc:`configure the proper DNS records
-  <../../general/email_communication/email_domain>` can also result in a high bounce rate.
+- **Invalid addresses**: The mailing list contains addresses that no longer exist or contain typos.
+  These emails are rejected by the recipient's email server and counted as :guilabel:`Bounced`.
+- **Failed sender authentication**: The domain of the *Send From* address is not authorized to send
+  emails from Odoo. Email providers may reject these emails due to failing :ref:`SPF
+  <email-domain-spf>`, :ref:`DKIM <email-domain-dkim>`, or :ref:`DMARC <email-domain-dmarc>` checks.
+  See :doc:`../../general/email_communication/email_domain` to configure the required DNS records.
+- **Sending errors**: The email could not be sent at all, either because the recipient's email
+  address is missing or invalid or because the outgoing mail server could not be reached. These
+  emails are counted as :guilabel:`Failed`, not :guilabel:`Bounced`.
+
+To find the error, click the :guilabel:`Delivered` or :guilabel:`Bounced` smart button and review
+the :guilabel:`Failure type` of each email.
+
+.. note::
+   - Bounces are only tracked if the :ref:`bounce alias <email-inbound-aliases-bounce>` is correctly
+     configured.
+   - Odoo automatically :doc:`blacklists <unsubscriptions>` an email address if it bounces five or
+     more times within 13 weeks, provided the bounces occur over more than one week.
 
 .. seealso::
    - :ref:`Mailing campaigns <email_marketing/mailing-campaigns>`
