@@ -22,7 +22,7 @@ required for each type:
 - :ref:`QRIS (Indonesia) <localizations/indonesia/qris>`
 - :ref:`PayNow (Singapore) <localization/singapore/paynow>`
 - :doc:`QR-bill (Switzerland) <../../../finance/fiscal_localizations/switzerland>`
-- :ref:`PromptPay (Thailand) <localization/thailand/promptpay>`
+- :ref:`PromptPay (Thailand) <localizations/thailand/promptpay-configuration>`
 - :ref:`VietQR (Vietnam) <localizations/vietnam/qrcode>`
 - :ref:`EPC (SEPA) <accounting/customer-invoices/epc>`
 
