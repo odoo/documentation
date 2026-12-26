@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 17:31+0000\n"
+"POT-Creation-Date: 2026-12-24 17:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1139,6 +1139,10 @@ msgstr ""
 
 #: ../../content/applications/websites/ecommerce/configuration/customer_accounts.rst:139
 msgid "When operating both :ref:`B2B and B2C online shops <ecommerce/b2b_b2c/multiple-websites>`, it is recommended to use separate websites for each business model."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/configuration/customer_accounts.rst:141
+msgid "You can also restrict a customer’s login to a specific website. To do so, open the relevant contact form, navigate to the :guilabel:`Sales & Purchase` tab, scroll down to the :ref:`Misc section <contacts/sales_purchase_tab/misc-section>`, and select the relevant :guilabel:`Website`."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/configuration/prices.rst:5
@@ -5917,6 +5921,425 @@ msgstr ""
 msgid ":doc:`../general/integrations/unsplash`"
 msgstr ""
 
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:3
+msgid "Bot protection"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:5
+msgid "Bots and crawlers, including search engine indexers, AI crawlers, and web scrapers, can generate a large share of a website's traffic. Each request consumes server resources and can potentially slow down the website and the database for visitors and internal users."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:9
+msgid "`Cloudflare's free plan <https://www.cloudflare.com/plans/>`_ filters out this unwanted traffic before it reaches your Odoo database and includes permanent, unmetered :abbr:`DDoS (Distributed Denial of Service)` protection."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:14
+msgid "`Cloudflare's bots documentation <https://developers.cloudflare.com/bots/>`_"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:15
+msgid ":doc:`spam_protection`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:16
+msgid ":doc:`Search engine optimization (robots.txt) <../structure/seo>`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:21
+msgid "Route traffic through Cloudflare"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:23
+msgid "To protect your Odoo website with Cloudflare, you must first route its traffic through Cloudflare's network. To do so, follow these steps:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:26
+msgid "`Sign up and log in to Cloudflare <https://dash.cloudflare.com/sign-up>`_, then :ref:`add your domain name <domain-name/existing/naked/cloudflare>`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:30
+msgid "Make sure to use `Cloudflare's new Application Security dashboard <https://developers.cloudflare.com/security/>`_."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:32
+msgid "On the free plan, your domain name must use Cloudflare's nameservers."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:34
+msgid "In the side panel, go to :menuselection:`DNS --> Records`, then edit the CNAME record that points to your Odoo database (e.g., `www.yourdomain.com` targeting `mycompany.odoo.com`). Set the :guilabel:`Proxy status` to :guilabel:`Proxied`. If the naked domain is redirected to the `www` subdomain, its CNAME record must also be proxied."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:40
+msgid "Cloudflare can only filter traffic for proxied records. To stop using Cloudflare's protection, set the :guilabel:`Proxy status` back to :guilabel:`DNS only`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:43
+msgid "In the side panel, go to :menuselection:`SSL/TLS --> Overview` and in the upper-right corner, click :guilabel:`Configure`. Then, keep the default :guilabel:`Automatic SSL/TLS (recommended)`, or select :guilabel:`Full (strict)` to always require a valid certificate from the Odoo database."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:49
+msgid "Never use the :guilabel:`Flexible` encryption mode. Odoo redirects all HTTP requests to HTTPS, which causes an infinite redirect loop when Cloudflare connects to the database over HTTP."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:55
+msgid "Keep essential paths accessible"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:57
+msgid "Some services must reach the Odoo database directly without being challenged or blocked. Before configuring additional restrictions (e.g., :ref:`custom rules <website/bot_protection/custom-rules>`, :ref:`Under Attack mode <website/bot_protection/under-attack>`, :guilabel:`Always Use HTTPS`, or configuration rules), make sure the following paths remain accessible."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:67
+msgid "Paths"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:68
+msgid "Purpose"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:69
+msgid "`/.well-known/acme-challenge/`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:70
+msgid "Used by Let's Encrypt to issue and renew the :ref:`SSL certificate <domain-name/existing/db-map/ssl>` of your domain name. If these requests are blocked, the certificate cannot be renewed and visitors receive a security warning once it expires."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:73
+msgid "`/payment/`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:74
+msgid "Used by payment providers to confirm transactions."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:75
+msgid "`/*/webhook*` (e.g., `/stripe_issuing/webhook` or `/pos_worldline/webhook`)"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:76
+msgid "Used by external services to notify Odoo of events."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:77
+msgid "`/web/hook/`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:78
+msgid "Used by automation rules triggered by webhooks."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:79
+msgid "`/xmlrpc`, `/jsonrpc`, and `/json/`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:80
+msgid "Used by external applications connecting to Odoo's API."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:81
+msgid "`/iot/`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:82
+msgid "Used by IoT boxes to communicate with the database."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:83
+msgid "`/websocket`"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:84
+msgid "Used for real-time updates (e.g., Point of Sale, Discuss, and Live Chat). Make sure :guilabel:`WebSockets` is enabled in Cloudflare's :guilabel:`Network` settings."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:88
+msgid "This list is not exhaustive and only covers paths used by most databases. Other integrations, such as shipping connectors and messaging apps, may also send requests to the database. If an integration stops working, :ref:`check which requests were blocked <website/bot_protection/monitoring>` and add the relevant paths to the exclusions."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:96
+msgid "Configure bot protection"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:98
+msgid "Once the domain is :ref:`set up <website/bot_protection/proxy>`, configure additional security settings to reduce unwanted bot traffic while allowing legitimate visitors and services to access the website."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:105
+msgid "Restrict AI crawlers"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:107
+msgid "Cloudflare provides features to control how AI crawlers and agents access website content. AI training crawlers download website content to train AI models, which generates traffic without bringing visitors to the website."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:111
+msgid "To configure the settings for AI crawlers, follow these steps:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:113
+msgid "In the side panel, go to :menuselection:`Security --> Settings`, click the :guilabel:`Filter by groups` search bar, and select :guilabel:`Bot traffic` from the dropdown menu."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:115
+msgid "Click the :guilabel:`AI Crawler and Agent access policies` setting, and review the current values, as defaults vary between domains:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:118
+msgid ":guilabel:`Search`: keep :guilabel:`Allow (do not block)` to remain visible in search engines."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:119
+msgid ":guilabel:`Training`: select :guilabel:`Disallow`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:120
+msgid ":guilabel:`Agents`: select :guilabel:`Block` if AI agents should not browse the website."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:123
+msgid "AI agents visit websites on behalf of their users. For example, someone might ask an AI assistant a question about a product or service, and the assistant may browse the website to gather information. Blocking them prevents these agents from gathering information from your website to answer these queries."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:128
+msgid ":guilabel:`Enable Bot Preference Sync`: by activating this feature, Cloudflare adds the corresponding directives to the website's `robots.txt` and blocks AI training crawlers."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:131
+#: ../../content/applications/websites/website/configuration/domain_names.rst:312
+#: ../../content/applications/websites/website/configuration/domain_names.rst:325
+#: ../../content/applications/websites/website/configuration/spam_protection.rst:73
+#: ../../content/applications/websites/website/configuration/spam_protection.rst:122
+#: ../../content/applications/websites/website/configuration/translate.rst:52
+#: ../../content/applications/websites/website/configuration/translate.rst:65
+#: ../../content/applications/websites/website/structure/header_footer.rst:78
+#: ../../content/applications/websites/website/structure/header_footer.rst:150
+#: ../../content/applications/websites/website/web_design/themes.rst:239
+msgid "Click :guilabel:`Save`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:132
+msgid "Back in the :guilabel:`Bot traffic` filter results, enable :guilabel:`AI Labyrinth` to trap AI crawlers that ignore the `robots.txt` instructions."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:136
+msgid "`Cloudflare's documentation on blocking AI bots <https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/>`_"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:138
+msgid "`Cloudflare's documentation on AI Labyrinth <https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/>`_"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:144
+msgid "Custom rules"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:146
+msgid "The free plan allows you to create five custom rules, which are evaluated in order. Two new rules are recommended:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:149
+msgid "**Rule 1**: allows known bots, such as search engines, and :ref:`essential paths <website/bot_protection/paths>` to access the website."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:151
+msgid "**Rule 2**: challenges requests that, in volume, could degrade performance for real website visitors and employees working on the backend."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:154
+msgid "To configure these rules, follow these steps for each rule:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:156
+msgid "In the side panel, go to :menuselection:`Security --> Security rules` and click :icon:`fa-plus` :guilabel:`Create rule`, then select :guilabel:`Custom rules`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:158
+msgid "Enter a :guilabel:`Rule name`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:162
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:175
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:208
+msgid "Rule 1"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:164
+msgid "For example, `Allow known bots and Odoo services`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:166
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:195
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:215
+msgid "Rule 2"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:168
+msgid "For example, `Challenge shop filters`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:170
+msgid "In the :guilabel:`When incoming requests match…` section, click :guilabel:`Edit expression`, and enter the following expression."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:191
+msgid "Replace `<your.ip.address/range>` with the IP addresses or ranges of your stores and offices (e.g., where Point of Sale or IoT devices are used), separated by spaces, or remove the line if not needed."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:203
+msgid "Under :guilabel:`Then take action...`, select an action from the :guilabel:`Choose action` dropdown menu."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:210
+msgid "Select :guilabel:`Skip`. Under :guilabel:`WAF components to skip`, enable :guilabel:`All remaining custom rules` and :guilabel:`All rate limiting rules`. Then, expand the :guilabel:`More components to skip` :icon:`fa-caret-down` dropdown list, and select :guilabel:`Browser Integrity Check`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:217
+msgid "Select :guilabel:`Managed Challenge`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:219
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:257
+#: ../../content/applications/websites/website/configuration/domain_names.rst:350
+msgid "Click :guilabel:`Deploy`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:222
+msgid "Make sure Rule 1 (:guilabel:`Skip`) stays first in the list."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:223
+msgid "Rule 2 is an example. Crawlers following every product filter and sorting combination of the e-commerce generate repetitive traffic that takes resources away from real visitors, and keeps even legitimate bots busy indexing pages of little value. Adapt the expression to target the pages receiving the most bot traffic. Managed challenges are usually solved automatically for human visitors."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:228
+msgid "Known bots skip Rule 2. To keep search engines from crawling every filter combination, it is recommended to also disallow these URLs in the :doc:`robots.txt <../structure/seo>` file (e.g., `Disallow: /shop?*attrib` and `Disallow: /shop?*order=`). Bots that ignore the `robots.txt` instructions are challenged by this custom rule instead."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:236
+msgid "Rate limiting"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:238
+msgid "The free plan allows you to create one rate limiting rule. It is recommended to use it to limit the number of requests a single IP address can send within 10 seconds."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:241
+msgid "To add a rate limiting rule, follow these steps:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:243
+msgid "In the side panel, go to :menuselection:`Security --> Security rules` and click :icon:`fa-plus` :guilabel:`Create rule`, then select :guilabel:`Rate limiting rules`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:245
+msgid "Enter a :guilabel:`Rule name`, e.g., `Request limit`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:246
+msgid "In the :guilabel:`When incoming requests match…` section, click :guilabel:`Edit expression`, and enter the following expression:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:253
+msgid "In the :guilabel:`When rate exceeds…` section, set the number of :guilabel:`Requests`, e.g., `50`, per :guilabel:`Period`, e.g., `10 seconds`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:255
+msgid "Under :guilabel:`Then take action...`, select :guilabel:`Managed Challenge` from the :guilabel:`Choose action` dropdown menu."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:260
+msgid "Start with a high limit and lower it progressively while :ref:`monitoring <website/bot_protection/monitoring>` the challenged requests."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:266
+msgid "Additional protection options"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:268
+msgid "The following Cloudflare features provide additional mechanisms to protect websites against unwanted automated traffic."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:272
+msgid "These additional modes are **not** recommended as part of the standard configuration. They can interfere with essential Odoo services and should only be used when necessary."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:278
+msgid "Bot Fight Mode"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:280
+msgid "Cloudflare's `Bot Fight Mode <https://developers.cloudflare.com/bots/get-started/bot-fight-mode/>`_ detects and challenges all requests that look automated, including API calls."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:284
+msgid "This mode cannot be skipped for specific paths on the free plan. It may therefore block payment confirmations, integrations, and SSL certificate renewals. Enable it only if none of the :ref:`essential paths <website/bot_protection/paths>` are used."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:288
+msgid "To enable this mode, follow these steps:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:290
+msgid "In the side panel, go to :menuselection:`Security --> Settings`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:291
+msgid "Click the :guilabel:`Filter by groups` search bar, and select :guilabel:`Bot traffic` from the dropdown menu."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:293
+msgid "In the :guilabel:`Status` column, switch :guilabel:`Bot Fight Mode` on."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:298
+msgid "Under Attack mode"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:300
+msgid "Cloudflare's `Under Attack mode <https://developers.cloudflare.com/fundamentals/reference/under-attack-mode/>`_ provides an additional layer of protection during a :abbr:`DDoS (Distributed Denial of Service)` attack. It challenges every visitor before granting access to the website by displaying a non-interactive challenge while Cloudflare verifies that the request is legitimate."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:307
+msgid "Only enable it temporarily when your website is experiencing an active attack or an unusually high volume of suspicious traffic that affects its availability or performance. Disable it again as soon as the attack is over, as it also blocks the :ref:`essential paths <website/bot_protection/paths>`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:312
+msgid "To enable it, follow these steps:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:314
+msgid "Navigate to the domain's :guilabel:`Overview`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:315
+msgid "In the right-hand panel, locate the :guilabel:`Quick Actions` section."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:316
+msgid "Enable the :guilabel:`Under Attack mode` switch."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:321
+msgid "Monitor the results"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:323
+msgid "After configuring Cloudflare, monitor its security events to make sure that legitimate requests are not being challenged or blocked."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:326
+msgid "To review the results, go to :menuselection:`Security --> Analytics`. Then, navigate to the :guilabel:`Events` tab to see which requests were challenged or blocked, and by which rule."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:329
+msgid "If payments, webhooks, integrations, or the SSL certificate stop working after a change, check the events for the related paths and adjust or disable the most recent rule. If the issue persists, contact `Odoo Support <https://www.odoo.com/help>`_."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/bot_protection.rst:334
+msgid "SSL certificates are renewed periodically, so a rule blocking `/.well-known/acme-challenge/` may not cause an immediate issue. The problem may only become apparent weeks later, when the certificate renewal is due and the validation request is blocked."
+msgstr ""
+
 #: ../../content/applications/websites/website/configuration/cdn.rst:3
 msgid "Set up a content delivery network (CDN)"
 msgstr ""
@@ -6310,7 +6733,7 @@ msgid "Any modification to the DNS records can take up to **72 hours** to propag
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/domain_names.rst:85
-#: ../../content/applications/websites/website/configuration/domain_names.rst:485
+#: ../../content/applications/websites/website/configuration/domain_names.rst:490
 msgid "Subdomains"
 msgstr ""
 
@@ -6343,12 +6766,12 @@ msgid "To use a subdomain's address for your Odoo website, it is necessary to:"
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/domain_names.rst:108
-#: ../../content/applications/websites/website/configuration/domain_names.rst:492
+#: ../../content/applications/websites/website/configuration/domain_names.rst:497
 msgid ":ref:`Map the subdomain to your Odoo database <domain-name/existing/db-map>`."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/domain_names.rst:109
-#: ../../content/applications/websites/website/configuration/domain_names.rst:493
+#: ../../content/applications/websites/website/configuration/domain_names.rst:498
 msgid ":ref:`Map the subdomain to your Odoo website <domain-name/existing/website-map>`."
 msgstr ""
 
@@ -6624,18 +7047,6 @@ msgstr ""
 msgid ":guilabel:`Proxy status`: toggle the option on (:guilabel:`Proxied`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:312
-#: ../../content/applications/websites/website/configuration/domain_names.rst:325
-#: ../../content/applications/websites/website/configuration/spam_protection.rst:73
-#: ../../content/applications/websites/website/configuration/spam_protection.rst:122
-#: ../../content/applications/websites/website/configuration/translate.rst:52
-#: ../../content/applications/websites/website/configuration/translate.rst:65
-#: ../../content/applications/websites/website/structure/header_footer.rst:78
-#: ../../content/applications/websites/website/structure/header_footer.rst:150
-#: ../../content/applications/websites/website/web_design/themes.rst:239
-msgid "Click :guilabel:`Save`."
-msgstr ""
-
 #: ../../content/applications/websites/website/configuration/domain_names.rst:0
 msgid "Adding a CNAME DNS record to Cloudflare to redirect a naked domain to a www subdomain"
 msgstr ""
@@ -6704,10 +7115,6 @@ msgstr ""
 msgid ":guilabel:`Preserve query string`: enable the option by ticking the box."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:350
-msgid "Click :guilabel:`Deploy`."
-msgstr ""
-
 #: ../../content/applications/websites/website/configuration/domain_names.rst:0
 msgid "Defining a Cloudflare redirect rule to create a permanent redirect (301)"
 msgstr ""
@@ -6769,86 +7176,94 @@ msgid "**SSL encryption** allows visitors to navigate a website over a secure co
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/domain_names.rst:411
-msgid "Odoo generates a separate SSL certificate for each domain :ref:`mapped to a database <domain-name/existing/db-map>` using `Let's Encrypt's certificate authority and ACME protocol <https://letsencrypt.org/how-it-works/>`_. Any CAA records configured for the domain must `allow Let's Encrypt <https://letsencrypt.org/docs/caa/>`_, otherwise certificate generation may fail."
+msgid "Odoo generates a separate SSL certificate for each domain :ref:`mapped to a database <domain-name/existing/db-map>` using `Let's Encrypt's certificate authority and ACME protocol <https://letsencrypt.org/how-it-works/>`_. To ensure certificate generation succeeds:"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/domain_names.rst:415
+msgid "Any CAA records configured for the domain must `allow Let's Encrypt <https://letsencrypt.org/docs/caa/>`_."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/domain_names.rst:417
+msgid "Reverse proxies must `allow HTTP-01 ACME challenges <https://letsencrypt.org/it/docs/challenge-types/#http-01-challenge>`_. In the case of Cloudflare, they are allowed by default."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/domain_names.rst:422
 msgid "Certificate generation may take up to 24 hours."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:418
+#: ../../content/applications/websites/website/configuration/domain_names.rst:423
 msgid "Several attempts to validate your certificate are made over the next five days after you map your domain name to your database."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:420
+#: ../../content/applications/websites/website/configuration/domain_names.rst:425
 msgid "If you use another service, you can keep using it or change to Odoo's."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:423
+#: ../../content/applications/websites/website/configuration/domain_names.rst:428
 msgid "No SSL certificate is generated for naked domains :dfn:`(domain names without any subdomains or prefixes)`."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:429
+#: ../../content/applications/websites/website/configuration/domain_names.rst:434
 msgid "Web base URL of a database"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:432
+#: ../../content/applications/websites/website/configuration/domain_names.rst:437
 msgid "If the Website app is installed on your database, skip this section and continue from the :ref:`Map a domain name to an Odoo website <domain-name/existing/website-map>` section."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:435
+#: ../../content/applications/websites/website/configuration/domain_names.rst:440
 msgid "The *web base URL* or root URL of a database affects your main website address and all the links sent to your customers (e.g., quotations, portal links, etc.)."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:438
+#: ../../content/applications/websites/website/configuration/domain_names.rst:443
 msgid "To make your custom domain name the *web base URL* of your database, access your database using your custom domain name and log in as an administrator :dfn:`(a user part of the Settings access right group under Administration)`."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:443
+#: ../../content/applications/websites/website/configuration/domain_names.rst:448
 msgid "If you access your database using the original Odoo address (e.g., `mycompany.odoo.com`), the database's *web base URL* will be updated accordingly. To prevent the automatic update of the *web base URL* when an administrator logs in to the database, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> System Parameters --> New`, and enter `web.base.url.freeze` as the :guilabel:`Key` and `True` as the :guilabel:`Value`."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:450
+#: ../../content/applications/websites/website/configuration/domain_names.rst:455
 msgid "You can also set the *web base URL* manually. To do so, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> System Parameters`, and search for the `web.base.url` key (create it if necessary) and enter the full address of your website as the value (e.g., `https://www.yourdomain.com`). The URL must include the protocol `https://` (or `http://`) and *not* end with a slash (`/`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:459
+#: ../../content/applications/websites/website/configuration/domain_names.rst:464
 msgid "Map a domain name to an Odoo website"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:462
+#: ../../content/applications/websites/website/configuration/domain_names.rst:467
 msgid "Mapping your domain name to your website is different than mapping it to your database:"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:464
+#: ../../content/applications/websites/website/configuration/domain_names.rst:469
 msgid "It defines your domain name as the main one for your website, helping search engines index it correctly."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:466
+#: ../../content/applications/websites/website/configuration/domain_names.rst:471
 msgid "It defines your domain name as the base URL for your database, including portal links sent to your customers via email."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:468
+#: ../../content/applications/websites/website/configuration/domain_names.rst:473
 msgid "If you have multiple websites, it maps your domain name to the appropriate website."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:470
+#: ../../content/applications/websites/website/configuration/domain_names.rst:475
 msgid "Go to :menuselection:`Website --> Configuration --> Settings`. If you have multiple websites, select the one you want to configure. In the :guilabel:`Domain` field, enter the URL of your website (e.g., `https://www.yourdomain.com`) and :guilabel:`Save`."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:475
+#: ../../content/applications/websites/website/configuration/domain_names.rst:480
 msgid "Mapping your domain name to your Odoo website prevents Google Search from indexing your original database address (e.g., `mycompany.odoo.com`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:478
+#: ../../content/applications/websites/website/configuration/domain_names.rst:483
 msgid "If both addresses are already indexed, it may take some time for the indexation of the second address to be removed from Google Search. You can use the `Google Search Console <https://search.google.com/search-console/welcome>`_ to fix the issue."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:487
+#: ../../content/applications/websites/website/configuration/domain_names.rst:492
 msgid "Adding a subdomain label to a domain name (e.g., `subdomain.yourdomain.com`) allows creating :doc:`multiple websites <multi_website>` with a single domain name. To do so:"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/domain_names.rst:490
+#: ../../content/applications/websites/website/configuration/domain_names.rst:495
 msgid "Add a CNAME record to forward your subdomain (e.g., `subdomain.yourdomain.com`) to the address of your Odoo database (e.g., `mycompany.odoo.com`)."
 msgstr ""
 
