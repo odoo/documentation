@@ -141,6 +141,12 @@ else:
             "Found Odoo sources in %(directory)s matching documentation version '%(version)s'.",
             {'directory': odoo_dir, 'version': release},
         )
+        # Expose the shortcuts of the `odoo` namespace (e.g., `from odoo import _`), without which
+        # autodoc fails to import some models. This must be done before Sphinx registers its roles
+        # and directives, because Odoo registers dummy ones (e.g., `samp`) that would override them.
+        import odoo.init
+        # Avoid the "already registered" warning when Sphinx registers its own directive.
+        docutils.parsers.rst.directives._directives.pop('deprecated', None)
         odoo_dir_in_path = True
 
 if odoo_dir_in_path:
