@@ -141,6 +141,12 @@ else:
             "Found Odoo sources in %(directory)s matching documentation version '%(version)s'.",
             {'directory': odoo_dir, 'version': release},
         )
+        # Expose the shortcuts of the `odoo` namespace (e.g., `from odoo import _`), without which
+        # autodoc fails to import some models. This must be done before Sphinx registers its roles
+        # and directives, because Odoo registers dummy ones (e.g., `samp`) that would override them.
+        import odoo.init
+        # Avoid the "already registered" warning when Sphinx registers its own directive.
+        docutils.parsers.rst.directives._directives.pop('deprecated', None)
         odoo_dir_in_path = True
 
 if odoo_dir_in_path:
@@ -183,7 +189,7 @@ if odoo_dir_in_path:
     if addons_path:
         addons_entries += [entry for entry in addons_path.split(os.pathsep) if entry]
     for entry in addons_entries:
-        project, _sep, addons_dir = entry.rpartition('=')
+        github_project_name, _sep, addons_dir = entry.rpartition('=')
         addons_dir = Path(addons_dir).resolve()
         if not any(addons_dir.glob('*/__manifest__.py')):
             if addons_path:
@@ -196,7 +202,9 @@ if odoo_dir_in_path:
         repository_dir = next(
             (d for d in (addons_dir, *addons_dir.parents) if (d / '.git').exists()), addons_dir,
         )
-        addons_projects[str(addons_dir)] = (project or repository_dir.name, str(repository_dir))
+        addons_projects[str(addons_dir)] = (
+            github_project_name or repository_dir.name, str(repository_dir)
+        )
         odoo.addons.__path__.append(str(addons_dir))
         _logger.info("Found Odoo modules in %(directory)s", {'directory': addons_dir})
 

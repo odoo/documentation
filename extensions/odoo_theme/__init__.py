@@ -1,6 +1,7 @@
 from docutils import nodes
 from docutils.parsers.rst import roles
 from sphinx import addnodes
+from sphinx.builders.html import StandaloneHTMLBuilder
 from sphinx.environment.adapters import toctree
 
 from . import pygments_override, translator
@@ -108,10 +109,57 @@ def _resolve_toctree_and_patch_nodes(old_resolve, env_or_tree, docname, *args, *
         _node_docname = _node_docname or docname  # refuri==None <-> href="#"
         _reference_node.parent.parent['classes'].append(f'o_menu_{_node_docname.replace("/", "_")}')
 
-    resolved_toc = old_resolve(env_or_tree, docname, *args, **kwargs)
+    original_tocs = env.tocs
+    if kwargs.get('titles_only'):
+        env.tocs = TitlesOnlyTocs(env)
+    try:
+        resolved_toc = old_resolve(env_or_tree, docname, *args, **kwargs)
+    finally:
+        env.tocs = original_tocs
     if resolved_toc:  # `resolve` returns None if the depth of the TOC to resolve is too high
         _update_toctree_nodes(resolved_toc)
     return resolved_toc
+
+
+class TitlesOnlyTocs:
+    """ Read-only view of `env.tocs` in which the tocs don't contain the in-page headings.
+
+    When resolving a toctree with `titles_only`, Sphinx copies the full toc of every document, for
+    every rendered page, only to drop the in-page headings right after. Dropping them once per
+    document gives the same result and is much faster.
+    """
+    _cache = {}  # {docname: (original toc, toc without in-page headings)}
+
+    def __init__(self, env):
+        self.env = env
+        self.tocs = env.tocs
+
+    def __getitem__(self, docname):
+        toc = self.tocs[docname]
+        if self.env.metadata[docname].get('tocdepth', 0) > 0:  # Relative to the full toc.
+            return toc
+        cached_toc, titles_only_toc = self._cache.get(docname, (None, None))
+        if cached_toc is not toc:
+            titles_only_toc = self._drop_headings(toc)
+            self._cache[docname] = (toc, titles_only_toc)
+        return titles_only_toc
+
+    @staticmethod
+    def _drop_headings(toc):
+        # docutils < 0.18 only has `traverse`; `findall` replaces it in later versions.
+        findall = getattr(nodes.Node, 'findall', None) or nodes.Node.traverse
+        if any(True for _node in findall(toc, addnodes.only)):
+            return toc  # The content of `only` nodes depends on the tags; let Sphinx handle it.
+        toc = toc.deepcopy()
+        for item in toc.children:
+            if len(item) > 1:  # The item has in-page headings and/or sub-toctrees.
+                # Same logic as in Sphinx's `_entries_from_toctree`.
+                sub_toctrees = list(findall(item, addnodes.toctree))
+                if sub_toctrees:
+                    item[1][:] = sub_toctrees
+                else:
+                    item.pop(1)
+        return toc
 
 
 if hasattr(toctree, '_resolve_toctree'):
@@ -125,6 +173,17 @@ else:
     @Monkey(toctree.TocTree)
     def resolve(old_resolve, tree, docname, *args, **kwargs):
         return _resolve_toctree_and_patch_nodes(old_resolve, tree, docname, *args, **kwargs)
+
+
+@Monkey(StandaloneHTMLBuilder)
+def _get_local_toctree(old_get_local_toctree, builder, docname, collapse=True, **kwargs):
+    """ Render the menu only once per page, as the layout includes it twice. """
+    key = (docname, collapse, tuple(sorted(kwargs.items())))
+    cached_key, menu = getattr(builder, '_odoo_cached_menu', (None, None))
+    if cached_key != key:
+        menu = old_get_local_toctree(builder, docname, collapse, **kwargs)
+        builder._odoo_cached_menu = (key, menu)
+    return menu
 
 
 def icon_role(name, rawtext, text, lineno, inliner, options=None, content=None):
