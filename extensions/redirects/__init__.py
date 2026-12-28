@@ -26,10 +26,13 @@ def generate_redirects(app):
     pattern = re.compile(
         r'^[ \t]*([\w\-/]+{0})[ \t]+([\w\-/]+{0})[ \t]*(?:#.*)?$'.format(escaped_source_suffix)
     )
-    for redirects_file in redirects_dir.iterdir():
-        if redirects_file.is_dir() or redirects_file.suffix != '.txt':
-            continue
-
+    # Read the files from the oldest to the newest version, so that the newest rule applies when a
+    # page is redirected several times. E.g., 16.0 < saas-16.1 < 17.0
+    redirects_files = sorted(
+        redirects_dir.glob('*.txt'),
+        key=lambda file: [int(number) for number in re.findall(r'\d+', file.stem)],
+    )
+    for redirects_file in redirects_files:
         with redirects_file.open(mode='r') as f:
             for line in f.readlines():
                 # Exclude comment or empty lines.
