@@ -51,6 +51,11 @@ def generate_redirects(app):
                 from_file, to_file = match_result.groups()
                 logger.debug("Redirecting '%s' to '%s'", from_file, to_file)
 
+                # Don't overwrite existing pages. They are not rewritten by incremental builds.
+                if Path(app.srcdir, from_file).exists():
+                    logger.info("Ignoring redirect rule from existing page '%s'", from_file)
+                    continue
+
                 # Prepare the source and destination paths.
                 to_path_prefix = '../' * from_file.count('/')
                 from_html_file = from_file.replace(source_suffix, '.html')
