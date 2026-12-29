@@ -437,7 +437,7 @@ Once the invoice is sent, the Peppol status of the invoice is updated to :guilab
 FEC - Fichier des Écritures Comptables
 --------------------------------------
 
-An FEC :dfn:`Fichier des Écritures Comptables` audit file contains all the accounting data and
+A :abbr:`FEC (Fichier des Écritures Comptables)` audit file contains all the accounting data and
 entries recorded in all the accounting journals for a financial year. The entries in the file must
 be arranged in chronological order. Since January 2014, every French company is required to produce
 and transmit this file upon request by the tax authorities for audit purposes.
@@ -446,6 +446,22 @@ and transmit this file upon request by the tax authorities for audit purposes.
 
 FEC Import
 ~~~~~~~~~~
+
+.. warning::
+
+   - **Period requirements:** FEC files can only be imported if the period they cover have no
+     existing entries in Odoo. If entries already exist, only FEC entries dated **prior** to the
+     earliest existing entry in Odoo can be imported. Ignoring this *will* cause sequence conflicts
+     and balance sheet discrepancies that are difficult or impossible to reverse.
+   - **Resolving conflicts:** If conflicting entries already exist, you must cancel or delete them
+     before importing. Do this with caution, as deleted or canceled entries **cannot be reliably
+     restored**, leaving very limited recovery options.
+
+     .. admonition:: Error message example
+
+        The date (X) doesn't match the sequence number of the related journal entry. You will need
+        to clear the journal entry's number to proceed. In doing so, you might want to resequence
+        your entries in order to maintain a continuous date-based sequence.
 
 :doc:`Install </applications/general/apps_modules>` the :guilabel:`France - FEC Import`
 (`l10n_fr_fec_import`) module to import FEC files from other software.
@@ -457,8 +473,8 @@ the FEC file and click :guilabel:`Import`.
 
 .. note::
    Importing FEC files from different years requires no particular actions or computations. However,
-   if multiple files contain RAN :dfn:`Reports à Nouveaux` with the starting balance for the year,
-   these entries are automatically marked as unnecessary in Odoo and may need to be deleted.
+   if multiple files contain :abbr:`RAN (Reports à Nouveaux)` with the starting balance for the
+   year, these entries are automatically marked as unnecessary in Odoo and may need to be deleted.
 
 .. _localizations/france/fec-file-formats:
 
