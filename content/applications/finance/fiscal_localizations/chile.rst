@@ -224,8 +224,8 @@ Certificates` section. Then, click :guilabel:`New` to configure the certificate:
 Multicurrency
 =============
 
-The official currency rate is provided by `Chilean mindicador.cl <https://mindicador.cl>`_. Navigate
-to :menuselection:`Accounting --> Configuration --> Settings --> Currencies: Automatic Currency
+The official currency rate is provided by the `Central Bank of Chile <https://si3.bcentral.cl/Siete/en/Siete/API>`_.
+Navigate to :menuselection:`Accounting --> Configuration --> Settings --> Currencies: Automatic Currency
 Rates` to set an :guilabel:`Interval` for when the rate is automatically updated, or to select
 another :guilabel:`Service`.
 
