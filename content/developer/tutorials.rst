@@ -21,8 +21,8 @@ Tutorials
    If you are new to Odoo development, we recommend starting with the :doc:`setup guide
    <tutorials/setup_guide>`.
 
-Learn the server and web frameworks
-===================================
+Learn the server and client frameworks
+======================================
 
 .. cards::
 
@@ -38,9 +38,10 @@ Learn the server and web frameworks
    .. card:: Client framework 101
       :target: tutorials/client_framework_101
       :tag: Beginner
+      :large:
 
-      This tutorial will teach the basics of the web framework and how to work with Owl components
-      by customizing the web client.
+      This tutorial will teach the basics of the client framework and how to work with Owl
+      components by customizing the web client.
 
 Expand your knowledge on the server framework
 =============================================
