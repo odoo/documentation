@@ -1,6 +1,6 @@
 # Odoo documentation
 
-## Build the documentation
+## Build the documentation 
 
 ### Requirements
 
@@ -34,7 +34,7 @@
 - `make html VERSIONS=17.0,18.0,saas-18.4,19.0,master` to build the documentation in the **current
   version** and enable the version switcher, with the specified VERSIONS as available versions. This
   command must be invoked for each of the VERSIONS you want to build.
-
+ 
 The list of available languages can be found in `conf.py`, in the `languages_names` variable.
 
 When building the documentation for a specific language or version, the build files are created in
