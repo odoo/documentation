@@ -141,7 +141,7 @@ The Provident Fund (PF) configuration option in Indian Payroll allows you to cho
 
 .. seealso::
    More information about `Employees' Provident Fund Organisation (EPFO)
-   <https://www.epfindia.gov.in/site_en/index.php>`_
+   <https://www.epfo.gov.in/>`_
 
 .. _payroll/pt:
 
@@ -160,7 +160,7 @@ Professional Tax and TDS, which are automatically applied during payslip computa
   correct PT slab rate when generating payslips.
 
 .. seealso::
-   More information about `Professional Tax <https://cleartax.in/s/professional-tax>`_
+   More information about `Professional Tax <https://indtaxes.in/articles/professional-tax-slabs>`_
 
 .. image:: india/in-tax-deduction-section.png
    :alt: Tax deduction Section
@@ -192,7 +192,8 @@ of workers, managed by state-specific Labour Welfare Boards.
 Fixed contributions for both employer and employee can be defined.
 
 .. seealso::
-   More information about `Labour Welfare Fund (LWF) <https://cleartax.in/s/labour-welfare-fund>`_
+   More information about `Labour Welfare Fund (LWF)
+   <https://calcguru.in/labour-welfare-fund-india/>`_
 
 .. image:: india/in-lwf-section.png
    :alt: Labour Welfare Fund Section
