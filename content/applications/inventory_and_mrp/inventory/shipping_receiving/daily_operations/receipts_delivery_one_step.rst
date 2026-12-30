@@ -47,8 +47,8 @@ Under the :guilabel:`Warehouse Configuration` tab, set :guilabel:`Incoming Shipm
 Receive goods directly (1 step)
 ===============================
 
-When products are received in one step, they will move from the vendor location to warehouse stock
-in the database immediately upon validation of a purchase order (PO).
+In a one-step warehouse, confirming a |PO| creates a receipt. Validating the receipt moves the
+products from the vendor location directly into warehouse stock.
 
 Create purchase order
 ---------------------
@@ -96,14 +96,14 @@ product line, the quantity in the :guilabel:`Received` column now matches the or
 Deliver goods directly (1 step)
 ===============================
 
-When products are delivered in one step, they will move from warehouse stock to the customer
-location in the database immediately upon validation of a sales order (SO).
+In a one-step warehouse, confirming a |SO| creates a delivery order. Validating the delivery order
+moves the products directly from warehouse stock to the customer location.
 
 Create sales order
 ------------------
 
-To create a |SO|, navigate to the :menuselection:`Sales app`, and click :guilabel:`New`. This
-opens a blank sales quotation form.
+To create a |SO|, navigate to the :menuselection:`Sales app`, and click :guilabel:`New`. This opens
+a blank sales quotation form.
 
 Add a customer in the :guilabel:`Customer` field. Then, fill out the various fields on the sales
 quotation form, as necessary.
