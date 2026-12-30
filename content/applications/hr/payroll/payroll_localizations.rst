@@ -139,6 +139,13 @@ Payroll localization modules are available for the countries listed below.
 
       Payroll localization
 
+   .. card:: Philippines
+      :target: payroll_localizations/philippines
+      :image: payroll_localizations/ph.png
+      :alt: Philippines
+
+      Payroll localization
+
    .. card:: Poland
       :target: payroll_localizations
       :image: payroll_localizations/po.png
@@ -254,6 +261,7 @@ documentation, which covers how to set up companies.
    payroll_localizations/kenya
    payroll_localizations/mexico
    payroll_localizations/oman
+   payroll_localizations/philippines
    payroll_localizations/saudi_arabia
    payroll_localizations/turkey
    payroll_localizations/united_arab_emirates
