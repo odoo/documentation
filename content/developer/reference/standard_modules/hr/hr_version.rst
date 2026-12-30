@@ -84,9 +84,9 @@ Consequences for code:
 .. note::
    Some version fields are redefined on the employee with
    `related='version_id.<field>', inherited=True`, because `resource.mixin` defines fields with the
-   same names (`tz`, `resource_calendar_id`), because other attributes are needed (e.g. the `groups`
-   of `departure_id`), or because they have no `groups` and must be read as superuser (e.g.
-   `parent_id`, `coach_id`). Otherwise, they behave as the automatically inherited fields.
+   same names (`tz`, `resource_calendar_id`) or because other attributes are needed (e.g. the
+   `groups` of `departure_id`). A redefined field reads the version as superuser. Otherwise, they
+   behave as the automatically inherited fields.
 
 .. _reference/hr/hr_version/fields:
 
