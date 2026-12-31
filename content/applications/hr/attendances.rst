@@ -171,6 +171,7 @@ app --> Configuration --> Time Types`. Refer to the :ref:`time types documentati
    - :doc:`attendances/check_in_check_out`
    - :doc:`attendances/kiosks`
    - :doc:`attendances/biotime_integration`
+   - :doc:`attendances/essl_mantra_integration`
    - :doc:`attendances/attendance_onboarding`
    - :doc:`attendances/management`
    - :doc:`attendances/attendance_logs`
@@ -185,6 +186,7 @@ app --> Configuration --> Time Types`. Refer to the :ref:`time types documentati
    attendances/check_in_check_out
    attendances/kiosks
    attendances/biotime_integration
+   attendances/essl_mantra_integration
    attendances/attendance_onboarding
    attendances/management
    attendances/attendance_logs
