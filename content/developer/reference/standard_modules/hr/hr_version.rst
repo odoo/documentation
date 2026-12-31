@@ -83,10 +83,10 @@ Consequences for code:
 
 .. note::
    Some version fields are redefined on the employee with
-   `related='version_id.<field>', inherited=True` (contract dates, `structure_type_id`, `tz`,
-   `resource_calendar_id`, departure fields, ...), mainly because `resource.mixin` defines fields
-   with the same names or because other attributes are needed. They behave as the automatically
-   inherited fields.
+   `related='version_id.<field>', inherited=True`, because `resource.mixin` defines fields with the
+   same names (`tz`, `resource_calendar_id`), because other attributes are needed (e.g. the `groups`
+   of `departure_id`), or because they have no `groups` and must be read as superuser (e.g.
+   `parent_id`, `coach_id`). Otherwise, they behave as the automatically inherited fields.
 
 .. _reference/hr/hr_version/fields:
 
@@ -97,7 +97,8 @@ On `hr.version` (time-dependent)
    `date_version` (*Effective Date*, required), personal data that may change (`country_id`,
    `identification_id`, `passport_id`, `sex`, private address `private_*`, `marital`,
    `spouse_*`, `children`, `km_home_work`, ...), work data (`department_id`, `job_id`,
-   `job_title`, `address_id`, `work_location_id`, `resource_calendar_id`, `tz`), contract data
+   `job_title`, `parent_id` (manager), `coach_id`, `address_id`, `work_location_id`,
+   `resource_calendar_id`, `tz`), contract data
    (`contract_date_start`, `contract_date_end`, `fixed_term`, `trial_date_end`,
    `contract_template_id`, `structure_type_id`, `wage`, `employee_type_id`,
    `hr_responsible_id`) and the departure (`departure_id` and its related fields).
@@ -108,9 +109,9 @@ On `hr.employee` (not time-dependent)
    The identity and links of the person: `name`, `resource_id`, `user_id`, `work_contact_id`,
    `company_id`, `active`, work and private contact data (`work_email`, `work_phone`,
    `mobile_phone`, `private_email`, `private_phone`), `birthday`, bank accounts, permits,
-   `parent_id` (manager), `coach_id`, `category_ids`, `barcode`, `pin`, the weekly work
-   locations, `hourly_cost`, `first_contract_date`, and the versions themselves
-   (`version_ids`, `current_version_id`, `version_id`).
+   `category_ids`, `barcode`, `pin`, the weekly work locations, `hourly_cost`,
+   `first_contract_date`, and the versions themselves (`version_ids`, `current_version_id`,
+   `version_id`).
 
 Contract templates are versions too: see :ref:`reference/hr/hr_version/templates`.
 
@@ -393,6 +394,11 @@ Data that changes over time
               related='version_id.attendance_based', inherited=True, readonly=False,
               groups="hr.group_hr_user",
           )
+
+   A redeclared field replaces the inherited one. When a module changes an attribute (e.g. `groups`)
+   of a version field that another module already redeclared on the employee, both models must be
+   changed. For example, `hr` redefines `departure_id` on the employee, so `hr_payroll` sets its
+   `groups` on both `hr.version` and `hr.employee`.
 
 Data that does not change over time
    Define the field on `hr.employee`, with `groups="hr.group_hr_user"` (or stricter) unless it is
