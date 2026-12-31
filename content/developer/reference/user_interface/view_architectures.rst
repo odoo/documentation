@@ -3290,8 +3290,8 @@ Banner
 ======
 
 Banner views define a block displayed above the renderer of another view, typically key figures
-that the user can click to filter the records, or shortcuts to actions. They are standalone view
-records that are referenced from the :ref:`list <reference/view_architectures/list>`, :ref:`kanban <reference/view_architectures/kanban>`,
+that the user can click to open the matching records, or shortcuts to actions. They are standalone
+view records that are referenced from the :ref:`list <reference/view_architectures/list>`, :ref:`kanban <reference/view_architectures/kanban>`,
 :ref:`graph <reference/view_architectures/graph>`, :ref:`pivot <reference/view_architectures/pivot>`,
 :ref:`calendar <reference/view_architectures/calendar>`, :ref:`grid <reference/view_architectures/grid>`,
 :ref:`cohort <reference/view_architectures/cohort>` and :ref:`map <reference/view_architectures/map>`
@@ -3309,7 +3309,7 @@ The root element of banner views is ``banner``. Its content is written in :ref:`
        <field name="model">my.model</field>
        <field name="arch" type="xml">
            <banner data_method="get_banner_data">
-               <button type="button" filters="late" class="btn btn-light">
+               <button type="object" name="action_open_late" class="btn-light">
                    <span t-out="data.late"/> late
                </button>
            </banner>
@@ -3330,8 +3330,16 @@ The root element of banner views is ``banner``. Its content is written in :ref:`
 
    @api.model
    def get_banner_data(self, domain=None):
-       late = Domain(domain or []) & Domain('date', '<', fields.Date.today())
-       return {'late': self.search_count(late)}
+       return {'late': self.search_count([('date', '<', 'today')])}
+
+   def action_open_late(self):
+       return {
+           'type': 'ir.actions.act_window',
+           'name': self.env._("Late"),
+           'res_model': 'my.model',
+           'views': [(False, 'list'), (False, 'form')],
+           'domain': [('date', '<', 'today')],
+       }
 
 The server inlines the banner in the arch of the view that references it, and checks its
 ``data_method`` and attributes when the view is validated. The groups of the elements are applied
@@ -3384,19 +3392,7 @@ Components
 ----------
 
 Besides HTML and QWeb directives (``t-if``, ``t-foreach``, ``t-out``...), banner views accept the
-following attributes and elements.
-
-``filters``
-    On a ``<button>``, toggles the search filters named in the attribute (comma-separated,
-    invisible filters included) when the button is clicked, and gets the class ``active`` while
-    they are all active. Clicking it again turns them off. The button is not displayed if one of
-    the filters is not in the search view. ``t-att-filters`` gives the names with an expression,
-    to use in a ``t-foreach``. Two more attributes change the behavior:
-
-    - ``clear``: empties the search first. Clicking the button again restores the default filters
-      of the action instead of only turning its own filters off.
-    - ``exclusive="field"``: deactivates first the active filters whose domain has a condition on
-      this field.
+following elements.
 
 ``<button>`` and ``<a>``
     With ``type="object"`` or ``type="action"``, they work as :ref:`buttons

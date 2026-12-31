@@ -2,7 +2,7 @@
    :noindex:
 
    The ID of the :ref:`banner view <reference/view_architectures/banner>` displayed above the
-   renderer of the view (key figures, shortcuts to filters...). The banner is a standalone view
+   renderer of the view (key figures, shortcuts to actions...). The banner is a standalone view
    record, so the same banner can be shared by several views of the same model.
 
    .. example::
