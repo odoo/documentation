@@ -113,29 +113,40 @@ The interval methods of the module share a few conventions that are worth knowin
 calling any of them.
 
 Timezone-aware datetimes
-   The `_*_intervals_batch` methods assert that `start_dt` and `end_dt` are timezone-aware.
-   Attendance hours are *local* hours: an attendance from 8:00 to 12:00 means 8:00 to 12:00 in
-   the timezone of the resource. The returned intervals are expressed in that timezone too
-   (except for `_unavailable_intervals_batch`, which returns UTC intervals).
+   The interval methods of `resource.resource` and `resource.mixin` (`_attendance_intervals`,
+   `_leave_intervals` and `_work_intervals`) and the `_*_intervals_batch` methods of
+   `resource.calendar` assert that their bounds are timezone-aware. Attendance hours are *local*
+   hours: an attendance from 8:00 to 12:00 means 8:00 to 12:00 in the timezone of the resource. The
+   returned intervals are expressed in that timezone too (except for `_unavailable_intervals_batch`,
+   which returns UTC intervals).
+
+   `resource.calendar._attendance_intervals` is the exception: a calendar has no timezone, so it
+   takes and returns **naive** datetimes, read as local hours.
 
    Higher-level methods (`plan_hours`, `_adjust_to_calendar`, ...) also accept naive datetimes,
    which are then considered as **UTC** (Odoo always runs with the UTC process timezone), and
    return naive UTC datetimes.
 
-Batch computation per timezone
-   Batch methods take a `resources_per_tz` dictionary `{ZoneInfo: resource.resource}`, built
-   with `resources._get_resources_per_tz()`, and return a dictionary
-   `{resource_id: Intervals}`.
+Results per resource
+   The interval methods of `resource.resource` return `{resource: Intervals}`, keyed by record, with
+   an entry for every resource of the recordset. The `resource.mixin` ones are keyed by business
+   record (e.g. `{employee: Intervals}`). They take no `resources_per_tz`: they group the calendars
+   per timezone themselves.
+
+   The deprecated `_*_intervals_batch` methods of `resource.calendar` take a `resources_per_tz`
+   dictionary `{ZoneInfo: resource.resource}`, built with `resources._get_resources_per_tz()`, and
+   return `{resource_id: Intervals}`, keyed by id.
 
 The `False` key
-   In the returned dictionary, the key `False` holds the *calendar-level* result: the
-   calendar's attendances minus its **global** leaves, for no specific resource. Resource keys
-   also take the leaves of that resource into account.
+   In the dictionaries returned by the `_*_intervals_batch` methods, the key `False` holds the
+   *calendar-level* result: the calendar's attendances minus its **global** leaves, for no specific
+   resource. Resource keys also take the leaves of that resource into account.
 
 Leave domains
    Leave methods take an optional `domain` (a list) on `resource.calendar.leaves`. `None` means
    `[('count_as', '=', 'absence')]`: leaves counted as working time (e.g. a training) are not
-   deducted. Any other value, even `[]`, replaces that default.
+   deducted. Any other value, even `[]`, replaces that default. `_work_intervals` takes the leave
+   domain as `domain`, and an attendance domain as `att_domain`.
 
 .. toctree::
    :titlesonly:
