@@ -12,7 +12,9 @@ Instead of being tied to their desks, support agents can take calls from anywher
 to the Odoo :doc:`Phone <../phone>` app.
 
 .. important::
-   This feature requires at least one :doc:`call queue <axivox/call_queues>` to be configured.
+   This feature requires at least one call queue. With Odoo Phone Service, create the queue in
+   :doc:`Odoo <configuration/call_flows>`. With a :doc:`third-party provider
+   <third_party_providers>`, create it in the provider's portal.
 
 .. seealso::
    `Odoo Tutorial: Working as a Support Agent
@@ -21,8 +23,12 @@ to the Odoo :doc:`Phone <../phone>` app.
 Log into a support queue
 ========================
 
-If :doc:`call queues <axivox/call_queues>` are set up, begin a support shift by logging into a call
-queue.
+If call queues are set up, begin a support shift by logging into a call queue.
+
+With Odoo Phone Service, the codes to log in and out are the :guilabel:`Connect Code` and
+:guilabel:`Disconnect Code` of the queue. To find them, go to :menuselection:`Phone app -->
+Configuration --> Queues`, and open the queue. With a third-party provider, the codes are in the
+provider's portal.
 
 Begin by clicking :icon:`oi-voip` :guilabel:`(Show Softphone)` in the top-right corner of the Odoo
 database. From there, click :icon:`fa-keyboard-o` :guilabel:`(keyboard)`, then dial the *agent
@@ -30,13 +36,9 @@ connection* number and click :icon:`fa-phone` :guilabel:`(phone)`.
 
 Once the support agent calls their *agent connection code*, they'll hear a short message letting
 them know they are logged into the queue. From here, the agent receives support calls according to
-the administrator's :doc:`call queue strategy <axivox/call_queues>`. When a support agent receives a
-call, the *Phone* widget appears in the bottom-right corner of their screen with the caller's phone
-number, as well as their name if the number is tied to a customer profile.
-
-.. note::
-   When support staff are added as :doc:`static agents <axivox/call_queues>` to a call queue, they
-   do not need to log into the queue to receive calls from that queue.
+the administrator's call queue strategy. When a support agent receives a call, the *Phone* widget
+appears in the bottom-right corner of their screen with the caller's phone number, as well as their
+name if the number is tied to a customer profile.
 
 Call a customer from a support ticket
 =====================================

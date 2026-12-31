@@ -91,50 +91,13 @@ To modify these roles or add custom roles, see :ref:`Create and modify groups
 Connect to a VoIP provider
 --------------------------
 
-Making calls through the **Phone** app also requires a |VOIP| service provider. Odoo supports three
-verified providers by default: :doc:`Axivox <phone/axivox>`, :doc:`DIDWW <phone/didww>`, and
-:doc:`OnSIP <phone/onsip>`.
+Making calls through the **Phone** app also requires a |VOIP| service provider. Odoo Phone Service
+is the main provider, and is already in the provider list. To use it, buy a phone number, as
+described in the :ref:`call flows configuration <phone/call_flows/configuration>`.
 
-.. cards::
-   .. card:: Axivox configuration
-      :target: phone/axivox
-      :large:
-
-      Learn how to set up Axivox in Odoo. This includes adding users to Axivox, setting up call
-      queues, and more.
-
-   .. card:: DIDWW configuration
-      :target: phone/didww
-      :large:
-
-      Learn how to set up DIDWW in Odoo. This includes entering DIDWW credentials into Odoo and
-      purchasing new numbers.
-
-   .. card:: OnSIP configuration
-      :target: phone/onsip
-      :large:
-
-      Learn how to set up OnSIP in Odoo. This includes entering OnSIP credentials into Odoo and
-      handling troubleshooting.
-
-Other providers must meet two requirements to connect with Odoo:
-
-#. The |VOIP| host must provide access to a SIP server via a WebSocket connection.
-#. The |VOIP| host must support WebRTC protocol.
-
-.. important::
-
-   If these requirements are met, it should be possible to add the alternate provider to Odoo.
-   However, Odoo recommends using a verified provider and cannot guarantee compatibility with every
-   alternate provider.
-
-To add credentials for an alternate provider, go to the :menuselection:`Phone app --> Configuration
---> Settings`. Click :guilabel:`New`, then enter the provider information (such as the websocket's
-URL). Enter the domain created by the alternate provider in the :guilabel:`OnSIP Domain` field.
-
-For issues setting up the |VOIP| service provider in Odoo, follow the :ref:`relevant troubleshooting
-steps <phone/phone_widget/troubleshooting>`. For any other issues with the |VOIP| service provider,
-contact their support team directly.
+If your company uses another provider, such as Axivox, DIDWW, or OnSIP, see :doc:`Connect a
+third-party provider <phone/third_party_providers>` for the requirements, setup steps, and
+troubleshooting.
 
 Configure PBX settings
 ----------------------
@@ -161,8 +124,9 @@ Calls made through the **Phone** app can be recorded, and recordings can be tran
 Configure call recording
 ------------------------
 
-To configure call recording and transcription, go to :menuselection:`Phone app --> Configuration -->
-Providers`. For each |VOIP| provider, select the desired setting:
+To configure call recording and transcription, open the **Settings** app, scroll to the
+:guilabel:`Integrations` section, and click :icon:`oi-arrow-right` :guilabel:`Manage Providers`
+under the :guilabel:`Phone` checkbox. For each |VOIP| provider, select the desired setting:
 
 - :guilabel:`Call Recording`: Select :guilabel:`Disabled`, :guilabel:`Let users decide`, or
   :guilabel:`Force for all users`.
@@ -258,9 +222,7 @@ well. Click the cards below to learn about |VOIP| workflows in Odoo:
    :titlesonly:
 
    phone/configuration
-   phone/axivox
-   phone/didww
-   phone/onsip
+   phone/third_party_providers
    phone/phone_widget
    phone/devices_integrations
    phone/sales_calls
