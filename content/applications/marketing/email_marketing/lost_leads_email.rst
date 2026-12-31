@@ -25,7 +25,6 @@ different groups for A/B testing, or saved as a template for later.
    - and either :guilabel:`Active` *is* `set` or `not set`
 
    .. image:: lost_leads_email/example.png
-      :align: center
       :alt: A lost leads reactivation filter list excluding lost reasons like Too Expensive.
 
 .. tip::
@@ -36,7 +35,6 @@ different groups for A/B testing, or saved as a template for later.
    To view a list of all matching records, click the :guilabel:`# record(s)` text.
 
    .. image:: lost_leads_email/records.png
-      :align: center
       :alt: The # record(s) text is located below the list of Recipient filters.
 
 Minimum requirements
@@ -97,7 +95,6 @@ In the third field, use the calendar popover window to select dates, and click :
 lock in the time range.
 
 .. image:: lost_leads_email/created-on.png
-   :align: center
    :alt: A custom filter rule setting the time period to be anything before today's date.
 
 .. important::
@@ -107,7 +104,6 @@ lock in the time range.
    to :guilabel:`any`).
 
    .. image:: lost_leads_email/match-all.png
-      :align: center
       :alt: The statement at the top of the filters list, with the drop-down menu open.
 
 .. _email_marketing/stage_filter:
@@ -132,7 +128,6 @@ When the rule is added in this way, the logic in the third field renders as :cod
 statements.
 
 .. image:: lost_leads_email/stage-is-in.png
-   :align: center
    :alt: Include multiple Stages in the filtering rule, using the "is in" operator.
 
 .. tip::
@@ -142,7 +137,6 @@ statements.
    time, which can be useful for quickly turning on/off filters in the :guilabel:`Search...` bar.
 
    .. image:: lost_leads_email/stages.png
-      :align: center
       :alt: Three filter rules requiring that the Stage does not contain New, Qualified, or Won.
 
 .. _email_marketing/lost_reason_filter:
@@ -166,7 +160,6 @@ For more information, refer to the section below outlining how to :ref:`select a
 reasons <email_marketing/select_lost_reasons>`.
 
 .. image:: lost_leads_email/reasons.png
-   :align: center
    :alt: A list of filter rules that exclude all lost reasons other than the desired reason.
 
 .. _email_marketing/active_filter:
@@ -194,7 +187,6 @@ menu again. However, this time, select :guilabel:`is not` from the operator drop
 second field. The rule should then read: :guilabel:`Active` *is not* `set`.
 
 .. image:: lost_leads_email/active.png
-   :align: center
    :alt: A pair of Match Any Of filter rules that include both active and inactive leads.
 
 Add body content
@@ -210,7 +202,6 @@ using any of the premade stylized templates, or choose between the :guilabel:`Pl
    disk)`, enter a name (such as `Lost Leads`), and click :guilabel:`Add`.
 
    .. image:: lost_leads_email/favorite-filter.png
-      :align: center
       :alt: The Save as Favorite Filter pop-up can save the lost leads criteria for later.
 
 Send or schedule
@@ -233,7 +224,6 @@ Once all the components of the email campaign are complete, either:
    an Alternative Version`.
 
    .. image:: lost_leads_email/ab-testing.png
-      :align: center
       :alt: The A/B Tests tab with the Allow A/B Testing box checked to create an alternate version.
 
 .. _email_marketing/select_lost_reasons:
@@ -268,14 +258,12 @@ the relevant one(s).
    it makes sense to target leads with the lost reason: *not enough stock*.
 
    .. image:: lost_leads_email/out-of-stock.png
-      :align: center
       :alt: A list of filter rules that exclude all lost reasons except for Out of Stock.
 
    If the email advertises a price reduction, it makes sense to target leads with the lost reason:
    *too expensive*.
 
    .. image:: lost_leads_email/too-expensive.png
-      :align: center
       :alt: A list of filter rules that exclude all lost reasons except for Too Expensive.
 
 Analyze the results
@@ -288,7 +276,6 @@ Clicking on any of the smart buttons opens a list of records matching that butto
 criteria.
 
 .. image:: lost_leads_email/smart-buttons.png
-   :align: center
    :alt: The Mailing page of a sent email showing the smart buttons along the top of the page.
 
 The smart buttons include:
