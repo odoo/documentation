@@ -161,7 +161,7 @@ Payroll localization modules are available for the countries listed below.
       Payroll localization
 
    .. card:: Switzerland
-      :target: payroll_localizations
+      :target: payroll_localizations/switzerland
       :image: payroll_localizations/sw.png
       :alt: Switzerland
 
@@ -240,6 +240,7 @@ documentation, which covers how to set up companies.
    payroll_localizations/kenya
    payroll_localizations/mexico
    payroll_localizations/saudi_arabia
+   payroll_localizations/switzerland
    payroll_localizations/turkey
    payroll_localizations/united_arab_emirates
    payroll_localizations/united_states
