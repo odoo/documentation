@@ -26,6 +26,15 @@ localization:
      - `l10n_jp_zengin`
      - Enables the generation of Zengin-compliant files to send to your bank in order to push a set
        of payments.
+   * - :guilabel:`Japan - Sale Document Layout`
+     - `l10n_jp_sale`
+     - Adds Japanese document layouts for quotations, sales orders, and pro forma invoices.
+   * - :guilabel:`Japan - Purchase Document Layout`
+     - `l10n_jp_purchase`
+     - Adds Japanese document layouts for requests for quotation and purchase orders.
+   * - :guilabel:`Japan - Stock Document Layout`
+     - `l10n_jp_stock`
+     - Adds Japanese document layouts for delivery slips and return slips.
 
 Additionally, the following module can be manually :ref:`installed <general/install>`:
 
@@ -62,6 +71,8 @@ The Japanese localization package provides the following key features:
   returns
 - :ref:`Qualified invoices <localizations/japan/accounting/qualified-invoice>`: registration number
   printed on invoices and other documents
+- :ref:`PDF reports <localizations/japan/documents>`: document layout that follows Japanese business
+  practices
 - :ref:`Zengin <localizations/japan/accounting/zengin>`: bank statement import and creation of
   payment instruction files
 - :doc:`../accounting/get_started/chart_of_accounts`: accounts used in the major accounting
@@ -84,6 +95,28 @@ To configure your company, open the Settings app, and in the :guilabel:`Companie
 - :guilabel:`Email`
 - :guilabel:`Tax ID`: The qualified invoice issuer ID (if any), which is `T` followed by 13 digits.
   It is printed on invoices and other documents.
+
+On documents issued by Japanese companies, an honorific is added to the recipient's name if the
+contact's language is Japanese:
+
+- Individual: `様`
+- Company, or address without a name: `御中`
+
+If the recipient is an individual belonging to a company, the individual's name and honorific are
+printed below the company name.
+
+.. _localizations/japan/documents:
+
+PDF reports
+===========
+
+The :guilabel:`Japanese Business` document layout, which follows local business practices, is
+applied by default to Japanese companies. It includes the following changes:
+
+- The date and title are placed in a format commonly used in Japan.
+- The sender's company information is not placed higher than the recipient's.
+- For transactions in Japanese yen, unit prices are displayed without decimals if all unit prices on
+  the document are whole numbers.
 
 .. _localizations/japan/accounting:
 
