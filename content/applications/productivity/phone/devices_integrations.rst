@@ -2,194 +2,166 @@
 Devices and integrations
 ========================
 
-The **Phone** app can be used on many different devices, such as a computer, tablet, mobile phone,
-and many more. This is helpful in that it reduces costs, and employees can work from anywhere in the
-world, so long as they have a broadband internet connection.
-
-Odoo **Phone** is SIP (Session Initiation Protocol) compatible, which means it can be used with
-*any* :abbr:`SIP (Session Initiation Protocol)` compatible application.
-
-This document covers the process of setting up *Odoo Phone* across different devices and
-integrations.
-
-The **Phone** app is fully integrated with all Odoo apps, allowing users to click into any app, and
-schedule a call as an activity in the chatter.
-
-.. example::
-   For example, in the **CRM** app, a user can click into an opportunity, and click on
-   :guilabel:`Activities` in the chatter.
-
-   Next, they can choose :guilabel:`Call`, and under :guilabel:`Due Date`, they can select a date.
-
-   Once they click :guilabel:`Save`, an activity shows up in the chatter.
-
-   Should the :guilabel:`Due Date` be for today's date, the activity shows up in the **Phone**
-   widget.
-
-   .. image:: devices_integrations/crm-voip-widget.png
-      :alt: View of CRM leads and the option to schedule an activity for *Odoo Discuss*.
+The **Phone** widget works on computers and mobile devices. Other devices, such as softphones and
+desk phones, can also make and receive calls if they use a :abbr:`SIP (Session Initiation Protocol)`
+client that meets the Odoo Phone Service requirements. Odoo recommends :ref:`Linphone
+<phone/devices_integrations/linphone>` for this purpose.
 
 Use Odoo Phone on a computer
 ============================
 
-The Odoo **Phone** app and widget can be used from any browser on a laptop or desktop device. Simply
-click on the :icon:`oi-voip` :guilabel:`(Phone)` icon icon in the upper-right corner, while in the
-Odoo database, and the widget appears.
+To open the **Phone** widget from any browser on a computer, click the :icon:`oi-voip`
+:guilabel:`(Phone)` icon at the top of the screen. The first time you make a call, allow the browser
+to use the microphone.
 
 .. seealso::
-   To see how to use the *Phone* widget on a desktop/laptop computer, check out this documentation:
-   :doc:`phone_widget`.
+   :doc:`phone_widget`
 
 Use Odoo Phone on a mobile device
 =================================
 
+The **Phone** widget is also available on mobile devices, from a mobile browser or from the
+:doc:`Odoo progressive web app (PWA) <../../../administration/mobile>`.
+
+In your preferences, the :guilabel:`Default phone app` field of the *Phone* tab sets which app opens
+when you tap a phone number in Odoo:
+
+- :guilabel:`Always Ask`: Odoo asks which app to use for each call.
+- :guilabel:`Odoo Phone`: The call is made from the **Phone** widget.
+- :guilabel:`Phone's Default App`: The call is made from the device's own phone app.
+
 .. important::
-   While outgoing calls can be placed using Odoo on a mobile device, the Odoo **Phone** app does
-   **not** ring on incoming calls. If the user needs to be reachable on a mobile device at all
-   times, an app, like Zoiper, should be used. Apps like that stay connected in the background at
-   all times.
+   The **Phone** widget does not reliably ring on a mobile device. When the PWA is installed,
+   incoming calls trigger a push notification, but the call can still be missed. To stay reachable
+   on a mobile device, use :ref:`Linphone <phone/devices_integrations/linphone>`.
 
-   For more information, see :ref:`the Zoiper Lite section <voip/zoiper>`.
-
-The Odoo **Phone** app can be used on tablets and mobile phones, through the Odoo Android or Apple
-iOS applications. Additionally, a mobile web browser can be used to access the database.
-
-.. warning::
-   Odoo Android and Apple iOS applications are no longer being maintained by Odoo on the Android and
-   Apple portals. This means Odoo support only handles limited scopes of Odoo Android or Apple iOS
-   support tickets.
-
-While in the mobile application on a mobile device/tablet, access the Odoo **Phone** widget, by
-tapping on the :icon:`oi-voip` :guilabel:`(Phone)` icon in the top-right corner. The widget appears
-in the lower-left corner.
-
-When first making a call from the tablet using the mobile application, the user is prompted to
-:guilabel:`Allow` the database to use the microphone. Click :guilabel:`Allow` when prompted to
-continue with the call using the microphone.
-
-This step is **necessary**, whether using the mobile Odoo application or web browser.
-
-.. image:: devices_integrations/allow-mic.png
-   :align: center
-   :alt: Allow the database to access the microphone.
-
-Odoo then asks how to make the call. The two options are: :guilabel:`VOIP` or :guilabel:`Phone`
-(should the tablet be enabled for calling). Click the box next to :guilabel:`Remember ?` should this
-decision be the default moving forward.
-
-.. image:: devices_integrations/voip-phone.png
-   :align: center
-   :alt: Window prompt to choose whether to use VOIP or the devices phone to make the call.
-
-Here is the layout of what the **Phone** app looks like on a mobile device:
-
-.. image:: devices_integrations/voip-odoo-dashboard.png
-   :align: center
-   :alt: Layout of what the VoIP app looks like on the a mobile device.
-
-.. _voip/zoiper:
-
-Zoiper Lite
-===========
-
-Zoiper Lite is a free :abbr:`VoIP (Voice over Internet Protocol)` :abbr:`SIP (Session Initiation
-Protocol)` dialer with voice and video.
-
-To start using the Zoiper app, download it to the device, via the `Zoiper download page
-<https://www.zoiper.com/en/voip-softphone/download/current>`_.
-
-A mobile device is the most common installation, and this document covers how to set up on the
-Zoiper iOS application. Screenshots and steps may differ depending on the setup conditions.
-
-After installing the Zoiper application on the mobile phone, open the application, and tap on
-:guilabel:`Settings`. Navigate to :menuselection:`Accounts`, and tap on the :guilabel:`+ (plus)`
-icon to add an account.
-
-If the :abbr:`VoIP (Voice over Internet Protocol)` account is already set up, then click
-:guilabel:`Yes`. This means an account username and password has already been produced.
-
-.. image:: devices_integrations/account-settings-zoiper-group.png
-   :align: center
-   :alt: Zoiper account setup, shown in the view from a mobile device.
-
-Next, tap on :guilabel:`Select a provider`. On the screen that populates, tap :guilabel:`Country`,
-in the upper-right corner, to narrow the providers down to a specific country. Choose the country
-for the provider that is being configured, then find the :guilabel:`Provider`, and select it.
-
-.. example::
-   If the provider being configured is Axivox, select :guilabel:`Belgium`. Then, choose
-   :guilabel:`Axivox` as the provider.
-
-.. image:: devices_integrations/provider-zoiper-odoo.png
-   :align: center
-   :alt: Zoiper account setup, choosing the provider.
-
-Under :abbr:`SIP (Session Initiation Protocol)` options, enter the :guilabel:`Account name`,
-:guilabel:`Domain`, :guilabel:`Username`, and :guilabel:`Password`. All this information varies,
-based on the account.
-
-.. tip::
-   To access this information via the Axivox portal, navigate to :menuselection:`Users --> Choose
-   user --> Edit --> SIP Identifiers tab`. The :guilabel:`SIP username`, :guilabel:`Domain`,
-   :guilabel:`SIP password`, and :guilabel:`Address of the proxy server` are all present in this
-   tab.
-
-.. list-table::
-   :header-rows: 1
-
-   * - Zoiper Field
-     - Axivox Field
-   * - Account name
-     - *Can be anything*
-   * - Domain
-     - Domain
-   * - Username
-     - SIP username
-   * - Password
-     - SIP password
-
-Once this account information is entered, click the green :guilabel:`Register` button at the top of
-the screen. Once the registration information is checked, *Zoiper* populates a message, stating
-:guilabel:`Registration Status: OK`.
-
-At this point, Zoiper can now make phone calls using the :abbr:`VoIP (Voice over Internet Protocol)`
-service.
-
-.. image:: devices_integrations/sip-options-zoiper.png
-   :align: center
-   :alt: Zoiper account setup, registration successful.
+.. _phone/devices_integrations/linphone:
 
 Linphone
 ========
 
-Linphone is an open-source :abbr:`VoIP (Voice over Internet Protocol)` :abbr:`SIP (Session
-Initiation Protocol)` softphone, used for voice, video, messaging (group and individual), as well as
-conference calls.
+`Linphone <https://www.linphone.org>`_ is an open-source softphone for computers and mobile devices.
+It stays connected in the background, so it rings on incoming calls even when Odoo is closed.
+Linphone is tested and recommended by Odoo.
 
-To start using the Linphone app, download it to the device, via the `Linphone download page
-<https://new.linphone.org/technical-corner/linphone?qt-technical_corner=2#qt-technical_corner>`_.
+Connect Linphone to Odoo Phone Service
+--------------------------------------
 
-A mobile device is the most common installation, and this document covers how to set up the Linphone
-iOS application. Screenshots and steps may differ depending on the circumstances.
+If your provider is Odoo Phone Service, Odoo configures Linphone for you:
 
-To begin configuring Linphone for use with a :abbr:`SIP (Session Initiation Protocol)` provider,
-first open Linphone, and an assistant screen appears.
+#. Install Linphone on your device.
+#. In Odoo, click your avatar at the top of the screen, and select :guilabel:`My Preferences`.
+#. Go to the *Phone* tab.
+#. In the *Credentials* section, go to the :guilabel:`Provisioning` field, and click :guilabel:`Show
+   QR code`.
+#. Connect Linphone:
 
-From this screen, select :guilabel:`Use SIP Account`. Then, on the following screen, enter the
-:guilabel:`Username`, :guilabel:`Password`, :guilabel:`Domain`, and :guilabel:`Display Name`. Once
-complete, press :guilabel:`Login`.
+   - On a mobile device: scan the QR code from Linphone. If Odoo is open on the same mobile device,
+     tap the QR code instead.
+   - On a computer: copy the :guilabel:`Provisioning Link`, and paste it in the remote provisioning
+     setting of Linphone.
 
-At this point, Linphone is ready to start making calls, once there is a green button at the top of
-the application screen that reads, :guilabel:`Connected`.
+Linphone downloads its configuration from Odoo, and is then ready to make and receive calls.
 
-.. image:: devices_integrations/linphone-odoo-setup.png
-   :align: center
-   :alt: Linphone account setup, registration successful.
+.. important::
+   Linphone on a mobile device holds a single account. Connecting it to Odoo Phone Service replaces
+   the account already configured in Linphone on that device.
 
-.. tip::
-   Linphone makes a variety of applications for mobile and desktop devices in operating systems,
-   such as Windows, Linux, Apple, and Android. Because Linphone is an open-source project, many new
-   updates are released on a regular basis.
+Connect Linphone to a third-party provider
+------------------------------------------
 
-   See `Linphone's wiki-documentation page
-   <https://wiki.linphone.org/xwiki/wiki/public/view/Linphone/>`_.
+If your provider is not Odoo Phone Service, add a SIP account in Linphone with the username,
+password, and domain given by your provider. For details, see the provider's documentation.
+
+.. _phone/devices_integrations/other-sip-devices:
+
+Other SIP devices
+=================
+
+Other softphones and desk phones can connect to Odoo Phone Service if they support every setting in
+the :ref:`generic configuration <phone/devices_integrations/generic-configuration>`. Many desk
+phones do not support the required media encryption.
+
+.. note::
+   Odoo does not guarantee the compatibility of devices other than Linphone.
+
+To connect a device, enter the generic configuration, then the :ref:`credentials of the user
+<phone/devices_integrations/user-credentials>` who uses it.
+
+.. _phone/devices_integrations/generic-configuration:
+
+Generic configuration
+---------------------
+
+The following settings are the same for every user of Odoo Phone Service. Setting names vary from
+one device to another.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Setting
+     - Value
+   * - Domain, registrar
+     - `sip.odoo.com`
+   * - Outbound proxy
+     - `sip:sip.odoo.com;transport=tls`
+   * - Transport
+     - TLS
+   * - Media encryption
+     - DTLS-SRTP, mandatory
+   * - NAT traversal
+     - ICE, with the STUN server `stun.l.google.com:19302`
+   * - :abbr:`AVPF (Audio-Visual Profile with Feedback)`
+     - Enabled
+   * - RTCP multiplexing (rtcp-mux)
+     - Enabled
+   * - :abbr:`DTMF (Dual-Tone Multi-Frequency)`
+     - RFC 2833, with SIP INFO disabled
+   * - Registration expiration
+     - 3600 seconds
+   * - Audio codecs
+     - G.711 (PCMA and PCMU), G.722, Opus
+
+.. _phone/devices_integrations/user-credentials:
+
+User credentials
+----------------
+
+Each user of Odoo Phone Service has their own SIP username and password. Only administrators can
+export them:
+
+#. Go to :menuselection:`Settings app --> Users & Companies --> Users`.
+#. Select the users whose credentials you need.
+#. Click :icon:`settings` :guilabel:`Actions`, and select :icon:`download` :guilabel:`Export`.
+#. In the *Export Data* pop-up window, disable the :guilabel:`Updatable fields only` toggle.
+#. Add the following fields from :guilabel:`Settings`:
+
+   - :guilabel:`VoIP username`
+   - :guilabel:`VoIP secret`
+
+#. Click :guilabel:`Export`.
+
+.. warning::
+   The exported file contains the SIP passwords in clear text. Anyone with the file can make calls
+   charged to your company. Delete the file once the devices are configured.
+
+On the device, enter the :guilabel:`VoIP username` as the username and authentication ID, and the
+:guilabel:`VoIP secret` as the password.
+
+.. seealso::
+   :ref:`essentials/export_import_data/export-data`
+
+Troubleshooting
+---------------
+
+Calls connect, but there is no audio
+   Check that ICE is enabled with the STUN server, and that media encryption is set to DTLS-SRTP.
+   SRTP with SDES is not supported.
+
+Calls fail with a `488 Not Acceptable Here` error
+   The device and Odoo Phone Service do not agree on encryption or codecs. Check that DTLS-SRTP and
+   AVPF are enabled, and that at least one of the listed audio codecs is enabled.
+
+Keypad tones do not work in voice menus
+   Set DTMF to RFC 2833, and disable SIP INFO.
