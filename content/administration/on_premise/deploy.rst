@@ -328,6 +328,7 @@ in ``/etc/nginx/sites-enabled/odoo.conf`` set:
     # Redirect websocket requests to odoo gevent port
     location /websocket {
       proxy_pass http://odoochat;
+      proxy_http_version 1.1;  # for Nginx < 1.29.7
       proxy_set_header Upgrade $http_upgrade;
       proxy_set_header Connection $connection_upgrade;
       proxy_set_header X-Forwarded-Host $http_host;
