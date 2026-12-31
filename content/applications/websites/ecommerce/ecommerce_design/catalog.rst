@@ -2,20 +2,21 @@
 Product catalog
 ===============
 
-The e-commerce catalog displays products for customers to browse. It is organized using :ref:`product
-categories <ecommerce/categories_variants/categories>`, available :ref:`product variants
-<ecommerce/categories_variants/product-variants>`, sorting options, and navigation paths.
+The e-commerce catalog displays products for customers to browse. It is organized using
+:ref:`product categories <ecommerce/categories_variants/categories>`, available :ref:`product
+variants <ecommerce/categories_variants/product-variants>`, sorting options, and navigation paths.
 Essentially, the e-commerce catalog is the shop page of your website.
 
-The product catalog features a :ref:`toolbar and some filters <ecommerce/catalog/toolbar-and-filters>`
-in the sidebar (or slide-out menu), along with a dedicated :ref:`product listing area
-<ecommerce/catalog/product-listing>`. Additionally, the shop and category pages' :ref:`layout
-<ecommerce/catalog/customize-layout>`, as well as the :ref:`e-commerce footer
+The product catalog features a :ref:`toolbar and some filters
+<ecommerce/catalog/toolbar-and-filters>` in the sidebar (or slide-out menu), along with a dedicated
+:ref:`product listing area <ecommerce/catalog/product-listing>`. Additionally, the shop and category
+pages' :ref:`layout <ecommerce/catalog/customize-layout>`, as well as the :ref:`e-commerce footer
 <ecommerce/catalog/footer>`, can be customized, and you can add :ref:`building blocks
 <ecommerce/catalog/catalog-blocks>` as needed.
 
 To customize the catalog, go to the shop page, click :guilabel:`Edit` in the upper-right corner,
-select the section you want to change, and navigate to the :guilabel:`Style` tab.
+select the section you want to change, and navigate to the :icon:`edit_filled` :guilabel:`Style`
+tab.
 
 .. _ecommerce/catalog/toolbar-and-filters:
 
@@ -28,8 +29,7 @@ search and navigate the product catalog using :ref:`categories <ecommerce/catalo
 
 .. tip::
    If you do not want to display a toolbar or sidebar, disable all related options in the website
-   editor, :ref:`hide attributes <ecommerce/categories_variants/attributes>`, and make sure to only
-   assign one pricelist to the website.
+   editor, and :ref:`hide attributes <ecommerce/categories_variants/attributes>`.
 
 .. _ecommerce/catalog/categories:
 
@@ -37,7 +37,7 @@ Categories
 ----------
 
 To create a :ref:`category <ecommerce/categories_variants/categories>` quick access in the toolbar
-or general access in the sidebar, click the :guilabel:`Top` and/or :guilabel:`Sidebar` button next
+or general access in the sidebar, click the :guilabel:`Sidebar` and/or :guilabel:`Top` button next
 to :guilabel:`Categories`, and choose a :guilabel:`Style` for them. When the :guilabel:`Sidebar` is
 selected, the option :guilabel:`Collapse Category Recursive` appears, allowing you to collapse the
 category in the sidebar.
@@ -53,12 +53,11 @@ category in the sidebar.
 Toolbar
 -------
 
-It is possible to display a search bar, sort-by options or a date selector for :doc:`rental products
-<../../../sales/rental>` in the toolbar of the shop page by clicking the :guilabel:`Sort By`,
-:guilabel:`Search` and/or :guilabel:`Rental` buttons next to the :guilabel:`Toolbar` label. Toggle
-the :guilabel:`Floating` switch on to always display the search bar, the :ref:`pricelist selector
-<ecommerce/prices/pricelists>` (if any), and sort-by options at the bottom of the window, even when
-scrolling, and select a :guilabel:`Default Sort` option.
+It is possible to display a search bar, sort-by options, or a date selector for :doc:`rental
+products <../../../sales/rental>` in the toolbar of the shop page by clicking the :guilabel:`Sort
+By`, :guilabel:`Search`, and/or :guilabel:`Rental` buttons next to the :guilabel:`Toolbar` label.
+Toggle the :guilabel:`Floating` switch on to always display the search bar and sort-by options at
+the bottom of the window, even when scrolling, and select a :guilabel:`Default Sort` option.
 
 .. note::
    The default sort applies to *all* :ref:`categories <ecommerce/categories_variants/categories>`.
@@ -72,10 +71,10 @@ Set the :guilabel:`Filters` field to:
 
 - :guilabel:`Sidebar`: to display filters in the side panel;
 - :guilabel:`Off-screen menu`: to display filters in a slide-out menu that opens when clicking
-  the :icon:`fa-sliders` :guilabel:`Filters` button in the toolbar;
+  the :icon:`tune` :guilabel:`Filters` button in the toolbar;
 - :guilabel:`Hide`: to hide filters entirely.
 
-By default, two :guilabel:`Filters` are enabled:
+By default, two :guilabel:`Filters` are available:
 
   - :guilabel:`Price`: Use the switch to display a :guilabel:`Price Range` bar, which
     allows customers to filter products according to a specific price range by dragging adjustable
@@ -86,11 +85,19 @@ By default, two :guilabel:`Filters` are enabled:
     .. tip::
        To create product tags on your e-commerce, go to :menuselection:`Website --> eCommerce
        --> Products`, and select the product you want to create a tag for. On the product form,
-       navigate to the :guilabel:`eCommerce` tab, then, in the :guilabel:`Tags` field, select a tag
-       or :guilabel:`Create and edit` one. On the :guilabel:`Create Tags` pop-up, add a
-       :guilabel:`Tag` name, toggle the :guilabel:`Visible to customers` switch on/off, and select a
-       :guilabel:`Color`. Optionally, add an image. Then go to the product form, and assign the
-       relevant tags where needed.
+       navigate to the :guilabel:`General Information` tab, then, in the :guilabel:`Tags` field,
+       select a tag or :guilabel:`Create and edit` one. On the :guilabel:`Create Tags` pop-up, add
+       a :guilabel:`Tag` name, toggle the :guilabel:`Visible to customers` switch on/off, and
+       select a :guilabel:`Color`. Optionally, add an image. You can also add them on the
+       :ref:`product page <ecommerce_design/product_page/page-features>` using the website editor.
+
+.. note::
+   When products have :ref:`ribbons <ecommerce/products/additional_features/product-highlight>`
+   configured with the :guilabel:`On Sale` or :guilabel:`When out of stock` assignment
+   method, additional `On sale` and `In stock` filters become available in the side panel.
+
+   .. image:: catalog/catalog-ribbon-filters.png
+      :alt: Ribbon filters.
 
 .. _ecommerce/catalog/attributes:
 
@@ -102,16 +109,25 @@ different :ref:`attributes <ecommerce/categories_variants/attributes>`, those op
 in the sidebar or slide-out menu when filters are shown. The menu automatically adapts to the
 number of attribute sections:
 
-- **Up to 4 attributes**: all the attribute values are displayed.
-- **More than 4 attributes**: the sections are automatically collapsed.
+- **Up to 3 attributes**: all the attribute values are displayed.
+- **More than 3 attributes**: the sections are automatically collapsed.
 
 .. note::
+   - Make sure the relevant attributes are configured as :ref:`visible in the shop's filter section
+     <ecommerce/categories_variants/attributes>`.
    - For :guilabel:`Radio` and :guilabel:`Select` :ref:`display types
      <products/variants/attributes>`, a :guilabel:`View More` button appears when there are more
      than **8** values, and a search field when the number of values exceeds **20**.
    - At least two attribute values are required for the filter to be visible.
    - The attribute filters located in the sidebar or slide-out menu are affected by the
      :guilabel:`Filters` setting.
+   - When selecting a specific category, the filter options exclude values not relevant to the
+     loaded page.
+
+.. tip::
+   Customers can also use the :ref:`search bar <ecommerce/catalog/toolbar>` to find products with
+   specific attribute values, such as a black T-shirt. When they click a search result, they are
+   redirected to the product page with the corresponding attribute value already selected.
 
 .. seealso::
    - :doc:`../../../sales/sales/products_prices/products/variants`
@@ -124,21 +140,22 @@ Product listing area
 
 .. _ecommerce/catalog/layout:
 
-Define the number of products to display on your shop pages by configuring the :guilabel:`Size`
-displayed per page and line, and specify the number of columns for :guilabel:`Mobile` devices.
+To define the number of products to display on your shop pages, configure the :guilabel:`Display`
+setting by specifying the number of products to show per page and selecting the number of columns to
+use. You can also configure a different number of columns for :guilabel:`Mobile` devices.
 
 .. note::
    The number of products displayed on a page may affect performance and page loading speed.
 
 In addition, you can manually change a product’s position on the shop page or product category page.
 To do so, click a specific product, change its :guilabel:`Size`, and :guilabel:`Re-order` it using
-the arrows in the :guilabel:`Product` section of the :guilabel:`Style` tab. The
-:icon:`fa-angle-double-left` (:guilabel:`double left arrow`) and :icon:`fa-angle-double-right`
-(:guilabel:`double right arrow`) buttons allow you to move the product to the extreme left or right,
-and the :icon:`fa-angle-left` (:guilabel:`single left arrow`) and :icon:`fa-angle-right`
-(:guilabel:`single right arrow`) buttons allow you to move it one row to the left or right. You can
-also choose or create a :ref:`ribbon or badge
-<ecommerce/products/additional_features/product-highlight>` to highlight a specific product.
+the arrows in the :guilabel:`Product` section of the :icon:`edit_filled` :guilabel:`Style` tab. The
+:icon:`keyboard_double_arrow_left` (:guilabel:`Push to top`) and :icon:`keyboard_double_arrow_right`
+(:guilabel:`Push to bottom`) buttons allow you to move the product to the first or last position,
+and the :icon:`keyboard_arrow_left` (:guilabel:`Push up`) and :icon:`keyboard_arrow_right`
+(:guilabel:`Push down`) buttons allow you to move it one row to the left or right. You can also
+choose or create a :ref:`ribbon or badge <ecommerce/products/additional_features/product-highlight>`
+to highlight a specific product.
 
 .. tip::
    It is also possible to change the products' positions on the shop page by going to
@@ -150,18 +167,20 @@ also choose or create a :ref:`ribbon or badge
 Product card design
 -------------------
 
-To customize the product cards' design, choose a :guilabel:`Products Design`, click the
-:icon:`fa-paint-brush` :guilabel:`(paint brush)` icon next to it to:
+To customize the product cards' design, go to the :guilabel:`Products Page` section, choose a
+:guilabel:`Products Design`, click the :icon:`brush_filled` :guilabel:`(paint brush)` icon next to
+it to:
 
 - Choose a :guilabel:`Preset` layout;
 - Adapt the :guilabel:`General` design;
 - Customize the :guilabel:`Text & content` (e.g., show a :guilabel:`Description`, and
   :guilabel:`Ratings`);
 - Customize the :guilabel:`Images`' layout (e.g., enable :guilabel:`Secondary
-  Image` to show a second image when hovering over the product image on the shop or category page);
-- Enable some :guilabel:`Actions` (e.g., :icon:`fa-shopping-cart`
-  :ref:`Add to Cart <ecommerce/checkout/add-to-cart>`, :icon:`fa-exchange` :ref:`Compare
-  <ecommerce/products/additional_features/product-comparison>`, or :icon:`fa-heart` :ref:`Wishlist
+  Image` to show a :ref:`second image <ecommerce/products/images>` when hovering over the product
+  image on the shop or category page);
+- Enable some :guilabel:`Actions` (e.g., :icon:`shopping_cart`
+  :ref:`Add to Cart <ecommerce/checkout/add-to-cart>`, :icon:`swap_horiz` :ref:`Compare
+  <ecommerce/products/additional_features/product-comparison>`, or :icon:`favorite` :ref:`Wishlist
   <ecommerce/products/additional_features/wishlists>`) and customize their placement.
 
 .. tip::
@@ -184,7 +203,7 @@ The design of the shop and individual category pages can be customized as follow
 - Use :doc:`building blocks <../../website/web_design/building_blocks>` to add content in the
   top/bottom section of the page, either for the entire shop page or for a specific category. In
   the latter case, the block appears *only* when filtering by that category. To do so, move the
-  block to the far top or bottom section to display it on the general shop page or to the area
+  block to the far top or bottom section to display it on the general shop page, or to the area
   below the category's name at the top or beneath the product list to display it only when filtering
   by that specific category.
 
@@ -202,31 +221,31 @@ The design of the shop and individual category pages can be customized as follow
 
 .. _ecommerce/catalog/catalog-blocks:
 
-Catalog blocks
-==============
+eCommerce blocks
+================
 
-The :guilabel:`Catalog` :doc:`building blocks
+The :guilabel:`eCommerce` :doc:`building blocks
 </applications/websites/website/web_design/building_blocks>` can be used, for example, to create
 quick access to the shop page, showcase specific product categories, highlight a specific product
 selection, or add a banner with general information or promotions.
 
 Depending on the selected template, you can :ref:`customize <website/building_blocks/edit>` the
-blocks in the :guilabel:`Style` tab.
+blocks in the :icon:`edit_filled` :guilabel:`Style` tab.
 
 .. example::
    .. image:: catalog/catalog-products-block.png
       :alt: Example of a catalog block for specific products
 
-   For example, this specific :guilabel:`Catalog` block template displays a selection of
+   For example, this specific :guilabel:`eCommerce` block template displays a selection of
    products and can be customized to:
 
    - Adapt the block's design.
    - Select a :guilabel:`Cards Design`, and :ref:`configure <ecommerce/catalog/products-design>` it
-     using the :icon:`fa-paint-brush` :guilabel:`(paint brush)` icon.
+     using the :icon:`brush_filled` :guilabel:`(paint brush)` icon.
    - Define which items are shown in the block by selecting the relevant :guilabel:`Filter` option,
-     e.g., :guilabel:`Newest Products` to show the latest arrivals.
+     e.g., :guilabel:`Newest` to show the latest arrivals.
    - Select a specific product category in the :guilabel:`Category` dropdown list.
-   - Filter products by toggling the :guilabel:`Tags` and/or :guilabel:`Show variants` options.
+   - Filter products by toggling the :guilabel:`Tags` and/or :guilabel:`Split variants` options.
 
 .. _ecommerce/catalog/footer:
 
@@ -234,8 +253,8 @@ E-commerce-specific website footer
 ==================================
 
 The :ref:`website footer <website/header_footer/design>` can also be configured to use
-the e-commerce-specific template. Then, add the relevant :ref:`links <website/elements/links>`, and
-adapt the footer's text and layout as needed in the website editor. The :doc:`available payment
+the :guilabel:`eCommerce` template. Then, add the relevant :ref:`links <website/elements/links>`
+and adapt the footer's text and layout as needed in the website editor. The :doc:`available payment
 methods </applications/finance/payment_providers>` are also shown in this footer. To adapt their
 display, go to the :guilabel:`Supported Payment Methods` section in the website editor.
 

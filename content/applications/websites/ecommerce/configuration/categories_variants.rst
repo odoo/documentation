@@ -31,6 +31,46 @@ configuration <products/variants/attributes>`.
 .. seealso::
    :doc:`/applications/sales/sales/products_prices/products/variants`
 
+.. _ecommerce/categories_variants/variant-images:
+
+Variant images
+--------------
+
+You can assign specific images to individual product variants to ensure that customers see the
+relevant images when selecting a particular variant. To do so, open the main product form, navigate
+to the :guilabel:`eCommerce` tab, scroll down to the :guilabel:`Media` section, and add the relevant
+images. By default, these images apply to :guilabel:`All` variants. To assign images to specific
+variants, click the :guilabel:`Apply to attributes` dropdown menu on the relevant image card and
+select the applicable attributes.
+
+On the :ref:`product page <ecommerce/product_page/image-customization>`, images matching the
+selected variant's attributes are displayed first, followed by images assigned to :guilabel:`All`
+variants.
+
+.. tip::
+   - Images that do not apply to the selected variant are greyed out.
+   - When images are added directly from the variant form, the relevant attributes are assigned
+     automatically.
+   - You can also specify which images are displayed on the :ref:`product card of the shop page
+     <ecommerce/products/images>`.
+
+.. example::
+   Consider the `Customizable Desk` with the attributes `White` and `Custom`. Images with these
+   attributes assigned are displayed in the order in which they appear in the :guilabel:`Media`
+   section, followed by images applicable to :guilabel:`All` variants.
+
+   .. image:: categories_variants/attributes-media-section.png
+      :alt: Media section with assigned attributes.
+      :scale: 70%
+
+   On the product page, the first applicable attribute-specific image is displayed first, followed
+   by the other matching images. Images assigned to :guilabel:`All` variants are displayed
+   afterward.
+
+   .. image:: categories_variants/attribute-images-product-page.png
+      :alt: Order of the images on the product page.
+      :scale: 50%
+
 .. _ecommerce/categories_variants/attributes:
 
 Attributes
@@ -41,6 +81,7 @@ includes a set of values.
 
 .. image:: categories_variants/attributes-values.png
    :alt: Attributes and variants of your product
+   :scale: 75%
 
 Once your attributes are :ref:`created <products/variants/attributes>`, navigate to the
 :guilabel:`eCommerce` tab of the attribute form and configure the following options to control
@@ -58,8 +99,8 @@ where and/or how they appear on the website:
    Access all attributes by going to :menuselection:`Website --> eCommerce --> Attributes`.
 
 It is also possible to add a variant picture on the product card on the shop page. To do so, go to
-the product form, click the :icon:`fa-sitemap` :guilabel:`Variants` :ref:`smart button
-<products/variants/variants-smart-button>`, select a variant, and click the :icon:`fa-pencil`
+the product form, click the :icon:`graph_2` :guilabel:`Variants` :ref:`smart button
+<products/variants/variants-smart-button>`, select a variant, and click the :icon:`edit`
 :guilabel:`(Edit)` icon to add a picture for each variant. Make sure that the :ref:`Show Thumbnails
 <ecommerce/categories_variants/attributes>` option is enabled on the attribute form.
 
@@ -74,7 +115,7 @@ Attribute categories
 To group similar attributes under the same section when :ref:`comparing products
 <ecommerce/products/additional_features/product-comparison>`, select the relevant
 :guilabel:`Category` in the :guilabel:`eCommerce` tab of the attribute form or create a new one.
-Click the :icon:`fa-arrow-right` :guilabel:`(internal link)` icon next to the category name to:
+Click the :icon:`arrow_forward` :guilabel:`(Internal link)` icon next to the category name to:
 
 - Rename the category.
 - Change its :guilabel:`Sequence`.
@@ -111,7 +152,7 @@ To create categories, go to :menuselection:`Website --> eCommerce --> Categories
     <ecommerce/catalog/customize-layout>` of the :doc:`catalog <../ecommerce_design/catalog>`, below
     the breadcrumbs.
   - Add a :guilabel:`Cover Image` for the category. This image is only displayed in the
-    :guilabel:`Category List` snippet of the :ref:`catalog blocks
+    :guilabel:`Categories` snippet of the :ref:`eCommerce blocks
     <ecommerce/catalog/catalog-blocks>`.
 
 .. tip::
