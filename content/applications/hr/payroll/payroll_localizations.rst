@@ -55,6 +55,13 @@ Payroll localization modules are available for the countries listed below.
 
       Payroll localization
 
+   .. card:: Georgia
+      :target: payroll_localizations/georgia
+      :image: payroll_localizations/ge.png
+      :alt: Georgia
+
+      Payroll localization
+
    .. card:: Hong Kong
       :target: payroll_localizations/hong_kong
       :image: payroll_localizations/hk.png
@@ -248,6 +255,7 @@ documentation, which covers how to set up companies.
    payroll_localizations/australia
    payroll_localizations/belgium
    payroll_localizations/egypt
+   payroll_localizations/georgia
    payroll_localizations/hong_kong
    payroll_localizations/india
    payroll_localizations/jordan
