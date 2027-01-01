@@ -876,6 +876,49 @@ and select one of the following reports:
    .. image:: india/tcs-report.png
       :alt: TCS report
 
+.. _india/registers:
+
+GST Registers
+-------------
+
+GST Registers are Excel files (.xlsx) that list posted transactions line by line for a selected
+period, with the partner and invoice details, the product details, and the taxable values and GST
+amounts. They can be used to reconcile or verify the figures, and as supporting records for an
+audit.
+
+To generate a register, follow these steps:
+
+#. Go to :menuselection:`Accounting --> Reporting --> General Ledger`.
+#. Select the period to cover using the date filter.
+#. Click the :guilabel:`Register` button.
+#. In the :guilabel:`Register` window, select the :guilabel:`Register Type`:
+
+   - :guilabel:`Sales Register`: all outward supplies, including exports, :abbr:`SEZ (Special
+     Economic Zone)` supplies, and non-GST supplies
+   - :guilabel:`Purchase Register`: all inward supplies, including imports, SEZ imports, and reverse
+     charge purchases
+   - :guilabel:`Export Register (For Goods)`: exported goods, with the port code, shipping bill, and
+     transportation details
+   - :guilabel:`Export Register (For Service)`: exported services, with the value in foreign
+     currency and the latest payment date
+   - :guilabel:`RCM Paid Register`: purchases subject to the :abbr:`RCM (Reverse Charge Mechanism)`,
+     including imported services
+   - :guilabel:`ITC reversal register (TABLE-4(B) OF GSTR-3B)`: purchases for which the :abbr:`ITC
+     (Input Tax Credit)` is not eligible
+
+#. Click :guilabel:`Generate` to download the file.
+
+.. note::
+   - GST Registers only include transactions of the active company, even if several companies or
+     branches are selected in the :ref:`company selector <general/multi-company/company-selector>`
+     and shown in the General Ledger. To generate a GST Register for another company or branch,
+     switch to it first.
+   - Transactions are selected based on their accounting date.
+   - Each register includes the related credit and debit notes.
+   - Invoice and bill lines without any tax are not included, except for intra-state purchases from
+     vendors under the composition scheme. To include nil-rated, exempt, or non-GST supplies, apply
+     the corresponding tax to the line.
+
 .. _india/bill-of-entry:
 
 Bill of Entry (BOE)
